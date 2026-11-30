@@ -1,6 +1,6 @@
 """Shared types and helper constructors for INEP dataset catalogs."""
 
-from typing import TypedDict
+from typing import NotRequired, TypedDict
 
 
 class DatasetEntry(TypedDict):
@@ -14,6 +14,9 @@ class DatasetEntry(TypedDict):
     year: int | None
     semester: int | None  # N/A for INEP — always None
     month: int | None  # N/A for INEP — always None
+    # Edição que o catálogo gera antes de a fonte publicá-la: 404 não é erro
+    # (o ``sync`` a conta como pulada; ver ``FetcherApp``, quantilica-cli >= 0.30).
+    pending_publication: NotRequired[bool]
 
 
 class GroupInfo(TypedDict):

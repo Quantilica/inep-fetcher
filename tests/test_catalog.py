@@ -142,10 +142,12 @@ def test_total_dataset_count():
     """Contagem exata confirmada durante a implementação (regressão).
 
     143 = microdados (16 grupos, sem o ENADE 2004-2009 removido do
-    servidor do INEP) + 647 = indicadores educacionais (18 grupos).
+    servidor do INEP) + 647 = indicadores educacionais (18 grupos). O ENEM
+    cresce um por ano (o catálogo vai até o ano corrente; 143 vale para 2025).
     """
-    assert len(list_datasets()) == 143 + 647
-    assert len(list_datasets()) == 790
+    extra_enem = dt.date.today().year - 2025
+    assert len(list_datasets()) == 143 + extra_enem + 647
+    assert len(list_datasets()) == 790 + extra_enem
 
 
 # ---------------------------------------------------------------------------
@@ -153,11 +155,13 @@ def test_total_dataset_count():
 # ---------------------------------------------------------------------------
 
 
-def test_enem_covers_1998_to_2025_with_no_exceptions():
+def test_enem_covers_1998_to_current_year_with_no_exceptions():
+    # O catálogo do ENEM vai até o ano corrente (ver test_catalog_enem.py).
     entries = GROUPS["enem"]["entries"]
-    assert len(entries) == 28
+    ano = dt.date.today().year
+    assert len(entries) == ano - 1998 + 1
     years = {e["year"] for e in entries}
-    assert years == set(range(1998, 2026))
+    assert years == set(range(1998, ano + 1))
     for e in entries:
         assert (
             e["url"]

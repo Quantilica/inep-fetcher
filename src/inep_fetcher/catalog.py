@@ -48,7 +48,7 @@ from .catalog_enade_licenciaturas import (
 )
 from .catalog_enamed import GROUP_ALIASES_ENAMED, GROUPS_ENAMED
 from .catalog_encceja import GROUP_ALIASES_ENCCEJA, GROUPS_ENCCEJA
-from .catalog_enem import GROUP_ALIASES_ENEM, GROUPS_ENEM
+from .catalog_enem import ENEM_MES_DE_CORTE, GROUP_ALIASES_ENEM, GROUPS_ENEM
 from .catalog_enem_por_escola import (
     GROUP_ALIASES_ENEM_POR_ESCOLA,
     GROUPS_ENEM_POR_ESCOLA,
@@ -141,7 +141,7 @@ _MACRO_GROUPS: dict[str, list[str]] = {
 # (corte em dezembro). Os demais grupos têm periodicidade irregular (bienal, edição
 # única, lacunas) e não entram.
 EDICAO_ANUAL_MES_DE_CORTE: dict[str, int] = {
-    "enem": 6,
+    "enem": ENEM_MES_DE_CORTE,
     "censo_escolar": 6,
     "censo_educacao_superior": 12,
 }

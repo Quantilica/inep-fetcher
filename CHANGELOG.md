@@ -5,6 +5,17 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [Unreleased]
+
+### Corrigido
+
+- O download dos microdados do ENEM 2025 não é mais descartado a cada rodada. O ZIP (1 GB) traz `RESULTADOS_2025.csv` em Deflate64, que o `zipfile` do Python não lê, e o `quantilica-core` levantava `NotImplementedError` ao validá-lo. A correção está no `quantilica-core` (a versão seguinte à 0.28.0, provavelmente 0.28.1: o `check_payload` passa a testar o arquivo pelo 7-Zip quando há membro em método que o Python não lê); este pacote precisará dela como mínimo. Novo teste de ponta a ponta (`tests/test_enem_deflate64_e2e.py`): download simulado de um ZIP no formato do ENEM, validação, extração pelo 7-Zip e conversão para Parquet.
+- O catálogo do ENEM deixa de parar em 2025 (`range(1998, 2026)` fixo): vai até o ano corrente, calculado na importação. As edições que o calendário ainda não espera publicadas (o ano corrente e, antes de junho, também o anterior; o mesmo mês de corte do aviso de edição nova, agora `ENEM_MES_DE_CORTE`) levam `pending_publication`: com o `quantilica-cli` 0.30 ou mais, um 404 nelas é "ainda não publicado" (entrada pulada, sem erro e sem efeito no código de saída). Para a edição esperada e as anteriores, 404 segue sendo erro. Em versões mais antigas do `quantilica-cli` a marca é ignorada e o 404 do ano corrente conta como falha do arquivo.
+
+### Alterado
+
+- `DatasetEntry` ganha o campo opcional `pending_publication`.
+
 ## [0.9.0] - 2026-11-28
 
 ### Adicionado
