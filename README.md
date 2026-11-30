@@ -10,43 +10,79 @@ For full documentation, please visit [https://docs.quantilica.com](https://docs.
 ## Instalação
 
 ```bash
-pip install inep-fetcher
+# Via CLI unificada (recomendado)
+quantilica install inep
+
+# Com suporte à conversão para o lake Hive em Parquet (extra analysis)
+quantilica install inep --extra analysis
 ```
 
-Com [uv](https://github.com/astral-sh/uv):
+Ou como biblioteca com [uv](https://github.com/astral-sh/uv):
 
 ```bash
-uv add inep-fetcher
+uv add inep-fetcher --index https://index.quantilica.com/simple/
+
+# Com o extra analysis (DuckDB, Polars e quantilica-analytics)
+uv add 'inep-fetcher[analysis]' --index https://index.quantilica.com/simple/
 ```
 
 **Requisitos:** Python 3.12+
 
 ## Uso
 
+Os comandos abaixo podem ser executados via CLI unificada (`quantilica inep <comando>`) ou pelo binário standalone `inep-fetcher <comando>` (o binário standalone requer `quantilica-cli` instalado no mesmo ambiente, pois depende de `typer` e `rich`).
+
 ### Listar os datasets disponíveis
 
 ```bash
-inep-fetcher discover
+quantilica inep list
+# ou via binário standalone (com quantilica-cli instalado):
+inep-fetcher list
 ```
 
-### Sincronizar (baixar) datasets
+### Verificar atualizações (`check`)
+
+Compara os arquivos locais com a fonte sem baixar e gera um plano de sincronização (opcionalmente salvo em JSON com `--out` para uso com `sync --from-plan`):
+
+```bash
+quantilica inep check enem -o ./dados/inep --out plano.json
+```
+
+### Sincronizar (baixar) datasets (`sync`)
+
+Por padrão, `sync` salva os arquivos em `/data/inep` (altere com `-o`/`--output`) e executa até 4 downloads em paralelo (`--workers`, padrão `4`):
 
 ```bash
 # Baixar todos os grupos — atenção: histórico completo passa de 20GB
-inep-fetcher sync
+quantilica inep sync
 
 # Baixar grupos específicos
-inep-fetcher sync enem censo_escolar -o ./dados/inep
+quantilica inep sync enem censo_escolar -o ./dados/inep
 
 # Baixar todos os 18 grupos de indicadores educacionais de uma vez
-inep-fetcher sync indicadores_educacionais
+quantilica inep sync indicadores_educacionais
 
 # Listar os arquivos que seriam baixados, sem baixar
-inep-fetcher sync --dry-run
+quantilica inep sync --dry-run
+
+# Baixar apenas os itens pendentes de um plano gerado por check
+quantilica inep sync --from-plan plano.json -o ./dados/inep
 ```
 
-O `sync` aplica uma pausa de 0.3s entre downloads por padrão (cortesia ao
-servidor); ajuste com `--sleeptime SEGUNDOS` se necessário.
+### Converter para o lake Hive em Parquet (`convert` e `pipeline`)
+
+Com o extra `analysis` instalado (`quantilica install inep --extra analysis`), é possível extrair os arquivos compactados (ZIP, RAR e 7z) e converter CSVs, TXT de largura fixa (SAEB) e planilhas (XLSX/XLS) para Parquet particionado no lake Hive (`QUANTILICA_LAKE_DIR` por padrão):
+
+```bash
+# Converter arquivos já baixados (padrão de entrada: /data/inep)
+quantilica inep convert -i ./dados/inep --lake ./lake
+
+# Filtrar dataset(s) específico(s) ou forçar reconversão
+quantilica inep convert -i ./dados/inep --lake ./lake --dataset enem --force
+
+# Executar download e conversão em sequência
+quantilica inep pipeline enem -o ./dados/inep --lake ./lake
+```
 
 **Microdados brutos** (16 grupos):
 
@@ -111,10 +147,11 @@ explícita do operador e não é recomendada.
 ### Integração com `quantilica-cli`
 
 Se o `quantilica-cli` estiver instalado no mesmo ambiente, o `inep-fetcher` é
-detectado automaticamente como plugin:
+detectado automaticamente como plugin (`quantilica inep ...`), e o binário
+standalone `inep-fetcher` também passa a funcionar:
 
 ```bash
-quantilica inep discover
+quantilica inep list
 ```
 
 ## API Python
