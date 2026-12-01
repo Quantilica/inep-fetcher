@@ -21,6 +21,7 @@ import logging
 import re
 import unicodedata
 import zipfile
+from contextlib import ExitStack
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -632,177 +633,193 @@ class LakeConverter:
 
         writers: dict[str, LakeWriter] = {}
 
-        for path in files:
-            dataset_id = resolve_dataset(path)
-            if not dataset_id or dataset_id not in allowed:
-                continue
-
-            year = resolve_year(path)
-            part_keys: list[str] = ["ano"] if year is not None else []
-            part_vals: dict[str, Any] = {"ano": year} if year is not None else {}
-
-            writer_key = f"{dataset_id}:" + ",".join(part_keys)
-            if writer_key not in writers:
-                writers[writer_key] = LakeWriter(
-                    lake_dir / SOURCE_ID / dataset_id,
-                    DatasetDescriptor(
-                        source_id=SOURCE_ID,
-                        dataset_id=dataset_id,
-                        alias=dataset_id.replace("-", "_"),
-                        partition_keys=part_keys,
-                        partition_types=partition_types_for(part_keys),
-                    ),
-                    force=force,
-                )
-            writer = writers[writer_key]
-
-            suffix = path.suffix.lower()
-            try:
-                # Decisão de pular antes de qualquer acesso ao bruto (o bruto pode
-                # estar em disco de rede lento): só o sidecar e os rodapés do lake.
-                # CSV e planilha soltos têm a partição no nome e a chave é a do
-                # arquivo; o compactado só conhece seus membros depois de aberto,
-                # então cada Parquet declara a lista de saídas do arquivo
-                # (origin_outputs) e o pulo exige que todas existam: conversão
-                # interrompida, membro que falha ou sem layout deixam a declaração
-                # incompleta e o arquivo é reaberto, repetindo o erro.
-                if suffix in {".csv", ".xlsx"}:
-                    if writer.is_current(path, partitions=part_vals):
-                        result.skipped += 1
-                        continue
-                elif writer.origin_complete(path):
-                    result.skipped += len(writer.origin_outputs(path) or ()) or 1
+        # Um dataset por vez: os arquivos de um dataset passam por uma só conexão
+        # DuckDB por escritor (``LakeWriter.session()``), fechada quando o dataset
+        # muda. A ordenação é estável: dentro do dataset vale a ordem de caminho.
+        files.sort(key=lambda p: (resolve_dataset(p) or "", resolve_year(p) is None))
+        sessao_dataset: str | None = None
+        sessoes_abertas: set[str] = set()
+        with ExitStack() as sessao:
+            for path in files:
+                dataset_id = resolve_dataset(path)
+                if not dataset_id or dataset_id not in allowed:
                     continue
 
-                if suffix == ".csv":
-                    _require_separator(path)
-                    written = _write_csv(writer, path, dataset_id, part_vals)
-                    if written.status == "skipped":
-                        result.skipped += 1
-                    else:
-                        result.converted += 1
+                year = resolve_year(path)
+                part_keys: list[str] = ["ano"] if year is not None else []
+                part_vals: dict[str, Any] = {"ano": year} if year is not None else {}
 
-                elif suffix == ".xlsx":
-                    df = read_planilha(path, dataset_id)
-                    written = writer.write_polars(
-                        df,
-                        path,
-                        partitions=part_vals,
-                        converter=f"inep-fetcher {__version__}",
+                writer_key = f"{dataset_id}:" + ",".join(part_keys)
+                if writer_key not in writers:
+                    writers[writer_key] = LakeWriter(
+                        lake_dir / SOURCE_ID / dataset_id,
+                        DatasetDescriptor(
+                            source_id=SOURCE_ID,
+                            dataset_id=dataset_id,
+                            alias=dataset_id.replace("-", "_"),
+                            partition_keys=part_keys,
+                            partition_types=partition_types_for(part_keys),
+                        ),
+                        force=force,
                     )
-                    if written.status == "skipped":
-                        result.skipped += 1
-                    else:
-                        result.converted += 1
+                writer = writers[writer_key]
+                if sessao_dataset != dataset_id:
+                    sessao.close()
+                    sessoes_abertas.clear()
+                    sessao_dataset = dataset_id
+                if writer_key not in sessoes_abertas:
+                    sessao.enter_context(writer.session())
+                    sessoes_abertas.add(writer_key)
 
-                elif suffix in {".zip", ".7z"}:
-                    with scratch_dir() as tmp:
-                        extracted_files = extract_archive(path, tmp)
-                        if _convert_fixed_width(
-                            path, tmp, year, writer, part_vals, result
-                        ):
+                suffix = path.suffix.lower()
+                try:
+                    # Decisão de pular antes de qualquer acesso ao bruto (o bruto pode
+                    # estar em disco de rede lento): só o sidecar e os rodapés do lake.
+                    # CSV e planilha soltos têm a partição no nome e a chave é a do
+                    # arquivo; o compactado só conhece seus membros depois de aberto,
+                    # então cada Parquet declara a lista de saídas do arquivo
+                    # (origin_outputs) e o pulo exige que todas existam: conversão
+                    # interrompida, membro que falha ou sem layout deixam a declaração
+                    # incompleta e o arquivo é reaberto, repetindo o erro.
+                    if suffix in {".csv", ".xlsx"}:
+                        if writer.is_current(path, partitions=part_vals):
+                            result.skipped += 1
                             continue
-                        # "~$X.xlsx": lock file do Office esquecido no ZIP;
-                        # "md5_X.txt", "X.md5" e TXT só de linhas "<hash> *nome":
-                        # checksum que o INEP põe ao lado do dado (sem Parquet,
-                        # sem erro). ".ods" fica de fora: é cópia do ".xlsx".
-                        all_members = _dedup_same_stem(
-                            sorted(
-                                m
-                                for m in tmp.rglob("*")
-                                if m.is_file()
-                                and m.suffix.lower()
-                                in {".csv", ".txt", ".xlsx", ".xls"}
-                                and not _is_lock_or_checksum(m)
-                            )
+                    elif writer.origin_complete(path):
+                        result.skipped += len(writer.origin_outputs(path) or ()) or 1
+                        continue
+
+                    if suffix == ".csv":
+                        _require_separator(path)
+                        written = _write_csv(writer, path, dataset_id, part_vals)
+                        if written.status == "skipped":
+                            result.skipped += 1
+                        else:
+                            result.converted += 1
+
+                    elif suffix == ".xlsx":
+                        df = read_planilha(path, dataset_id)
+                        written = writer.write_polars(
+                            df,
+                            path,
+                            partitions=part_vals,
+                            converter=f"inep-fetcher {__version__}",
                         )
-                        # Filter out documentation and dictionary subpaths
-                        data_members = [
-                            m
-                            for m in all_members
-                            if not any(
-                                doc in _ascii_lower(m.as_posix())
-                                for doc in _DOC_PATTERNS
-                            )
-                        ]
-                        # Com pasta DADOS/ (ENEM, SAEB, censos), o dado é só o
-                        # que está nela: provas em texto (DOSVOX) e outros
-                        # anexos ficam de fora.
-                        em_dados = [
-                            m
-                            for m in data_members
-                            if "dados"
-                            in {p.lower() for p in m.relative_to(tmp).parts[:-1]}
-                        ]
-                        if em_dados:
-                            data_members = em_dados
-                        if not data_members and all_members:
-                            data_members = all_members
-                        elif not data_members and len(extracted_files) == 1:
-                            data_members = [extracted_files[0]]
+                        if written.status == "skipped":
+                            result.skipped += 1
+                        else:
+                            result.converted += 1
 
-                        if not data_members:
-                            result.errors.append(
-                                f"{path.name}: nenhum arquivo de dados encontrado"
+                    elif suffix in {".zip", ".7z"}:
+                        with scratch_dir() as tmp:
+                            extracted_files = extract_archive(path, tmp)
+                            if _convert_fixed_width(
+                                path, tmp, year, writer, part_vals, result
+                            ):
+                                continue
+                            # "~$X.xlsx": lock file do Office esquecido no ZIP;
+                            # "md5_X.txt", "X.md5" e TXT só de linhas "<hash> *nome":
+                            # checksum que o INEP põe ao lado do dado (sem Parquet,
+                            # sem erro). ".ods" fica de fora: é cópia do ".xlsx".
+                            all_members = _dedup_same_stem(
+                                sorted(
+                                    m
+                                    for m in tmp.rglob("*")
+                                    if m.is_file()
+                                    and m.suffix.lower()
+                                    in {".csv", ".txt", ".xlsx", ".xls"}
+                                    and not _is_lock_or_checksum(m)
+                                )
                             )
-                            continue
+                            # Filter out documentation and dictionary subpaths
+                            data_members = [
+                                m
+                                for m in all_members
+                                if not any(
+                                    doc in _ascii_lower(m.as_posix())
+                                    for doc in _DOC_PATTERNS
+                                )
+                            ]
+                            # Com pasta DADOS/ (ENEM, SAEB, censos), o dado é só o
+                            # que está nela: provas em texto (DOSVOX) e outros
+                            # anexos ficam de fora.
+                            em_dados = [
+                                m
+                                for m in data_members
+                                if "dados"
+                                in {p.lower() for p in m.relative_to(tmp).parts[:-1]}
+                            ]
+                            if em_dados:
+                                data_members = em_dados
+                            if not data_members and all_members:
+                                data_members = all_members
+                            elif not data_members and len(extracted_files) == 1:
+                                data_members = [extracted_files[0]]
 
-                        # Todas as saídas do arquivo, antes da primeira gravação; o
-                        # membro que falha entra na lista e nunca é gravado, o que
-                        # mantém o arquivo "incompleto" e o erro a cada build.
-                        outputs = [
-                            output_id(part_vals, composite_file_key(path, member.stem))
-                            for member in data_members
-                        ]
-                        for member in data_members:
-                            member_name = member.stem
-                            key = composite_file_key(path, member_name)
-                            if member.suffix.lower() in {".xlsx", ".xls"}:
-                                written = writer.write_polars(
-                                    read_planilha(member, dataset_id),
-                                    path,
-                                    partitions=part_vals,
+                            if not data_members:
+                                result.errors.append(
+                                    f"{path.name}: nenhum arquivo de dados encontrado"
+                                )
+                                continue
+
+                            # Todas as saídas do arquivo, antes da primeira gravação; o
+                            # membro que falha entra na lista e nunca é gravado, o que
+                            # mantém o arquivo "incompleto" e o erro a cada build.
+                            outputs = [
+                                output_id(
+                                    part_vals, composite_file_key(path, member.stem)
+                                )
+                                for member in data_members
+                            ]
+                            for member in data_members:
+                                member_name = member.stem
+                                key = composite_file_key(path, member_name)
+                                if member.suffix.lower() in {".xlsx", ".xls"}:
+                                    written = writer.write_polars(
+                                        read_planilha(member, dataset_id),
+                                        path,
+                                        partitions=part_vals,
+                                        file_key_name=key,
+                                        converter=f"inep-fetcher {__version__}",
+                                        origin_outputs=outputs,
+                                    )
+                                    if written.status == "skipped":
+                                        result.skipped += 1
+                                    else:
+                                        result.converted += 1
+                                    continue
+                                try:
+                                    _require_separator(member)
+                                except LakeError as exc:
+                                    result.errors.append(f"{path.name}: {exc}")
+                                    continue
+                                written = _write_csv(
+                                    writer,
+                                    member,
+                                    dataset_id,
+                                    part_vals,
                                     file_key_name=key,
-                                    converter=f"inep-fetcher {__version__}",
+                                    src_origin=path,
                                     origin_outputs=outputs,
                                 )
+
                                 if written.status == "skipped":
                                     result.skipped += 1
                                 else:
                                     result.converted += 1
-                                continue
-                            try:
-                                _require_separator(member)
-                            except LakeError as exc:
-                                result.errors.append(f"{path.name}: {exc}")
-                                continue
-                            written = _write_csv(
-                                writer,
-                                member,
-                                dataset_id,
-                                part_vals,
-                                file_key_name=key,
-                                src_origin=path,
-                                origin_outputs=outputs,
-                            )
 
-                            if written.status == "skipped":
-                                result.skipped += 1
-                            else:
-                                result.converted += 1
-
-            except (
-                LakeError,
-                OSError,
-                zipfile.BadZipFile,
-                duckdb.Error,
-                pl.exceptions.PolarsError,
-                Exception,
-            ) as exc:
-                message = str(exc).strip()
-                first_line = message.splitlines()[0] if message else repr(exc)
-                result.errors.append(f"{path.name}: {first_line}")
-                continue
+                except (
+                    LakeError,
+                    OSError,
+                    zipfile.BadZipFile,
+                    duckdb.Error,
+                    pl.exceptions.PolarsError,
+                    Exception,
+                ) as exc:
+                    message = str(exc).strip()
+                    first_line = message.splitlines()[0] if message else repr(exc)
+                    result.errors.append(f"{path.name}: {first_line}")
+                    continue
 
         return result
 

@@ -7,6 +7,10 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Alterado
+
+- **Conversão para o lake mais rápida.** O build abre uma única conexão DuckDB por dataset (`LakeWriter.session()` do `quantilica-analytics` 0.16.0), em vez de uma por arquivo ou por membro de arquivo compactado. Os arquivos são processados dataset a dataset (dentro de cada um, na ordem de caminho de antes) e a conexão fecha quando o dataset muda. O resultado no lake é o mesmo; a economia é de 10 a 35 ms por gravação. O piso de `quantilica-analytics` sobe para 0.16.0.
+
 ## [0.10.0] - 2026-11-30
 
 ### Corrigido
