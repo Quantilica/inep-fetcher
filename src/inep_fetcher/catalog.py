@@ -163,7 +163,7 @@ def edicoes_possivelmente_novas(
     saida: list[tuple[str, int, int]] = []
     for grupo, mes in EDICAO_ANUAL_MES_DE_CORTE.items():
         anos = [
-            e["year"] for e in GROUPS[grupo]["entries"] if e.get("year") is not None
+            ano for e in GROUPS[grupo]["entries"] if (ano := e.get("year")) is not None
         ]
         if not anos:
             continue

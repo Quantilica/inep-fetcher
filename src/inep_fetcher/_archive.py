@@ -173,6 +173,8 @@ def _libarchive_extract(archive: Path, dest: Path) -> list[Path]:
             for entry in entries:
                 if entry.isdir:
                     continue
+                if entry.pathname is None:
+                    raise ArchiveError(f"{archive.name}: entrada sem nome")
                 target = (resolved / entry.pathname).resolve()
                 if not target.is_relative_to(resolved):
                     raise ArchiveError(

@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import datetime as dt
 import logging
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 from quantilica.cli.sdk import FetcherApp
 from quantilica.core.exceptions import CorruptPayloadError
@@ -15,7 +16,7 @@ from quantilica.core.storage import expected_format_for_path, validate_payload_s
 from quantilica.core.sync import FreshnessPolicy
 
 from . import catalog
-from .catalog import GROUP_ALIASES, GROUPS, list_datasets
+from .catalog import GROUP_ALIASES, GROUPS, DatasetEntry, list_datasets
 from .integridade import (
     baixou,
     caminho_de_preparo,
@@ -47,7 +48,9 @@ def path_builder(
     Returns:
         The computed local path for saving the dataset.
     """
-    return DataRepository(output_dir).path_for_entry(entry, last_modified=last_modified)
+    return DataRepository(output_dir).path_for_entry(
+        cast("DatasetEntry", entry), last_modified=last_modified
+    )
 
 
 class InepFetcherApp(FetcherApp):
@@ -162,9 +165,11 @@ fetcher = InepFetcherApp(
         cadencia="yearly",
         dominio="educacao",
     ),
-    groups_dict=GROUPS,
+    # ``dict`` é invariante: o host tipa os grupos e a listagem de forma mais larga
+    # que o catálogo, então a fronteira usa ``cast``.
+    groups_dict=cast("dict[str, dict[str, Any]]", GROUPS),
     aliases_dict=aliases,
-    list_datasets=list_datasets,
+    list_datasets=cast("Callable[[str], list[dict[str, Any]]]", list_datasets),
     path_builder=path_builder,
     default_output=Path("/data/inep"),
     freshness_policy=FreshnessPolicy.HEAD_FALLBACK_GET,

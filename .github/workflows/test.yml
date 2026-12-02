@@ -32,3 +32,4 @@ jobs:
       apt-packages: "7zip"
       env-vars: |
         INEP_REQUIRE_7Z=1
+      pyright: blocking
