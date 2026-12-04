@@ -50,8 +50,9 @@ _FOOTER_START = re.compile(
     r"(?i)\s*(fonte|notas?|obs|observa|\*|\(\d+\)|\d+\)|https?://)"
 )
 
-#: datasets de indicadores educacionais: as planilhas passam pelo detector de
-#: cabeçalho (:func:`read_planilha`). Microdados e demais fontes leem como sempre.
+#: datasets cujas planilhas passam pelo detector de cabeçalho (:func:`read_planilha`):
+#: os indicadores educacionais e as planilhas de resultados do ``saeb`` (os
+#: microdados dele são CSV). Microdados e demais fontes leem como sempre.
 INDICADORES_DATASETS = frozenset(
     {
         "adequacao-formacao-docente",
@@ -67,6 +68,7 @@ INDICADORES_DATASETS = frozenset(
         "qualidade-educacao-superior",
         "regularidade-corpo-docente",
         "remuneracao-docentes",
+        "saeb",
         "taxas-distorcao-idade-serie",
         "taxas-nao-resposta",
         "taxas-rendimento-escolar",

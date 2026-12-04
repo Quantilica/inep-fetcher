@@ -395,6 +395,62 @@ def _dedup_same_stem(members: list[Path]) -> list[Path]:
     return [m for m in members if m in keep]
 
 
+#: pasta das planilhas de resultados do SAEB (``PLANILHAS DE RESULTADOS/``,
+#: ``RESULTADOS/``), pelo começo do nome sem acento nem caixa
+_PASTA_RESULTADOS = ("planilhas", "resultados")
+
+
+def _resultados_saeb(
+    dataset_id: str, members: list[Path], root: Path, already: list[Path]
+) -> list[Path]:
+    """Planilhas de resultados do SAEB, fora de ``DADOS/``, que também são dado.
+
+    Só o ``saeb``: nos demais datasets uma pasta ``PLANILHAS/`` guarda anexos (itens
+    do ENCCEJA 2014, por exemplo) e a regra de ``DADOS/`` segue valendo. São as
+    planilhas (``.xlsx``/``.xls``) em pasta cujo nome começa por ``planilhas`` ou
+    ``resultados``; a documentação já saiu de ``members`` (:data:`_DOC_PATTERNS`).
+    """
+    if dataset_id != "saeb":
+        return []
+    return [
+        m
+        for m in members
+        if m not in already
+        and m.suffix.lower() in _PLANILHA_SUFFIXES
+        and any(
+            _ascii_lower(p).startswith(_PASTA_RESULTADOS)
+            for p in m.relative_to(root).parts[:-1]
+        )
+    ]
+
+
+_ANO_NO_FIM = re.compile(r"[\s_-]+((?:19|20)\d{2})$")
+
+
+def _workbook_names(
+    dataset_id: str, members: list[Path], year: int | None
+) -> dict[Path, str]:
+    """Nome de cada membro no Parquet: o da planilha, ``stem``, na maioria.
+
+    No ``saeb`` o ano que sobra no fim do nome da planilha e difere do da edição é
+    do arquivo, não do dado: o ZIP do SAEB 2013 traz ``TS_BRASIL_2015.xlsx`` com os
+    resultados da ANEB 2013. O ano sai do nome (``ts_brasil``), para a chave não
+    afirmar a edição errada, a menos que dois membros passem a ter o mesmo nome.
+    """
+    names = {m: m.stem for m in members}
+    if dataset_id != "saeb" or year is None:
+        return names
+    cleaned = {}
+    for m in members:
+        found = _ANO_NO_FIM.search(m.stem)
+        if m.suffix.lower() in _PLANILHA_SUFFIXES and found and int(found[1]) != year:
+            cleaned[m] = m.stem[: found.start()]
+    merged = {**names, **cleaned}
+    if len(set(merged.values())) < len(merged):
+        return names
+    return merged
+
+
 def _fixed_width_frame(txt: Path, layout: SasLayout, workdir: Path) -> pl.LazyFrame:
     """TXT de largura fixa (latin-1) como LazyFrame com uma coluna por campo.
 
@@ -1299,7 +1355,12 @@ class LakeConverter:
                                 in {p.lower() for p in m.relative_to(tmp).parts[:-1]}
                             ]
                             if em_dados:
-                                data_members = em_dados
+                                # SAEB: as planilhas de resultados (médias por
+                                # Brasil, região, UF e município) vêm em pasta
+                                # própria, ao lado de ``DADOS/``.
+                                data_members = em_dados + _resultados_saeb(
+                                    dataset_id, data_members, tmp, em_dados
+                                )
                             if not data_members and all_members:
                                 data_members = all_members
                             elif not data_members and len(extracted_files) == 1:
@@ -1316,9 +1377,10 @@ class LakeConverter:
                             # mantém o arquivo "incompleto" e o erro a cada build. Uma
                             # planilha de várias abas de dado dá uma saída por aba.
                             jobs: list[tuple[Path, list[tuple[str, int]] | None]] = []
+                            names = _workbook_names(dataset_id, data_members, year)
                             for member in data_members:
                                 if member.suffix.lower() in _PLANILHA_SUFFIXES:
-                                    sheets = _workbook_sheets(member, member.stem)
+                                    sheets = _workbook_sheets(member, names[member])
                                     jobs.append((member, sheets))
                                 else:
                                     jobs.append((member, None))
@@ -1340,7 +1402,7 @@ class LakeConverter:
                                         part_vals,
                                         result,
                                         origin=path,
-                                        prefix=member.stem,
+                                        prefix=names[member],
                                         outputs=sheets,
                                         all_outputs=outputs,
                                     )
