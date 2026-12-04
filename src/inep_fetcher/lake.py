@@ -23,6 +23,7 @@ import unicodedata
 import zipfile
 from contextlib import ExitStack
 from dataclasses import dataclass, field
+from functools import cache
 from pathlib import Path
 from typing import Any
 
@@ -33,6 +34,7 @@ try:
     from quantilica.core.lake import (
         DatasetDescriptor,
         composite_file_key,
+        file_key,
         partition_types_for,
         select_current,
     )
@@ -110,7 +112,23 @@ _DOC_PATTERNS = (
     "documentacao",
 )
 
-_YEAR = re.compile(r"[-_](?P<ano>(?:19|20)\d{2})(?:@|\.|$|\b)")
+# Ano de referência no nome: quatro dígitos (1900-2099) que não fazem parte de
+# outro número. Pode vir colado em letras (``cpc2013``, ``enade2016``,
+# ``edicao2018``), mas não de dígitos (``@20240820``, ``04122017``).
+_YEAR = re.compile(r"(?<!\d)(?P<ano>(?:19|20)\d{2})(?!\d)")
+# Dia e mês (1 a 2 dígitos cada) logo antes ou logo depois do ano: ``23-05-2011``,
+# ``2014-03-14``. O ano de uma data de publicação não é o ano de referência.
+_DATE_BEFORE = re.compile(r"(?<!\d)(\d{1,2})[-_.](\d{1,2})[-_.]$")
+_DATE_AFTER = re.compile(r"^[-_.](\d{1,2})[-_.](\d{1,2})(?!\d)")
+# Rótulo de período do catálogo (``Qualidade ... — 2013 (cpc2013_...)``): o ano
+# que o INEP dá à edição, para o nome que não o traz (``conceito_enade_licenciaturas``).
+_CATALOG_LABEL = re.compile(r"—\s*(?P<ano>(?:19|20)\d{2})\b")
+
+#: Datasets que não se dividem por ano: um arquivo estático ou agregado de vários
+#: anos. Os demais são particionados por ``ano=``, e arquivo sem ano identificável
+#: neles é erro (``ConvertResult.errors``), nunca uma partição de outra
+#: profundidade. Um dataset novo sem ano no nome entra aqui de propósito.
+DATASETS_SEM_ANO = frozenset({"enem-por-escola", "financeiros"})
 
 
 @dataclass
@@ -130,22 +148,81 @@ def resolve_dataset(path: Path) -> str | None:
     grandparent = path.parent.parent.name.lower().replace("_", "-")
     if grandparent in ALL_DATASETS:
         return grandparent
-    # Try filename prefix
+    # Pelo prefixo do nome: vale o mais longo (``enade-licenciaturas`` antes de
+    # ``enade``) e o prefixo não pode ser seguido de letra (``ana`` não casa
+    # ``analise``; ``enem2023`` casa ``enem``).
     norm_name = path.name.lower().replace("_", "-")
-    for ds in ALL_DATASETS:
-        if norm_name.startswith(ds):
+    for ds in sorted(ALL_DATASETS, key=len, reverse=True):
+        if norm_name.startswith(ds) and (
+            len(norm_name) == len(ds) or not norm_name[len(ds)].isalpha()
+        ):
             return ds
     return None
 
 
+def _is_date_part(a: str, b: str) -> bool:
+    """Par ``dd``/``mm`` (em qualquer ordem) de uma data: 1-31 e 1-12."""
+    first, second = int(a), int(b)
+    return 1 <= first <= 31 and 1 <= second <= 31 and min(first, second) <= 12
+
+
+def _year_of_name(name: str) -> int | None:
+    """Ano de referência no nome do arquivo, ou ``None`` se o nome não tem.
+
+    Vale o primeiro ano que não seja parte de uma data de publicação
+    (``23-05-2011``, ``2014-03-14``); só com datas, o primeiro delas. Num
+    intervalo (``2010-2024``, ``2007-2008``) vale o primeiro: é o ano de início, o
+    mesmo de sempre.
+    """
+    stem = file_key(name)
+    first: int | None = None
+    for match in _YEAR.finditer(stem):
+        year = int(match["ano"])
+        before = _DATE_BEFORE.search(stem[: match.start()])
+        after = _DATE_AFTER.match(stem[match.end() :])
+        is_date = any(m and _is_date_part(m[1], m[2]) for m in (before, after))
+        if not is_date:
+            return year
+        if first is None:
+            first = year
+    return first
+
+
+@cache
+def _catalog_years() -> dict[str, int]:
+    """Ano de referência de cada edição do catálogo cujo nome de arquivo não o traz.
+
+    A chave é o nome-base do arquivo (``file_key``); o ano é o rótulo de período do
+    nome da edição (``— 2013 (...)``), o primeiro de um intervalo. Só entram as
+    edições sem ``year`` (os indicadores): as demais levam o ano no nome.
+    """
+    from inep_fetcher.catalog import GROUPS
+
+    years: dict[str, int] = {}
+    for info in GROUPS.values():
+        for entry in info["entries"]:
+            if entry["year"] is not None:
+                continue
+            label = _CATALOG_LABEL.search(entry["name"])
+            if label:
+                years[entry["base_id"]] = int(label["ano"])
+    return years
+
+
 def resolve_year(path: Path) -> int | None:
-    """Extract integer 4-digit year from filename or folder."""
-    match = _YEAR.search(path.name)
-    if match:
-        return int(match["ano"])
+    """Ano de referência de um arquivo bruto, ou ``None`` se não há como saber.
+
+    Em ordem: o ano no nome do arquivo (:func:`_year_of_name`); a pasta de quatro
+    dígitos que o contém; o rótulo de período da edição no catálogo, para o nome
+    que não traz o ano (``conceito_enade_licenciaturas``,
+    ``Indicador_INSE_por_Escola``).
+    """
+    year = _year_of_name(path.name)
+    if year is not None:
+        return year
     if path.parent.name.isdigit() and len(path.parent.name) == 4:
         return int(path.parent.name)
-    return None
+    return _catalog_years().get(file_key(path.name))
 
 
 def _ascii_lower(text: str) -> str:
@@ -645,9 +722,22 @@ class LakeConverter:
                 if not dataset_id or dataset_id not in allowed:
                     continue
 
-                year = resolve_year(path)
-                part_keys: list[str] = ["ano"] if year is not None else []
-                part_vals: dict[str, Any] = {"ano": year} if year is not None else {}
+                # Um dataset tem uma só profundidade de partição: ``ano=`` para todos
+                # os arquivos (menos os de DATASETS_SEM_ANO, para nenhum). Arquivo
+                # cujo ano não se acha não vai para outra profundidade: é erro.
+                if dataset_id in DATASETS_SEM_ANO:
+                    year = None
+                else:
+                    year = resolve_year(path)
+                    if year is None:
+                        result.errors.append(
+                            f"{path.name}: ano não identificado no nome nem no "
+                            f"catálogo; o dataset {dataset_id} é particionado por "
+                            "ano (ajuste resolve_year ou DATASETS_SEM_ANO)"
+                        )
+                        continue
+                part_keys: list[str] = [] if year is None else ["ano"]
+                part_vals: dict[str, Any] = {} if year is None else {"ano": year}
 
                 writer_key = f"{dataset_id}:" + ",".join(part_keys)
                 if writer_key not in writers:
