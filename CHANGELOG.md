@@ -7,6 +7,21 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+### Atenção
+
+- **Mudança de esquema: nomes de coluna mudam; reconstrua o lake.** Em `fluxo-educacao-superior` (`Cor-Raça - Sem Declaração 1` passa a `Cor-Raça - Sem Declaração`; `Preto/Pardo/Indígena (PPI) - Não 1` a `... - Não`), em `media-alunos-por-turma` (`... Turmas Unificadas 1` perde o `1`) e em `qualidade-educacao-superior` (espaço nas pontas, `*`, `**`, `***`, `¹` e `²` no fim do nome saem: ` Código da IES`, `Sigla da UF** `, `Nome da IES*`, `Categoria Administrativa ²` viram `Código da IES`, `Sigla da UF`, `Nome da IES`, `Categoria Administrativa`). A coluna ` Ano` (com espaço) das planilhas de qualidade passa a `ano_dado`, como a `Ano` dos outros arquivos do dataset. Quem lê essas colunas pelo nome antigo precisa atualizar. **Requer reconstrução do lake** (`saeb`, `fluxo-educacao-superior`, `media-alunos-por-turma` e `qualidade-educacao-superior`; com o item abaixo, o conversor também regrava sozinho o que foi gravado por outra versão `major.minor`).
+- O `saeb` ganha Parquets novos (as planilhas de resultados, abaixo): um lake já construído não os tem até a próxima conversão.
+
+### Adicionado
+
+- **SAEB: as planilhas de resultados entram no lake.** O filtro de `DADOS/` descartava a pasta `PLANILHAS DE RESULTADOS/` dos ZIP: 28 planilhas (`MEDIA_BRASIL`, `MEDIA_UF`, `MEDIA_REGIOES` e `MEDIA_MUNICIPIOS` em 2007 e 2009; `TS_BRASIL`, `TS_REGIAO`, `TS_UF` e `TS_MUNICIPIO` de 2013 a 2021), com as médias de proficiência por rede, localização e capital. Agora o `saeb` lê, além de `DADOS/`, as planilhas `.xlsx`/`.xls` de pastas `PLANILHAS*` ou `RESULTADOS*` (só nesse dataset: no ENCCEJA 2014, `PLANILHAS/` guarda a tabela de itens, que não é resultado), e elas passam pelo detector de cabeçalho dos indicadores, de modo que o título deixa de virar nome de coluna (2013 e 2015) e os níveis do cabeçalho viram um nome só (`MÉDIAS DE PROFICIÊNCIA - ANOS INICIAIS - 5º ANO - LÍNGUA PORTUGUESA`). Ficam no mesmo dataset `saeb`, um Parquet por planilha (`saeb-microdados_2015__ts_brasil.parquet`), porque o lake já guarda um Parquet por arquivo, cada um com o seu esquema, e a origem, o ZIP, é a mesma; o esquema é outro que o dos microdados, e quem lê o dataset por glob escolhe pelo nome (`ts_brasil`, `ts_regiao`, `ts_uf`, `ts_municipio`, `media_*`). Os `.ods` gêmeos continuam de fora. O ZIP de 2013 traz as planilhas como `TS_*_2015.xlsx`, mas são da edição de 2013: a partição é `ano=2013` e o `_2015` sai da chave (`saeb-microdados_2013__ts_brasil`); o ano do nome só fica quando é o da edição.
+- **Documentação: arquivos do ENADE (2010-2023), do ENADE das Licenciaturas (2025) e do Enamed (2025).** O README e as descrições dos datasets dizem que o Inep embaralha cada arquivo de propósito (LGPD) e que não se deve concatenar nem juntar por posição de linha: só `co_curso` (mais `nu_ano`) agrupa, depois de agregar cada arquivo por curso. O conversor não junta nada.
+
+### Corrigido
+
+- **Conversão: saída antiga que o pulo não limpava.** O pulo decide pela lista de saídas que os Parquets declaram, e a lista gravada por uma versão antiga cita saídas que a atual já não gera (`md5_*.txt` dentro de um ZIP): o Parquet órfão nunca saía, mesmo sem `force`. Agora, se o rodapé de um Parquet do arquivo compactado (ou da planilha) traz outra `major.minor` do conversor (ou nenhuma versão legível), o arquivo é reaberto e regravado (`force` só nele) e a varredura apaga o que a versão atual não gera. Versão de correção (`0.11.0` a `0.11.3`) não reabre; CSV solto não entra na regra. Efeito prático: a primeira conversão depois de uma versão `0.N` nova relê todo ZIP e planilha do lake.
+- **Cabeçalho com nota de rodapé** (`fluxo-educacao-superior`, `media-alunos-por-turma`, `qualidade-educacao-superior`): ver "Atenção". Nos dois primeiros o dígito solto no fim do rótulo (`[1-9]`) é sempre nota; nos indicadores de adequação, esforço e complexidade `Nível N` e `Grupo N` continuam parte do nome. Na qualidade, a limpeza vale para a planilha de cabeçalho em linha única (as de vários níveis já saíam limpas).
+
 ## [0.11.0] - 2026-12-04
 
 ### Atenção

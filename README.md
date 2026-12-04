@@ -105,6 +105,17 @@ quantilica inep pipeline enem -o ./dados/inep --lake ./lake
 | `enem_por_escola` | ENEM por Escola | 2005-2015 (agregado em 1 arquivo) |
 | `talis` | TALIS (pesquisa internacional de docência) | 2018, 2024 |
 
+**Microdados em arquivos separados (ENADE, ENADE das Licenciaturas, Enamed).**
+Nessas avaliações (`enade` 2010-2023, `enade_licenciaturas` 2025 e `enamed` 2025)
+o Inep divide os microdados em vários arquivos temáticos (`arq1`, `arq2`, ...) e,
+por exigência da LGPD, ordena cada um por variáveis diferentes de propósito: a
+primeira linha de um arquivo não é a mesma pessoa da primeira linha de outro. **Não
+concatene os arquivos lado a lado nem os junte por posição de linha**: isso casaria
+pessoas diferentes e fabricaria registros que não existem. O manual do Inep só
+admite agrupar por curso (`co_curso`, mais `nu_ano`): agregue cada arquivo por
+curso antes de juntar. O conversor grava cada arquivo como veio, um Parquet por
+arquivo, sem juntar nada; a descrição de cada dataset está em `docs/datasets/`.
+
 **Indicadores Educacionais** (18 grupos, macro-alias `indicadores_educacionais`
 expande para todos de uma vez — dados derivados/agregados, não microdados
 brutos, publicados por ano/período em brasil-regiões-UF, município e escola):
