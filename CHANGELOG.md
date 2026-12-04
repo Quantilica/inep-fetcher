@@ -7,6 +7,8 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+## [0.11.0] - 2026-12-04
+
 ### Atenção
 
 - **Requer `quantilica-analytics>=0.17.0`.** A coluna `Ano` das planilhas de indicadores colidia com a partição `ano=`, e o DuckDB trocava o valor da coluna pelo da pasta (`taxas-transicao`: `2007/2008` lido como 2007). O escritor do quantilica-analytics 0.17.0 grava essa coluna como `ano_dado`, com o valor original.
