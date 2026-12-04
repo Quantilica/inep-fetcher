@@ -542,13 +542,75 @@ def test_remissao_numerica_apos_espaco_so_sai_de_total_e_rotulo_longo(
     sheet.write_row(3, 0, [2025, 21.5, 18.0, 30.1])
     sheet.write_row(4, 0, [2025, 22.5, 19.0, 31.1])
     book.close()
-    df = read_planilha(tmp_path / "turma.xlsx", "media-alunos-por-turma")
+    # esforço docente: "Nível N" é parte do nome; só "Total" e "Fluxo" levam nota
+    df = read_planilha(tmp_path / "turma.xlsx", "esforco-docente")
     assert df.columns == [
         "Ano",
         "Média de Alunos por Turma - Total",
         "Média de Alunos por Turma - Turmas Multietapa, Multi ou Correção de Fluxo",
         "Média de Alunos por Turma - Nível 1",
     ]
+
+
+@pytest.mark.parametrize(
+    "dataset", ["fluxo-educacao-superior", "media-alunos-por-turma"]
+)
+def test_digito_solto_no_fim_e_nota_so_nos_datasets_que_a_usam(
+    tmp_path: Path, dataset: str
+) -> None:
+    book = xlsxwriter.Workbook(str(tmp_path / "nota.xlsx"))
+    sheet = book.add_worksheet()
+    sheet.write(0, 1, "Ministério da Educação")
+    sheet.write(1, 0, "Ano")
+    sheet.merge_range(1, 1, 1, 4, "Cor-Raça")
+    sheet.write(2, 1, "Preta")
+    sheet.write(2, 2, "Sem Declaração 1")
+    sheet.write(2, 3, "Turmas Unificadas 1")
+    sheet.write(2, 4, "Fundamental de 8 e 9 anos")
+    sheet.write_row(3, 0, [2025, 21.5, 18.0, 30.1, 25.5])
+    sheet.write_row(4, 0, [2025, 22.5, 19.0, 31.1, 26.5])
+    book.close()
+    df = read_planilha(tmp_path / "nota.xlsx", dataset)
+    assert df.columns == [
+        "Ano",
+        "Cor-Raça - Preta",
+        "Cor-Raça - Sem Declaração",
+        "Cor-Raça - Turmas Unificadas",
+        "Cor-Raça - Fundamental de 8 e 9 anos",
+    ]
+    # nos demais indicadores o dígito é parte do nome
+    outro = read_planilha(tmp_path / "nota.xlsx", "adequacao-formacao-docente")
+    assert "Cor-Raça - Sem Declaração 1" in outro.columns
+
+
+def test_qualidade_de_linha_unica_perde_espaco_asterisco_e_sobrescrito(
+    tmp_path: Path,
+) -> None:
+    book = xlsxwriter.Workbook(str(tmp_path / "cpc.xlsx"))
+    sheet = book.add_worksheet()
+    nomes = [
+        " Código da IES",
+        "Sigla da UF** ",
+        "Nome da IES*",
+        "Categoria Administrativa ²",
+        "Sigla da IES ¹",
+        "Nota Bruta - FG",
+    ]
+    sheet.write_row(0, 0, nomes)
+    sheet.write_row(1, 0, [1, "SP", "Alfa", "Pública", "A", 3.5])
+    sheet.write_row(2, 0, [2, "RJ", "Beta", "Privada", "B", 4.5])
+    book.close()
+    df = read_planilha(tmp_path / "cpc.xlsx", "qualidade-educacao-superior")
+    assert df.columns == [
+        "Código da IES",
+        "Sigla da UF",
+        "Nome da IES",
+        "Categoria Administrativa",
+        "Sigla da IES",
+        "Nota Bruta - FG",
+    ]
+    # fora da qualidade, a planilha que já começa no cabeçalho segue como veio
+    assert read_planilha(tmp_path / "cpc.xlsx", "taxas-transicao").columns == nomes
 
 
 # --- revisão: zero à esquerda, títulos, marcadores, precisão e casos latentes ----

@@ -81,6 +81,16 @@ INDICADORES_DATASETS = frozenset(
 #: planilha que já começa no cabeçalho é lida sem nenhuma alteração
 _ALWAYS_CLEAN = frozenset({"financeiros", "fluxo-educacao-superior"})
 
+#: datasets cujo cabeçalho de linha única também perde a remissão de nota no fim do
+#: nome (``Nome da IES*``, ``Sigla da IES ¹``): :func:`clean_columns` com ``notes``
+_CLEAN_NOTES = frozenset({"qualidade-educacao-superior"})
+
+#: datasets em que um dígito solto no fim do rótulo (``Sem Declaração 1``,
+#: ``Turmas Unificadas 1``) é sempre remissão de nota: nenhum nome deles termina em
+#: "Nível N" ou "Grupo N". Nos demais (adequação, esforço, complexidade) esse
+#: dígito é parte do nome e fica.
+_DIGIT_NOTES = frozenset({"fluxo-educacao-superior", "media-alunos-por-turma"})
+
 #: quantas linhas do topo da planilha o detector examina para achar o cabeçalho
 _HEAD_ROWS = 80
 #: fração mínima de células numéricas (com piso de duas) para uma linha ser dado
@@ -103,10 +113,12 @@ def _fit(name: str) -> str:
     return name[:MAX_COLUMN_NAME].rstrip()
 
 
-def clean_columns(df: pl.DataFrame) -> pl.DataFrame:
+def clean_columns(df: pl.DataFrame, *, notes: bool = False) -> pl.DataFrame:
     """Garante nomes de colunas válidos: sem controle, não vazios, únicos, <= 128.
 
     - Controles, quebras de linha e espaços repetidos viram um espaço só.
+    - Com ``notes``, asteriscos e sobrescritos (``¹²³``) no fim do nome saem
+      (``Nome da IES*`` -> ``Nome da IES``).
     - Nome vazio (``__UNNAMED__N``, ``_duplicated_N``): a coluna é descartada
       quando não tem nenhum valor; com valores, ganha ``coluna_<posição>``.
     - Nome com mais de 128 caracteres é cortado; repetidos ganham ``_2``, ``_3``.
@@ -116,6 +128,8 @@ def clean_columns(df: pl.DataFrame) -> pl.DataFrame:
     seen: set[str] = set()
     for pos, col in enumerate(df.columns, start=1):
         name = _text(col)
+        if notes:
+            name = _TRAILING_MARKS.sub("", name)
         if _BLANK_NAME.fullmatch(name):
             series = df[col]
             if series.dtype == pl.String:
@@ -151,6 +165,8 @@ def _data_like(value: str) -> bool:
 #: colados na palavra (``Média6``, ``docentes1,2``, ``Bruta5``)
 _SUPERSCRIPT = re.compile("[¹²³⁰⁴-⁹]+")
 _STAR = re.compile(r"\s*\*+")
+#: asteriscos e sobrescritos no fim do nome, com os espaços entre eles
+_TRAILING_MARKS = re.compile("[\\s*¹²³⁰⁴-⁹]+$")
 _PAREN_NOTE = re.compile(r"\s*\(\d{1,2}\)")
 _GLUED_NOTE = re.compile(r"(?<=[^\W\d_])\d{1,2}(?:,\d{1,2})*(?=\W|$)")
 #: ano no fim do rótulo ("Taxa de Aprovação - 2007"): muda a cada edição e não é
@@ -167,6 +183,7 @@ def _star_free(text: str) -> str:
 #: "Ano 2" e afins são parte do nome e ficam, mesmo em rótulo longo
 _NOTE_HOSTS = frozenset({"total", "fluxo"})
 _TRAILING_NOTE = re.compile(r"^(?P<base>.*\S)\s(?P<n>[1-9])$")
+_DIGIT_NOTE = re.compile(r"(?<=\S)\s[1-9]$")
 
 
 def _strip_trailing_note(text: str) -> str:
@@ -176,8 +193,12 @@ def _strip_trailing_note(text: str) -> str:
     return text
 
 
-def _label(value: Any) -> str:
-    """Rótulo de cabeçalho legível: sem remissão de nota nem espaço repetido."""
+def _label(value: Any, *, digit_note: bool = False) -> str:
+    """Rótulo de cabeçalho legível: sem remissão de nota nem espaço repetido.
+
+    Com ``digit_note`` o dígito solto no fim (``Sem Declaração 1``) também é
+    remissão de nota e sai (:data:`_DIGIT_NOTES`).
+    """
     text = _text(value)
     if _MARKER.fullmatch(text):
         return ""  # "-" no lugar de célula vazia do cabeçalho
@@ -186,7 +207,10 @@ def _label(value: Any) -> str:
     text = _PAREN_NOTE.sub("", text)
     text = _GLUED_NOTE.sub("", text)
     text = _TRAILING_YEAR.sub("", text)
-    return _strip_trailing_note(_CONTROL_RUN.sub(" ", text).strip(" :"))
+    text = _CONTROL_RUN.sub(" ", text).strip(" :")
+    if digit_note:
+        return _DIGIT_NOTE.sub("", text)
+    return _strip_trailing_note(text)
 
 
 def _code_like(cell: str) -> bool:
@@ -510,7 +534,9 @@ def _read(source: Any, kwargs: dict[str, Any], **options: Any) -> pl.DataFrame:
     )
 
 
-def _assemble(source: Any, kwargs: dict[str, Any]) -> pl.DataFrame | None:
+def _assemble(
+    source: Any, kwargs: dict[str, Any], *, digit_note: bool = False
+) -> pl.DataFrame | None:
     """Tabela com o cabeçalho real, ou ``None`` se não acha cabeçalho nem dados."""
     head = _read(source, kwargs, n_rows=_HEAD_ROWS)
     top = [[_cell_text(v) for v in r] for r in head.rows()]
@@ -524,7 +550,7 @@ def _assemble(source: Any, kwargs: dict[str, Any]) -> pl.DataFrame | None:
     human = [r for r in header if not _is_code_row(r)]
     codes = [r for r in header if _is_code_row(r)]
     if human:
-        labels = [[_label(v) for v in r] for r in human]
+        labels = [[_label(v, digit_note=digit_note) for v in r] for r in human]
         code_row = [_star_free(v) for v in codes[-1]] if codes else [""] * width
     else:
         # só nomes técnicos (INSE: ``MEDIA_INSE*``): a linha é o cabeçalho
@@ -843,6 +869,11 @@ def read_planilha(
     tipadas, com os decimais da planilha por inteiro e o código com zero à
     esquerda (``04``) como texto.
 
+    Em ``fluxo-educacao-superior`` e ``media-alunos-por-turma`` o dígito solto no
+    fim do rótulo (``Sem Declaração 1``) também é remissão de nota e sai; em
+    ``qualidade-educacao-superior`` a planilha que já começa no cabeçalho perde os
+    espaços das pontas e o ``*`` ou ``¹`` do fim do nome (``Nome da IES*``).
+
     Planilhas que já começam no cabeçalho, e os demais datasets, leem como
     ``pl.read_excel`` sempre leu.
     """
@@ -850,9 +881,12 @@ def read_planilha(
     if dataset_id not in INDICADORES_DATASETS:
         return df
     if any(_BLANK_NAME.fullmatch(_text(c)) for c in df.columns):
-        repaired = _assemble(source, kwargs)
+        repaired = _assemble(source, kwargs, digit_note=dataset_id in _DIGIT_NOTES)
         if repaired is not None:
             return repaired
         return clean_columns(df)
     # já começa no cabeçalho: só os datasets que sempre passaram por clean_columns
-    return clean_columns(df) if dataset_id in _ALWAYS_CLEAN else df
+    # (e a remissão de nota no fim do nome, onde a planilha a traz)
+    if dataset_id in _ALWAYS_CLEAN | _CLEAN_NOTES:
+        return clean_columns(df, notes=dataset_id in _CLEAN_NOTES)
+    return df
