@@ -130,6 +130,28 @@ _CATALOG_LABEL = re.compile(r"—\s*(?P<ano>(?:19|20)\d{2})\b")
 #: profundidade. Um dataset novo sem ano no nome entra aqui de propósito.
 DATASETS_SEM_ANO = frozenset({"enem-por-escola", "financeiros"})
 
+#: Arquivos soltos que o conversor lê, e os de dado que ele não lê (erro explícito
+#: em vez de sumir da cobertura).
+_PLANILHA_SUFFIXES = {".xlsx", ".xls"}
+_ARCHIVE_SUFFIXES = {".zip", ".7z", ".rar"}
+_TABULAR_SUFFIXES = {".csv"} | _PLANILHA_SUFFIXES
+_LOOSE_SUFFIXES = _TABULAR_SUFFIXES | _ARCHIVE_SUFFIXES
+_UNREAD_SUFFIXES = {
+    ".ods",
+    ".xlsm",
+    ".xlsb",
+    ".tsv",
+    ".dbf",
+    ".sav",
+    ".dta",
+    ".parquet",
+    ".tar",
+    ".gz",
+    ".tgz",
+    ".bz2",
+    ".xz",
+}
+
 
 @dataclass
 class ConvertResult:
@@ -648,6 +670,51 @@ def _write_csv(
             return attempt(fallback_sep)
 
 
+def _reject_unread(path: Path, allowed: set[str], result: ConvertResult) -> None:
+    """Registra o erro de um arquivo de formato que o conversor não lê.
+
+    Cópia em outro formato de uma planilha que se lê (``a.ods`` ao lado de
+    ``a.xlsx``) não chega aqui: é gêmea, como no ZIP.
+
+    Só conta quando o arquivo é de um dataset pedido: os demais não são problema
+    desta execução.
+    """
+    ds = resolve_dataset(path)
+    if ds and ds in allowed:
+        result.errors.append(
+            f"{path.name}: formato {path.suffix.lower()} não suportado pelo conversor"
+        )
+
+
+def _twin_key(path: Path) -> tuple[Path, str]:
+    """Pasta e nome-base sem extensão nem ``@data`` (``.ods`` e afins incluídos)."""
+    return path.parent, file_key(path.with_suffix("").name).lower()
+
+
+def _dedup_loose_twins(files: list[Path]) -> list[Path]:
+    """Um só arquivo solto por pasta e nome-base (``a.xlsx``, ``a.xls``, ``a.csv``).
+
+    São a mesma publicação em formatos diferentes e cairiam no mesmo Parquet do
+    lake (a chave do arquivo ignora a extensão). Fica o de melhor formato (xlsx,
+    xls, csv); os outros ficam sem Parquet de propósito (a auditoria os conta como
+    gêmeos). Arquivos compactados não entram: cada um tem os Parquets dos seus
+    membros.
+    """
+    best: dict[tuple[Path, str], Path] = {}
+    for f in files:
+        if f.suffix.lower() in _ARCHIVE_SUFFIXES:
+            continue
+        key = _twin_key(f)
+        cur = best.get(key)
+        if (
+            cur is None
+            or _MEMBER_PRIORITY[f.suffix.lower()] < _MEMBER_PRIORITY[cur.suffix.lower()]
+        ):
+            best[key] = f
+    keep = set(best.values())
+    return [f for f in files if f.suffix.lower() in _ARCHIVE_SUFFIXES or f in keep]
+
+
 class LakeConverter:
     """Converter registered under the ``quantilica.lake`` entry point."""
 
@@ -693,7 +760,7 @@ class LakeConverter:
         candidates = sorted(
             p
             for p in input_dir.rglob("*")
-            if p.is_file() and p.suffix.lower() in {".csv", ".xlsx", ".zip", ".7z"}
+            if p.is_file() and p.suffix.lower() in _LOOSE_SUFFIXES | _UNREAD_SUFFIXES
         )
 
         current = set(
@@ -707,6 +774,18 @@ class LakeConverter:
             ds = resolve_dataset(path)
             if ds and ds in allowed:
                 result.skipped += 1
+
+        # Formato de dado que o conversor não lê: erro com o nome do arquivo, não
+        # um arquivo que some e só reaparece como "sem Parquet" na auditoria.
+        readable = {
+            _twin_key(f) for f in files if f.suffix.lower() in _TABULAR_SUFFIXES
+        }
+        for f in files:
+            twin = _twin_key(f) in readable
+            if f.suffix.lower() in _UNREAD_SUFFIXES and not twin:
+                _reject_unread(f, allowed, result)
+        files = [f for f in files if f.suffix.lower() not in _UNREAD_SUFFIXES]
+        files = _dedup_loose_twins(files)
 
         writers: dict[str, LakeWriter] = {}
 
@@ -771,7 +850,7 @@ class LakeConverter:
                     # (origin_outputs) e o pulo exige que todas existam: conversão
                     # interrompida, membro que falha ou sem layout deixam a declaração
                     # incompleta e o arquivo é reaberto, repetindo o erro.
-                    if suffix in {".csv", ".xlsx"}:
+                    if suffix in _TABULAR_SUFFIXES:
                         if writer.is_current(path, partitions=part_vals):
                             result.skipped += 1
                             continue
@@ -787,7 +866,7 @@ class LakeConverter:
                         else:
                             result.converted += 1
 
-                    elif suffix == ".xlsx":
+                    elif suffix in _PLANILHA_SUFFIXES:
                         df = read_planilha(path, dataset_id)
                         written = writer.write_polars(
                             df,
@@ -800,7 +879,7 @@ class LakeConverter:
                         else:
                             result.converted += 1
 
-                    elif suffix in {".zip", ".7z"}:
+                    elif suffix in _ARCHIVE_SUFFIXES:
                         with scratch_dir() as tmp:
                             extracted_files = extract_archive(path, tmp)
                             if _convert_fixed_width(
