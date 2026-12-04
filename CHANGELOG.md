@@ -5,6 +5,16 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Corrigido
+
+- **Conversão para o lake: dataset com duas profundidades de partição.** O ano de referência saía de `[-_]AAAA` no nome do arquivo; `cpc2013`, `cpc2014`, `edicao2018` (sem hífen antes do ano) e os nomes sem ano (`conceito_enade_licenciaturas`, `Indicador_INSE_por_Escola`) ficavam sem partição `ano=`, e `resultado-enade2016-...-06-09-2017` e `resultado-idd2016-...-06-09-2017` iam para `ano=2017` pela data de publicação. Agora o ano é o primeiro número de quatro dígitos que não é parte de outro número nem de uma data, mesmo colado em letras; num intervalo (`2010-2024`) vale o ano de início; sem ano no nome nem na pasta vale o rótulo de período da edição no catálogo. Os dois arquivos de 2016 passam de `ano=2017` para `ano=2016`.
+- **Um dataset, uma profundidade.** Os datasets estáticos (`DATASETS_SEM_ANO`: `financeiros`, `enem-por-escola`) nunca levam `ano=`; nos demais, arquivo cujo ano não se identifica é erro no resultado da conversão (com o nome do arquivo), e não um Parquet fora da partição.
+- **`.rar` e `.xls` soltos nunca eram convertidos.** O RAR5 do ENADE 2022 (gravado com a extensão `.rar`) e as planilhas `.xls` dos indicadores de qualidade (2009-2018) ficavam de fora sem erro nem aviso. Agora entram, e duas cópias do mesmo arquivo solto em formatos diferentes (`.xlsx`, `.xls`, `.csv`) geram um só Parquet, o do melhor formato.
+- Formato de dado que o conversor não lê (`.ods`, `.xlsm`, `.tar`, `.gz` e afins) passa a ser erro com o nome do arquivo, em vez de sumir da cobertura.
+- O dataset de um arquivo solto sem pasta de dataset vem do prefixo mais longo do nome (`enade-licenciaturas...` não vira `enade`).
+
 ## [0.10.1] - 2026-12-01
 
 ### Alterado
