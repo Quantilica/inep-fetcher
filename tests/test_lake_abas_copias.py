@@ -303,33 +303,72 @@ def test_zip_com_menos_membros_na_versao_nova_apaga_o_membro_antigo(
 # ------------------------------------------------- gêmeo de carimbo mais novo
 
 
-def test_csv_mais_novo_que_a_planilha_perde_com_aviso(tmp_path: Path, caplog) -> None:
-    raw = tmp_path / "raw" / QUALIDADE
-    raw.mkdir(parents=True)
-    (raw / f"{PREFIXO}resultado-cpc-2017@20200217.csv").write_text("a;b\n1;2\n")
+def _par(raw: Path, csv_carimbo: str) -> None:
+    raw.mkdir(parents=True, exist_ok=True)
+    (raw / f"{PREFIXO}resultado-cpc-2017@{csv_carimbo}.csv").write_text("a;b\n1;2\n")
     _planilha(
         raw / f"{PREFIXO}resultado-cpc-2017-2@20191219.xlsx",
         {"CPC": [["a", "b", "c"], [1, 2, 3], [4, 5, 6]]},
     )
-    with caplog.at_level(logging.WARNING, logger="inep_fetcher.lake"):
+
+
+def _avisos(caplog, trecho: str) -> list[str]:
+    return [
+        r.getMessage()
+        for r in caplog.records
+        if r.levelno >= logging.WARNING and trecho in r.getMessage()
+    ]
+
+
+def test_gemeo_mais_novo_sem_conversao_anterior_so_entra_no_resumo(
+    tmp_path: Path, caplog
+) -> None:
+    raw = tmp_path / "raw" / QUALIDADE
+    _par(raw, "20200217")
+    with caplog.at_level(logging.INFO, logger="inep_fetcher.lake"):
         res = LakeConverter().convert(tmp_path / "raw", tmp_path / "lake")
 
     assert (res.converted, res.errors) == (1, [])  # a planilha, mesmo mais velha
-    [aviso] = [r.getMessage() for r in caplog.records if "mais novo" in r.getMessage()]
-    assert "resultado-cpc-2017@20200217.csv" in aviso
+    assert _avisos(caplog, "depois da última conversão") == []
+    resumo = [
+        r for r in caplog.records if "ficam sem Parquet de propósito" in r.getMessage()
+    ]
+    assert len(resumo) == 1 and resumo[0].levelno == logging.INFO
+
+
+def test_gemeo_ja_conhecido_nao_avisa_a_cada_rodada(tmp_path: Path, caplog) -> None:
+    raw = tmp_path / "raw" / QUALIDADE
+    _par(raw, "20200217")
+    LakeConverter().convert(tmp_path / "raw", tmp_path / "lake")
+    for _ in range(2):
+        caplog.clear()
+        with caplog.at_level(logging.INFO, logger="inep_fetcher.lake"):
+            LakeConverter().convert(tmp_path / "raw", tmp_path / "lake")
+        assert _avisos(caplog, "csv") == []
+        assert len([r for r in caplog.records if "de propósito" in r.getMessage()]) == 1
+
+
+def test_csv_publicado_depois_da_ultima_conversao_avisa(tmp_path: Path, caplog) -> None:
+    raw = tmp_path / "raw" / QUALIDADE
+    _par(raw, "20200217")
+    LakeConverter().convert(tmp_path / "raw", tmp_path / "lake")
+    # o CSV é republicado depois de o lake ter lido a planilha
+    (raw / f"{PREFIXO}resultado-cpc-2017@20991231.csv").write_text("a;b\n7;8\n")
+    with caplog.at_level(logging.INFO, logger="inep_fetcher.lake"):
+        res = LakeConverter().convert(tmp_path / "raw", tmp_path / "lake")
+
+    assert res.errors == []
+    [aviso] = _avisos(caplog, "depois da última conversão")
+    assert "resultado-cpc-2017@20991231.csv" in aviso
 
 
 def test_csv_mais_velho_que_a_planilha_perde_sem_aviso(tmp_path: Path, caplog) -> None:
     raw = tmp_path / "raw" / QUALIDADE
-    raw.mkdir(parents=True)
-    (raw / f"{PREFIXO}resultado-cpc-2017@20180101.csv").write_text("a;b\n1;2\n")
-    _planilha(
-        raw / f"{PREFIXO}resultado-cpc-2017-2@20191219.xlsx",
-        {"CPC": [["a", "b", "c"], [1, 2, 3], [4, 5, 6]]},
-    )
-    with caplog.at_level(logging.WARNING, logger="inep_fetcher.lake"):
+    _par(raw, "20180101")
+    LakeConverter().convert(tmp_path / "raw", tmp_path / "lake")
+    with caplog.at_level(logging.INFO, logger="inep_fetcher.lake"):
         LakeConverter().convert(tmp_path / "raw", tmp_path / "lake")
-    assert not [r for r in caplog.records if "mais novo" in r.getMessage()]
+    assert _avisos(caplog, "csv") == []
 
 
 # ---------------------------------------------------- chave de membro longa
@@ -380,3 +419,187 @@ def test_membro_de_nome_longo_gera_chave_curta_ponta_a_ponta(tmp_path: Path) -> 
     for nome in nomes:
         membro = nome.removesuffix(".parquet").split("__", 1)[1]
         assert len(membro) <= 60 + 1 + 8
+
+
+# ---------------------------- origens vigentes de mesmo nome-base não se apagam
+
+MESMA = f"{PREFIXO}cpc-2022@20250101"
+
+
+def _tres_rodadas(raw: Path, lake_dir: Path, esperado: list[str]) -> None:
+    primeira = LakeConverter().convert(raw.parents[1], lake_dir)
+    assert primeira.errors == []
+    for _ in range(2):  # a seguinte e a outra: tudo pulado, nada apagado
+        res = LakeConverter().convert(raw.parents[1], lake_dir)
+        assert (res.converted, res.errors) == (0, [])
+        assert res.skipped == len(esperado)
+    assert _nomes(lake_dir) == esperado
+
+
+def test_csv_e_zip_de_mesmo_nome_base_convivem(tmp_path: Path) -> None:
+    raw = tmp_path / "raw" / QUALIDADE
+    raw.mkdir(parents=True)
+    (raw / f"{MESMA}.csv").write_text("a;b\n1;2\n")
+    with zipfile.ZipFile(raw / f"{MESMA}.zip", "w") as zf:
+        zf.writestr("DADOS/dados.csv", "a;b\n3;4\n")
+    _tres_rodadas(raw, tmp_path / "lake", [".parquet", "__dados.parquet"])
+
+
+def test_xlsx_e_zip_de_mesmo_nome_base_convivem(tmp_path: Path) -> None:
+    raw = tmp_path / "raw" / QUALIDADE
+    raw.mkdir(parents=True)
+    _planilha(raw / f"{MESMA}.xlsx", {"Dados": [["a", "b", "c"], [1, 2, 3], [4, 5, 6]]})
+    with zipfile.ZipFile(raw / f"{MESMA}.zip", "w") as zf:
+        zf.writestr("DADOS/dados.csv", "a;b\n3;4\n")
+    _tres_rodadas(raw, tmp_path / "lake", [".parquet", "__dados.parquet"])
+
+
+# ------------------------ a limpeza também roda no CSV, no TXT e quando se pula
+
+
+def test_mudanca_de_formato_entre_versoes_nao_duplica_linhas(tmp_path: Path) -> None:
+    raw = tmp_path / "raw" / QUALIDADE
+    raw.mkdir(parents=True)
+    lake_dir = tmp_path / "lake"
+    _planilha(
+        raw / f"{PREFIXO}cpc-2022@20190101.xlsx",
+        {
+            "A": [["id", "v", "w"], *[[i, i * 2, i * 3] for i in range(40)]],
+            "B": [["id", "v", "w"], *[[i + 500, i, i] for i in range(35)]],
+        },
+    )
+    LakeConverter().convert(tmp_path / "raw", lake_dir)
+    assert _nomes(lake_dir) == ["__a.parquet", "__b.parquet"]
+
+    (raw / f"{PREFIXO}cpc-2022@20240101.csv").write_text(
+        "id;v;w\n" + "".join(f"{i};{i};{i}\n" for i in range(50))
+    )
+    res = LakeConverter().convert(tmp_path / "raw", lake_dir)
+
+    assert res.errors == []
+    assert _nomes(lake_dir) == [".parquet"]
+
+
+def _txt_saeb(raw: Path, carimbo: str, membros: list[str]) -> None:
+    fx = Path(__file__).parent / "fixtures" / "saeb"
+    pares = {
+        "diretor": ("INPUT_SAS_DIRETOR_95.sas", "DIRETOR_95.TXT"),
+        "escola": ("INPUT_SAS_ESCOLA_05.sas", "ESCOLA_05.TXT"),
+    }
+    with zipfile.ZipFile(raw / f"saeb-microdados_1995@{carimbo}.zip", "w") as z:
+        for m in membros:
+            sas, txt = pares[m]
+            z.writestr(f"INPUTS/{sas}", (fx / sas).read_bytes())
+            z.writestr(f"DADOS/{txt}", (fx / txt).read_bytes())
+
+
+def test_zip_de_largura_fixa_que_perde_membro_apaga_o_antigo(tmp_path: Path) -> None:
+    raw = tmp_path / "raw" / "saeb"
+    raw.mkdir(parents=True)
+    lake_dir = tmp_path / "lake"
+    _txt_saeb(raw, "20240101", ["diretor", "escola"])
+    res = LakeConverter().convert(tmp_path / "raw", lake_dir)
+    assert res.errors == []
+    base = lake_dir / "inep" / "saeb" / "ano=1995"
+    assert sorted(p.name for p in base.glob("*.parquet")) == [
+        "saeb-microdados_1995__diretor_95.parquet",
+        "saeb-microdados_1995__escola_05.parquet",
+    ]
+
+    _txt_saeb(raw, "20250101", ["diretor"])
+    res = LakeConverter().convert(tmp_path / "raw", lake_dir)
+
+    assert res.errors == []
+    assert sorted(p.name for p in base.glob("*.parquet")) == [
+        "saeb-microdados_1995__diretor_95.parquet"
+    ]
+    again = LakeConverter().convert(tmp_path / "raw", lake_dir)
+    # o ZIP vigente (1 saída) e a versão superada (1) contam como pulados
+    assert (again.converted, again.skipped) == (0, 2)
+
+
+def _travar(monkeypatch: pytest.MonkeyPatch, trecho: str) -> None:
+    """Faz ``Path.unlink`` falhar (arquivo em uso) para o nome com ``trecho``."""
+    original = Path.unlink
+
+    def travado(self: Path, *args, **kwargs):
+        if trecho in self.name:
+            raise PermissionError(13, "arquivo em uso", str(self))
+        return original(self, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "unlink", travado)
+
+
+def test_saida_antiga_que_nao_saiu_e_apagada_na_rodada_seguinte_que_pula(
+    tmp_path: Path, caplog, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    raw = tmp_path / "raw" / QUALIDADE
+    lake_dir = tmp_path / "lake"
+    _versao(raw, "20250101", {"Cursos": 40, "Programas": 35})
+    LakeConverter().convert(tmp_path / "raw", lake_dir)
+    _versao(raw, "20250301", {"Cursos": 40})
+
+    with monkeypatch.context() as m:
+        _travar(m, "__programas")
+        with caplog.at_level(logging.WARNING, logger="inep_fetcher.lake"):
+            res = LakeConverter().convert(tmp_path / "raw", lake_dir)
+        assert res.errors == []
+        assert _nomes(lake_dir) == [".parquet", "__programas.parquet"]
+        assert _avisos(caplog, "não consegui apagar")
+
+    # destravado: a planilha atual está em dia (rodada que só pula) e mesmo assim
+    # a varredura de rodapés tira a saída antiga
+    res = LakeConverter().convert(tmp_path / "raw", lake_dir)
+    assert (res.converted, res.errors) == (0, [])
+    assert _nomes(lake_dir) == [".parquet"]
+
+
+def test_zip_com_saida_antiga_que_nao_saiu_limpa_ao_pular(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    raw = tmp_path / "raw" / "indicadores" / "taxas-transicao"
+    raw.mkdir(parents=True)
+    lake_dir = tmp_path / "lake"
+
+    def zip_com(carimbo: str, membros: list[str]) -> None:
+        with zipfile.ZipFile(raw / f"taxas-transicao-tx-2021@{carimbo}.zip", "w") as zf:
+            for m in membros:
+                zf.writestr(f"TX/{m}.csv", "uf;taxa\nSP;1,5\nRJ;2,5\n")
+
+    zip_com("20250101", ["a", "b"])
+    LakeConverter().convert(tmp_path / "raw", lake_dir)
+    zip_com("20250301", ["a"])
+    with monkeypatch.context() as m:
+        _travar(m, "__b")
+        LakeConverter().convert(tmp_path / "raw", lake_dir)
+    base = lake_dir / "inep" / "taxas-transicao" / "ano=2021"
+    assert len(list(base.glob("*.parquet"))) == 2
+
+    res = LakeConverter().convert(tmp_path / "raw", lake_dir)
+
+    assert (res.converted, res.errors) == (0, [])
+    assert [p.name for p in base.glob("*.parquet")] == [
+        "taxas-transicao-tx-2021__a.parquet"
+    ]
+
+
+def test_varredura_ao_pular_so_le_rodape_e_nao_trava_sem_candidato(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    raw = tmp_path / "raw" / QUALIDADE
+    lake_dir = tmp_path / "lake"
+    _versao(raw, "20250101", {"Cursos": 40, "Programas": 35})
+    LakeConverter().convert(tmp_path / "raw", lake_dir)
+
+    travas: list[Path] = []
+    original = lake.dataset_lock
+
+    def espia(dataset_dir, **kwargs):
+        travas.append(dataset_dir)
+        return original(dataset_dir, **kwargs)
+
+    monkeypatch.setattr(lake, "dataset_lock", espia)
+    res = LakeConverter().convert(tmp_path / "raw", lake_dir)
+
+    assert (res.converted, res.skipped, res.errors) == (0, 2, [])
+    assert travas == []  # sem saída antiga, ninguém pega a trava do dataset

@@ -680,14 +680,27 @@ def _contained(a: pl.DataFrame, b: pl.DataFrame) -> bool:
     return inter / size_a >= _COPY_SAME_COLUMN
 
 
-def _covered(a: list[pl.DataFrame], b: list[pl.DataFrame]) -> float:
-    """Fração das colunas de ``a`` contidas em alguma coluna de ``b``."""
+def _covers(a: list[pl.DataFrame], b: list[pl.DataFrame], cover: float) -> bool:
+    """Se ``cover`` ou mais das colunas de ``a`` estão contidas em colunas de ``b``.
+
+    Para na primeira falta que torna isso impossível: duas abas sem relação saem
+    na primeira coluna de identificação, sem comparar as outras.
+    """
     if not a:
-        return 0.0
-    return sum(any(_contained(x, y) for y in b) for x in a) / len(a)
+        return False
+    misses_allowed = int(len(a) * (1 - cover) + 1e-9)
+    misses = 0
+    for x in a:
+        if not any(_contained(x, y) for y in b):
+            misses += 1
+            if misses > misses_allowed:
+                return False
+    return True
 
 
-def _drop_copies(reader: Any, kept: list[SheetDecision]) -> dict[int, SheetDecision]:
+def _drop_copies(
+    loaded: dict[int, Any], kept: list[SheetDecision]
+) -> dict[int, SheetDecision]:
     """Abas que repetem outra aba, por posição (a decisão já com o motivo).
 
     Cópia é por conteúdo, não por nome: alturas a até ``_COPY_HEIGHT_GAP`` linhas
@@ -711,8 +724,7 @@ def _drop_copies(reader: Any, kept: list[SheetDecision]) -> dict[int, SheetDecis
 
     def columns(index: int) -> list[pl.DataFrame]:
         if index not in cache:
-            sheet = reader.load_sheet(index, header_row=None, dtypes="string")
-            cache[index] = _column_counts(sheet.to_polars())
+            cache[index] = _column_counts(loaded[index].to_polars())
         return cache[index]
 
     dropped: dict[int, SheetDecision] = {}
@@ -723,15 +735,15 @@ def _drop_copies(reader: Any, kept: list[SheetDecision]) -> dict[int, SheetDecis
             if abs(first.rows - second.rows) > _COPY_HEIGHT_GAP:
                 continue
             a, b = columns(first.index), columns(second.index)
-            first_in_second = _covered(a, b)
-            second_in_first = _covered(b, a)
-            if second_in_first >= _COPY_COVER and first_in_second >= _COPY_COVER:
+            second_in_first = _covers(b, a, _COPY_COVER)
+            first_in_second = _covers(a, b, _COPY_COVER)
+            if second_in_first and first_in_second:
                 # se uma é oculta, é a cópia esquecida; senão, a posterior
                 hide_first = not first.visible and second.visible
                 gone, kept_name = (first, second) if hide_first else (second, first)
-            elif second_in_first >= _COPY_COVER:
+            elif second_in_first:
                 gone, kept_name = second, first
-            elif first_in_second >= _COPY_COVER:
+            elif first_in_second:
                 gone, kept_name = first, second
             else:
                 continue
@@ -762,8 +774,17 @@ def classify_sheets(source: Any) -> list[SheetDecision]:
 
     reader = fastexcel.read_excel(source)
     sheets: list[SheetDecision] = []
+    # Várias abas: cada uma é lida inteira (texto) uma vez só, para as medidas e,
+    # se for preciso, para a comparação de cópias. Uma aba só: basta o tamanho.
+    several = len(reader.sheet_names) > 1
+    loaded: dict[int, Any] = {}
     for index, name in enumerate(reader.sheet_names):
-        sheet = reader.load_sheet(index, header_row=None, n_rows=1)
+        sheet = (
+            reader.load_sheet(index, header_row=None, dtypes="string")
+            if several
+            else reader.load_sheet(index, header_row=None, n_rows=1)
+        )
+        loaded[index] = sheet
         rows, cols = sheet.total_height, sheet.width
         visible = str(sheet.visible) == "visible"
         if rows < 2 or cols < 1:
@@ -786,7 +807,7 @@ def classify_sheets(source: Any) -> list[SheetDecision]:
         raise ValueError("planilha sem abas")
     kept = [s for s in sheets if s.keep]
     if len(kept) > 1:
-        dropped = _drop_copies(reader, kept)
+        dropped = _drop_copies(loaded, kept)
         sheets = [dropped.get(s.index, s) for s in sheets]
     if not any(s.keep for s in sheets):
         biggest = max(sheets, key=lambda s: int(s.rows) * int(s.cols))

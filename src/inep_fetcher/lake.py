@@ -17,6 +17,7 @@ Datasets in the Lake:
 
 from __future__ import annotations
 
+import datetime as dt
 import hashlib
 import logging
 import re
@@ -724,53 +725,116 @@ def _member_key(origin: Path | str, member: str | None = None) -> str:
     return f"{prefix}{slug[:_MEMBER_SLUG_CAP].rstrip('_')}_{digest}"
 
 
-def _remove_stale_outputs(
-    writer: LakeWriter, origin: Path, part_vals: dict[str, Any], keys: set[str]
-) -> int:
-    """Apaga, na partição, os Parquets de ``origin`` que a gravação nova não gera.
+@dataclass(frozen=True)
+class _Footer:
+    """O que o rodapé de um Parquet diz da origem dele."""
+
+    path: Path
+    cited: str | None  #: nome do bruto de onde veio
+    key: str | None  #: chave do arquivo no lake
+    converted_at: str | None
+    grouped: bool  #: arquivo agrupado (``quantilica.members``)
+
+
+class _Sweeper:
+    """Limpa as saídas antigas de uma origem, lendo só rodapés.
 
     Uma versão nova do bruto pode ter mais ou menos abas (ou membros) que a
-    anterior: ``X.parquet`` de uma planilha de uma aba e ``X__a``/``X__b`` de uma
-    de duas. A gravação só substitui as chaves que ela mesma escreve; o resto, da
-    mesma origem (mesmo nome-base de arquivo bruto, sem o ``@data``), ficaria ao
-    lado dos novos. Só entra na lista o Parquet de um arquivo só (não o agrupado)
-    cujo rodapé cita essa origem e cuja chave não está em ``keys``.
+    anterior, ou outro formato (``X@2019.xlsx`` gravou ``X__a``/``X__b`` e
+    ``X@2024.csv`` grava ``X``). A gravação só substitui as chaves que ela mesma
+    escreve; o resto da mesma origem ficaria ao lado dos novos.
 
-    Roda sob o trava do dataset. Falha ao apagar um arquivo (``OSError``: aberto
-    por outro processo, sem permissão) vira aviso e segue com os demais. Cada
-    remoção é registrada no log. Devolve quantos apagou.
+    Os rodapés de cada partição são lidos uma vez por rodada (a lista não é lida
+    de novo a cada arquivo, nem os Parquets que a própria rodada grava importam:
+    são de origem vigente). Sem candidato a apagar, nada é travado.
     """
-    directory = partition_dir(writer.dataset_dir, part_vals)
-    if not directory.is_dir():
-        return 0
-    origin_key = file_key(origin.name)
-    removed = 0
-    with dataset_lock(writer.dataset_dir):
-        for path in sorted(directory.glob("*.parquet")):
-            try:
-                raw = pq.read_metadata(path).metadata or {}
-            except (OSError, pa.ArrowException):
-                continue
-            footer = {k.decode(): v.decode() for k, v in raw.items()}
-            cited = footer.get("quantilica.origin_file")
-            key = footer.get(META_FILE_KEY)
-            if META_MEMBERS in footer or not cited or not key or key in keys:
-                continue
-            if file_key(cited) != origin_key:
-                continue
-            try:
-                path.unlink()
-            except OSError as exc:
-                logger.warning("%s: não consegui apagar a saída antiga: %s", path, exc)
-                continue
-            removed += 1
-            logger.info(
-                "%s: saída antiga de %s apagada (a versão atual de %s não a gera)",
-                path.name,
-                cited,
-                origin.name,
-            )
-    return removed
+
+    def __init__(self, current: set[str]) -> None:
+        #: nomes de todos os brutos vigentes: nunca são "versão antiga" de ninguém
+        self.current = current
+        self._cache: dict[Path, list[_Footer]] = {}
+
+    def footers(self, directory: Path) -> list[_Footer]:
+        """Rodapés dos Parquets de ``directory`` (só os dessa pasta)."""
+        if directory not in self._cache:
+            found: list[_Footer] = []
+            if directory.is_dir():
+                for path in sorted(directory.glob("*.parquet")):
+                    try:
+                        raw = pq.read_metadata(path).metadata or {}
+                    except (OSError, pa.ArrowException):
+                        continue
+                    meta = {k.decode(): v.decode() for k, v in raw.items()}
+                    found.append(
+                        _Footer(
+                            path,
+                            meta.get("quantilica.origin_file"),
+                            meta.get(META_FILE_KEY),
+                            meta.get("quantilica.converted_at"),
+                            META_MEMBERS in meta,
+                        )
+                    )
+            self._cache[directory] = found
+        return self._cache[directory]
+
+    def stale(self, directory: Path, origin: Path, keys: set[str]) -> list[_Footer]:
+        """Parquets da partição que ``origin`` já não gera.
+
+        São os de um arquivo só cujo rodapé cita uma origem de mesmo nome-base
+        (sem ``@data`` nem extensão) e cuja chave não está em ``keys``, **exceto**
+        os de outro bruto vigente (``X@d.csv`` ao lado de ``X@d.zip``, ou de
+        ``X@d.xlsx``: o nome-base é o mesmo, a origem não): esses não são versão
+        antiga de ninguém e apagá-los faria cada arquivo desfazer o do outro.
+        """
+        base = file_key(origin.name)
+        return [
+            f
+            for f in self.footers(directory)
+            if not f.grouped
+            and f.cited
+            and f.key
+            and f.key not in keys
+            and file_key(f.cited) == base
+            and (f.cited == origin.name or f.cited not in self.current)
+        ]
+
+    def sweep(
+        self, dataset_dir: Path, part_vals: dict[str, Any], origin: Path, keys: set[str]
+    ) -> int:
+        """Apaga as saídas antigas de ``origin`` na partição; devolve quantas.
+
+        Sob a trava do dataset. ``OSError`` ao apagar um arquivo vira aviso e
+        segue (a rodada seguinte tenta de novo: o pulo também varre). Cada
+        remoção vai para o log.
+        """
+        directory = partition_dir(dataset_dir, part_vals)
+        old = self.stale(directory, origin, keys)
+        if not old:
+            return 0
+        removed = 0
+        with dataset_lock(dataset_dir):
+            for footer in old:
+                try:
+                    footer.path.unlink()
+                except OSError as exc:
+                    logger.warning(
+                        "%s: não consegui apagar a saída antiga: %s", footer.path, exc
+                    )
+                    continue
+                removed += 1
+                self._cache[directory].remove(footer)
+                logger.info(
+                    "%s: saída antiga de %s apagada (a versão atual de %s não a gera)",
+                    footer.path.name,
+                    footer.cited,
+                    origin.name,
+                )
+        return removed
+
+
+def _output_keys(outputs: Any) -> set[str]:
+    """Chaves de arquivo de uma declaração de saídas (``ano=2013/X__a`` -> ``X__a``)."""
+    return {str(o).rsplit("/", 1)[-1] for o in outputs or ()}
 
 
 def _twin_key(path: Path) -> tuple[Path, str]:
@@ -793,6 +857,7 @@ class _Selection:
     files: list[Path] = field(default_factory=list)  #: a converter
     twins: list[Path] = field(default_factory=list)  #: cópia em formato pior
     winners: dict[Path, Path] = field(default_factory=dict)  #: gêmeo -> o que fica
+    current: set[str] = field(default_factory=set)  #: nome de todo bruto vigente
     superseded: list[Path] = field(default_factory=list)  #: versão mais antiga
     unread: list[Path] = field(default_factory=list)  #: formato que não se lê
 
@@ -824,6 +889,7 @@ def _select(input_dir: Path) -> _Selection:
     for path in candidates:
         if path.relative_to(input_dir).as_posix() in current:
             vigentes.append(path)
+            selection.current.add(path.name)
         else:
             selection.superseded.append(path)
 
@@ -860,6 +926,22 @@ def _stamp(path: Path) -> str:
     """O carimbo ``@AAAAMMDD[THHMMSS]`` do nome do arquivo, ou vazio."""
     match = _STAMP.search(path.with_suffix("").name)
     return f"{match[1]}{match[2] or '000000'}" if match else ""
+
+
+def _stamp_time(path: Path) -> dt.datetime:
+    """O carimbo do nome do arquivo como data e hora UTC (meia-noite sem hora)."""
+    stamp = _stamp(path)
+    if not stamp:
+        return dt.datetime.min.replace(tzinfo=dt.UTC)
+    return dt.datetime.strptime(stamp, "%Y%m%d%H%M%S").replace(tzinfo=dt.UTC)
+
+
+def _partition_values(path: Path, dataset_id: str) -> dict[str, Any] | None:
+    """Os valores de partição do arquivo, ou ``None`` se o ano não se acha."""
+    if dataset_id in DATASETS_SEM_ANO:
+        return {}
+    year = resolve_year(path)
+    return None if year is None else {"ano": year}
 
 
 def _workbook_sheets(workbook: Path, prefix: str = "") -> list[tuple[str, int]]:
@@ -957,6 +1039,60 @@ class LakeConverter:
             for f in selection.twins
         ]
 
+    @staticmethod
+    def _report_twins(
+        selection: _Selection, lake_dir: Path, allowed: set[str], sweeper: _Sweeper
+    ) -> None:
+        """Avisa de republicação do gêmeo que perde; senão, uma linha de resumo.
+
+        O melhor formato vence mesmo que o outro seja mais novo, e na maioria dos
+        pares reais o CSV é o mais novo desde sempre. Avisar a cada rodada seria
+        ruído: só é novidade o gêmeo cujo carimbo é **posterior à última conversão**
+        do vencedor (``quantilica.converted_at`` do rodapé do Parquet dele), ou seja,
+        republicado depois de o lake ter lido o vencedor. Os demais, e os que ainda
+        não têm Parquet (primeira conversão), entram numa linha de resumo.
+        """
+        newer = 0
+        known = 0
+        total = 0
+        for loser, winner in selection.winners.items():
+            ds = resolve_dataset(loser)
+            if not ds or ds not in allowed:
+                continue
+            total += 1
+            if _stamp(loser) <= _stamp(winner):
+                continue
+            newer += 1
+            win_ds = resolve_dataset(winner)
+            part = _partition_values(winner, win_ds) if win_ds else None
+            converted = []
+            if win_ds and part is not None:
+                directory = partition_dir(lake_dir / SOURCE_ID / win_ds, part)
+                converted = [
+                    f.converted_at
+                    for f in sweeper.footers(directory)
+                    if f.cited == winner.name and f.converted_at
+                ]
+            if converted and _stamp_time(loser) > dt.datetime.fromisoformat(
+                max(converted)
+            ):
+                logger.warning(
+                    "%s foi publicado depois da última conversão de %s (o formato "
+                    "melhor, que fica no lake); confira se o conteúdo mudou",
+                    loser.name,
+                    winner.name,
+                )
+            else:
+                known += 1
+        if total:
+            logger.info(
+                "%d cópia(s) em formato pior ficam sem Parquet de propósito (%d com "
+                "carimbo mais novo que o do vencedor, sem republicação desde a última "
+                "conversão ou ainda sem conversão)",
+                total,
+                known,
+            )
+
     def convert(
         self,
         input_dir: Path,
@@ -995,16 +1131,8 @@ class LakeConverter:
             ds = resolve_dataset(f)
             if ds and ds in allowed:
                 result.skipped += 1
-        for loser, winner in selection.winners.items():
-            ds = resolve_dataset(loser)
-            if ds and ds in allowed and _stamp(loser) > _stamp(winner):
-                logger.warning(
-                    "%s é mais novo que %s, a cópia em formato melhor que fica no "
-                    "lake; confira se o %s foi republicado",
-                    loser.name,
-                    winner.name,
-                    winner.suffix,
-                )
+        sweeper = _Sweeper(selection.current)
+        self._report_twins(selection, lake_dir, allowed, sweeper)
         # Formato de dado que o conversor não lê: erro com o nome do arquivo, não
         # um arquivo que some e só reaparece como "sem Parquet" na auditoria.
         for f in selection.unread:
@@ -1070,6 +1198,15 @@ class LakeConverter:
 
                 suffix = path.suffix.lower()
                 errors_before = len(result.errors)
+
+                def sweep(
+                    keys: set[str],
+                    writer: LakeWriter = writer,
+                    path: Path = path,
+                    part_vals: dict[str, Any] = part_vals,
+                ) -> None:
+                    sweeper.sweep(writer.dataset_dir, part_vals, path, keys)
+
                 try:
                     # Decisão de pular antes de qualquer acesso ao bruto (o bruto pode
                     # estar em disco de rede lento): só o sidecar e os rodapés do lake.
@@ -1082,16 +1219,20 @@ class LakeConverter:
                     if suffix in _TABULAR_SUFFIXES:
                         if writer.is_current(path, partitions=part_vals):
                             result.skipped += 1
+                            sweep({file_key(path.name)})
                             continue
                         if suffix in _PLANILHA_SUFFIXES and writer.origin_complete(
                             path
                         ):
                             # planilha de várias abas: um Parquet por aba
-                            n_out = len(writer.origin_outputs(path) or ())
-                            result.skipped += n_out or 1
+                            declared = writer.origin_outputs(path) or ()
+                            result.skipped += len(declared) or 1
+                            sweep(_output_keys(declared))
                             continue
                     elif writer.origin_complete(path):
-                        result.skipped += len(writer.origin_outputs(path) or ()) or 1
+                        declared = writer.origin_outputs(path) or ()
+                        result.skipped += len(declared) or 1
+                        sweep(_output_keys(declared))
                         continue
 
                     if suffix == ".csv":
@@ -1101,6 +1242,8 @@ class LakeConverter:
                             result.skipped += 1
                         else:
                             result.converted += 1
+                        if len(result.errors) == errors_before:
+                            sweep({file_key(path.name)})
 
                     elif suffix in _PLANILHA_SUFFIXES:
                         written_keys = _write_workbook(
@@ -1112,9 +1255,7 @@ class LakeConverter:
                             origin=path,
                         )
                         if len(result.errors) == errors_before:
-                            _remove_stale_outputs(
-                                writer, path, part_vals, set(written_keys)
-                            )
+                            sweep(set(written_keys))
 
                     elif suffix in _ARCHIVE_SUFFIXES:
                         with scratch_dir() as tmp:
@@ -1122,6 +1263,8 @@ class LakeConverter:
                             if _convert_fixed_width(
                                 path, tmp, year, writer, part_vals, result
                             ):
+                                if len(result.errors) == errors_before:
+                                    sweep(_output_keys(writer.origin_outputs(path)))
                                 continue
                             # "~$X.xlsx": lock file do Office esquecido no ZIP;
                             # "md5_X.txt", "X.md5" e TXT só de linhas "<hash> *nome":
@@ -1226,9 +1369,7 @@ class LakeConverter:
                             # a anterior gravou e esta não grava sai da partição
                             # (só se tudo foi gravado, sem erro neste arquivo).
                             if len(result.errors) == errors_before:
-                                _remove_stale_outputs(
-                                    writer, path, part_vals, set(keys)
-                                )
+                                sweep(set(keys))
 
                 except (
                     LakeError,
