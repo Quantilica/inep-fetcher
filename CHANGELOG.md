@@ -7,6 +7,10 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+### Corrigido
+
+- **Conversão: a poda apagava o Parquet recém-gravado de um ZIP de largura fixa** (`pesquisa-discriminacao`, SAEB 1995 a 2005). Depois de converter o arquivo, a poda lia as saídas declaradas nos rodapés (`origin_outputs`), que voltam vazias com `force` ou quando a declaração não é reconhecida; com o conjunto vazio de chaves vigentes, o Parquet acabado de gravar virava candidato e saía do lake (`saída antiga de X apagada`), com a conversão informando sucesso. A poda agora usa as chaves que o próprio escritor de largura fixa gravou (`_convert_fixed_width` as devolve). Testes de regressão: o Parquet gravado nunca é candidato à poda, com e sem `force`, e a saída realmente antiga continua sendo podada.
+
 ## [0.12.0] - 2026-12-04
 
 ### Atenção

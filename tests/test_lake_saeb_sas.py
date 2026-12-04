@@ -7,6 +7,7 @@ import zipfile
 from pathlib import Path
 
 import polars as pl
+import pyarrow.parquet as pq
 import pytest
 from quantilica.analytics.lake import check_dataset
 
@@ -358,3 +359,50 @@ def test_escola_99_layout_fix_rejected_when_data_disagree(
     assert len(result.errors) == 1
     assert "correção de layout não validada" in result.errors[0]
     assert not list(root.rglob("*.parquet"))
+
+
+def _zip_1995(raw: Path) -> None:
+    _zip(
+        raw / "saeb-microdados_1995@20240101.zip",
+        {
+            "INPUTS_SAS_SPSS/DIRETOR/INPUT_SAS_DIRETOR_95.sas": _fx(
+                "INPUT_SAS_DIRETOR_95.sas"
+            ),
+            "DADOS/DIRETOR/DIRETOR_95.TXT": _fx("DIRETOR_95.TXT"),
+        },
+    )
+
+
+@pytest.mark.parametrize("force", [False, True])
+def test_fixed_width_output_is_never_swept(
+    tmp_path: Path, raw: Path, caplog: pytest.LogCaptureFixture, force: bool
+) -> None:
+    """A poda usa as chaves que o escritor de largura fixa gravou.
+
+    Regressão da 0.12.0: a poda lia as saídas declaradas no rodapé, que ``force``
+    (e qualquer declaração não reconhecida) esvazia, e apagava o Parquet recém-gravado.
+    """
+    _zip_1995(raw)
+    lake = tmp_path / "lake"
+    for _ in range(2):  # primeira conversão e regravação
+        with caplog.at_level("INFO", logger="inep_fetcher.lake"):
+            result = LakeConverter().convert(tmp_path / "raw", lake, force=force)
+        assert result.errors == []
+    assert "saída antiga" not in caplog.text
+    root = lake / "inep" / "saeb"
+    assert len(list(root.rglob("saeb-microdados_1995__diretor_95.parquet"))) == 1
+    assert not check_dataset(root)
+
+
+def test_fixed_width_sweep_still_removes_old_outputs(tmp_path: Path, raw: Path) -> None:
+    """Saída de versão anterior do ZIP, que a atual não gera, segue sendo podada."""
+    _zip_1995(raw)
+    _, root = _convert(tmp_path)
+    (kept,) = list(root.rglob("saeb-microdados_1995__diretor_95.parquet"))
+    old = kept.with_name("saeb-microdados_1995__antigo.parquet")
+    meta = dict(pq.read_metadata(kept).metadata)
+    meta[b"quantilica.file_key"] = b"saeb-microdados_1995__antigo"
+    pq.write_table(pq.read_table(kept).replace_schema_metadata(meta), old)
+    LakeConverter().convert(tmp_path / "raw", tmp_path / "lake", force=True)
+    assert kept.exists()
+    assert not old.exists()

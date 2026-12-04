@@ -576,11 +576,15 @@ def _convert_fixed_width(
     writer: LakeWriter,
     part_vals: dict[str, Any],
     result: ConvertResult,
-) -> bool:
+) -> set[str] | None:
     """SAEB 1995-2005: TXT de largura fixa em ``DADOS/`` + scripts SAS de layout.
 
-    ``root`` é a pasta onde o ZIP foi extraído. Devolve ``False`` quando o ZIP
-    não tem esse formato (o chamador segue pelo caminho de CSV). Os ZIPs
+    ``root`` é a pasta onde o ZIP foi extraído. Devolve ``None`` quando o ZIP
+    não tem esse formato (o chamador segue pelo caminho de CSV); do contrário,
+    as chaves de arquivo que este conversor declarou para o ZIP, que o chamador
+    usa na poda. Não se relê a declaração dos rodapés: com ``force`` (ou uma
+    declaração não reconhecida) ela vem vazia e a poda apagaria o que acabou de
+    ser gravado. Os ZIPs
     dentro de ``DADOS/`` (1999) são extraídos um nível. Cada TXT é pareado ao
     layout pelo nome do ``INFILE``; TXT sem layout, layout sem TXT e script
     inválido entram em ``result.errors`` sem derrubar os demais.
@@ -591,7 +595,7 @@ def _convert_fixed_width(
         if m.is_file() and m.suffix.lower() == ".sas" and not m.name.startswith("~$")
     )
     if not scripts:
-        return False
+        return None
 
     def in_dados(m: Path) -> bool:
         return "dados" in {p.lower() for p in m.relative_to(root).parts[:-1]}
@@ -611,7 +615,7 @@ def _convert_fixed_width(
         )
     )
     if not txts:
-        return False
+        return None
 
     # Primeiro se decide, sem gravar, o que cada TXT e cada script dá (a ordem dos
     # erros é a de sempre); depois se grava. Assim as saídas do ZIP são conhecidas
@@ -697,7 +701,7 @@ def _convert_fixed_width(
             result.skipped += 1
         else:
             result.converted += 1
-    return True
+    return _output_keys(outputs)
 
 
 def _write_csv(
@@ -1376,11 +1380,12 @@ class LakeConverter:
                     elif suffix in _ARCHIVE_SUFFIXES:
                         with scratch_dir() as tmp:
                             extracted_files = extract_archive(path, tmp)
-                            if _convert_fixed_width(
+                            written_keys = _convert_fixed_width(
                                 path, tmp, year, writer, part_vals, result
-                            ):
+                            )
+                            if written_keys is not None:
                                 if len(result.errors) == errors_before:
-                                    sweep(_output_keys(writer.origin_outputs(path)))
+                                    sweep(written_keys)
                                 continue
                             # "~$X.xlsx": lock file do Office esquecido no ZIP;
                             # "md5_X.txt", "X.md5" e TXT só de linhas "<hash> *nome":
