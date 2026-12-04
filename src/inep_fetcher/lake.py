@@ -33,6 +33,7 @@ try:
     from quantilica.analytics.lake import LakeError, LakeWriter, output_id
     from quantilica.core.lake import (
         DatasetDescriptor,
+        Planned,
         composite_file_key,
         file_key,
         partition_types_for,
@@ -48,7 +49,7 @@ except ImportError as exc:
 from inep_fetcher import __version__
 from inep_fetcher._archive import extract_archive, scratch_dir
 from inep_fetcher.csv_clean import clean_csv, detect_separator
-from inep_fetcher.planilha import read_planilha
+from inep_fetcher.planilha import data_sheets, read_planilha
 from inep_fetcher.sas_layout import (
     LAYOUT_FIXES,
     SasLayout,
@@ -196,7 +197,9 @@ def _year_of_name(name: str) -> int | None:
     intervalo (``2010-2024``, ``2007-2008``) vale o primeiro: é o ano de início, o
     mesmo de sempre.
     """
-    stem = file_key(name)
+    # Tudo de ``@`` em diante é carimbo de versão (``@20240820``, ``@2024-v2``):
+    # nunca é o ano de referência.
+    stem = file_key(name).split("@", 1)[0]
     first: int | None = None
     for match in _YEAR.finditer(stem):
         year = int(match["ano"])
@@ -210,41 +213,57 @@ def _year_of_name(name: str) -> int | None:
     return first
 
 
-@cache
-def _catalog_years() -> dict[str, int]:
-    """Ano de referência de cada edição do catálogo cujo nome de arquivo não o traz.
+def _slug(text: str) -> str:
+    """Minúsculas sem acento, com cada trecho fora de ``a-z0-9`` virando ``-``.
 
-    A chave é o nome-base do arquivo (``file_key``); o ano é o rótulo de período do
-    nome da edição (``— 2013 (...)``), o primeiro de um intervalo. Só entram as
-    edições sem ``year`` (os indicadores): as demais levam o ano no nome.
+    ``Indicador_INSE_por_Escola`` e ``indicador-inse-por-escola`` dão o mesmo.
+    """
+    return re.sub(r"[^a-z0-9]+", "-", _ascii_lower(text)).strip("-")
+
+
+@cache
+def _catalog_index() -> tuple[dict[str, int], dict[str, str]]:
+    """Do catálogo, por nome-base do arquivo: ``(ano de referência, prefixo da URL)``.
+
+    A chave é o ``base_id`` da edição (:func:`_slug`), que é o nome do arquivo bruto
+    sem extensão nem ``@data``. Só entram as edições sem ``year`` (os indicadores);
+    as demais levam o ano no nome. O ano é o rótulo de período do nome da edição
+    (``— 2013 (...)``), o primeiro de um intervalo; a edição sem rótulo de ano não
+    entra no primeiro dicionário. O prefixo da URL (sem a extensão) é o mesmo para
+    as cópias de uma publicação em formatos diferentes (``X.csv`` e ``X.xls``, que
+    o catálogo guarda como ``X`` e ``X-2``).
     """
     from inep_fetcher.catalog import GROUPS
 
     years: dict[str, int] = {}
+    stems: dict[str, str] = {}
     for info in GROUPS.values():
         for entry in info["entries"]:
             if entry["year"] is not None:
                 continue
+            key = _slug(entry["base_id"])
+            stems[key] = entry["url"].rsplit(".", 1)[0].lower()
             label = _CATALOG_LABEL.search(entry["name"])
             if label:
-                years[entry["base_id"]] = int(label["ano"])
-    return years
+                years[key] = int(label["ano"])
+    return years, stems
 
 
 def resolve_year(path: Path) -> int | None:
     """Ano de referência de um arquivo bruto, ou ``None`` se não há como saber.
 
     Em ordem: o ano no nome do arquivo (:func:`_year_of_name`); a pasta de quatro
-    dígitos que o contém; o rótulo de período da edição no catálogo, para o nome
-    que não traz o ano (``conceito_enade_licenciaturas``,
-    ``Indicador_INSE_por_Escola``).
+    dígitos que o contém; o rótulo de período da edição no catálogo (achada pelo
+    nome-base do arquivo, sem diferença de caixa nem de separador), para o nome que
+    não traz o ano (``conceito-enade-licenciaturas``,
+    ``nivel-socioeconomico-indicador-inse-por-escola``).
     """
     year = _year_of_name(path.name)
     if year is not None:
         return year
     if path.parent.name.isdigit() and len(path.parent.name) == 4:
         return int(path.parent.name)
-    return _catalog_years().get(file_key(path.name))
+    return _catalog_index()[0].get(_slug(file_key(path.name)))
 
 
 def _ascii_lower(text: str) -> str:
@@ -670,49 +689,143 @@ def _write_csv(
             return attempt(fallback_sep)
 
 
-def _reject_unread(path: Path, allowed: set[str], result: ConvertResult) -> None:
-    """Registra o erro de um arquivo de formato que o conversor não lê.
-
-    Cópia em outro formato de uma planilha que se lê (``a.ods`` ao lado de
-    ``a.xlsx``) não chega aqui: é gêmea, como no ZIP.
-
-    Só conta quando o arquivo é de um dataset pedido: os demais não são problema
-    desta execução.
-    """
-    ds = resolve_dataset(path)
-    if ds and ds in allowed:
-        result.errors.append(
-            f"{path.name}: formato {path.suffix.lower()} não suportado pelo conversor"
-        )
-
-
 def _twin_key(path: Path) -> tuple[Path, str]:
-    """Pasta e nome-base sem extensão nem ``@data`` (``.ods`` e afins incluídos)."""
-    return path.parent, file_key(path.with_suffix("").name).lower()
+    """Pasta e identidade da publicação de um arquivo solto, para achar os gêmeos.
 
-
-def _dedup_loose_twins(files: list[Path]) -> list[Path]:
-    """Um só arquivo solto por pasta e nome-base (``a.xlsx``, ``a.xls``, ``a.csv``).
-
-    São a mesma publicação em formatos diferentes e cairiam no mesmo Parquet do
-    lake (a chave do arquivo ignora a extensão). Fica o de melhor formato (xlsx,
-    xls, csv); os outros ficam sem Parquet de propósito (a auditoria os conta como
-    gêmeos). Arquivos compactados não entram: cada um tem os Parquets dos seus
-    membros.
+    Gêmeos são cópias da mesma publicação em formatos diferentes. No catálogo, a
+    identidade é o prefixo da URL sem a extensão: ``X.csv`` e ``X.xls`` ficam com
+    ids diferentes (``X`` e ``X-2``) e o mesmo prefixo. Fora do catálogo, vale o
+    nome-base sem extensão nem ``@data`` (``a.xlsx`` e ``a.ods``).
     """
+    base = file_key(path.with_suffix("").name)
+    stem = _catalog_index()[1].get(_slug(base))
+    return path.parent, stem or base.lower()
+
+
+@dataclass
+class _Selection:
+    """O que o conversor faz com cada arquivo bruto vigente."""
+
+    files: list[Path] = field(default_factory=list)  #: a converter
+    twins: list[Path] = field(default_factory=list)  #: cópia em formato pior
+    superseded: list[Path] = field(default_factory=list)  #: versão mais antiga
+    unread: list[Path] = field(default_factory=list)  #: formato que não se lê
+
+
+def _select(input_dir: Path) -> _Selection:
+    """Separa o bruto sob ``input_dir`` em converter, gêmeos, antigos e ilegíveis.
+
+    Vale uma só versão de cada arquivo (``select_current``). Entre os arquivos
+    soltos que são cópias da mesma publicação (:func:`_twin_key`) fica o de melhor
+    formato (xlsx, xls, csv): os outros ficam sem Parquet de propósito, e a
+    auditoria é avisada por :meth:`LakeConverter.inventory`. Arquivos compactados
+    não têm gêmeos (cada um tem os Parquets dos seus membros). Formato de dado que
+    o conversor não lê, sem cópia que se leia, vai para ``unread``.
+    """
+    candidates = sorted(
+        p
+        for p in input_dir.rglob("*")
+        if p.is_file() and p.suffix.lower() in _LOOSE_SUFFIXES | _UNREAD_SUFFIXES
+    )
+    current = set(
+        select_current(p.relative_to(input_dir).as_posix() for p in candidates)
+    )
+    selection = _Selection()
+    vigentes: list[Path] = []
+    for path in candidates:
+        if path.relative_to(input_dir).as_posix() in current:
+            vigentes.append(path)
+        else:
+            selection.superseded.append(path)
+
     best: dict[tuple[Path, str], Path] = {}
-    for f in files:
-        if f.suffix.lower() in _ARCHIVE_SUFFIXES:
-            continue
-        key = _twin_key(f)
-        cur = best.get(key)
-        if (
-            cur is None
-            or _MEMBER_PRIORITY[f.suffix.lower()] < _MEMBER_PRIORITY[cur.suffix.lower()]
-        ):
-            best[key] = f
-    keep = set(best.values())
-    return [f for f in files if f.suffix.lower() in _ARCHIVE_SUFFIXES or f in keep]
+    for f in vigentes:
+        if f.suffix.lower() in _TABULAR_SUFFIXES:
+            key = _twin_key(f)
+            cur = best.get(key)
+            if cur is None or (
+                _MEMBER_PRIORITY[f.suffix.lower()]
+                < _MEMBER_PRIORITY[cur.suffix.lower()]
+            ):
+                best[key] = f
+    for f in vigentes:
+        suffix = f.suffix.lower()
+        if suffix in _UNREAD_SUFFIXES:
+            twin = _twin_key(f) in best
+            (selection.twins if twin else selection.unread).append(f)
+        elif suffix in _TABULAR_SUFFIXES and best[_twin_key(f)] != f:
+            selection.twins.append(f)
+        else:
+            selection.files.append(f)
+    return selection
+
+
+def _workbook_sheets(workbook: Path, prefix: str = "") -> list[tuple[str, int]]:
+    """Abas de dado de uma planilha: ``(membro do Parquet, posição da aba)``.
+
+    O membro é o que ``composite_file_key`` junta ao nome do arquivo bruto. Com uma
+    só aba de dado ele é o ``prefix`` de sempre (vazio na planilha solta, o nome da
+    planilha no ZIP): a planilha de uma aba, ou a de dado mais legenda e controle de
+    atualizações, não muda de nome. Com mais de uma, cada aba tem o seu (``aba`` na
+    planilha solta, ``<planilha>__<aba>`` no ZIP). Abas de mesmo nome depois de
+    normalizado (``Programas CAPES`` e ``Programas_CAPES``) ganham ``_2``, ``_3``.
+    """
+    sheets = data_sheets(workbook)
+    if len(sheets) == 1:
+        return [(prefix, sheets[0][0])]
+    seen: set[str] = set()
+    out: list[tuple[str, int]] = []
+    for index, sheet in sheets:
+        label, n = (f"{prefix}__{sheet}" if prefix else sheet), 1
+        while composite_file_key("x", label) in seen:
+            n += 1
+            label = f"{prefix}__{sheet}_{n}" if prefix else f"{sheet}_{n}"
+        seen.add(composite_file_key("x", label))
+        out.append((label, index))
+    return out
+
+
+def _write_workbook(
+    writer: LakeWriter,
+    workbook: Path,
+    dataset_id: str,
+    part_vals: dict[str, Any],
+    result: ConvertResult,
+    *,
+    origin: Path,
+    prefix: str = "",
+    outputs: list[tuple[str, int]] | None = None,
+    all_outputs: list[str] | None = None,
+) -> None:
+    """Grava no lake cada aba de dado de ``workbook`` (de ``origin``, o bruto).
+
+    Sem ``outputs`` o arquivo é solto e as abas são as da própria planilha: uma só
+    aba grava ``<chave do arquivo>.parquet`` e várias gravam um Parquet por aba,
+    todos declarando a lista completa de saídas. Com ``outputs`` (planilha dentro
+    de ZIP) as abas e a lista já vêm decididas.
+    """
+    sheets = outputs if outputs is not None else _workbook_sheets(workbook, prefix)
+    declared = all_outputs
+    if declared is None and len(sheets) > 1:
+        declared = [
+            output_id(part_vals, composite_file_key(origin, label))
+            for label, _ in sheets
+        ]
+    solo = outputs is None and len(sheets) == 1
+    for label, index in sheets:
+        kwargs = {"sheet_id": index + 1} if index else {}
+        written = writer.write_polars(
+            read_planilha(workbook, dataset_id, **kwargs),
+            origin,
+            partitions=part_vals,
+            file_key_name=None if solo else composite_file_key(origin, label),
+            converter=f"inep-fetcher {__version__}",
+            origin_outputs=declared,
+        )
+        if written.status == "skipped":
+            result.skipped += 1
+        else:
+            result.converted += 1
 
 
 class LakeConverter:
@@ -723,6 +836,20 @@ class LakeConverter:
     def datasets(self) -> list[str]:
         """Dataset ids this converter writes to the lake."""
         return list(ALL_DATASETS)
+
+    def inventory(self, input_dir: Path) -> list[Planned]:
+        """Arquivos brutos que de propósito ficam sem Parquet: os gêmeos de formato.
+
+        ``X.csv`` e ``X-2.xls`` são a mesma publicação (o catálogo dá ids diferentes
+        e a auditoria não os pareia pelo nome); o conversor grava a de melhor
+        formato e declara aqui a outra como ``gemeo``. Os demais arquivos não
+        entram: valem as regras de sempre da auditoria.
+        """
+        selection = _select(Path(input_dir))
+        return [
+            Planned(path=f, dataset=resolve_dataset(f), skip_reason="gemeo")
+            for f in selection.twins
+        ]
 
     def convert(
         self,
@@ -757,35 +884,20 @@ class LakeConverter:
                 result.errors.append(f"dataset desconhecido: {u}")
             return result
 
-        candidates = sorted(
-            p
-            for p in input_dir.rglob("*")
-            if p.is_file() and p.suffix.lower() in _LOOSE_SUFFIXES | _UNREAD_SUFFIXES
-        )
-
-        current = set(
-            select_current(p.relative_to(input_dir).as_posix() for p in candidates)
-        )
-        files = []
-        for path in candidates:
-            if path.relative_to(input_dir).as_posix() in current:
-                files.append(path)
-                continue
-            ds = resolve_dataset(path)
+        selection = _select(input_dir)
+        for f in selection.superseded + selection.twins:
+            ds = resolve_dataset(f)
             if ds and ds in allowed:
                 result.skipped += 1
-
         # Formato de dado que o conversor não lê: erro com o nome do arquivo, não
         # um arquivo que some e só reaparece como "sem Parquet" na auditoria.
-        readable = {
-            _twin_key(f) for f in files if f.suffix.lower() in _TABULAR_SUFFIXES
-        }
-        for f in files:
-            twin = _twin_key(f) in readable
-            if f.suffix.lower() in _UNREAD_SUFFIXES and not twin:
-                _reject_unread(f, allowed, result)
-        files = [f for f in files if f.suffix.lower() not in _UNREAD_SUFFIXES]
-        files = _dedup_loose_twins(files)
+        for f in selection.unread:
+            ds = resolve_dataset(f)
+            if ds and ds in allowed:
+                result.errors.append(
+                    f"{f.name}: formato {f.suffix.lower()} não suportado pelo conversor"
+                )
+        files = selection.files
 
         writers: dict[str, LakeWriter] = {}
 
@@ -854,6 +966,13 @@ class LakeConverter:
                         if writer.is_current(path, partitions=part_vals):
                             result.skipped += 1
                             continue
+                        if suffix in _PLANILHA_SUFFIXES and writer.origin_complete(
+                            path
+                        ):
+                            # planilha de várias abas: um Parquet por aba
+                            n_out = len(writer.origin_outputs(path) or ())
+                            result.skipped += n_out or 1
+                            continue
                     elif writer.origin_complete(path):
                         result.skipped += len(writer.origin_outputs(path) or ()) or 1
                         continue
@@ -867,17 +986,14 @@ class LakeConverter:
                             result.converted += 1
 
                     elif suffix in _PLANILHA_SUFFIXES:
-                        df = read_planilha(path, dataset_id)
-                        written = writer.write_polars(
-                            df,
+                        _write_workbook(
+                            writer,
                             path,
-                            partitions=part_vals,
-                            converter=f"inep-fetcher {__version__}",
+                            dataset_id,
+                            part_vals,
+                            result,
+                            origin=path,
                         )
-                        if written.status == "skipped":
-                            result.skipped += 1
-                        else:
-                            result.converted += 1
 
                     elif suffix in _ARCHIVE_SUFFIXES:
                         with scratch_dir() as tmp:
@@ -933,29 +1049,36 @@ class LakeConverter:
 
                             # Todas as saídas do arquivo, antes da primeira gravação; o
                             # membro que falha entra na lista e nunca é gravado, o que
-                            # mantém o arquivo "incompleto" e o erro a cada build.
-                            outputs = [
-                                output_id(
-                                    part_vals, composite_file_key(path, member.stem)
-                                )
-                                for member in data_members
-                            ]
+                            # mantém o arquivo "incompleto" e o erro a cada build. Uma
+                            # planilha de várias abas de dado dá uma saída por aba.
+                            jobs: list[tuple[Path, list[tuple[str, int]] | None]] = []
                             for member in data_members:
-                                member_name = member.stem
-                                key = composite_file_key(path, member_name)
-                                if member.suffix.lower() in {".xlsx", ".xls"}:
-                                    written = writer.write_polars(
-                                        read_planilha(member, dataset_id),
-                                        path,
-                                        partitions=part_vals,
-                                        file_key_name=key,
-                                        converter=f"inep-fetcher {__version__}",
-                                        origin_outputs=outputs,
+                                if member.suffix.lower() in _PLANILHA_SUFFIXES:
+                                    sheets = _workbook_sheets(member, member.stem)
+                                    jobs.append((member, sheets))
+                                else:
+                                    jobs.append((member, None))
+                            outputs = [
+                                output_id(part_vals, composite_file_key(path, label))
+                                for member, sheets in jobs
+                                for label in (
+                                    [x for x, _ in sheets] if sheets else [member.stem]
+                                )
+                            ]
+                            for member, sheets in jobs:
+                                key = composite_file_key(path, member.stem)
+                                if sheets is not None:
+                                    _write_workbook(
+                                        writer,
+                                        member,
+                                        dataset_id,
+                                        part_vals,
+                                        result,
+                                        origin=path,
+                                        prefix=member.stem,
+                                        outputs=sheets,
+                                        all_outputs=outputs,
                                     )
-                                    if written.status == "skipped":
-                                        result.skipped += 1
-                                    else:
-                                        result.converted += 1
                                     continue
                                 try:
                                     _require_separator(member)

@@ -15,6 +15,7 @@ dado (título, notas, rodapé) e devolve colunas com nome válido e tipo certo.
 from __future__ import annotations
 
 import re
+import unicodedata
 from typing import Any
 
 try:
@@ -584,6 +585,76 @@ def _exact(series: pl.Series, number: pl.Series) -> pl.Series:
     return pl.select(
         pl.when(use).then(number.cast(pl.String)).otherwise(series)
     ).to_series()
+
+
+# --- abas de uma pasta de trabalho --------------------------------------------
+
+#: aba com nome de documentação (legenda, dicionário, controle de atualizações...)
+_DOC_SHEET = re.compile(
+    r"dicionario|legenda|atualizac|leia|notas?\b|metodolog|controle|instruc|"
+    r"sumario|readme|sobre\b|capa\b"
+)
+#: tamanho máximo de uma aba pequena demais para ser dado
+_NOTE_MAX_ROWS = 50
+#: tamanho máximo de uma aba de nome de documentação para não ser dado
+_DOC_MAX_ROWS = 200
+
+
+def _ascii_lower(text: str) -> str:
+    nfkd = unicodedata.normalize("NFKD", text)
+    return nfkd.encode("ascii", "ignore").decode("ascii").lower()
+
+
+def is_data_sheet(name: str, rows: int, cols: int) -> bool:
+    """Se uma aba (nome, linhas e colunas da área usada) é tabela de dado.
+
+    Não é dado: a aba vazia ou de uma linha só (``Plan2``, ``Plan3``); a de duas
+    colunas ou menos e até 50 linhas (legenda, ``Atualizações``, ``Dicionário``,
+    ``Atualização``); a de nome de documentação (dicionário, legenda, controle,
+    notas, metodologia...) com até 200 linhas. Aba oculta não conta contra: o INEP
+    deixa tabelas de dado ocultas (``CPC_2018_2019_2021`` do IGC 2021); só a cópia
+    oculta de uma aba visível sai (:func:`data_sheets`).
+    """
+    if rows < 2 or cols < 1:
+        return False
+    if cols <= 2 and rows <= _NOTE_MAX_ROWS:
+        return False
+    return not (_DOC_SHEET.search(_ascii_lower(name)) and rows <= _DOC_MAX_ROWS)
+
+
+def _sheet_slug(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "_", _ascii_lower(name)).strip("_")
+
+
+def data_sheets(source: Any) -> list[tuple[int, str]]:
+    """Abas de dado de uma planilha, como ``(posição, nome)`` na ordem da pasta.
+
+    Segue :func:`is_data_sheet`. Aba oculta com o mesmo nome (sem diferença de
+    acento, caixa ou separador) de uma aba visível que é dado é cópia esquecida
+    pelo autor (``matrículas_2021_2022_2023`` oculta ao lado de
+    ``matriculas_2021_2022_2023``) e não conta. Se nenhuma aba passa, fica a maior
+    (nunca se perde uma planilha inteira). ``source`` é um caminho ou bytes.
+
+    Raises:
+        ValueError: a planilha não tem nenhuma aba.
+    """
+    import fastexcel
+
+    reader = fastexcel.read_excel(source)
+    sizes: list[tuple[int, str, int, int, bool]] = []
+    for index, name in enumerate(reader.sheet_names):
+        sheet = reader.load_sheet(index, header_row=None, n_rows=1)
+        visible = str(sheet.visible) == "visible"
+        sizes.append((index, name, sheet.total_height, sheet.width, visible))
+    if not sizes:
+        raise ValueError("planilha sem abas")
+    kept = [t for t in sizes if is_data_sheet(t[1], t[2], t[3])]
+    shown = {_sheet_slug(t[1]) for t in kept if t[4]}
+    kept = [t for t in kept if t[4] or _sheet_slug(t[1]) not in shown]
+    if kept:
+        return [(t[0], t[1]) for t in kept]
+    biggest = max(sizes, key=lambda t: t[2] * t[3])
+    return [(biggest[0], biggest[1])]
 
 
 def read_planilha(

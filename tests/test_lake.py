@@ -10,6 +10,7 @@ import pytest
 from quantilica.analytics.lake import check_dataset
 from quantilica.core.lake import DatasetDescriptor
 
+from inep_fetcher import lake
 from inep_fetcher.lake import LakeConverter, resolve_dataset, resolve_year
 
 
@@ -168,6 +169,7 @@ def test_zip_com_membros_excel(
         return pl.DataFrame({"uf": ["SP", "RJ"], "alunos": [30, 28]})
 
     monkeypatch.setattr(pl, "read_excel", _read_excel)
+    monkeypatch.setattr(lake, "data_sheets", lambda _path: [(0, "Plan1")])
 
     res = lake_converter.convert(tmp_path / "raw", lake_dir)
     assert not res.errors
@@ -204,6 +206,7 @@ def test_zip_ignora_lock_file_do_office(
         return pl.DataFrame({"uf": ["SP"], "taxa": [1.5]})
 
     monkeypatch.setattr(pl, "read_excel", _read_excel)
+    monkeypatch.setattr(lake, "data_sheets", lambda _path: [(0, "Plan1")])
 
     res = lake_converter.convert(tmp_path / "raw", lake_dir)
     assert not res.errors

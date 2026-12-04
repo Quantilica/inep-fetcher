@@ -73,6 +73,22 @@ def test_data_antes_do_ano_nao_e_o_ano() -> None:
     assert _year(f"{QUALIDADE}/x-2008-03-04-2018@20200101.csv") == 2008
 
 
+@pytest.mark.parametrize(
+    "nome",
+    [
+        "x@2024-v2.csv",  # carimbo que não é só dígitos
+        "x@2024.csv",
+        "x@2024-01-02.csv",
+        "x@2024_rev.xlsx",
+        "x@2024",
+    ],
+)
+def test_carimbo_apos_arroba_nunca_e_ano(nome: str) -> None:
+    assert _year(f"{QUALIDADE}/{nome}") is None
+    # o ano do nome vence o do carimbo
+    assert _year(f"{QUALIDADE}/x-2019{nome[1:]}") == 2019
+
+
 def test_numero_maior_que_ano_nao_e_ano() -> None:
     assert _year(f"{QUALIDADE}/x-20240820@20200101.csv") is None
     assert _year(f"{QUALIDADE}/x-12023@20200101.csv") is None
@@ -86,6 +102,12 @@ def test_ano_pela_pasta_e_depois_pelo_catalogo() -> None:
     ) == (2025)
     nome = "nivel-socioeconomico-indicador-inse-por-escola@20150902.zip"
     assert _year(f"indicadores/nivel-socioeconomico/{nome}") == 2011
+    # a chave do catálogo não depende de caixa nem de separador
+    for nome in (
+        "Nivel_Socioeconomico_Indicador_INSE_por_Escola@20150902.zip",
+        "nivel socioeconomico indicador inse por escola@20150902.zip",
+    ):
+        assert _year(f"indicadores/nivel-socioeconomico/{nome}") == 2011
     # fora do catálogo e sem pista: nenhum ano (o conversor reclama, não adivinha)
     assert _year(f"{QUALIDADE}/{PREFIXO}tabela-nova@20260101.xlsx") is None
     assert _year("indicadores/financeiros/investimento-pib-direto@20240911.zip") is None
