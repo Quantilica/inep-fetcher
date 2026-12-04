@@ -781,6 +781,15 @@ def _member_key(origin: Path | str, member: str | None = None) -> str:
     return f"{prefix}{slug[:_MEMBER_SLUG_CAP].rstrip('_')}_{digest}"
 
 
+_VERSION = re.compile(r"(\d+)\.(\d+)")
+
+
+def _minor(version: str) -> tuple[int, int] | None:
+    """``major.minor`` de uma versão (``0.11.2`` -> ``(0, 11)``), ou ``None``."""
+    match = _VERSION.match(version)
+    return (int(match[1]), int(match[2])) if match else None
+
+
 @dataclass(frozen=True)
 class _Footer:
     """O que o rodapé de um Parquet diz da origem dele."""
@@ -790,6 +799,7 @@ class _Footer:
     key: str | None  #: chave do arquivo no lake
     converted_at: str | None
     grouped: bool  #: arquivo agrupado (``quantilica.members``)
+    converter: str | None = None  #: ``quantilica.converter`` (``inep-fetcher 0.11.0``)
 
 
 class _Sweeper:
@@ -828,6 +838,7 @@ class _Sweeper:
                             meta.get(META_FILE_KEY),
                             meta.get("quantilica.converted_at"),
                             META_MEMBERS in meta,
+                            meta.get("quantilica.converter"),
                         )
                     )
             self._cache[directory] = found
@@ -853,6 +864,25 @@ class _Sweeper:
             and file_key(f.cited) == base
             and (f.cited == origin.name or f.cited not in self.current)
         ]
+
+    def written_by_older(self, directory: Path, origin: Path) -> bool:
+        """Se algum Parquet de ``origin`` na partição veio de um conversor mais velho.
+
+        Vale a versão ``major.minor`` do rodapé (``quantilica.converter``) contra a
+        do conversor atual; rodapé sem versão legível conta como mais velho. Uma
+        versão de correção (``0.11.0`` -> ``0.11.1``) não conta, e rodapé de
+        versão mais nova também não.
+        """
+        current = _minor(__version__)
+        if current is None:
+            return False
+        for footer in self.footers(directory):
+            if footer.cited != origin.name:
+                continue
+            written = _minor((footer.converter or "").removeprefix("inep-fetcher "))
+            if written is None or written < current:
+                return True
+        return False
 
     def sweep(
         self, dataset_dir: Path, part_vals: dict[str, Any], origin: Path, keys: set[str]
@@ -1254,6 +1284,17 @@ class LakeConverter:
 
                 suffix = path.suffix.lower()
                 errors_before = len(result.errors)
+                # O pulo confia na lista de saídas que os Parquets declaram, e a de
+                # um conversor mais velho pode citar saída que o atual já não gera
+                # (``md5_*.txt``): o órfão ficaria para sempre. Arquivo compactado ou
+                # planilha gravados por outro major.minor são reabertos e regravados
+                # (``force`` só neste arquivo); a versão de correção não reabre.
+                writer.force = force or (
+                    suffix not in {".csv"}
+                    and sweeper.written_by_older(
+                        partition_dir(writer.dataset_dir, part_vals), path
+                    )
+                )
 
                 def sweep(
                     keys: set[str],
@@ -1445,6 +1486,8 @@ class LakeConverter:
                     first_line = message.splitlines()[0] if message else repr(exc)
                     result.errors.append(f"{path.name}: {first_line}")
                     continue
+                finally:
+                    writer.force = force
 
         return result
 

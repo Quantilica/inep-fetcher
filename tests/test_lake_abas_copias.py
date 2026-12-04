@@ -603,3 +603,68 @@ def test_varredura_ao_pular_so_le_rodape_e_nao_trava_sem_candidato(
 
     assert (res.converted, res.skipped, res.errors) == (0, 2, [])
     assert travas == []  # sem saída antiga, ninguém pega a trava do dataset
+
+
+# ------------------------------------- órfão de conversor mais velho, ao pular
+
+
+def _zip_com_md5(raw: Path) -> None:
+    raw.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(raw / "taxas-transicao-tx-2021@20250101.zip", "w") as zf:
+        zf.writestr("TX/a.csv", "uf;taxa\nSP;1,5\nRJ;2,5\n")
+        zf.writestr("TX/md5_a.txt", "hash;nome\n1;a.csv\n")
+
+
+def _gravado_pela_versao_velha(
+    monkeypatch: pytest.MonkeyPatch, raw: Path, lake_dir: Path
+) -> Path:
+    """Lake como o de uma versão que ainda lia ``md5_*.txt`` como dado."""
+    _zip_com_md5(raw)
+    with monkeypatch.context() as m:
+        m.setattr(lake, "_is_lock_or_checksum", lambda _path: False)
+        m.setattr(lake, "__version__", "0.11.0")
+        res = LakeConverter().convert(raw.parent.parent, lake_dir)
+    assert res.errors == []
+    base = lake_dir / "inep" / "taxas-transicao" / "ano=2021"
+    assert sorted(p.name for p in base.glob("*.parquet")) == [
+        "taxas-transicao-tx-2021__a.parquet",
+        "taxas-transicao-tx-2021__md5_a.parquet",
+    ]
+    return base
+
+
+def test_conversor_novo_varre_orfao_que_o_rodape_antigo_declarava(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    raw = tmp_path / "raw" / "indicadores" / "taxas-transicao"
+    base = _gravado_pela_versao_velha(monkeypatch, raw, tmp_path / "lake")
+
+    # o mesmo ZIP, sem ``force``: o rodapé declara o ``md5_a`` e o pulo o manteria
+    with monkeypatch.context() as m:
+        m.setattr(lake, "__version__", "0.12.0")
+        res = LakeConverter().convert(tmp_path / "raw", tmp_path / "lake")
+
+    assert res.errors == []
+    assert [p.name for p in base.glob("*.parquet")] == [
+        "taxas-transicao-tx-2021__a.parquet"
+    ]
+    # regravado pelo conversor novo: a rodada seguinte pula o ZIP sem reabrir
+    with monkeypatch.context() as m:
+        m.setattr(lake, "__version__", "0.12.0")
+        res = LakeConverter().convert(tmp_path / "raw", tmp_path / "lake")
+    assert (res.converted, res.skipped, res.errors) == (0, 1, [])
+
+
+def test_versao_de_correcao_nao_reabre_o_zip(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    raw = tmp_path / "raw" / "indicadores" / "taxas-transicao"
+    base = _gravado_pela_versao_velha(monkeypatch, raw, tmp_path / "lake")
+
+    with monkeypatch.context() as m:
+        m.setattr(lake, "__version__", "0.11.3")
+        res = LakeConverter().convert(tmp_path / "raw", tmp_path / "lake")
+
+    # mesma major.minor: o pulo vale e o órfão fica até a próxima minor
+    assert (res.converted, res.skipped, res.errors) == (0, 2, [])
+    assert len(list(base.glob("*.parquet"))) == 2
