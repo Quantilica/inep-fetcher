@@ -7,6 +7,8 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+## [0.12.0] - 2026-12-04
+
 ### Atenção
 
 - **Mudança de esquema: nomes de coluna mudam; reconstrua o lake.** Em `fluxo-educacao-superior` (`Cor-Raça - Sem Declaração 1` passa a `Cor-Raça - Sem Declaração`; `Preto/Pardo/Indígena (PPI) - Não 1` a `... - Não`), em `media-alunos-por-turma` (`... Turmas Unificadas 1` perde o `1`) e em `qualidade-educacao-superior` (espaço nas pontas, `*`, `**`, `***`, `¹` e `²` no fim do nome saem: ` Código da IES`, `Sigla da UF** `, `Nome da IES*`, `Categoria Administrativa ²` viram `Código da IES`, `Sigla da UF`, `Nome da IES`, `Categoria Administrativa`). A coluna ` Ano` (com espaço) das planilhas de qualidade passa a `ano_dado`, como a `Ano` dos outros arquivos do dataset. Quem lê essas colunas pelo nome antigo precisa atualizar. **Requer reconstrução do lake** (`saeb`, `fluxo-educacao-superior`, `media-alunos-por-turma` e `qualidade-educacao-superior`; com o item abaixo, o conversor também regrava sozinho, uma vez, o que foi gravado por outra revisão da conversão).
