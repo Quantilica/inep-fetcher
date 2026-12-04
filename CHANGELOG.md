@@ -9,6 +9,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ### Atenção
 
+- **Requer `quantilica-analytics>=0.17.0`.** A coluna `Ano` das planilhas de indicadores colidia com a partição `ano=`, e o DuckDB trocava o valor da coluna pelo da pasta (`taxas-transicao`: `2007/2008` lido como 2007). O escritor do quantilica-analytics 0.17.0 grava essa coluna como `ano_dado`, com o valor original.
 - **Esta versão exige reconstruir o lake do zero: um lake vazio. `force` não basta.** Arquivos mudam de partição ou de nome: os Parquets que ficavam fora de qualquer partição passam a ficar em `ano=`, quatro vão de `ano=2017` para `ano=2016`, planilhas de várias abas passam a gerar um Parquet por aba, e as cópias em formato pior de uma mesma publicação deixam de ter Parquet. O `force` reconverte e sobrescreve o que a versão nova também gera, mas não apaga o que só a versão antiga gerou (a cópia em outra partição, o Parquet de um bruto que mudou de nome); só um lake vazio garante que não sobra Parquet das duas gerações. Daqui em diante, o conversor apaga na mesma partição os Parquets antigos de um bruto que a versão atual não gera (abas ou membros que saíram, ou outro formato, como `X__a`/`X__b` de uma planilha de 2019 contra `X` de um CSV de 2024). A varredura lê só rodapés e roda ao gravar (planilha, CSV, ZIP e TXT de largura fixa) e ao pular um arquivo em dia, então uma remoção que falhou é tentada de novo na rodada seguinte; nunca apaga o Parquet de outro bruto vigente de mesmo nome-base (`X@d.csv` ao lado de `X@d.zip`).
 
 ### Corrigido

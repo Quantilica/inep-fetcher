@@ -484,7 +484,9 @@ def test_lake_converte_zip_de_taxas_sem_coluna_sem_nome(tmp_path: Path) -> None:
     parquets = list((lake / "inep" / TAXAS).rglob("*.parquet"))
     assert len(parquets) == 1
     df = pl.read_parquet(parquets[0])
-    assert df.columns == NOMES_TAXAS
+    # ``Ano`` colide com a partição ``ano=`` (só difere no caso): o escritor do
+    # quantilica-analytics a grava como ``ano_dado``, com o valor da planilha.
+    assert df.columns == ["ano_dado", *NOMES_TAXAS[1:]]
     assert df.height == 2
 
 
