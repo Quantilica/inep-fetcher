@@ -686,7 +686,7 @@ def _convert_fixed_width(
                     path,
                     partitions=part_vals,
                     file_key_name=_member_key(path, names[txt]),
-                    converter=f"inep-fetcher {__version__}",
+                    converter=_converter_tag(),
                     origin_outputs=outputs,
                 )
         except Exception as exc:
@@ -736,7 +736,7 @@ def _write_csv(
                 "partitions": part_vals,
                 "separator": use_sep,
                 "encoding": "latin-1",
-                "converter": f"inep-fetcher {__version__}",
+                "converter": _converter_tag(),
             }
             if skip:
                 kwargs["skip"] = skip
@@ -781,13 +781,25 @@ def _member_key(origin: Path | str, member: str | None = None) -> str:
     return f"{prefix}{slug[:_MEMBER_SLUG_CAP].rstrip('_')}_{digest}"
 
 
-_VERSION = re.compile(r"(\d+)\.(\d+)")
+#: Revisão da conversão: sobe só quando a saída do conversor muda (esquema, nomes de
+#: coluna, arquivos que entram ou saem do lake). É gravada no rodapé de cada Parquet
+#: (``quantilica.converter``, ``inep-fetcher <versão> conversao=<revisão>``) e, num
+#: arquivo compactado ou planilha, um Parquet com revisão menor (ou sem ela) manda
+#: reabrir e regravar o arquivo, varrendo o que a regra atual já não gera. Versão
+#: nova do pacote que não muda a saída **não** mexe aqui, e não reabre nada.
+CONVERSAO_REVISAO = 1
+_CONVERSAO = re.compile(r"\bconversao=(\d+)")
 
 
-def _minor(version: str) -> tuple[int, int] | None:
-    """``major.minor`` de uma versão (``0.11.2`` -> ``(0, 11)``), ou ``None``."""
-    match = _VERSION.match(version)
-    return (int(match[1]), int(match[2])) if match else None
+def _converter_tag() -> str:
+    """O ``quantilica.converter`` gravado: versão do pacote e revisão da conversão."""
+    return f"inep-fetcher {__version__} conversao={CONVERSAO_REVISAO}"
+
+
+def _conversao_revisao(tag: str | None) -> int | None:
+    """Revisão da conversão num ``quantilica.converter`` (``None``: sem revisão)."""
+    found = _CONVERSAO.search(tag or "")
+    return int(found[1]) if found else None
 
 
 @dataclass(frozen=True)
@@ -799,7 +811,8 @@ class _Footer:
     key: str | None  #: chave do arquivo no lake
     converted_at: str | None
     grouped: bool  #: arquivo agrupado (``quantilica.members``)
-    converter: str | None = None  #: ``quantilica.converter`` (``inep-fetcher 0.11.0``)
+    #: ``quantilica.converter`` (``inep-fetcher 0.12.0 conversao=1``)
+    converter: str | None = None
 
 
 class _Sweeper:
@@ -866,21 +879,21 @@ class _Sweeper:
         ]
 
     def written_by_older(self, directory: Path, origin: Path) -> bool:
-        """Se algum Parquet de ``origin`` na partição veio de um conversor mais velho.
+        """Se algum Parquet de ``origin`` na partição veio de uma revisão mais velha.
 
-        Vale a versão ``major.minor`` do rodapé (``quantilica.converter``) contra a
-        do conversor atual; rodapé sem versão legível conta como mais velho. Uma
-        versão de correção (``0.11.0`` -> ``0.11.1``) não conta, e rodapé de
-        versão mais nova também não.
+        Vale a revisão da conversão (:data:`CONVERSAO_REVISAO`) do rodapé
+        (``quantilica.converter``) contra a de agora; rodapé sem revisão (gravado
+        antes de ela existir) conta como mais velho. Versão nova do pacote com a
+        mesma revisão não conta, e rodapé de revisão mais nova também não. Só
+        entram os Parquets que :meth:`stale` também enxerga (um arquivo só, com
+        ``quantilica.file_key``): sem chave, a regravação não o substituiria e o
+        arquivo seria reaberto a cada build.
         """
-        current = _minor(__version__)
-        if current is None:
-            return False
         for footer in self.footers(directory):
-            if footer.cited != origin.name:
+            if footer.cited != origin.name or not footer.key or footer.grouped:
                 continue
-            written = _minor((footer.converter or "").removeprefix("inep-fetcher "))
-            if written is None or written < current:
+            written = _conversao_revisao(footer.converter)
+            if written is None or written < CONVERSAO_REVISAO:
                 return True
         return False
 
@@ -1092,7 +1105,7 @@ def _write_workbook(
             origin,
             partitions=part_vals,
             file_key_name=None if solo else _member_key(origin, label),
-            converter=f"inep-fetcher {__version__}",
+            converter=_converter_tag(),
             origin_outputs=declared,
         )
         if written.status == "skipped":
@@ -1154,9 +1167,13 @@ class LakeConverter:
             converted = []
             if win_ds and part is not None:
                 directory = partition_dir(lake_dir / SOURCE_ID / win_ds, part)
+                try:
+                    footers = sweeper.footers(directory)
+                except OSError:
+                    footers = []  # o erro volta, por arquivo, na conversão
                 converted = [
                     f.converted_at
-                    for f in sweeper.footers(directory)
+                    for f in footers
                     if f.cited == winner.name and f.converted_at
                 ]
             if converted and _stamp_time(loser) > dt.datetime.fromisoformat(
@@ -1287,14 +1304,9 @@ class LakeConverter:
                 # O pulo confia na lista de saídas que os Parquets declaram, e a de
                 # um conversor mais velho pode citar saída que o atual já não gera
                 # (``md5_*.txt``): o órfão ficaria para sempre. Arquivo compactado ou
-                # planilha gravados por outro major.minor são reabertos e regravados
-                # (``force`` só neste arquivo); a versão de correção não reabre.
-                writer.force = force or (
-                    suffix not in {".csv"}
-                    and sweeper.written_by_older(
-                        partition_dir(writer.dataset_dir, part_vals), path
-                    )
-                )
+                # planilha gravados por outra revisão da conversão (ou sem ela) são
+                # reabertos e regravados (``force`` só neste arquivo, ver abaixo);
+                # versão nova do pacote com a mesma revisão não reabre.
 
                 def sweep(
                     keys: set[str],
@@ -1305,6 +1317,13 @@ class LakeConverter:
                     sweeper.sweep(writer.dataset_dir, part_vals, path, keys)
 
                 try:
+                    # ``OSError`` ao ler os rodapés do lake é erro deste arquivo.
+                    writer.force = force or (
+                        suffix not in {".csv"}
+                        and sweeper.written_by_older(
+                            partition_dir(writer.dataset_dir, part_vals), path
+                        )
+                    )
                     # Decisão de pular antes de qualquer acesso ao bruto (o bruto pode
                     # estar em disco de rede lento): só o sidecar e os rodapés do lake.
                     # CSV e planilha soltos têm a partição no nome e a chave é a do

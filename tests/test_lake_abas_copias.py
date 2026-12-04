@@ -7,6 +7,7 @@ import zipfile
 from pathlib import Path
 
 import polars as pl
+import pyarrow.parquet as pq
 import pytest
 import xlsxwriter
 from quantilica.analytics.lake_audit import lake_audit
@@ -615,14 +616,21 @@ def _zip_com_md5(raw: Path) -> None:
         zf.writestr("TX/md5_a.txt", "hash;nome\n1;a.csv\n")
 
 
-def _gravado_pela_versao_velha(
-    monkeypatch: pytest.MonkeyPatch, raw: Path, lake_dir: Path
+def _gravado_pelo_conversor_velho(
+    monkeypatch: pytest.MonkeyPatch,
+    raw: Path,
+    lake_dir: Path,
+    tag: str | None = None,
 ) -> Path:
-    """Lake como o de uma versão que ainda lia ``md5_*.txt`` como dado."""
+    """Lake como o de um conversor que ainda lia ``md5_*.txt`` como dado.
+
+    ``tag``: o ``quantilica.converter`` que ele gravou (``None``: o de agora).
+    """
     _zip_com_md5(raw)
     with monkeypatch.context() as m:
         m.setattr(lake, "_is_lock_or_checksum", lambda _path: False)
-        m.setattr(lake, "__version__", "0.11.0")
+        if tag is not None:
+            m.setattr(lake, "_converter_tag", lambda: tag)
         res = LakeConverter().convert(raw.parent.parent, lake_dir)
     assert res.errors == []
     base = lake_dir / "inep" / "taxas-transicao" / "ano=2021"
@@ -633,38 +641,118 @@ def _gravado_pela_versao_velha(
     return base
 
 
-def test_conversor_novo_varre_orfao_que_o_rodape_antigo_declarava(
+def _nomes_do_zip(base: Path) -> list[str]:
+    return sorted(p.name for p in base.glob("*.parquet"))
+
+
+def test_rodape_sem_revisao_reabre_e_varre_o_orfao(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     raw = tmp_path / "raw" / "indicadores" / "taxas-transicao"
-    base = _gravado_pela_versao_velha(monkeypatch, raw, tmp_path / "lake")
+    base = _gravado_pelo_conversor_velho(
+        monkeypatch, raw, tmp_path / "lake", tag="inep-fetcher 0.11.0"
+    )
 
     # o mesmo ZIP, sem ``force``: o rodapé declara o ``md5_a`` e o pulo o manteria
-    with monkeypatch.context() as m:
-        m.setattr(lake, "__version__", "0.12.0")
-        res = LakeConverter().convert(tmp_path / "raw", tmp_path / "lake")
+    res = LakeConverter().convert(tmp_path / "raw", tmp_path / "lake")
 
     assert res.errors == []
-    assert [p.name for p in base.glob("*.parquet")] == [
-        "taxas-transicao-tx-2021__a.parquet"
-    ]
-    # regravado pelo conversor novo: a rodada seguinte pula o ZIP sem reabrir
-    with monkeypatch.context() as m:
-        m.setattr(lake, "__version__", "0.12.0")
-        res = LakeConverter().convert(tmp_path / "raw", tmp_path / "lake")
+    assert _nomes_do_zip(base) == ["taxas-transicao-tx-2021__a.parquet"]
+    # regravado com a revisão de agora: a rodada seguinte pula sem reabrir
+    res = LakeConverter().convert(tmp_path / "raw", tmp_path / "lake")
     assert (res.converted, res.skipped, res.errors) == (0, 1, [])
 
 
-def test_versao_de_correcao_nao_reabre_o_zip(
+def test_revisao_menor_reabre_e_varre_e_a_seguinte_pula(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     raw = tmp_path / "raw" / "indicadores" / "taxas-transicao"
-    base = _gravado_pela_versao_velha(monkeypatch, raw, tmp_path / "lake")
+    base = _gravado_pelo_conversor_velho(monkeypatch, raw, tmp_path / "lake")
 
     with monkeypatch.context() as m:
-        m.setattr(lake, "__version__", "0.11.3")
+        m.setattr(lake, "CONVERSAO_REVISAO", lake.CONVERSAO_REVISAO + 1)
         res = LakeConverter().convert(tmp_path / "raw", tmp_path / "lake")
+        assert res.errors == []
+        assert _nomes_do_zip(base) == ["taxas-transicao-tx-2021__a.parquet"]
+        meta = pq.read_metadata(base / "taxas-transicao-tx-2021__a.parquet").metadata
+        assert (
+            f"conversao={lake.CONVERSAO_REVISAO}"
+            in meta[b"quantilica.converter"].decode()
+        )
+        res = LakeConverter().convert(tmp_path / "raw", tmp_path / "lake")
+        assert (res.converted, res.skipped, res.errors) == (0, 1, [])
 
-    # mesma major.minor: o pulo vale e o órfão fica até a próxima minor
+
+def test_mesma_revisao_pula_mesmo_com_outra_versao_do_pacote(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    raw = tmp_path / "raw" / "indicadores" / "taxas-transicao"
+    base = _gravado_pelo_conversor_velho(monkeypatch, raw, tmp_path / "lake")
+
+    for versao in ("0.11.3", "0.12.0", "1.0.0"):  # correção, minor e major
+        with monkeypatch.context() as m:
+            m.setattr(lake, "__version__", versao)
+            res = LakeConverter().convert(tmp_path / "raw", tmp_path / "lake")
+        # mesma revisão: o pulo vale e o órfão fica até a revisão subir
+        assert (res.converted, res.skipped, res.errors) == (0, 2, [])
+        assert len(list(base.glob("*.parquet"))) == 2
+
+
+def test_rodape_de_revisao_mais_nova_nao_reabre(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    raw = tmp_path / "raw" / "indicadores" / "taxas-transicao"
+    base = _gravado_pelo_conversor_velho(
+        monkeypatch, raw, tmp_path / "lake", tag="inep-fetcher 9.0.0 conversao=99"
+    )
+
+    res = LakeConverter().convert(tmp_path / "raw", tmp_path / "lake")
+
     assert (res.converted, res.skipped, res.errors) == (0, 2, [])
     assert len(list(base.glob("*.parquet"))) == 2
+
+
+def test_parquet_sem_chave_que_cita_a_origem_nao_forca_regravacao(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Sem ``quantilica.file_key`` o ``stale`` não o varre: reabrir não resolveria."""
+    raw = tmp_path / "raw" / "indicadores" / "taxas-transicao"
+    base = _gravado_pelo_conversor_velho(monkeypatch, raw, tmp_path / "lake")
+    tabela = pq.read_table(base / "taxas-transicao-tx-2021__md5_a.parquet")
+    meta = {
+        k: v
+        for k, v in (tabela.schema.metadata or {}).items()
+        if k != lake.META_FILE_KEY.encode()
+    }
+    meta[b"quantilica.converter"] = b"inep-fetcher 0.11.0"
+    pq.write_table(tabela.replace_schema_metadata(meta), base / "avulso.parquet")
+    # os Parquets do ZIP são da revisão de agora; só o avulso, sem chave, é "velho"
+
+    res = LakeConverter().convert(tmp_path / "raw", tmp_path / "lake")
+
+    assert (res.converted, res.skipped, res.errors) == (0, 2, [])
+    assert (base / "avulso.parquet").exists()
+
+
+def test_oserror_ao_ler_rodape_e_erro_do_arquivo_e_nao_aborta(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    raw = tmp_path / "raw" / "indicadores" / "taxas-transicao"
+    _gravado_pelo_conversor_velho(monkeypatch, raw, tmp_path / "lake")
+    with zipfile.ZipFile(raw / "taxas-transicao-tx-2020@20250101.zip", "w") as zf:
+        zf.writestr("TX/a.csv", "uf;taxa\nSP;1,5\nRJ;2,5\n")
+
+    original = lake._Sweeper.written_by_older
+
+    def falha(self, directory: Path, origin: Path) -> bool:
+        if "2021" in origin.name:
+            raise OSError(5, "erro de E/S", str(directory))
+        return original(self, directory, origin)
+
+    monkeypatch.setattr(lake._Sweeper, "written_by_older", falha)
+
+    res = LakeConverter().convert(tmp_path / "raw", tmp_path / "lake")
+
+    assert len(res.errors) == 1
+    assert res.errors[0].startswith("taxas-transicao-tx-2021@20250101.zip")
+    assert res.converted == 1  # o ZIP de 2020 foi convertido
