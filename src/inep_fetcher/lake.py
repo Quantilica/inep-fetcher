@@ -17,6 +17,7 @@ Datasets in the Lake:
 
 from __future__ import annotations
 
+import hashlib
 import logging
 import re
 import unicodedata
@@ -30,12 +31,22 @@ from typing import Any
 try:
     import duckdb
     import polars as pl
-    from quantilica.analytics.lake import LakeError, LakeWriter, output_id
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+    from quantilica.analytics.lake import (
+        META_FILE_KEY,
+        META_MEMBERS,
+        LakeError,
+        LakeWriter,
+        output_id,
+    )
     from quantilica.core.lake import (
         DatasetDescriptor,
         Planned,
         composite_file_key,
+        dataset_lock,
         file_key,
+        partition_dir,
         partition_types_for,
         select_current,
     )
@@ -560,9 +571,7 @@ def _convert_fixed_width(
     def erro(message: str, ref: str | None = None) -> None:
         plan.append(("erro", message, None))
         if ref is not None:
-            sentinels.append(
-                f"{output_id(part_vals, composite_file_key(path, ref))}#erro"
-            )
+            sentinels.append(f"{output_id(part_vals, _member_key(path, ref))}#erro")
 
     layouts: dict[str, list[tuple[Path, SasLayout]]] = {}
     broken: set[str] = set()
@@ -605,7 +614,7 @@ def _convert_fixed_width(
             )
 
     outputs = [
-        output_id(part_vals, composite_file_key(path, names[txt])) for txt in txts
+        output_id(part_vals, _member_key(path, names[txt])) for txt in txts
     ] + sentinels
     for kind, first, second in plan:
         if kind == "erro":
@@ -619,7 +628,7 @@ def _convert_fixed_width(
                     _fixed_width_frame(txt, layout, Path(work)),
                     path,
                     partitions=part_vals,
-                    file_key_name=composite_file_key(path, names[txt]),
+                    file_key_name=_member_key(path, names[txt]),
                     converter=f"inep-fetcher {__version__}",
                     origin_outputs=outputs,
                 )
@@ -689,6 +698,81 @@ def _write_csv(
             return attempt(fallback_sep)
 
 
+#: Tamanho máximo do trecho do membro (aba, arquivo dentro do ZIP) na chave do
+#: Parquet. Acima disso o trecho é cortado e ganha um hash de 8 caracteres: o
+#: caminho relativo ao lake chegava a 169 caracteres, perto do MAX_PATH do Windows.
+_MEMBER_SLUG_CAP = 60
+
+
+def _member_key(origin: Path | str, member: str | None = None) -> str:
+    """``composite_file_key`` com o trecho do membro limitado a 60 caracteres.
+
+    Só muda a chave cujo trecho passa do limite: ``<base>__<60 primeiros>_<hash>``,
+    com o hash de 8 caracteres do trecho inteiro (dois membros de mesmo começo
+    seguem distintos). As chaves curtas ficam como sempre foram.
+    """
+    key = composite_file_key(origin, member)
+    if not member:
+        return key
+    prefix = f"{file_key(origin)}__"
+    if not key.startswith(prefix):
+        return key
+    slug = key[len(prefix) :]
+    if len(slug) <= _MEMBER_SLUG_CAP:
+        return key
+    digest = hashlib.sha1(slug.encode()).hexdigest()[:8]
+    return f"{prefix}{slug[:_MEMBER_SLUG_CAP].rstrip('_')}_{digest}"
+
+
+def _remove_stale_outputs(
+    writer: LakeWriter, origin: Path, part_vals: dict[str, Any], keys: set[str]
+) -> int:
+    """Apaga, na partição, os Parquets de ``origin`` que a gravação nova não gera.
+
+    Uma versão nova do bruto pode ter mais ou menos abas (ou membros) que a
+    anterior: ``X.parquet`` de uma planilha de uma aba e ``X__a``/``X__b`` de uma
+    de duas. A gravação só substitui as chaves que ela mesma escreve; o resto, da
+    mesma origem (mesmo nome-base de arquivo bruto, sem o ``@data``), ficaria ao
+    lado dos novos. Só entra na lista o Parquet de um arquivo só (não o agrupado)
+    cujo rodapé cita essa origem e cuja chave não está em ``keys``.
+
+    Roda sob o trava do dataset. Falha ao apagar um arquivo (``OSError``: aberto
+    por outro processo, sem permissão) vira aviso e segue com os demais. Cada
+    remoção é registrada no log. Devolve quantos apagou.
+    """
+    directory = partition_dir(writer.dataset_dir, part_vals)
+    if not directory.is_dir():
+        return 0
+    origin_key = file_key(origin.name)
+    removed = 0
+    with dataset_lock(writer.dataset_dir):
+        for path in sorted(directory.glob("*.parquet")):
+            try:
+                raw = pq.read_metadata(path).metadata or {}
+            except (OSError, pa.ArrowException):
+                continue
+            footer = {k.decode(): v.decode() for k, v in raw.items()}
+            cited = footer.get("quantilica.origin_file")
+            key = footer.get(META_FILE_KEY)
+            if META_MEMBERS in footer or not cited or not key or key in keys:
+                continue
+            if file_key(cited) != origin_key:
+                continue
+            try:
+                path.unlink()
+            except OSError as exc:
+                logger.warning("%s: não consegui apagar a saída antiga: %s", path, exc)
+                continue
+            removed += 1
+            logger.info(
+                "%s: saída antiga de %s apagada (a versão atual de %s não a gera)",
+                path.name,
+                cited,
+                origin.name,
+            )
+    return removed
+
+
 def _twin_key(path: Path) -> tuple[Path, str]:
     """Pasta e identidade da publicação de um arquivo solto, para achar os gêmeos.
 
@@ -708,6 +792,7 @@ class _Selection:
 
     files: list[Path] = field(default_factory=list)  #: a converter
     twins: list[Path] = field(default_factory=list)  #: cópia em formato pior
+    winners: dict[Path, Path] = field(default_factory=dict)  #: gêmeo -> o que fica
     superseded: list[Path] = field(default_factory=list)  #: versão mais antiga
     unread: list[Path] = field(default_factory=list)  #: formato que não se lê
 
@@ -717,8 +802,12 @@ def _select(input_dir: Path) -> _Selection:
 
     Vale uma só versão de cada arquivo (``select_current``). Entre os arquivos
     soltos que são cópias da mesma publicação (:func:`_twin_key`) fica o de melhor
-    formato (xlsx, xls, csv): os outros ficam sem Parquet de propósito, e a
-    auditoria é avisada por :meth:`LakeConverter.inventory`. Arquivos compactados
+    formato (xlsx, xls, csv), **mesmo que o outro seja mais novo**: a planilha tem a
+    precisão cheia e o CSV do INEP chega a ter um milhão de linhas vazias. Os
+    outros ficam sem Parquet de propósito, e a auditoria é avisada por
+    :meth:`LakeConverter.inventory`; ``convert`` emite um aviso quando o perdedor
+    tem carimbo mais novo que o vencedor, para uma republicação não passar em
+    silêncio. Arquivos compactados
     não têm gêmeos (cada um tem os Parquets dos seus membros). Formato de dado que
     o conversor não lê, sem cópia que se leia, vai para ``unread``.
     """
@@ -751,13 +840,26 @@ def _select(input_dir: Path) -> _Selection:
     for f in vigentes:
         suffix = f.suffix.lower()
         if suffix in _UNREAD_SUFFIXES:
-            twin = _twin_key(f) in best
-            (selection.twins if twin else selection.unread).append(f)
+            if _twin_key(f) in best:
+                selection.twins.append(f)
+                selection.winners[f] = best[_twin_key(f)]
+            else:
+                selection.unread.append(f)
         elif suffix in _TABULAR_SUFFIXES and best[_twin_key(f)] != f:
             selection.twins.append(f)
+            selection.winners[f] = best[_twin_key(f)]
         else:
             selection.files.append(f)
     return selection
+
+
+_STAMP = re.compile(r"@(\d{8})(?:T(\d{6}))?$")
+
+
+def _stamp(path: Path) -> str:
+    """O carimbo ``@AAAAMMDD[THHMMSS]`` do nome do arquivo, ou vazio."""
+    match = _STAMP.search(path.with_suffix("").name)
+    return f"{match[1]}{match[2] or '000000'}" if match else ""
 
 
 def _workbook_sheets(workbook: Path, prefix: str = "") -> list[tuple[str, int]]:
@@ -777,10 +879,10 @@ def _workbook_sheets(workbook: Path, prefix: str = "") -> list[tuple[str, int]]:
     out: list[tuple[str, int]] = []
     for index, sheet in sheets:
         label, n = (f"{prefix}__{sheet}" if prefix else sheet), 1
-        while composite_file_key("x", label) in seen:
+        while _member_key("x", label) in seen:
             n += 1
             label = f"{prefix}__{sheet}_{n}" if prefix else f"{sheet}_{n}"
-        seen.add(composite_file_key("x", label))
+        seen.add(_member_key("x", label))
         out.append((label, index))
     return out
 
@@ -796,8 +898,10 @@ def _write_workbook(
     prefix: str = "",
     outputs: list[tuple[str, int]] | None = None,
     all_outputs: list[str] | None = None,
-) -> None:
+) -> list[str]:
     """Grava no lake cada aba de dado de ``workbook`` (de ``origin``, o bruto).
+
+    Devolve as chaves de arquivo gravadas.
 
     Sem ``outputs`` o arquivo é solto e as abas são as da própria planilha: uma só
     aba grava ``<chave do arquivo>.parquet`` e várias gravam um Parquet por aba,
@@ -808,17 +912,18 @@ def _write_workbook(
     declared = all_outputs
     if declared is None and len(sheets) > 1:
         declared = [
-            output_id(part_vals, composite_file_key(origin, label))
-            for label, _ in sheets
+            output_id(part_vals, _member_key(origin, label)) for label, _ in sheets
         ]
     solo = outputs is None and len(sheets) == 1
+    keys: list[str] = []
     for label, index in sheets:
+        keys.append(file_key(origin) if solo else _member_key(origin, label))
         kwargs = {"sheet_id": index + 1} if index else {}
         written = writer.write_polars(
             read_planilha(workbook, dataset_id, **kwargs),
             origin,
             partitions=part_vals,
-            file_key_name=None if solo else composite_file_key(origin, label),
+            file_key_name=None if solo else _member_key(origin, label),
             converter=f"inep-fetcher {__version__}",
             origin_outputs=declared,
         )
@@ -826,6 +931,7 @@ def _write_workbook(
             result.skipped += 1
         else:
             result.converted += 1
+    return keys
 
 
 class LakeConverter:
@@ -889,6 +995,16 @@ class LakeConverter:
             ds = resolve_dataset(f)
             if ds and ds in allowed:
                 result.skipped += 1
+        for loser, winner in selection.winners.items():
+            ds = resolve_dataset(loser)
+            if ds and ds in allowed and _stamp(loser) > _stamp(winner):
+                logger.warning(
+                    "%s é mais novo que %s, a cópia em formato melhor que fica no "
+                    "lake; confira se o %s foi republicado",
+                    loser.name,
+                    winner.name,
+                    winner.suffix,
+                )
         # Formato de dado que o conversor não lê: erro com o nome do arquivo, não
         # um arquivo que some e só reaparece como "sem Parquet" na auditoria.
         for f in selection.unread:
@@ -953,6 +1069,7 @@ class LakeConverter:
                     sessoes_abertas.add(writer_key)
 
                 suffix = path.suffix.lower()
+                errors_before = len(result.errors)
                 try:
                     # Decisão de pular antes de qualquer acesso ao bruto (o bruto pode
                     # estar em disco de rede lento): só o sidecar e os rodapés do lake.
@@ -986,7 +1103,7 @@ class LakeConverter:
                             result.converted += 1
 
                     elif suffix in _PLANILHA_SUFFIXES:
-                        _write_workbook(
+                        written_keys = _write_workbook(
                             writer,
                             path,
                             dataset_id,
@@ -994,6 +1111,10 @@ class LakeConverter:
                             result,
                             origin=path,
                         )
+                        if len(result.errors) == errors_before:
+                            _remove_stale_outputs(
+                                writer, path, part_vals, set(written_keys)
+                            )
 
                     elif suffix in _ARCHIVE_SUFFIXES:
                         with scratch_dir() as tmp:
@@ -1058,15 +1179,16 @@ class LakeConverter:
                                     jobs.append((member, sheets))
                                 else:
                                     jobs.append((member, None))
-                            outputs = [
-                                output_id(part_vals, composite_file_key(path, label))
+                            keys = [
+                                _member_key(path, label)
                                 for member, sheets in jobs
                                 for label in (
                                     [x for x, _ in sheets] if sheets else [member.stem]
                                 )
                             ]
+                            outputs = [output_id(part_vals, key) for key in keys]
                             for member, sheets in jobs:
-                                key = composite_file_key(path, member.stem)
+                                key = _member_key(path, member.stem)
                                 if sheets is not None:
                                     _write_workbook(
                                         writer,
@@ -1099,6 +1221,14 @@ class LakeConverter:
                                     result.skipped += 1
                                 else:
                                     result.converted += 1
+
+                            # Versão nova do ZIP com outros membros ou abas: o que
+                            # a anterior gravou e esta não grava sai da partição
+                            # (só se tudo foi gravado, sem erro neste arquivo).
+                            if len(result.errors) == errors_before:
+                                _remove_stale_outputs(
+                                    writer, path, part_vals, set(keys)
+                                )
 
                 except (
                     LakeError,

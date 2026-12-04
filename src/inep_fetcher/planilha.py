@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from dataclasses import dataclass
 from typing import Any
 
 try:
@@ -612,8 +613,8 @@ def is_data_sheet(name: str, rows: int, cols: int) -> bool:
     colunas ou menos e até 50 linhas (legenda, ``Atualizações``, ``Dicionário``,
     ``Atualização``); a de nome de documentação (dicionário, legenda, controle,
     notas, metodologia...) com até 200 linhas. Aba oculta não conta contra: o INEP
-    deixa tabelas de dado ocultas (``CPC_2018_2019_2021`` do IGC 2021); só a cópia
-    oculta de uma aba visível sai (:func:`data_sheets`).
+    deixa tabelas de dado ocultas (``CPC_2018_2019_2021`` do IGC 2021). Cópia de
+    outra aba sai por :func:`classify_sheets`.
     """
     if rows < 2 or cols < 1:
         return False
@@ -622,18 +623,137 @@ def is_data_sheet(name: str, rows: int, cols: int) -> bool:
     return not (_DOC_SHEET.search(_ascii_lower(name)) and rows <= _DOC_MAX_ROWS)
 
 
-def _sheet_slug(name: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "_", _ascii_lower(name)).strip("_")
+#: diferença máxima de linhas entre uma aba e a cópia dela: o cabeçalho de vários
+#: níveis (título, nomes por grupo, nomes técnicos) que uma tem e a outra não
+_COPY_HEIGHT_GAP = 20
+#: fração dos valores de uma coluna (com as repetições) que está na coluna da outra
+#: aba para ela ser "a mesma coluna"
+_COPY_SAME_COLUMN = 0.95
+#: fração das colunas de uma aba que acham par na outra para ela ser cópia: todas.
+#: Uma aba com uma coluna que a outra não tem (``nt_ger`` da ``Sheet1`` do ENADE
+#: 2016, que não se deriva das outras) tem dado próprio e fica.
+_COPY_COVER = 1.0
+#: ``--``, ``-``, ``...``, ``*`` e vazio: "sem dado" (a planilha de uma cópia usa
+#: ``--`` onde a outra deixa a célula vazia)
+_EMPTY_CELL = re.compile(_MARKER_COLUMN)
 
 
-def data_sheets(source: Any) -> list[tuple[int, str]]:
-    """Abas de dado de uma planilha, como ``(posição, nome)`` na ordem da pasta.
+@dataclass(frozen=True)
+class SheetDecision:
+    """O que se faz com uma aba: ``keep`` e, se não, ``reason`` (e ``copy_of``)."""
 
-    Segue :func:`is_data_sheet`. Aba oculta com o mesmo nome (sem diferença de
-    acento, caixa ou separador) de uma aba visível que é dado é cópia esquecida
-    pelo autor (``matrículas_2021_2022_2023`` oculta ao lado de
-    ``matriculas_2021_2022_2023``) e não conta. Se nenhuma aba passa, fica a maior
-    (nunca se perde uma planilha inteira). ``source`` é um caminho ou bytes.
+    index: int
+    name: str
+    rows: int
+    cols: int
+    visible: bool
+    keep: bool
+    reason: str = ""
+    copy_of: str = ""
+
+
+def _column_counts(df: pl.DataFrame) -> list[pl.DataFrame]:
+    """Por coluna, a contagem de cada valor, sem vazios nem ``--`` (sem dado, sai)."""
+    out: list[pl.DataFrame] = []
+    for name in df.columns:
+        values = df[name].cast(pl.String).str.strip_chars()
+        values = values.filter(
+            values.is_not_null() & ~values.str.contains(_EMPTY_CELL.pattern)
+        )
+        if values.len():
+            out.append(values.value_counts().rename({name: "v"}))
+    return out
+
+
+def _contained(a: pl.DataFrame, b: pl.DataFrame) -> bool:
+    """Se os valores da coluna ``a`` estão (com as repetições) na coluna ``b``.
+
+    ``b`` pode ter a mais só o que cabe no cabeçalho de níveis que a outra aba
+    não tem (até ``_COPY_HEIGHT_GAP`` células): título, nomes por grupo, nomes
+    técnicos. Um ``a`` pequeno não está num ``b`` grande.
+    """
+    size_a, size_b = int(a["count"].sum()), int(b["count"].sum())
+    if not 0 <= size_b - size_a <= _COPY_HEIGHT_GAP:
+        return False
+    both = a.join(b, on="v", how="left", suffix="_b").fill_null(0)
+    inter = int(both.select(pl.min_horizontal("count", "count_b").sum()).item())
+    return inter / size_a >= _COPY_SAME_COLUMN
+
+
+def _covered(a: list[pl.DataFrame], b: list[pl.DataFrame]) -> float:
+    """Fração das colunas de ``a`` contidas em alguma coluna de ``b``."""
+    if not a:
+        return 0.0
+    return sum(any(_contained(x, y) for y in b) for x in a) / len(a)
+
+
+def _drop_copies(reader: Any, kept: list[SheetDecision]) -> dict[int, SheetDecision]:
+    """Abas que repetem outra aba, por posição (a decisão já com o motivo).
+
+    Cópia é por conteúdo, não por nome: alturas a até ``_COPY_HEIGHT_GAP`` linhas
+    uma da outra (o cabeçalho de níveis que uma tem e a outra não) **e** todas as
+    colunas de uma têm, na outra, uma coluna de valores iguais (``--`` e vazio
+    contam como o mesmo). Só sai a aba sem dado próprio.
+
+    Se as duas se cobrem (a mesma tabela com cabeçalho legível e com nomes
+    técnicos, como a ``Plan1`` do AFD 2017), sai a oculta, se só uma o é (a cópia
+    esquecida pelo autor), ou a posterior: a primeira é a que
+    traz os nomes legíveis que todos os outros anos do dataset têm (o Parquet de
+    2017 mantém o esquema de 2015 a 2019) e a posterior é a que o autor deixa com
+    nome genérico (``Plan1``, ``Sheet1``). Se só uma cobre a outra, sai a coberta.
+
+    Não passam: as planilhas por região (Norte, Sul...), porque as colunas de
+    identificação têm valores diferentes; as do IGC, pelo mesmo motivo; as de
+    ``fluxo`` (``TX_EVASAO``, ``TX_CONCLUSAO``...), que repetem as chaves mas não os
+    valores das taxas.
+    """
+    cache: dict[int, list[pl.DataFrame]] = {}
+
+    def columns(index: int) -> list[pl.DataFrame]:
+        if index not in cache:
+            sheet = reader.load_sheet(index, header_row=None, dtypes="string")
+            cache[index] = _column_counts(sheet.to_polars())
+        return cache[index]
+
+    dropped: dict[int, SheetDecision] = {}
+    for i, first in enumerate(kept):
+        for second in kept[i + 1 :]:
+            if first.index in dropped or second.index in dropped:
+                continue
+            if abs(first.rows - second.rows) > _COPY_HEIGHT_GAP:
+                continue
+            a, b = columns(first.index), columns(second.index)
+            first_in_second = _covered(a, b)
+            second_in_first = _covered(b, a)
+            if second_in_first >= _COPY_COVER and first_in_second >= _COPY_COVER:
+                # se uma é oculta, é a cópia esquecida; senão, a posterior
+                hide_first = not first.visible and second.visible
+                gone, kept_name = (first, second) if hide_first else (second, first)
+            elif second_in_first >= _COPY_COVER:
+                gone, kept_name = second, first
+            elif first_in_second >= _COPY_COVER:
+                gone, kept_name = first, second
+            else:
+                continue
+            dropped[gone.index] = SheetDecision(
+                gone.index,
+                gone.name,
+                gone.rows,
+                gone.cols,
+                gone.visible,
+                keep=False,
+                reason="cópia de outra aba",
+                copy_of=kept_name.name,
+            )
+    return dropped
+
+
+def classify_sheets(source: Any) -> list[SheetDecision]:
+    """Decide, aba por aba, o que vira Parquet (``keep``) e o que não vira.
+
+    Segue :func:`is_data_sheet`; depois tira as cópias por conteúdo
+    (:func:`_drop_copies`). Se nenhuma aba passa, fica a maior (nunca se perde uma
+    planilha inteira). ``source`` é um caminho ou bytes.
 
     Raises:
         ValueError: a planilha não tem nenhuma aba.
@@ -641,20 +761,47 @@ def data_sheets(source: Any) -> list[tuple[int, str]]:
     import fastexcel
 
     reader = fastexcel.read_excel(source)
-    sizes: list[tuple[int, str, int, int, bool]] = []
+    sheets: list[SheetDecision] = []
     for index, name in enumerate(reader.sheet_names):
         sheet = reader.load_sheet(index, header_row=None, n_rows=1)
+        rows, cols = sheet.total_height, sheet.width
         visible = str(sheet.visible) == "visible"
-        sizes.append((index, name, sheet.total_height, sheet.width, visible))
-    if not sizes:
+        if rows < 2 or cols < 1:
+            reason = "vazia ou de uma linha"
+        elif not is_data_sheet(name, rows, cols):
+            small = cols <= 2 and rows <= _NOTE_MAX_ROWS
+            reason = (
+                "até 2 colunas e 50 linhas (legenda, controle ou dicionário)"
+                if small
+                else "nome de documentação, aba curta"
+            )
+        else:
+            reason = ""
+        sheets.append(
+            SheetDecision(
+                index, name, rows, cols, visible, keep=not reason, reason=reason
+            )
+        )
+    if not sheets:
         raise ValueError("planilha sem abas")
-    kept = [t for t in sizes if is_data_sheet(t[1], t[2], t[3])]
-    shown = {_sheet_slug(t[1]) for t in kept if t[4]}
-    kept = [t for t in kept if t[4] or _sheet_slug(t[1]) not in shown]
-    if kept:
-        return [(t[0], t[1]) for t in kept]
-    biggest = max(sizes, key=lambda t: t[2] * t[3])
-    return [(biggest[0], biggest[1])]
+    kept = [s for s in sheets if s.keep]
+    if len(kept) > 1:
+        dropped = _drop_copies(reader, kept)
+        sheets = [dropped.get(s.index, s) for s in sheets]
+    if not any(s.keep for s in sheets):
+        biggest = max(sheets, key=lambda s: int(s.rows) * int(s.cols))
+        sheets = [
+            SheetDecision(s.index, s.name, s.rows, s.cols, s.visible, keep=True)
+            if s is biggest
+            else s
+            for s in sheets
+        ]
+    return sheets
+
+
+def data_sheets(source: Any) -> list[tuple[int, str]]:
+    """Abas de dado de uma planilha, como ``(posição, nome)`` na ordem da pasta."""
+    return [(s.index, s.name) for s in classify_sheets(source) if s.keep]
 
 
 def read_planilha(

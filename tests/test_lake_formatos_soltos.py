@@ -222,17 +222,26 @@ def test_rar_com_extensao_rar_e_convertido(tmp_path: Path) -> None:
 # ------------------------------------------------------------- várias abas
 
 
-def _workbook(path: Path, sheets: dict[str, tuple[int, int]], hidden=()) -> Path:
-    """Planilha com abas ``nome -> (linhas de dado, colunas)``; célula ``<aba>-l-c``."""
+def _workbook(
+    path: Path, sheets: dict[str, tuple[int, int]], hidden=(), like=None
+) -> Path:
+    """Planilha com abas ``nome -> (linhas de dado, colunas)``.
+
+    Cada aba tem valores próprios (``1000 * posição + 10 * linha + coluna``); ``like``
+    (``{aba: outra}``) dá a uma aba os valores da outra, ou seja, uma cópia.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
+    like = like or {}
+    base = {name: 1000 * i for i, name in enumerate(sheets)}
     wb = xlsxwriter.Workbook(path)
     for name, (rows, cols) in sheets.items():
         ws = wb.add_worksheet(name)
+        offset = base[like.get(name, name)]
         for c in range(cols):
             ws.write(0, c, f"coluna{c}")
         for r in range(1, rows + 1):
             for c in range(cols):
-                ws.write(r, c, r * 10 + c)
+                ws.write(r, c, offset + r * 10 + c)
         if name in hidden:
             ws.hide()
     wb.close()
@@ -326,6 +335,7 @@ def test_copia_oculta_de_aba_visivel_nao_vira_parquet(tmp_path: Path) -> None:
         raw / f"{PREFIXO}igc-2023@20251017.xlsx",
         {"IGC": (30, 5), "matrículas_2021": (20, 4), "matriculas_2021": (20, 4)},
         hidden={"matrículas_2021"},
+        like={"matrículas_2021": "matriculas_2021"},
     )
     res = LakeConverter().convert(tmp_path / "raw", tmp_path / "lake")
     assert (res.converted, res.errors) == (2, [])
