@@ -141,13 +141,13 @@ def test_semester_and_month_always_none():
 def test_total_dataset_count():
     """Contagem exata confirmada durante a implementação (regressão).
 
-    143 = microdados (16 grupos, sem o ENADE 2004-2009 removido do
+    144 = microdados (16 grupos, sem o ENADE 2004-2009 removido do
     servidor do INEP) + 647 = indicadores educacionais (18 grupos). O ENEM
-    cresce um por ano (o catálogo vai até o ano corrente; 143 vale para 2025).
+    cresce um por ano (o catálogo vai até o ano corrente; 144 vale para 2025).
     """
     extra_enem = dt.date.today().year - 2025
-    assert len(list_datasets()) == 143 + extra_enem + 647
-    assert len(list_datasets()) == 790 + extra_enem
+    assert len(list_datasets()) == 144 + extra_enem + 647
+    assert len(list_datasets()) == 791 + extra_enem
 
 
 # ---------------------------------------------------------------------------
@@ -181,9 +181,34 @@ def test_censo_escolar_other_years_have_no_trailing_underscore():
             assert not e["url"].endswith("_.zip")
 
 
-def test_censo_educacao_superior_covers_1995_to_2024():
+def test_censo_educacao_superior_covers_1995_to_2025():
     years = {e["year"] for e in GROUPS["censo_educacao_superior"]["entries"]}
-    assert years == set(range(1995, 2025))
+    assert years == set(range(1995, 2026))
+
+
+def test_censo_educacao_superior_2025_url_sem_da():
+    entry = next(
+        e for e in GROUPS["censo_educacao_superior"]["entries"] if e["year"] == 2025
+    )
+    assert entry["url"].endswith("/microdados_censo_educacao_superior_2025.zip")
+
+
+def test_censo_educacao_superior_anos_anteriores_mantem_da():
+    for e in GROUPS["censo_educacao_superior"]["entries"]:
+        if e["year"] != 2025:
+            assert "microdados_censo_da_educacao_superior_" in e["url"]
+
+
+def test_censo_educacao_superior_candidatas_trazem_os_dois_padroes():
+    from inep_fetcher.catalog_censo_superior import censo_superior_urls_candidatas
+
+    assert [u.rsplit("/", 1)[1] for u in censo_superior_urls_candidatas(2025)] == [
+        "microdados_censo_educacao_superior_2025.zip",
+        "microdados_censo_da_educacao_superior_2025.zip",
+    ]
+    assert censo_superior_urls_candidatas(2024)[0].endswith(
+        "microdados_censo_da_educacao_superior_2024.zip"
+    )
 
 
 # ---------------------------------------------------------------------------

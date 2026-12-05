@@ -7,6 +7,10 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+### Adicionado
+
+- **Censo da Educação Superior 2025.** O catálogo passa a cobrir 1995-2025. A edição 2025 usa `microdados_censo_educacao_superior_2025.zip` (sem "da" no nome), então o padrão de URL é escolhido por ano; `censo_superior_urls_candidatas(ano)` devolve os dois nomes possíveis, o do padrão do ano primeiro.
+
 ## [0.12.1] - 2026-12-04
 
 ### Corrigido
