@@ -8,7 +8,7 @@ class DatasetEntry(TypedDict):
     base_id: str
     name: str
     url: str
-    ext: str  # "zip" | "rar" — ENADE 2022 is the only .rar entry in the catalog
+    ext: str  # "zip" | "rar" — .rar: ENADE 2022 e PND 2025
     group: str
     source: str
     year: int | None

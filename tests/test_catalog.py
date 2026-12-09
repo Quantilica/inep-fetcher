@@ -276,6 +276,7 @@ def test_enade_2022_is_rar():
 
 
 def test_enade_only_2022_is_rar():
+    # (a PND 2025 também é .rar, mas é de outro grupo)
     for e in GROUPS["enade"]["entries"]:
         if e["year"] != 2022:
             assert e["ext"] == "zip"
@@ -571,3 +572,13 @@ def test_indicadores_naming_era_shift_within_same_group():
     old = [u for u in urls if "media_hora_aula_diaria/2010" in u]
     assert recent, "formato recente (HAD_2025_*) não encontrado"
     assert old, "formato antigo (media_hora_aula_diaria/2010/*) não encontrado"
+
+
+def test_pnd_2025_e_rar():
+    """A fonte publica ``microdados_pnd_2025.rar``; o ``.zip`` dá 404 (2026-12-09)."""
+    (entry,) = GROUPS["pnd"]["entries"]
+    assert (
+        entry["url"]
+        == "https://download.inep.gov.br/microdados/microdados_pnd_2025.rar"
+    )
+    assert entry["ext"] == "rar"

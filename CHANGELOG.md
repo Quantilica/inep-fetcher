@@ -7,6 +7,10 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+### Corrigido
+
+- **`pnd`: o catálogo pedia a URL errada.** A Prova Nacional Docente 2025 está em `microdados_pnd_2025.rar`; o catálogo pedia `microdados_pnd_2025.zip`, que responde 404. A verificação de frescor tratava o 404 como arquivo indisponível, sem erro, e a coleta nunca baixou o dataset. A entrada passa a apontar para o `.rar` (`ext="rar"`). A página do dataset registra o histórico.
+
 ## [0.13.0] - 2026-12-05
 
 ### Adicionado

@@ -15,7 +15,7 @@ dataset:
   granularidade:
     espacial: área de avaliação (`co_grupo`), com município e UF do local de prova
     temporal: ano da edição (2025)
-  formato_bruto: RAR (a URL do catálogo, com extensão .zip, não existe; a fonte publica .rar) com as pastas 1.LEIA-ME (manual, questionário contextual em PDF, dicionário em xlsx e ods) e 2.DADOS (13 TXT com ponto e vírgula e CRLF, mais a tabela de parâmetros dos itens em xlsx e ods)
+  formato_bruto: RAR (`microdados_pnd_2025.rar`) com as pastas 1.LEIA-ME (manual, questionário contextual em PDF, dicionário em xlsx e ods) e 2.DADOS (13 TXT com ponto e vírgula e CRLF, mais a tabela de parâmetros dos itens em xlsx e ods)
   lake:
     estado: convertido
     particoes:
@@ -79,8 +79,8 @@ dataset:
   eras:
   - desde: '2025'
     mudanca: primeira edição da PND; versão original dos microdados de 04/05/2026, com revisões do manual em 25/05/2026 e 09/09/2026
-  revisado_em: '2026-11-15'
-  versao_fetcher: 0.7.1
+  revisado_em: '2026-12-09'
+  versao_fetcher: 0.13.0
 ---
 
 # PND 2025 — Prova Nacional Docente (microdados)
@@ -103,7 +103,7 @@ Microdados da Prova Nacional Docente (PND), exame anual do Ministério da Educa�
 | Cobertura | 2025 a 2025 |
 | Unidade (uma linha) | um participante inscrito na PND 2025, em cada arquivo, sem ligação entre arquivos; na tabela de parâmetros, um item de prova por área |
 | Granularidade | espacial: área de avaliação (`co_grupo`), com município e UF do local de prova; temporal: ano da edição (2025) |
-| Formato bruto | RAR (a URL do catálogo, com extensão .zip, não existe; a fonte publica .rar) com as pastas 1.LEIA-ME (manual, questionário contextual em PDF, dicionário em xlsx e ods) e 2.DADOS (13 TXT com ponto e vírgula e CRLF, mais a tabela de parâmetros dos itens em xlsx e ods) |
+| Formato bruto | RAR (`microdados_pnd_2025.rar`) com as pastas 1.LEIA-ME (manual, questionário contextual em PDF, dicionário em xlsx e ods) e 2.DADOS (13 TXT com ponto e vírgula e CRLF, mais a tabela de parâmetros dos itens em xlsx e ods) |
 | Estado no lake | convertido |
 | Partições | `ano` |
 | Chave | — |
@@ -111,13 +111,13 @@ Microdados da Prova Nacional Docente (PND), exame anual do Ministério da Educa�
 | Unidades de medida | `NU_ITEM_PROVA_1`: número do item (sem unidade); `NU_ITEM_PROVA_2`: número do item (sem unidade); `NU_ITEM_PROVA_3`: número do item (sem unidade); `NU_ITEM_PROVA_4`: número do item (sem unidade); `ITEM_MANTIDO`: indicador 0 ou 1; `COR_BISSERIAL`: correlação (de -1 a 1); `PARAMETRO_B`: parâmetro de dificuldade na escala da TRI; `INFIT`: estatística de ajuste (sem unidade); `OUTFIT`: estatística de ajuste (sem unidade); `CO_GRUPO`: código da área (sem unidade) |
 | Dados pessoais | `tp_sexo` (sexo do participante); `nu_idade` (idade do participante (da base da Receita Federal)); `nu_questao_01` (estado civil); `nu_questao_02` (cor ou raça declarada); `nu_questao_03` (deficiência, transtorno global do desenvolvimento ou altas habilidades); `nu_questao_04` (renda familiar); `nu_questao_07` (escolaridade, trabalho e experiência como professor); `nu_questao_08` (escolaridade, trabalho e experiência como professor); `nu_questao_09` (escolaridade, trabalho e experiência como professor); `nu_questao_05` (escolaridade, trabalho e experiência como professor); `nu_questao_06` (escolaridade, trabalho e experiência como professor); `co_municipio_prova` (local de prova do participante); `sg_uf_municipio_prova` (local de prova do participante); `ds_vt_gab_obj` (desempenho individual do participante na prova); `ds_vt_esc_obj` (desempenho individual do participante na prova); `ds_vt_ace_obj` (desempenho individual do participante na prova); `proficiencia` (desempenho individual do participante na prova); `nt_obj` (desempenho individual do participante na prova); `nt_dis` (desempenho individual do participante na prova); `nt_ger` (desempenho individual do participante na prova); `qt_acertos` (desempenho individual do participante na prova) |
 | Eras | 2025: primeira edição da PND; versão original dos microdados de 04/05/2026, com revisões do manual em 25/05/2026 e 09/09/2026 |
-| Revisado em | 2026-11-15 |
-| Versão do fetcher | 0.7.1 |
+| Revisado em | 2026-12-09 |
+| Versão do fetcher | 0.13.0 |
 
 ## Origem e coleta
 
-- **O catálogo do fetcher tem a URL errada.** O catálogo pede `https://download.inep.gov.br/microdados/microdados_pnd_2025.zip`, que responde 404 (conferido em 2026-11-15). A página oficial publica `https://download.inep.gov.br/microdados/microdados_pnd_2025.rar` (RAR, 44.084.875 bytes; última modificação na fonte em 2026-09-09; a página diz "Arquivo atualizado em 09/09/2026"), que responde 200. A amostra do lake desta documentação foi obtida desse RAR.
-- No bruto, o arquivo se chamaria `pnd/pnd-microdados_2025@AAAAMMDD.<extensão>`, em que o sufixo é a data de modificação na fonte; como o fetcher parte da URL .zip, o download previsto hoje não se completa.
+- **URL do arquivo.** A fonte publica `https://download.inep.gov.br/microdados/microdados_pnd_2025.rar` (RAR, 44.084.875 bytes; última modificação na fonte em 2026-09-09; a página diz "Arquivo atualizado em 09/09/2026"; conferido em 2026-12-09, resposta 200). Até a versão 0.13.0 o catálogo do fetcher pedia `microdados_pnd_2025.zip`, que responde 404 e que a verificação de frescor tratava como indisponível, sem erro: a coleta não baixou nada e a pasta do dataset ficou vazia. O catálogo passa a pedir o `.rar`. A amostra do lake desta documentação foi obtida desse RAR.
+- No bruto, o arquivo fica em `pnd/pnd-microdados_2025@AAAAMMDD.rar`, em que o sufixo é a data de modificação na fonte.
 - O RAR tem `Microdados_PND_2025/1.LEIA-ME` (manual do usuário de 09/09/2026, `QUESTIONARIO_CONTEXTUAL_PND.pdf` e o dicionário de arquivos e variáveis em xlsx e ods, cujo nome traz a data "09-09-2029", provável erro de ano) e `2.DADOS` com `microdados2025_pnd_arq1.txt` a `arq13.txt` e `microdados2025_parametros_itens` em xlsx e ods. O arquivo `arq1` tem 371.539.465 bytes descompactado; os demais, entre 15,0 e 16,1 MB.
 - Cada um dos 13 TXT tem 1.087.359 linhas de dados (conferido na fonte em 2026-11-15).
 - O histórico de alterações do manual registra a versão original de 04/05/2026; em 25/05/2026, a padronização do texto das categorias de `DS_VT_GAB_OBJ` e `DS_VT_ACE_OBJ` e a correção da descrição das categorias de `NU_QUESTAO_04` e `TP_INSCRICAO_PND`; e, em 09/09/2026, a descrição da estrutura de `DS_VT_ACE_OBJ`.
@@ -210,7 +210,7 @@ A coluna *Arquivos* indica em qual arquivo `arqN` do lake a coluna aparece; `nu_
 
 ## Cuidados de uso
 
-- **A URL do catálogo não baixa.** `microdados_pnd_2025.zip` dá 404 na fonte, que publica `microdados_pnd_2025.rar` (RAR). Um leitor de ZIP não abre o RAR.
+- **Arquivo em RAR.** A fonte publica `microdados_pnd_2025.rar` (o `.zip` dá 404). Abrir o RAR exige um 7-Zip com suporte a RAR ou a biblioteca `libarchive`; um leitor de ZIP não o abre. Enquanto o catálogo pediu o `.zip` (até a versão 0.13.0), o dataset não chegou ao lake.
 - **Não há ligação entre arquivos por participante, e a chave do dataset fica vazia.** A única coluna comum útil é `co_grupo` (a área); juntar dois `arqN` por ela multiplica as linhas por área (um produto cartesiano por área, sem sentido por participante). Agregue cada arquivo por área, e por `tp_inscricao_pnd` quando for o caso, antes de juntar.
 - **Decimais com vírgula e `NA`.** O manual manda importar decimais com ponto e valores ausentes como aspas duplas, mas `proficiencia`, `nt_obj`, `nt_dis` e `nt_ger` vêm com vírgula nos TXT (por exemplo, `-2,46117`) e, para os ausentes, com o texto `NA`. Troque a vírgula por ponto e trate `NA` como nulo antes de converter.
 - **Presença.** `tp_pres` na fonte: 555 (presente com resultado válido) em 760.106 linhas, 222 (ausente) em 325.879, 334 (eliminado por participação indevida) em 1.268, 444 (ausente por múltiplas inscrições) em 94 e 888 (presença com resultado desconsiderado pelo Inep) em 12. Os ausentes fazem parte do arquivo; filtre `tp_pres` = 555 antes de calcular desempenho.

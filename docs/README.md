@@ -60,6 +60,6 @@ Os esquemas (`*.schema.json`) foram gerados por conversão local, com o converso
 
 ## Fora do lake
 
-- `pnd` (Prova Nacional Docente 2025): a fonte publica `microdados_pnd_2025.rar`; o catálogo do fetcher aponta para `.zip`, que responde 404. A página foi escrita a partir do RAR da fonte.
+- `pnd` (Prova Nacional Docente 2025): a fonte publica `microdados_pnd_2025.rar`; até a versão 0.13.0 o catálogo do fetcher apontava para `.zip`, que responde 404, e o dataset não chegou ao lake. A página foi escrita a partir do RAR da fonte.
 - `talis` 2018: a URL do catálogo responde 404; só a edição 2024 está no lake.
 - `enade` 2004 a 2009 e `idd` 2014 a 2019 existem na fonte e não constam do catálogo nem do lake (ver as páginas).
