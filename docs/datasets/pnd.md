@@ -175,10 +175,10 @@ A coluna *Arquivos* indica em qual arquivo `arqN` do lake a coluna aparece; `nu_
 | `ds_vt_ace_obj` | `DS_VT_ACE_OBJ` | texto | Vetor que representa os acertos da prova, a variável representa o vetor de acertos rotacionados, tendo como base a sequência das questões do Caderno 1. | 0 = Errado; 1 = Certo; 4 = Eliminado; 6 = Questão anulada pela Comissão Assessora de Área; 8 = Questão desconsiderada estatísticamente; 9 = Ausente | todo | `microdados_pnd_arq1` |
 | `tp_pres` | `TP_PRES` | texto | Tipo de presença na prova | 222 = Ausente; 334 = Eliminado por participação indevida; 444 = Ausente devido a múltiplas inscrições; 555 = Presente com resultado válido; 888 = Presente na prova, com resultado desconsiderado pelo Inep | todo | `microdados_pnd_arq1` |
 | `tp_sit_disc` | `TP_SIT_DISC` | texto | Tipo de situação na parte discursiva (Nota: (*) resultado considerado para o cálculo da nota do estudante;; (**) resultado desconsiderado para o cálculo da nota do estudante.) | 222 = Não se aplica (estudante ausente)**; 333 = Questão em branco - estudante presente (nota=zero)*; 335 = Questão zerada por motivo de resposta nula (nota=zero)*; 336 = Questão com resposta divergente da temática (nota=zero)*; … (lista completa no dicionário da fonte) | todo | `microdados_pnd_arq1` |
-| `proficiencia` | `PROFICIENCIA` | texto | Proficiência da TRI na prova objetiva (valor de theta) (Min = -9,999; Max = 9,999; Se TP_PRES = 222 ou 334, então = .) | — | todo | `microdados_pnd_arq1` |
-| `nt_obj` | `NT_OBJ` | texto | Nota da prova objetiva (Min = 0,00; Max = 100,00; Se TP_PRES = 222 ou 334, então = .) | — | todo | `microdados_pnd_arq1` |
-| `nt_dis` | `NT_DIS` | texto | Nota final da questão discursiva (Min = 0,00; Max = 10,00; Se TP_PRES = 222 ou 334, então = .) | — | todo | `microdados_pnd_arq1` |
-| `nt_ger` | `NT_GER` | texto | Nota Geral na PND (objetiva x 0,8 + 2x discursiva) (Min = 0,0; Max = 100,0; Se TP_PRES = 222 ou 334, então = .) | — | todo | `microdados_pnd_arq1` |
+| `proficiencia` | `PROFICIENCIA` | decimal | Proficiência da TRI na prova objetiva (valor de theta) (Min = -9,999; Max = 9,999; Se TP_PRES = 222 ou 334, então = .) | — | todo | `microdados_pnd_arq1` |
+| `nt_obj` | `NT_OBJ` | decimal | Nota da prova objetiva (Min = 0,00; Max = 100,00; Se TP_PRES = 222 ou 334, então = .) | — | todo | `microdados_pnd_arq1` |
+| `nt_dis` | `NT_DIS` | decimal | Nota final da questão discursiva (Min = 0,00; Max = 10,00; Se TP_PRES = 222 ou 334, então = .) | — | todo | `microdados_pnd_arq1` |
+| `nt_ger` | `NT_GER` | decimal | Nota Geral na PND (objetiva x 0,8 + 2x discursiva) (Min = 0,0; Max = 100,0; Se TP_PRES = 222 ou 334, então = .) | — | todo | `microdados_pnd_arq1` |
 | `qt_acertos` | `QT_ACERTOS` | texto | Quatidade de acertos na prova objetiva (Min = 0; Max = 80) | — | todo | `microdados_pnd_arq1` |
 | `co_rs_i1` | `CO_RS_I1` | texto | Qual o grau de dificuldade das questões? (. = Sem resposta) | A = Muito fácil; B = Fácil; C = Médio; D = Difícil; E = Muito difícil; * = Resposta anulada | todo | `microdados_pnd_arq1` |
 | `co_rs_i2` | `CO_RS_I2` | texto | Qual foi o tempo gasto por você para concluir a prova? (. = Sem resposta) | A = Menos de uma hora; B = Entre uma e duas horas; C = Entre três e quatro horas; D = Entre quatro e cinco horas; E = Cinco horas, e não consegui terminar; * = Resposta anulada | todo | `microdados_pnd_arq1` |
@@ -205,14 +205,14 @@ A coluna *Arquivos* indica em qual arquivo `arqN` do lake a coluna aparece; `nu_
 ## No lake
 
 - Dataset `inep/pnd`, particionado por `ano` (única partição: 2025); um Parquet por TXT, no padrão `pnd-microdados_2025__microdados2025_pnd_arq<N>.parquet`, mais `pnd-microdados_2025__microdados2025_parametros_itens.parquet`.
-- Nos arquivos `arq1` a `arq13` as colunas são texto, com os nomes normalizados (minúsculas). A tabela de parâmetros dos itens é a exceção: o conversor a lê da planilha, mantém os nomes em maiúsculas e grava inteiros e decimais.
+- Nos arquivos `arq1` a `arq13` as colunas são texto, com os nomes normalizados (minúsculas), menos as decimais com vírgula (`proficiencia`, `nt_obj`, `nt_dis` e `nt_ger`, em `arq1`), que saem como número (`double`): a vírgula vira ponto e os `NA` viram nulos (328.207 linhas de `arq1`; o rodapé do Parquet os conta em `quantilica.cast_nulls`). Só vira número a coluna que tem ao menos um valor com vírgula e nenhum que não seja número ou ausente. A tabela de parâmetros dos itens é a exceção: o conversor a lê da planilha, mantém os nomes em maiúsculas e grava inteiros e decimais.
 - A coluna `ano` é a edição, tirada do nome do arquivo; `nu_ano` é o ano dentro do dado.
 
 ## Cuidados de uso
 
 - **Arquivo em RAR.** A fonte publica `microdados_pnd_2025.rar` (o `.zip` dá 404). Abrir o RAR exige um 7-Zip com suporte a RAR ou a biblioteca `libarchive`; um leitor de ZIP não o abre. Enquanto o catálogo pediu o `.zip` (até a versão 0.13.0), o dataset não chegou ao lake.
 - **Não há ligação entre arquivos por participante, e a chave do dataset fica vazia.** A única coluna comum útil é `co_grupo` (a área); juntar dois `arqN` por ela multiplica as linhas por área (um produto cartesiano por área, sem sentido por participante). Agregue cada arquivo por área, e por `tp_inscricao_pnd` quando for o caso, antes de juntar.
-- **Decimais com vírgula e `NA`.** O manual manda importar decimais com ponto e valores ausentes como aspas duplas, mas `proficiencia`, `nt_obj`, `nt_dis` e `nt_ger` vêm com vírgula nos TXT (por exemplo, `-2,46117`) e, para os ausentes, com o texto `NA`. Troque a vírgula por ponto e trate `NA` como nulo antes de converter.
+- **Decimais com vírgula e `NA`.** O manual manda importar decimais com ponto e valores ausentes como aspas duplas, mas `proficiencia`, `nt_obj`, `nt_dis` e `nt_ger` vêm com vírgula nos TXT (por exemplo, `-2,46117`) e, para os ausentes, com o texto `NA`. O conversor troca a vírgula por ponto, tipa essas colunas como `double` e grava os `NA` como nulos. Um lake construído até a versão 0.13.1 as tem como texto, com a vírgula e o `NA` da fonte; a reconversão (revisão 2 da conversão) as regrava sozinha.
 - **Presença.** `tp_pres` na fonte: 555 (presente com resultado válido) em 760.106 linhas, 222 (ausente) em 325.879, 334 (eliminado por participação indevida) em 1.268, 444 (ausente por múltiplas inscrições) em 94 e 888 (presença com resultado desconsiderado pelo Inep) em 12. Os ausentes fazem parte do arquivo; filtre `tp_pres` = 555 antes de calcular desempenho.
 - **Aplicação e reaplicação.** `in_reaplicacao` 1 marca quem fez a prova na reaplicação de 30/11/2025 (7.944 linhas) e `co_caderno` 5 é o caderno da reaplicação. O xlsx da tabela de parâmetros tem duas abas (aplicação, com 10 colunas, e reaplicação, com 4 colunas e `NU_ITEM_PROVA_5`), e o lake guarda só a primeira.
 - **Nome das colunas da tabela de parâmetros.** Ficam em maiúsculas, e `CO_GRUPO` difere de `co_grupo` dos outros arquivos só pela caixa: ao unir os arquivos em um motor sem distinção de maiúsculas, as duas colidem.
@@ -222,14 +222,14 @@ A coluna *Arquivos* indica em qual arquivo `arqN` do lake a coluna aparece; `nu_
 
 ## Exemplos
 
-Número de participantes presentes com resultado válido (`tp_pres` 555) e nota geral média por perfil (`tp_inscricao_pnd`), no arquivo principal, com a vírgula decimal trocada por ponto. Na amostra do lake, o arquivo tem só as primeiras 1.500 linhas:
+Número de participantes presentes com resultado válido (`tp_pres` 555) e nota geral média por perfil (`tp_inscricao_pnd`), no arquivo principal, com a nota já como número. Na amostra do lake, o arquivo tem só as primeiras 1.500 linhas:
 
 ```python
 import duckdb
 
 duckdb.sql("""
     SELECT tp_inscricao_pnd AS perfil, count(*) AS participantes,
-           round(avg(try_cast(replace(nt_ger, ',', '.') AS DOUBLE)), 1) AS nota_geral_media
+           round(avg(nt_ger), 1) AS nota_geral_media
     FROM read_parquet('lake/inep/pnd/ano=2025/*pnd_arq1.parquet')
     WHERE tp_pres = '555'
     GROUP BY ALL

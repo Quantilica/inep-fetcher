@@ -2657,7 +2657,7 @@
     {
       "nome": "t4stratio",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -2665,7 +2665,7 @@
     {
       "nome": "t4tpratio",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -2673,7 +2673,7 @@
     {
       "nome": "t4taratio",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -2817,7 +2817,7 @@
     {
       "nome": "t4ttnratio",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -2825,7 +2825,7 @@
     {
       "nome": "t4ttlratio",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -2833,7 +2833,7 @@
     {
       "nome": "t4ttaratio",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -2849,7 +2849,7 @@
     {
       "nome": "t4pleads",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -2857,7 +2857,7 @@
     {
       "nome": "t4ptlead",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -2865,7 +2865,7 @@
     {
       "nome": "t4poppart",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -2873,7 +2873,7 @@
     {
       "nome": "t4pacadt",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -2881,7 +2881,7 @@
     {
       "nome": "t4pdeli",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -2889,7 +2889,7 @@
     {
       "nome": "t4pdivbf",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -2897,7 +2897,7 @@
     {
       "nome": "t4pwels",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -2905,7 +2905,7 @@
     {
       "nome": "t4pwload",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -2913,7 +2913,7 @@
     {
       "nome": "t4pjsenvt",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -2921,7 +2921,7 @@
     {
       "nome": "t4pjsprot",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -2929,7 +2929,7 @@
     {
       "nome": "t4pjobsat",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -2945,7 +2945,7 @@
     {
       "nome": "schwgtc",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -2953,7 +2953,7 @@
     {
       "nome": "crwgt1",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -2961,7 +2961,7 @@
     {
       "nome": "crwgt2",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -2969,7 +2969,7 @@
     {
       "nome": "crwgt3",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -2977,7 +2977,7 @@
     {
       "nome": "crwgt4",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -2985,7 +2985,7 @@
     {
       "nome": "crwgt5",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -2993,7 +2993,7 @@
     {
       "nome": "crwgt6",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3001,7 +3001,7 @@
     {
       "nome": "crwgt7",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3009,7 +3009,7 @@
     {
       "nome": "crwgt8",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3017,7 +3017,7 @@
     {
       "nome": "crwgt9",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3025,7 +3025,7 @@
     {
       "nome": "crwgt10",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3033,7 +3033,7 @@
     {
       "nome": "crwgt11",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3041,7 +3041,7 @@
     {
       "nome": "crwgt12",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3049,7 +3049,7 @@
     {
       "nome": "crwgt13",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3057,7 +3057,7 @@
     {
       "nome": "crwgt14",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3065,7 +3065,7 @@
     {
       "nome": "crwgt15",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3073,7 +3073,7 @@
     {
       "nome": "crwgt16",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3081,7 +3081,7 @@
     {
       "nome": "crwgt17",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3089,7 +3089,7 @@
     {
       "nome": "crwgt18",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3097,7 +3097,7 @@
     {
       "nome": "crwgt19",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3105,7 +3105,7 @@
     {
       "nome": "crwgt20",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3113,7 +3113,7 @@
     {
       "nome": "crwgt21",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3121,7 +3121,7 @@
     {
       "nome": "crwgt22",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3129,7 +3129,7 @@
     {
       "nome": "crwgt23",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3137,7 +3137,7 @@
     {
       "nome": "crwgt24",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3145,7 +3145,7 @@
     {
       "nome": "crwgt25",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3153,7 +3153,7 @@
     {
       "nome": "crwgt26",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3161,7 +3161,7 @@
     {
       "nome": "crwgt27",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3169,7 +3169,7 @@
     {
       "nome": "crwgt28",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3177,7 +3177,7 @@
     {
       "nome": "crwgt29",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3185,7 +3185,7 @@
     {
       "nome": "crwgt30",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3193,7 +3193,7 @@
     {
       "nome": "crwgt31",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3201,7 +3201,7 @@
     {
       "nome": "crwgt32",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3209,7 +3209,7 @@
     {
       "nome": "crwgt33",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3217,7 +3217,7 @@
     {
       "nome": "crwgt34",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3225,7 +3225,7 @@
     {
       "nome": "crwgt35",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3233,7 +3233,7 @@
     {
       "nome": "crwgt36",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3241,7 +3241,7 @@
     {
       "nome": "crwgt37",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3249,7 +3249,7 @@
     {
       "nome": "crwgt38",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3257,7 +3257,7 @@
     {
       "nome": "crwgt39",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3265,7 +3265,7 @@
     {
       "nome": "crwgt40",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3273,7 +3273,7 @@
     {
       "nome": "crwgt41",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3281,7 +3281,7 @@
     {
       "nome": "crwgt42",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3289,7 +3289,7 @@
     {
       "nome": "crwgt43",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3297,7 +3297,7 @@
     {
       "nome": "crwgt44",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3305,7 +3305,7 @@
     {
       "nome": "crwgt45",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3313,7 +3313,7 @@
     {
       "nome": "crwgt46",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3321,7 +3321,7 @@
     {
       "nome": "crwgt47",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3329,7 +3329,7 @@
     {
       "nome": "crwgt48",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3337,7 +3337,7 @@
     {
       "nome": "crwgt49",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3345,7 +3345,7 @@
     {
       "nome": "crwgt50",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3353,7 +3353,7 @@
     {
       "nome": "crwgt51",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3361,7 +3361,7 @@
     {
       "nome": "crwgt52",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3369,7 +3369,7 @@
     {
       "nome": "crwgt53",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3377,7 +3377,7 @@
     {
       "nome": "crwgt54",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3385,7 +3385,7 @@
     {
       "nome": "crwgt55",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3393,7 +3393,7 @@
     {
       "nome": "crwgt56",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3401,7 +3401,7 @@
     {
       "nome": "crwgt57",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3409,7 +3409,7 @@
     {
       "nome": "crwgt58",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3417,7 +3417,7 @@
     {
       "nome": "crwgt59",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3425,7 +3425,7 @@
     {
       "nome": "crwgt60",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3433,7 +3433,7 @@
     {
       "nome": "crwgt61",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3441,7 +3441,7 @@
     {
       "nome": "crwgt62",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3449,7 +3449,7 @@
     {
       "nome": "crwgt63",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3457,7 +3457,7 @@
     {
       "nome": "crwgt64",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3465,7 +3465,7 @@
     {
       "nome": "crwgt65",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3473,7 +3473,7 @@
     {
       "nome": "crwgt66",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3481,7 +3481,7 @@
     {
       "nome": "crwgt67",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3489,7 +3489,7 @@
     {
       "nome": "crwgt68",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3497,7 +3497,7 @@
     {
       "nome": "crwgt69",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3505,7 +3505,7 @@
     {
       "nome": "crwgt70",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3513,7 +3513,7 @@
     {
       "nome": "crwgt71",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3521,7 +3521,7 @@
     {
       "nome": "crwgt72",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3529,7 +3529,7 @@
     {
       "nome": "crwgt73",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3537,7 +3537,7 @@
     {
       "nome": "crwgt74",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3545,7 +3545,7 @@
     {
       "nome": "crwgt75",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3553,7 +3553,7 @@
     {
       "nome": "crwgt76",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3561,7 +3561,7 @@
     {
       "nome": "crwgt77",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3569,7 +3569,7 @@
     {
       "nome": "crwgt78",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3577,7 +3577,7 @@
     {
       "nome": "crwgt79",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3585,7 +3585,7 @@
     {
       "nome": "crwgt80",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3593,7 +3593,7 @@
     {
       "nome": "crwgt81",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3601,7 +3601,7 @@
     {
       "nome": "crwgt82",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3609,7 +3609,7 @@
     {
       "nome": "crwgt83",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3617,7 +3617,7 @@
     {
       "nome": "crwgt84",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3625,7 +3625,7 @@
     {
       "nome": "crwgt85",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3633,7 +3633,7 @@
     {
       "nome": "crwgt86",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3641,7 +3641,7 @@
     {
       "nome": "crwgt87",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3649,7 +3649,7 @@
     {
       "nome": "crwgt88",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3657,7 +3657,7 @@
     {
       "nome": "crwgt89",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3665,7 +3665,7 @@
     {
       "nome": "crwgt90",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3673,7 +3673,7 @@
     {
       "nome": "crwgt91",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3681,7 +3681,7 @@
     {
       "nome": "crwgt92",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3689,7 +3689,7 @@
     {
       "nome": "crwgt93",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3697,7 +3697,7 @@
     {
       "nome": "crwgt94",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3705,7 +3705,7 @@
     {
       "nome": "crwgt95",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3713,7 +3713,7 @@
     {
       "nome": "crwgt96",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3721,7 +3721,7 @@
     {
       "nome": "crwgt97",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3729,7 +3729,7 @@
     {
       "nome": "crwgt98",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3737,7 +3737,7 @@
     {
       "nome": "crwgt99",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3745,7 +3745,7 @@
     {
       "nome": "crwgt100",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3753,7 +3753,7 @@
     {
       "nome": "version",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7337,7 +7337,7 @@
     {
       "nome": "t4pdsubmp",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7345,7 +7345,7 @@
     {
       "nome": "t4pdiv",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7353,7 +7353,7 @@
     {
       "nome": "t4pdbr",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7361,7 +7361,7 @@
     {
       "nome": "t4exinf",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7369,7 +7369,7 @@
     {
       "nome": "t4coles",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7377,7 +7377,7 @@
     {
       "nome": "t4secls",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7385,7 +7385,7 @@
     {
       "nome": "t4seins",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7393,7 +7393,7 @@
     {
       "nome": "t4seeng",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7401,7 +7401,7 @@
     {
       "nome": "t4self",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7409,7 +7409,7 @@
     {
       "nome": "t4semul",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7417,7 +7417,7 @@
     {
       "nome": "t4gromst",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7425,7 +7425,7 @@
     {
       "nome": "t4sesen",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7433,7 +7433,7 @@
     {
       "nome": "t4comsel",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7441,7 +7441,7 @@
     {
       "nome": "t4sedrt",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7449,7 +7449,7 @@
     {
       "nome": "t4blfdrt",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7457,7 +7457,7 @@
     {
       "nome": "t4advdrt",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7465,7 +7465,7 @@
     {
       "nome": "t4clain",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7473,7 +7473,7 @@
     {
       "nome": "t4cogac",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7481,7 +7481,7 @@
     {
       "nome": "t4clasm",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7489,7 +7489,7 @@
     {
       "nome": "t4pdgenp",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7497,7 +7497,7 @@
     {
       "nome": "t4drtwci",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7505,7 +7505,7 @@
     {
       "nome": "t4drtiia",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7513,7 +7513,7 @@
     {
       "nome": "t4emps",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7521,7 +7521,7 @@
     {
       "nome": "t4clsdis",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7529,7 +7529,7 @@
     {
       "nome": "t4adle",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7537,7 +7537,7 @@
     {
       "nome": "t4pble",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7545,7 +7545,7 @@
     {
       "nome": "t4autch",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7553,7 +7553,7 @@
     {
       "nome": "t4fulfil",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7561,7 +7561,7 @@
     {
       "nome": "t4oppart",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7569,7 +7569,7 @@
     {
       "nome": "t4sesdev",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7577,7 +7577,7 @@
     {
       "nome": "t4tlead",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7585,7 +7585,7 @@
     {
       "nome": "t4stud",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7593,7 +7593,7 @@
     {
       "nome": "t4relead",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7601,7 +7601,7 @@
     {
       "nome": "t4instle",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7609,7 +7609,7 @@
     {
       "nome": "t4clibul",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7617,7 +7617,7 @@
     {
       "nome": "t4stuhar",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7625,7 +7625,7 @@
     {
       "nome": "t4chfat",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7633,7 +7633,7 @@
     {
       "nome": "t4mopu",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7641,7 +7641,7 @@
     {
       "nome": "t4mosu",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7649,7 +7649,7 @@
     {
       "nome": "t4wels",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7657,7 +7657,7 @@
     {
       "nome": "t4wloadt",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7665,7 +7665,7 @@
     {
       "nome": "t4stbeh",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7673,7 +7673,7 @@
     {
       "nome": "t4jsenvt",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7681,7 +7681,7 @@
     {
       "nome": "t4jsprot",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7689,7 +7689,7 @@
     {
       "nome": "t4jobsat",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7697,7 +7697,7 @@
     {
       "nome": "t4valp",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7705,7 +7705,7 @@
     {
       "nome": "t4joytch",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7713,7 +7713,7 @@
     {
       "nome": "schwgtt",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7721,7 +7721,7 @@
     {
       "nome": "tchwgt",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7729,7 +7729,7 @@
     {
       "nome": "trwgt1",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7737,7 +7737,7 @@
     {
       "nome": "trwgt2",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7745,7 +7745,7 @@
     {
       "nome": "trwgt3",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7753,7 +7753,7 @@
     {
       "nome": "trwgt4",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7761,7 +7761,7 @@
     {
       "nome": "trwgt5",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7769,7 +7769,7 @@
     {
       "nome": "trwgt6",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7777,7 +7777,7 @@
     {
       "nome": "trwgt7",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7785,7 +7785,7 @@
     {
       "nome": "trwgt8",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7793,7 +7793,7 @@
     {
       "nome": "trwgt9",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7801,7 +7801,7 @@
     {
       "nome": "trwgt10",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7809,7 +7809,7 @@
     {
       "nome": "trwgt11",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7817,7 +7817,7 @@
     {
       "nome": "trwgt12",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7825,7 +7825,7 @@
     {
       "nome": "trwgt13",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7833,7 +7833,7 @@
     {
       "nome": "trwgt14",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7841,7 +7841,7 @@
     {
       "nome": "trwgt15",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7849,7 +7849,7 @@
     {
       "nome": "trwgt16",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7857,7 +7857,7 @@
     {
       "nome": "trwgt17",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7865,7 +7865,7 @@
     {
       "nome": "trwgt18",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7873,7 +7873,7 @@
     {
       "nome": "trwgt19",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7881,7 +7881,7 @@
     {
       "nome": "trwgt20",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7889,7 +7889,7 @@
     {
       "nome": "trwgt21",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7897,7 +7897,7 @@
     {
       "nome": "trwgt22",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7905,7 +7905,7 @@
     {
       "nome": "trwgt23",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7913,7 +7913,7 @@
     {
       "nome": "trwgt24",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7921,7 +7921,7 @@
     {
       "nome": "trwgt25",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7929,7 +7929,7 @@
     {
       "nome": "trwgt26",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7937,7 +7937,7 @@
     {
       "nome": "trwgt27",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7945,7 +7945,7 @@
     {
       "nome": "trwgt28",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7953,7 +7953,7 @@
     {
       "nome": "trwgt29",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7961,7 +7961,7 @@
     {
       "nome": "trwgt30",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7969,7 +7969,7 @@
     {
       "nome": "trwgt31",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7977,7 +7977,7 @@
     {
       "nome": "trwgt32",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7985,7 +7985,7 @@
     {
       "nome": "trwgt33",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -7993,7 +7993,7 @@
     {
       "nome": "trwgt34",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8001,7 +8001,7 @@
     {
       "nome": "trwgt35",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8009,7 +8009,7 @@
     {
       "nome": "trwgt36",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8017,7 +8017,7 @@
     {
       "nome": "trwgt37",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8025,7 +8025,7 @@
     {
       "nome": "trwgt38",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8033,7 +8033,7 @@
     {
       "nome": "trwgt39",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8041,7 +8041,7 @@
     {
       "nome": "trwgt40",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8049,7 +8049,7 @@
     {
       "nome": "trwgt41",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8057,7 +8057,7 @@
     {
       "nome": "trwgt42",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8065,7 +8065,7 @@
     {
       "nome": "trwgt43",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8073,7 +8073,7 @@
     {
       "nome": "trwgt44",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8081,7 +8081,7 @@
     {
       "nome": "trwgt45",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8089,7 +8089,7 @@
     {
       "nome": "trwgt46",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8097,7 +8097,7 @@
     {
       "nome": "trwgt47",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8105,7 +8105,7 @@
     {
       "nome": "trwgt48",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8113,7 +8113,7 @@
     {
       "nome": "trwgt49",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8121,7 +8121,7 @@
     {
       "nome": "trwgt50",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8129,7 +8129,7 @@
     {
       "nome": "trwgt51",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8137,7 +8137,7 @@
     {
       "nome": "trwgt52",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8145,7 +8145,7 @@
     {
       "nome": "trwgt53",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8153,7 +8153,7 @@
     {
       "nome": "trwgt54",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8161,7 +8161,7 @@
     {
       "nome": "trwgt55",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8169,7 +8169,7 @@
     {
       "nome": "trwgt56",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8177,7 +8177,7 @@
     {
       "nome": "trwgt57",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8185,7 +8185,7 @@
     {
       "nome": "trwgt58",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8193,7 +8193,7 @@
     {
       "nome": "trwgt59",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8201,7 +8201,7 @@
     {
       "nome": "trwgt60",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8209,7 +8209,7 @@
     {
       "nome": "trwgt61",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8217,7 +8217,7 @@
     {
       "nome": "trwgt62",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8225,7 +8225,7 @@
     {
       "nome": "trwgt63",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8233,7 +8233,7 @@
     {
       "nome": "trwgt64",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8241,7 +8241,7 @@
     {
       "nome": "trwgt65",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8249,7 +8249,7 @@
     {
       "nome": "trwgt66",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8257,7 +8257,7 @@
     {
       "nome": "trwgt67",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8265,7 +8265,7 @@
     {
       "nome": "trwgt68",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8273,7 +8273,7 @@
     {
       "nome": "trwgt69",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8281,7 +8281,7 @@
     {
       "nome": "trwgt70",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8289,7 +8289,7 @@
     {
       "nome": "trwgt71",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8297,7 +8297,7 @@
     {
       "nome": "trwgt72",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8305,7 +8305,7 @@
     {
       "nome": "trwgt73",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8313,7 +8313,7 @@
     {
       "nome": "trwgt74",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8321,7 +8321,7 @@
     {
       "nome": "trwgt75",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8329,7 +8329,7 @@
     {
       "nome": "trwgt76",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8337,7 +8337,7 @@
     {
       "nome": "trwgt77",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8345,7 +8345,7 @@
     {
       "nome": "trwgt78",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8353,7 +8353,7 @@
     {
       "nome": "trwgt79",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8361,7 +8361,7 @@
     {
       "nome": "trwgt80",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8369,7 +8369,7 @@
     {
       "nome": "trwgt81",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8377,7 +8377,7 @@
     {
       "nome": "trwgt82",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8385,7 +8385,7 @@
     {
       "nome": "trwgt83",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8393,7 +8393,7 @@
     {
       "nome": "trwgt84",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8401,7 +8401,7 @@
     {
       "nome": "trwgt85",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8409,7 +8409,7 @@
     {
       "nome": "trwgt86",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8417,7 +8417,7 @@
     {
       "nome": "trwgt87",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8425,7 +8425,7 @@
     {
       "nome": "trwgt88",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8433,7 +8433,7 @@
     {
       "nome": "trwgt89",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8441,7 +8441,7 @@
     {
       "nome": "trwgt90",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8449,7 +8449,7 @@
     {
       "nome": "trwgt91",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8457,7 +8457,7 @@
     {
       "nome": "trwgt92",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8465,7 +8465,7 @@
     {
       "nome": "trwgt93",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8473,7 +8473,7 @@
     {
       "nome": "trwgt94",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8481,7 +8481,7 @@
     {
       "nome": "trwgt95",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8489,7 +8489,7 @@
     {
       "nome": "trwgt96",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8497,7 +8497,7 @@
     {
       "nome": "trwgt97",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8505,7 +8505,7 @@
     {
       "nome": "trwgt98",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8513,7 +8513,7 @@
     {
       "nome": "trwgt99",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8521,7 +8521,7 @@
     {
       "nome": "trwgt100",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"

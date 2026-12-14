@@ -185,7 +185,7 @@
     {
       "nome": "proficiencia",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2025",
       "periodo_fim": "2025"
@@ -193,7 +193,7 @@
     {
       "nome": "nt_obj",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2025",
       "periodo_fim": "2025"
@@ -201,7 +201,7 @@
     {
       "nome": "nt_dis",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2025",
       "periodo_fim": "2025"
@@ -209,7 +209,7 @@
     {
       "nome": "nt_ger",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2025",
       "periodo_fim": "2025"

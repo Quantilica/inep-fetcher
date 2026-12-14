@@ -21,6 +21,7 @@ import codecs
 import datetime as dt
 import hashlib
 import logging
+import os
 import re
 import unicodedata
 import zipfile
@@ -35,6 +36,7 @@ try:
     import polars as pl
     import pyarrow as pa
     import pyarrow.parquet as pq
+    from quantilica.analytics import DataContract, Field
     from quantilica.analytics.lake import (
         META_FILE_KEY,
         META_MEMBERS,
@@ -737,6 +739,88 @@ def _convert_fixed_width(
     return _output_keys(outputs)
 
 
+#: Datasets cujos decimais vêm com vírgula nos TXT ("-2,46117"), apesar de o manual
+#: mandar ponto. As colunas decimais saem como ``DOUBLE``; as demais seguem texto.
+DATASETS_DECIMAL_VIRGULA = frozenset({"talis", "enade-licenciaturas", "pnd"})
+
+#: Decimal com vírgula (``-2,46117``; o SAS também grava ``,6``, sem parte inteira) e
+#: número em geral (inteiro ou decimal com vírgula), em expressão regular do DuckDB.
+_COM_VIRGULA = "^-?[0-9]*,[0-9]+$"
+_NUMERO = "^-?([0-9]+(,[0-9]+)?|,[0-9]+)$"
+
+#: Valores (sem os espaços das pontas) que marcam ausência e não contam para dizer se
+#: a coluna é decimal: o campo vazio, ``NA``, ``.`` e o espaço da fonte (``" "``).
+_AUSENTES = ("", "NA", ".")
+
+
+def _column_name(raw: str) -> str:
+    """Nome da coluna no lake, como o escritor o normaliza (``Nº Ano`` -> ``n_ano``)."""
+    text = unicodedata.normalize("NFKD", raw).encode("ascii", "ignore").decode()
+    return re.sub(r"[^0-9a-zA-Z]+", "_", text).strip("_").lower() or "col"
+
+
+def _column_names(raws: list[str]) -> list[str]:
+    """Nomes normalizados e únicos (``col``, ``col_2``, ...), como no escritor."""
+    seen: dict[str, int] = {}
+    out = []
+    for raw in raws:
+        base = _column_name(raw)
+        seen[base] = seen.get(base, 0) + 1
+        out.append(base if seen[base] == 1 else f"{base}_{seen[base]}")
+    return out
+
+
+def _decimal_contract(
+    dataset_id: str, path: Path, separator: str, encoding: str
+) -> DataContract | None:
+    """Contrato que tipa como ``DOUBLE`` as colunas decimais com vírgula de ``path``.
+
+    Coluna decimal é a que tem ao menos um valor ``-1,5`` (ou ``,5``) e em que todos
+    os valores (fora os de :data:`_AUSENTES`) são número, com ou sem parte decimal
+    (a nota ``0`` ao lado de ``19,6``). Os marcadores de ausência (``NA``, ``.``,
+    espaço) viram nulos (contados em ``quantilica.cast_nulls``). Coluna sem nenhum
+    valor com vírgula (código, contagem, texto) fica como está, texto. ``None`` se
+    não há coluna decimal.
+    """
+    read = (
+        f"read_csv('{str(path).replace(chr(39), chr(39) * 2)}', "
+        f"delim='{separator}', header=true, all_varchar=true, "
+        f"encoding='{encoding}', null_padding=true, strict_mode=false, comment='')"
+    )
+    absent = ", ".join(f"'{v}'" for v in _AUSENTES)
+    conn = duckdb.connect()
+    try:
+        for variable, setting in (
+            ("QUANTILICA_DUCKDB_MEMORY", "memory_limit"),
+            ("QUANTILICA_DUCKDB_THREADS", "threads"),
+        ):
+            value = os.environ.get(variable, "").strip()
+            if re.fullmatch(r"[0-9.]+ ?[A-Za-z]*", value):
+                conn.execute(f"SET {setting} = '{value}'")
+        raws = [r[0] for r in conn.execute(f"DESCRIBE SELECT * FROM {read}").fetchall()]
+        if not raws:
+            return None
+        aggregates = []
+        for raw in raws:
+            col = '"' + raw.replace('"', '""') + '"'
+            aggregates.append(
+                f"count(*) FILTER (WHERE trim({col}) ~ '{_COM_VIRGULA}')"
+                f", count(*) FILTER (WHERE trim({col}) NOT IN ({absent}) "
+                f"AND trim({col}) !~ '{_NUMERO}')"
+            )
+        row = conn.execute(f"SELECT {', '.join(aggregates)} FROM {read}").fetchall()[0]
+    finally:
+        conn.close()
+    fields = [
+        Field(name, pl.Float64, required=False)
+        for i, name in enumerate(_column_names(raws))
+        if row[2 * i] and not row[2 * i + 1]
+    ]
+    if not fields:
+        return None
+    return DataContract(dataset_id=f"inep.{dataset_id}", fields=fields, version=1)
+
+
 def _write_csv(
     writer: LakeWriter,
     src: Path,
@@ -778,6 +862,10 @@ def _write_csv(
                 "encoding": encoding,
                 "converter": _converter_tag(),
             }
+            if dataset_id in DATASETS_DECIMAL_VIRGULA:
+                contract = _decimal_contract(dataset_id, read_from, use_sep, encoding)
+                if contract is not None:
+                    kwargs["contract"] = contract
             if skip:
                 kwargs["skip"] = skip
             if file_key_name is not None:
@@ -828,7 +916,8 @@ def _member_key(origin: Path | str, member: str | None = None) -> str:
 #: reabrir e regravar o arquivo, varrendo o que a regra atual já não gera. Versão
 #: nova do pacote que não muda a saída **não** mexe aqui, e não reabre nada.
 #: Revisões: 1 (0.12.0) grava a revisão e varre as saídas órfãs; 2 lê UTF-8 como UTF-8
-#: (``ana``, ``enamed``, ``censo-educacao-superior`` 2025).
+#: (``ana``, ``enamed``, ``censo-educacao-superior`` 2025) e tipa como ``DOUBLE`` as
+#: colunas decimais com vírgula de ``talis``, ``enade-licenciaturas`` e ``pnd``.
 CONVERSAO_REVISAO = 2
 _CONVERSAO = re.compile(r"\bconversao=(\d+)")
 
