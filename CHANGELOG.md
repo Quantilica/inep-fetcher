@@ -19,6 +19,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ### Corrigido
 
+- **Pisos do extra `analysis` que a suíte não aguentava.** `polars>=1.0.0` sobe para `>=1.30.0` e `duckdb>=1.0.0` para `>=1.4.2`. Com o polars 1.0 a leitura de planilha (`read_excel(has_header=...)`) falha: a suíte tinha 99 testes quebrados em `--resolution lowest-direct` numa instalação isolada (um ambiente com polars mais novo escondia o problema); o menor polars que passa tudo é o 1.30.0 (1.29 ainda falha 65 testes). O `duckdb` 1.4.2 é o primeiro com roda para o Python 3.14. A suíte inteira passa em `lowest-direct` e na resolução normal, no Python 3.12 e no 3.14.
 - **`talis`: o catálogo pedia a URL errada da edição 2018.** A página da fonte aponta para `microdados_talis_2018.zip`, que responde 404; o arquivo publicado é `microdados_talis_2018.rar`. A verificação de frescor tratava o 404 como arquivo indisponível, sem erro, e a edição nunca foi coletada. A entrada passa a apontar para o `.rar` (`ext="rar"`).
 
 ## [0.13.1] - 2026-12-09
