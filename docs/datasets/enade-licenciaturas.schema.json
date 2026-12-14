@@ -887,6 +887,14 @@
       "periodo_fim": "2025"
     },
     {
+      "nome": "NU_ITEM_PROVA_5",
+      "tipos": [
+        "int64"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
       "nome": "ITEM_MANTIDO",
       "tipos": [
         "int64"
@@ -927,5 +935,5 @@
       "periodo_fim": "2025"
     }
   ],
-  "arquivos": 29
+  "arquivos": 30
 }

@@ -8531,7 +8531,7 @@ A coluna *Arquivos* indica em quais arquivos do lake a coluna aparece (o nome do
 
 - Dataset `inep/censo-educacao-superior`, particionado por `ano`; um Parquet por CSV da pasta de dados, no padrão `censo-educacao-superior-microdados_<ano>__<arquivo>.parquet`.
 - Todas as colunas são texto: o DuckDB lê o CSV sem inferir tipos, e os nomes saem normalizados (minúsculas, sem acento).
-- A coluna `ano` é a edição, tirada do nome do arquivo. A coluna `ANO` que os CSV de 1998 a 2008 trazem não aparece no Parquet; `nr_ano` (1995 e 1996) e `nu_ano_censo` (2009 em diante) permanecem.
+- A coluna `ano` é a edição, tirada do nome do arquivo. A coluna `ANO` que os CSV de 1998 a 2008 trazem não aparece no Parquet: ela vale o ano da edição em todas as linhas (conferido em todos os CSV de 1998 a 2008), então o valor já está na partição `ano`; o escritor do lake descarta a coluna quando ela repete a partição e a grava como `ano_dado` quando uma linha difere; `nr_ano` (1995 e 1996) e `nu_ano_censo` (2009 em diante) permanecem.
 - Arquivos de checksum (`md5_*.txt`) são ignorados.
 
 ## Cuidados de uso

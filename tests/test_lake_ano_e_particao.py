@@ -5,6 +5,7 @@ Os nomes vêm do bruto real do INEP; o conteúdo é sintético e mínimo.
 
 from __future__ import annotations
 
+import zipfile
 from pathlib import Path
 
 import polars as pl
@@ -246,3 +247,35 @@ def test_dataset_estatico_nunca_leva_ano(tmp_path: Path) -> None:
     assert (
         DatasetDescriptor.load(lake_dir / "inep" / "financeiros").partition_keys == []
     )
+
+
+# ------------------------------------------- coluna ``ANO`` e a partição ``ano=``
+
+
+def test_coluna_ano_igual_a_particao_sai_do_parquet_e_diferente_vira_ano_dado(
+    tmp_path: Path,
+) -> None:
+    """Os CSV de 1996 a 2006 do Censo Escolar têm a coluna ``ANO``. Igual à partição
+    em todas as linhas, o valor já está em ``ano=``: a coluna não se repete. Se ao
+    menos uma linha difere, o valor é do dado e vai para ``ano_dado``."""
+    igual = "MASCARA;ANO;UF\n1;1996;11\n2;1996;12\n".encode("latin-1")
+    difere = "MASCARA;ANO;UF\n1;1996;11\n2;1995;12\n".encode("latin-1")
+    raw = tmp_path / "raw" / "censo-escolar"
+    raw.mkdir(parents=True)
+    with zipfile.ZipFile(raw / "censo-escolar-microdados_1996@20220331.zip", "w") as z:
+        z.writestr("Dados/CENSOESC_1996.CSV", igual)
+        z.writestr("Dados/EM8_1996.CSV", difere)
+
+    res = LakeConverter().convert(tmp_path / "raw", tmp_path / "lake")
+
+    assert res.errors == []
+    root = tmp_path / "lake" / "inep" / "censo-escolar" / "ano=1996"
+    (censoesc,) = root.glob("*censoesc_1996.parquet")
+    (em8,) = root.glob("*em8_1996.parquet")
+    assert pl.read_parquet(censoesc, hive_partitioning=False).columns == [
+        "mascara",
+        "uf",
+    ]
+    dados = pl.read_parquet(em8, hive_partitioning=False)
+    assert dados.columns == ["mascara", "ano_dado", "uf"]
+    assert dados["ano_dado"].to_list() == ["1996", "1995"]

@@ -230,6 +230,35 @@ def test_implicit_and_explicit_decimals_and_text(tmp_path: Path, raw: Path) -> N
     assert df["end"].to_list() == [7, None, None, None, None]
 
 
+def test_field_after_the_end_of_the_records_is_a_null_column(
+    tmp_path: Path, raw: Path
+) -> None:
+    """SAEB 1999, 3ª série: o script declara ``GAB_Bl1..3`` em ``@238`` com
+    ``LRECL=238`` e as linhas do TXT têm 237 caracteres: os gabaritos não existem no
+    arquivo. Como o SAS com ``MISSOVER``, as colunas saem nulas (a fonte não traz o
+    dado; não é falha do leitor) e a conversão não dá erro."""
+    script = (
+        b"DATA T;\r\nINFILE 'D:\\T.TXT'\r\nLRECL=10 MISSOVER;\r\nINPUT\r\n"
+        b"@1\tN\t4.\t/*n*/\r\n"
+        b"@5\tRESP\t$Char6.\t/*respostas*/\r\n"
+        b"@11\tGAB_Bl1\t$Char13.\t/*gabarito*/\r\n"
+        b"@24\tGAB_Bl2\t$Char13.;\r\n"
+    )
+    data = b"   1ABCDEA\r\n   2BCDEAB\r\n"
+    _zip(
+        raw / "saeb-microdados_1999@20240101.zip",
+        {"INPUTS_SAS_SPSS/T/INPUT_T.sas": script, "DADOS/T/T.TXT": data},
+    )
+    result, root = _convert(tmp_path)
+    assert result.errors == []
+    df = _read(root, "saeb-microdados_1999__t")
+    assert df["resp"].to_list() == ["ABCDEA", "BCDEAB"]
+    assert df.columns[-2:] == ["gab_bl1", "gab_bl2"]
+    assert df["gab_bl1"].to_list() == [None, None]
+    assert df["gab_bl2"].to_list() == [None, None]
+    assert df.schema["gab_bl1"] == pl.String
+
+
 def test_zip_2007_csv_is_unchanged(tmp_path: Path, raw: Path) -> None:
     _zip(
         raw / "saeb-microdados_2021@20240101.zip",

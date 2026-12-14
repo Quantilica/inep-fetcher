@@ -11,6 +11,7 @@ from pathlib import Path
 import polars as pl
 import pyarrow.parquet as pq
 import pytest
+import xlsxwriter
 
 from inep_fetcher import lake
 from inep_fetcher.lake import LakeConverter, _column_names
@@ -177,3 +178,77 @@ def test_revisao_da_conversao_reconverte_o_que_mudou(
     # e a seguinte pula
     result, _ = _convert(tmp_path, "pnd")
     assert (result.converted, result.skipped, result.errors) == (0, 1, [])
+
+
+# ------------------------------------- tabela de parâmetros com duas abas
+
+
+@pytest.mark.parametrize(
+    ("dataset", "pasta"),
+    [
+        ("pnd", "Microdados_PND_2025/2.DADOS"),
+        ("enade-licenciaturas", "Microdados_Enade_Licenciaturas_2025/2.DADOS"),
+    ],
+)
+def test_parametros_itens_de_duas_abas_gera_um_parquet_por_aba(
+    tmp_path: Path, dataset: str, pasta: str
+) -> None:
+    """``microdados2025_parametros_itens.xlsx`` tem a aba da aplicação (10 colunas) e
+    a da reaplicação (4 colunas, com ``NU_ITEM_PROVA_5``); as duas vão para o lake."""
+    xlsx = tmp_path / "parametros.xlsx"
+    wb = xlsxwriter.Workbook(xlsx)
+    aplicacao = wb.add_worksheet("PND 2025 - Aplicacao")
+    cab = [
+        "CO_GRUPO",
+        "NU_ITEM_PROVA_1",
+        "NU_ITEM_PROVA_2",
+        "NU_ITEM_PROVA_3",
+        "NU_ITEM_PROVA_4",
+        "ITEM_MANTIDO",
+        "COR_BISSERIAL",
+        "PARAMETRO_B",
+        "INFIT",
+        "OUTFIT",
+    ]
+    for c, v in enumerate(cab):
+        aplicacao.write(0, c, v)
+    for c, v in enumerate([702, 1, 5, 9, 13, 1, 0.22, 0.56338, 1.023, 1.021]):
+        aplicacao.write(1, c, v)
+    for c, v in enumerate([702, 2, 6, 10, 14, 0, -0.1, "NA", "NA", "NA"]):
+        aplicacao.write(2, c, v)
+    reaplicacao = wb.add_worksheet("PND 2025 - Reaplicacao")
+    for c, v in enumerate(
+        ["CO_GRUPO", "NU_ITEM_PROVA_5", "ITEM_MANTIDO", "PARAMETRO_B"]
+    ):
+        reaplicacao.write(0, c, v)
+    for c, v in enumerate([702, 1, 1, 0.628501154]):
+        reaplicacao.write(1, c, v)
+    wb.close()
+    _zip(
+        tmp_path / "raw" / dataset / f"{dataset}-microdados_2025@20260909.zip",
+        {f"{pasta}/microdados2025_parametros_itens.xlsx": xlsx.read_bytes()},
+    )
+
+    result, root = _convert(tmp_path, dataset)
+
+    assert result.errors == []
+    assert result.converted == 2
+    nomes = sorted(p.name for p in root.rglob("*.parquet"))
+    assert [n.split("__", 1)[1] for n in nomes] == [
+        "microdados2025_parametros_itens_pnd_2025_aplicacao.parquet",
+        "microdados2025_parametros_itens_pnd_2025_reaplicacao.parquet",
+    ]
+    aplicacao_df = _read(root, "parametros_itens_pnd_2025_aplicacao")
+    assert aplicacao_df.columns == cab
+    assert aplicacao_df["PARAMETRO_B"].to_list() == [0.56338, None]  # "NA" é nulo
+    reaplicacao_df = _read(root, "parametros_itens_pnd_2025_reaplicacao")
+    assert reaplicacao_df.columns == [
+        "CO_GRUPO",
+        "NU_ITEM_PROVA_5",
+        "ITEM_MANTIDO",
+        "PARAMETRO_B",
+    ]
+    assert reaplicacao_df.height == 1
+    # reconversão: nada a refazer
+    again, _ = _convert(tmp_path, dataset)
+    assert (again.converted, again.errors) == (0, [])
