@@ -141,13 +141,13 @@ def test_semester_and_month_always_none():
 def test_total_dataset_count():
     """Contagem exata confirmada durante a implementação (regressão).
 
-    144 = microdados (16 grupos, sem o ENADE 2004-2009 removido do
-    servidor do INEP) + 647 = indicadores educacionais (18 grupos). O ENEM
-    cresce um por ano (o catálogo vai até o ano corrente; 144 vale para 2025).
+    156 = microdados (16 grupos, com o ENADE 2004-2009 e o IDD 2014-2019) +
+    647 = indicadores educacionais (18 grupos). O ENEM cresce um por ano (o
+    catálogo vai até o ano corrente; 156 vale para 2025).
     """
     extra_enem = dt.date.today().year - 2025
-    assert len(list_datasets()) == 144 + extra_enem + 647
-    assert len(list_datasets()) == 791 + extra_enem
+    assert len(list_datasets()) == 156 + extra_enem + 647
+    assert len(list_datasets()) == 803 + extra_enem
 
 
 # ---------------------------------------------------------------------------
@@ -249,19 +249,26 @@ def test_saeb_total_entry_count():
 
 
 # ---------------------------------------------------------------------------
-# ENADE (sufixos LGPD, sem 2020, 2024-2009 descontinuados, 2022=.rar)
+# ENADE (sufixos LGPD, sem 2020, 2022=.rar)
 # ---------------------------------------------------------------------------
 
 
-def test_enade_removed_2004_2009_dead_urls():
-    """ENADE 2004–2009: microdados removidos do servidor do INEP (404
-    confirmado na checagem de 2026-10-12) — edições descontinuadas,
-    removidas do catálogo."""
-    years = {e["year"] for e in GROUPS["enade"]["entries"]}
-    assert years & set(range(2004, 2010)) == set()
-    assert min(years) == 2010
-    for e in GROUPS["enade"]["entries"]:
-        assert "microdados_enade_200" not in e["url"]
+def test_enade_2004_2009_usam_o_sufixo_lgpd():
+    """ENADE 2004–2009 estão na fonte, só com o sufixo ``_LGPD`` (o nome sem ele,
+    ``microdados_enade_2004.zip``, dá 404: por isso foram tomadas por removidas)."""
+    entries = {e["year"]: e for e in GROUPS["enade"]["entries"]}
+    assert set(range(2004, 2010)) <= set(entries)
+    assert min(entries) == 2004
+    for year in range(2004, 2010):
+        entry = entries[year]
+        assert (
+            entry["url"]
+            == f"https://download.inep.gov.br/microdados/microdados_enade_{year}_LGPD.zip"
+        )
+        assert entry["ext"] == "zip"
+        assert entry["id"] == f"enade-microdados-{year}"
+        assert entry["base_id"] == "enade-microdados"
+        assert entry["name"] == f"ENADE Microdados — {year}"
 
 
 def test_enade_has_no_2020_entry():
@@ -284,12 +291,12 @@ def test_enade_only_2022_is_rar():
 
 def test_enade_lgpd_suffix_years():
     lgpd_years = {e["year"] for e in GROUPS["enade"]["entries"] if "_LGPD" in e["url"]}
-    assert lgpd_years == set(range(2012, 2020)) | {2022}
+    assert lgpd_years == set(range(2004, 2010)) | set(range(2012, 2020)) | {2022}
 
 
 def test_enade_total_entry_count():
-    """19 → 13 após descontinuar 2004-2009 (06 entradas mortas, §2.4)."""
-    assert len(GROUPS["enade"]["entries"]) == 13
+    """2004-2009 (6) + 2010-2019 (10) + 2021, 2022 e 2023 (3); sem 2020."""
+    assert len(GROUPS["enade"]["entries"]) == 19
 
 
 # ---------------------------------------------------------------------------
@@ -320,9 +327,23 @@ def test_ana_has_exactly_2014_and_2016():
     assert years == {2014, 2016}
 
 
-def test_idd_has_exactly_2021_2022_2023():
+def test_idd_has_2014_2019_and_2021_2023():
     years = {e["year"] for e in GROUPS["idd"]["entries"]}
-    assert years == {2021, 2022, 2023}
+    assert years == set(range(2014, 2020)) | {2021, 2022, 2023}
+
+
+def test_idd_2014_2019_sao_7z():
+    """As edições de 2014 a 2019 são ``.7z`` (``.zip`` dá 404); as de 2021 a 2023,
+    ``.zip`` (a de 2022 é um RAR5 com essa extensão)."""
+    for e in GROUPS["idd"]["entries"]:
+        ext = "7z" if e["year"] <= 2019 else "zip"
+        assert e["ext"] == ext
+        assert (
+            e["url"]
+            == f"https://download.inep.gov.br/microdados/microdados_IDD_{e['year']}.{ext}"
+        )
+        assert e["id"] == f"idd-microdados-{e['year']}"
+        assert e["name"] == f"IDD {e['year']}"
 
 
 def test_idd_url_uses_uppercase_idd():
@@ -349,6 +370,17 @@ def test_talis_has_two_editions_with_different_url_patterns():
     assert years == {2018, 2024}
     entry_2024 = next(e for e in entries if e["year"] == 2024)
     assert "microdados_do_brasil_na_talis_2024_v2" in entry_2024["url"]
+
+
+def test_talis_2018_e_rar():
+    """A página da fonte linka ``microdados_talis_2018.zip`` (404); o arquivo
+    publicado é ``microdados_talis_2018.rar``."""
+    entry = next(e for e in GROUPS["talis"]["entries"] if e["year"] == 2018)
+    assert (
+        entry["url"]
+        == "https://download.inep.gov.br/microdados/talis/microdados_talis_2018.rar"
+    )
+    assert entry["ext"] == "rar"
 
 
 # ---------------------------------------------------------------------------

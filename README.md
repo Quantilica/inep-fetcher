@@ -92,7 +92,7 @@ quantilica inep pipeline enem -o ./dados/inep --lake ./lake
 | `censo_escolar` | Censo Escolar (Educação Básica) | 1995-presente, anual |
 | `censo_educacao_superior` | Censo da Educação Superior | 1995-2024, anual |
 | `saeb` | SAEB | 1995-2023, bienal |
-| `enade` | ENADE | 2010-2023, anual (sem 2020; 2004-2009 descontinuados) |
+| `enade` | ENADE | 2004-2023, anual (sem 2020) |
 | `ana` | Avaliação Nacional da Alfabetização | 2014, 2016 |
 | `encceja` | Encceja | 2013-2025, com lacunas |
 | `censo_magisterio` | Censo dos Profissionais do Magistério | 2003 |
@@ -101,7 +101,7 @@ quantilica inep pipeline enem -o ./dados/inep --lake ./lake
 | `pnd` | Prova Nacional Docente | 2025 |
 | `pnera` | Pesquisa Nacional de Educação na Reforma Agrária | 2004 |
 | `pesquisa_discriminacao` | Pesquisa de Ações Discriminatórias no Âmbito Escolar | 2008 |
-| `idd` | Indicador de Diferença entre Desempenho Observado e Esperado | 2021-2023 |
+| `idd` | Indicador de Diferença entre Desempenho Observado e Esperado | 2014-2019, 2021-2023 |
 | `enem_por_escola` | ENEM por Escola | 2005-2015 (agregado em 1 arquivo) |
 | `talis` | TALIS (pesquisa internacional de docência) | 2018, 2024 |
 

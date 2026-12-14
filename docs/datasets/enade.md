@@ -383,8 +383,8 @@ Microdados do Enade, exame do Sistema Nacional de Avaliação da Educação Supe
 
 ## Origem e coleta
 
-- O fetcher baixa `https://download.inep.gov.br/microdados/microdados_enade_<ano>.zip` (2010, 2011, 2021, 2023), `microdados_enade_<ano>_LGPD.zip` (2012 a 2019) e `microdados_enade_2022_LGPD.rar` (2022), conforme o catálogo; o nome do arquivo na fonte não segue uma regra única.
-- Não houve edição em 2020 (o catálogo registra que o exame não foi aplicado). A página oficial lista também as edições de 2004 a 2009, que o catálogo do fetcher não inclui, de modo que o lake começa em 2010.
+- O fetcher baixa `https://download.inep.gov.br/microdados/microdados_enade_<ano>.zip` (2010, 2011, 2021, 2023), `microdados_enade_<ano>_LGPD.zip` (2004 a 2009 e 2012 a 2019) e `microdados_enade_2022_LGPD.rar` (2022), conforme o catálogo; o nome do arquivo na fonte não segue uma regra única.
+- Não houve edição em 2020 (o catálogo registra que o exame não foi aplicado). As edições de 2004 a 2009 existem na fonte, só com o sufixo `_LGPD` (o nome sem ele responde 404, e por isso o catálogo as deu por removidas até a versão 0.13.1; HEAD de 2026-12-14: ZIP de 40 a 135 MB, com a assinatura de um ZIP). Constam do catálogo depois da versão 0.13.1 e entram no lake na próxima conversão; esta página, o dicionário e o esquema descrevem 2010 em diante e não foram conferidos contra essas seis edições.
 - Cada ZIP tem a pasta `LEIA-ME` (manual do usuário, questionário do estudante, dicionário de arquivos e de variáveis; em 2014, 2017 e 2021 também o questionário de licenciatura e, em 2021, as questões complementares da pandemia) e a pasta `DADOS` com os `.txt`. O conversor lê só os `.txt` de `DADOS`.
 - O manual diz que os arquivos usam ponto e vírgula, cabeçalho na primeira linha, decimal com ponto e valores faltantes como ponto nas variáveis numéricas e em branco nas de texto; `DS_VT_ACE_OFG` e `DS_VT_ACE_OCE` devem ser lidos como texto.
 - Tamanhos descompactados do índice dos ZIP: `arq3` (prova e notas) é o maior, com 100 MB em 2010, 121 MB em 2021 e 92 MB em 2023; `arq1` tem 17,8 MB em 2023 e os arquivos de uma pergunta do questionário, 6,1 MB em 2023.
@@ -625,7 +625,7 @@ A coluna *Arquivos* indica em quais arquivos do lake a coluna aparece (o nome do
 - **Formato numérico.** A nota usa ponto decimal (`10.7`), embora o dicionário de 2010 a 2012 mostre a faixa com vírgula. `nt_*` vai de 0 a 100 no dicionário; vetores como `ds_vt_ace_ofg` são texto e podem começar com dígitos, não os converta.
 - **Anonimização.** Não há código nem nome do estudante. Mesmo assim sexo, idade, cor ou raça e renda aparecem em arquivos por estudante; use só agregados e respeite a regra de cursos com poucos respondentes.
 - **O pacote de 2022 é RAR.** É o único do catálogo; o conversor o lê, mas sem manual do usuário na pasta `LEIA-ME`.
-- **Edições de 2004 a 2009 ficam de fora.** A página oficial as lista, mas o fetcher não as coleta; o Manual diz que o exame é censitário desde 2010 e que só concluintes fazem a prova desde 2011, de modo que a edição de 2010 já é anterior a essa regra e as séries não são comparáveis sem cuidado.
+- **Edições de 2004 a 2009: no catálogo, ainda não documentadas.** O fetcher as coleta depois da versão 0.13.1, mas esta página descreve só 2010 em diante e o layout dessas edições (arquivos, colunas, questionário) não foi conferido. O Manual diz que o exame é censitário desde 2010 e que só concluintes fazem a prova desde 2011, de modo que a edição de 2010 já é anterior a essa regra e as séries não são comparáveis sem cuidado.
 
 ## Exemplos
 

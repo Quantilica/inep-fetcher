@@ -61,5 +61,4 @@ Os esquemas (`*.schema.json`) foram gerados por conversão local, com o converso
 ## Fora do lake
 
 - `pnd` (Prova Nacional Docente 2025): a fonte publica `microdados_pnd_2025.rar`; até a versão 0.13.0 o catálogo do fetcher apontava para `.zip`, que responde 404, e o dataset não chegou ao lake. A página foi escrita a partir do RAR da fonte.
-- `talis` 2018: a URL do catálogo responde 404; só a edição 2024 está no lake.
-- `enade` 2004 a 2009 e `idd` 2014 a 2019 existem na fonte e não constam do catálogo nem do lake (ver as páginas).
+- `talis` 2018, `enade` 2004 a 2009 e `idd` 2014 a 2019: depois da versão 0.13.1 constam do catálogo (a URL do TALIS 2018 era a errada: o arquivo é `.rar`; o ENADE 2004 a 2009 só existe com o sufixo `_LGPD`; o IDD 2014 a 2019 é `.7z`). As páginas e os esquemas descrevem as edições já convertidas (TALIS 2024, ENADE 2010 em diante, IDD 2021 em diante) e não foram conferidos contra essas edições; elas entram no lake na próxima conversão.

@@ -1,10 +1,11 @@
 """ENADE (Exame Nacional de Desempenho dos Estudantes) catalog.
 
 Nomenclatura irregular confirmada via curl: sufixo _LGPD aparece e some
-entre edições, 2020 não existe (ENADE não aplicado — pandemia), e 2022 é
-o único dataset .rar de todo o catálogo INEP (não .zip).
-Microdados de 2004-2009 foram removidos do servidor do INEP (404,
-checagem de 2026-10-12) — edições descontinuadas.
+entre edições (2004-2009 e 2012-2019 o têm; 2010, 2011, 2021 e 2023 não), 2020
+não existe (ENADE não aplicado — pandemia), e 2022 é o único ENADE em .rar.
+As edições de 2004 a 2009 só existem com o sufixo ``_LGPD``: o nome sem ele
+(``microdados_enade_2004.zip``) responde 404, o que levou, em 2026-10-12, a
+tomá-las por removidas.
 """
 
 from ._catalog_base import DatasetEntry, GroupInfo
@@ -29,8 +30,7 @@ def _entry(year: int, url: str, ext: str = "zip") -> DatasetEntry:
 
 
 _enade_entries: list[DatasetEntry] = [
-    # 2004-2009: microdados removidos do servidor do INEP (404 na checagem de
-    # 2026-10-12) — edições descontinuadas, não fazem parte do catálogo.
+    *[_entry(y, f"{_BASE}/microdados_enade_{y}_LGPD.zip") for y in range(2004, 2010)],
     *[_entry(y, f"{_BASE}/microdados_enade_{y}.zip") for y in range(2010, 2012)],
     *[_entry(y, f"{_BASE}/microdados_enade_{y}_LGPD.zip") for y in range(2012, 2020)],
     # 2020: não existe (ENADE não foi aplicado)

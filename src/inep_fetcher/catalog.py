@@ -8,9 +8,8 @@ avaliações de edição única (Pnera, Censo do Magistério):
 - catalog_censo:                 Censo Escolar (1995-presente, 1 exceção em 2025)
 - catalog_censo_superior:        Censo da Educação Superior (1995-2024, sem exceções)
 - catalog_saeb:                  SAEB (1995-2023, bienal, nomenclatura irregular)
-- catalog_enade:                 ENADE (2010-2023 sem 2020; 2004-2009
-                                 descontinuados — 404 no servidor, sufixos
-                                 LGPD, 2022=.rar)
+- catalog_enade:                 ENADE (2004-2023 sem 2020; sufixos LGPD,
+                                 2022=.rar)
 - catalog_ana:                   Avaliação Nacional da Alfabetização (2014, 2016)
 - catalog_encceja:               Encceja (2013-2025, com lacunas)
 - catalog_censo_magisterio:      Censo dos Profissionais do Magistério (2003)
@@ -20,9 +19,9 @@ avaliações de edição única (Pnera, Censo do Magistério):
 - catalog_pnera:                 Pesquisa Nac. de Educação na Reforma Agrária (2004)
 - catalog_pesquisa_discriminacao: Pesquisa de Ações Discriminatórias (2008)
 - catalog_idd:                   Indicador de Diferença Desemp. Observado/Esperado
-                                  (2021-2023)
+                                  (2014-2019 em .7z, 2021-2023)
 - catalog_enem_por_escola:       ENEM por Escola (2005-2015, agregado em 1 arquivo)
-- catalog_talis:                 TALIS (2018, 2024)
+- catalog_talis:                 TALIS (2018 em .rar, 2024)
 - catalog_indicadores:           18 Indicadores Educacionais derivados (não
                                   microdados brutos — ver docstring do módulo)
 

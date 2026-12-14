@@ -7,6 +7,14 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+### Adicionado
+
+- **Catálogo: ENADE 2004 a 2009 e IDD 2014 a 2019.** As seis edições do ENADE existem na fonte, só com o sufixo `_LGPD` (`microdados_enade_2004_LGPD.zip` a `microdados_enade_2009_LGPD.zip`); o nome sem ele responde 404, e foi isso que as fez passar por removidas. O IDD de 2014 a 2019 está em `microdados_IDD_<ano>.7z` (ZIP responde 404). O `enade` passa a cobrir 2004-2023 (sem 2020) e o `idd`, 2014-2019 e 2021-2023.
+
+### Corrigido
+
+- **`talis`: o catálogo pedia a URL errada da edição 2018.** A página da fonte aponta para `microdados_talis_2018.zip`, que responde 404; o arquivo publicado é `microdados_talis_2018.rar`. A verificação de frescor tratava o 404 como arquivo indisponível, sem erro, e a edição nunca foi coletada. A entrada passa a apontar para o `.rar` (`ext="rar"`).
+
 ## [0.13.1] - 2026-12-09
 
 ### Corrigido

@@ -7,7 +7,7 @@ dataset:
   orgao: Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (Inep)
   pagina_oficial: https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/talis
   licenca: Não informada especificamente para este conjunto; o portal do Inep declara que todo o conteúdo do site está sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada (conferido em 2026-11-15).
-  periodicidade: a TALIS é um levantamento internacional de ciclo plurianual; o lake tem só a edição de 2024 (a de 2018 consta do catálogo e da página, mas não foi coletada)
+  periodicidade: a TALIS é um levantamento internacional de ciclo plurianual; o lake tem a edição de 2024 (a de 2018 consta do catálogo depois da versão 0.13.1 e entra no lake na próxima conversão)
   cobertura:
     inicio: '2024'
     fim: '2024'
@@ -62,7 +62,7 @@ Microdados do Brasil na Teaching and Learning International Survey (TALIS) 2024,
 | Órgão | Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (Inep) |
 | Página oficial | https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/talis |
 | Licença | Não informada especificamente para este conjunto; o portal do Inep declara que todo o conteúdo do site está sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada (conferido em 2026-11-15). |
-| Periodicidade | a TALIS é um levantamento internacional de ciclo plurianual; o lake tem só a edição de 2024 (a de 2018 consta do catálogo e da página, mas não foi coletada) |
+| Periodicidade | a TALIS é um levantamento internacional de ciclo plurianual; o lake tem a edição de 2024 (a de 2018 consta do catálogo depois da versão 0.13.1 e entra no lake na próxima conversão) |
 | Cobertura | 2024 a 2024 |
 | Unidade (uma linha) | um professor (arquivos de professores) ou um diretor de escola (arquivos de diretores), numa etapa de ensino |
 | Granularidade | espacial: escola (código numérico `idschool`), sem UF nem município; temporal: ano da edição (2024) |
@@ -80,7 +80,7 @@ Microdados do Brasil na Teaching and Learning International Survey (TALIS) 2024,
 ## Origem e coleta
 
 - O fetcher baixa `https://download.inep.gov.br/microdados/talis/microdados_do_brasil_na_talis_2024_v2.zip` (9.999.901 bytes; última modificação na fonte em 2025-11-19, lido em 2026-11-15). A página oficial indica "Atualizado em 19/11/2025".
-- **Edição de 2018 não coletada.** O catálogo do fetcher e a página oficial apontam para `https://download.inep.gov.br/microdados/talis/microdados_talis_2018.zip`, que responde 404 (conferido em 2026-11-15). Na mesma pasta existe `microdados_talis_2018.rar` (7.815.796 bytes, última modificação na fonte em 2022-07-12; a página oficial diz "Atualizado em 23/03/2020"), que responde 200. Por isso o lake só tem 2024.
+- **Edição de 2018.** A página oficial aponta para `https://download.inep.gov.br/microdados/talis/microdados_talis_2018.zip`, que responde 404 (conferido em 2026-11-15 e em 2026-12-14). O arquivo publicado é `microdados_talis_2018.rar` (7.815.796 bytes, última modificação na fonte em 2022-07-12; a página oficial diz "Atualizado em 23/03/2020"; a assinatura confere com a de um RAR), que responde 200. Até a versão 0.13.1 o catálogo pedia o `.zip` e a edição nunca foi coletada; depois da 0.13.1 pede o `.rar`. O dicionário e os esquemas desta página descrevem só a edição de 2024: a de 2018 entra no lake na próxima conversão e seu conteúdo não foi conferido.
 - No bruto, o arquivo se chama `talis/talis-microdados_2024@AAAAMMDD.zip`, em que o sufixo é a data de modificação na fonte.
 - O ZIP tem a pasta `TALIS_2024_VOL_1` com `DADOS` (seis CSV: `DADOS - Base Internacional` com `Anos Finais do EF` e `Anos Iniciais do EF`, e `DADOS - Base Nacional` com as mesmas duas pastas), `ANEXOS` (`ANEXO I - Questionários` em português e em inglês, e `ANEXO II - Dicionário de Dados` em xlsx) e `LEIA-ME` (`Leia-me.pdf`, o manual do usuário, com instruções para abrir os CSV em SPSS, SAS e R e para usar o IDB Analyzer).
 - Tamanhos descompactados dos CSV (lidos no índice do ZIP): `BRASIL_PROFESSORES_AF_INTERN` 7.139.749 bytes; `BRASIL_PROFESSORES_AI_INTERN` 7.152.071; `BRASIL_DIRETORES_AF_INTERN` 411.846; `BRASIL_DIRETORES_AI_INTERN` 554.553; `BRASIL_PROFESSORES_AF_NAC` 3.436.951; `BRASIL_PROFESSORES_AI_NAC` 3.368.883. Linhas de dados conferidas nos CSV da fonte em 2026-11-15: 3.009, 2.994, 212, 284, 3.009 e 2.994, nessa ordem.
