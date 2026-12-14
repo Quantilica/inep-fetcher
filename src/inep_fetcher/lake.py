@@ -17,6 +17,7 @@ Datasets in the Lake:
 
 from __future__ import annotations
 
+import codecs
 import datetime as dt
 import hashlib
 import logging
@@ -318,6 +319,38 @@ def _require_separator(path: Path) -> None:
             f"{path.name}: separador de colunas não detectado "
             "(não é CSV delimitado; largura fixa precisa de layout)"
         )
+
+
+#: Tamanho do bloco com que o texto é conferido (a verificação lê o arquivo todo).
+_ENCODING_CHUNK = 4 * 1024 * 1024
+
+
+def _text_encoding(path: Path) -> str:
+    """Codificação de um CSV/TXT do INEP: ``utf-8`` ou ``latin-1``.
+
+    O padrão da casa é latin-1 (o ENEM, os censos, o SAEB); alguns arquivos vêm em
+    UTF-8, com BOM ou sem (os TXT do Enamed, os CSV do Censo da Educação Superior
+    2025, o ``TS_ITEM`` do ANA), e lidos como latin-1 viram ``Ã§`` no dado e ``ï»¿``
+    colado ao nome da primeira coluna (``NU_ANO`` virava ``inu_ano``). Vale o BOM
+    ou, sem ele, o arquivo inteiro ser UTF-8 válido e ter ao menos um byte fora do
+    ASCII. Arquivo só ASCII devolve ``latin-1``, o que não muda nada na saída, e
+    qualquer byte inválido em UTF-8 devolve ``latin-1`` na hora, sem ler o resto.
+    """
+    decoder = codecs.getincrementaldecoder("utf-8")()
+    non_ascii = False
+    try:
+        with open(path, "rb") as fh:
+            first = True
+            while chunk := fh.read(_ENCODING_CHUNK):
+                if first and chunk.startswith(codecs.BOM_UTF8):
+                    return "utf-8"
+                first = False
+                non_ascii = non_ascii or not chunk.isascii()
+                decoder.decode(chunk)
+        decoder.decode(b"", final=True)  # sequência cortada no fim do arquivo
+    except UnicodeDecodeError:
+        return "latin-1"
+    return "utf-8" if non_ascii else "latin-1"
 
 
 #: Linha de arquivo de checksum: hash hex de MD5 (32), SHA-1 (40), SHA-256 (64) ou
@@ -714,7 +747,7 @@ def _write_csv(
     src_origin: Path | None = None,
     origin_outputs: list[str] | None = None,
 ) -> Any:
-    """CSV delimitado (latin-1) para o lake, com o separador detectado e a reserva.
+    """CSV delimitado para o lake, com a codificação e o separador detectados.
 
     Nos indicadores (planilhas exportadas para CSV), o título acima do
     cabeçalho é pulado (``skip``) e as colunas finais sem nome e sem valor
@@ -722,15 +755,18 @@ def _write_csv(
     """
     sep = _detect_separator(src)
     indicator = dataset_id in INDICADORES_GROUPS
+    encoding = _text_encoding(src)
     if indicator:
         # o título pode não ter o separador do dado: confere na linha do cabeçalho
-        sep = detect_separator(src, _SEPARATORS, sep)
+        sep = detect_separator(src, _SEPARATORS, sep, encoding=encoding)
     fallback_sep = "," if sep == ";" else ";"
     with scratch_dir() as work:
 
         def attempt(use_sep: str) -> Any:
             read_from, skip, origin = src, 0, src_origin
-            plan = clean_csv(src, use_sep, work) if indicator else None
+            plan = (
+                clean_csv(src, use_sep, work, encoding=encoding) if indicator else None
+            )
             if plan is not None:
                 skip = plan.skip
                 if plan.path is not None:
@@ -739,7 +775,7 @@ def _write_csv(
             kwargs: dict[str, Any] = {
                 "partitions": part_vals,
                 "separator": use_sep,
-                "encoding": "latin-1",
+                "encoding": encoding,
                 "converter": _converter_tag(),
             }
             if skip:
@@ -791,7 +827,9 @@ def _member_key(origin: Path | str, member: str | None = None) -> str:
 #: arquivo compactado ou planilha, um Parquet com revisão menor (ou sem ela) manda
 #: reabrir e regravar o arquivo, varrendo o que a regra atual já não gera. Versão
 #: nova do pacote que não muda a saída **não** mexe aqui, e não reabre nada.
-CONVERSAO_REVISAO = 1
+#: Revisões: 1 (0.12.0) grava a revisão e varre as saídas órfãs; 2 lê UTF-8 como UTF-8
+#: (``ana``, ``enamed``, ``censo-educacao-superior`` 2025).
+CONVERSAO_REVISAO = 2
 _CONVERSAO = re.compile(r"\bconversao=(\d+)")
 
 

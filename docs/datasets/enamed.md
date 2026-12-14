@@ -170,7 +170,7 @@ Microdados do Exame Nacional de Avaliação da Formação Médica (Enamed), inst
 
 | Arquivo | Conteúdo (do dicionário de arquivos do Inep) | Colunas |
 |---|---|---|
-| `microdados_enade_2025_arq1` | caracterização do curso | `inu_ano` (`NU_ANO`), `tp_inscricao`, `co_curso`, `co_ies`, `co_categad`, `co_orgacad`, `co_grupo`, `co_munic_curso`, `co_uf_curso`, `co_regiao_curso` |
+| `microdados_enade_2025_arq1` | caracterização do curso | `nu_ano`, `tp_inscricao`, `co_curso`, `co_ies`, `co_categad`, `co_orgacad`, `co_grupo`, `co_munic_curso`, `co_uf_curso`, `co_regiao_curso` |
 | `arq2` | informações acadêmicas: ano de conclusão do ensino médio, ano de início da graduação e turno | `ano_fim_em`, `ano_in_grad`, `co_turno_graduacao` |
 | `arq3` | prova e resultados: caderno, número de itens válidos, anulados e desconsiderados, vetores, tipo de presença, proficiência, nota, acertos por área, percentual de acertos para o Enare, respostas do Questionário de Percepção de Prova e, a partir de 28/04/2026, opção de uso no Enare e ano e semestre de conclusão do curso | `co_caderno` a `in_semestre_curso` (28 colunas) |
 | `arq4` | avaliação dos estudantes sobre o processo formativo, em escala de concordância de 1 a 6, e itens de recomendação | `qe_i18` a `qe_i58` |
@@ -181,7 +181,7 @@ Microdados do Exame Nacional de Avaliação da Formação Médica (Enamed), inst
 
 | Arquivo | Conteúdo (do dicionário de arquivos do Inep) | Colunas |
 |---|---|---|
-| `microdados_demais_part_2025_arq1` | prova e resultados: caderno, itens válidos, anulados e desconsiderados, vetores, presença, proficiência, nota, acertos por área, percentual de acertos para o Enare e respostas do Questionário de Percepção de Prova | `inu_ano` (`NU_ANO`), `tp_inscricao`, `co_caderno` a `co_rs_i9` (27 colunas no arquivo) |
+| `microdados_demais_part_2025_arq1` | prova e resultados: caderno, itens válidos, anulados e desconsiderados, vetores, presença, proficiência, nota, acertos por área, percentual de acertos para o Enare e respostas do Questionário de Percepção de Prova | `nu_ano`, `tp_inscricao`, `co_caderno` a `co_rs_i9` (27 colunas no arquivo) |
 | `arq2`, `arq3` | sexo; idade no dia da prova | `tp_sexo`; `nu_idade` |
 | `arq4` a `arq13` | uma questão do Questionário Contextual por arquivo, na ordem (`arq4` é `nu_questao_01`, até `arq13`, que é `nu_questao_10`): estado civil, filhos, cor ou raça, deficiência, renda, tempo desde a conclusão do curso, trabalho atual, tempo como médico, carga horária semanal e esferas de atuação pretendidas | `nu_questao_01` a `nu_questao_10` |
 
@@ -196,7 +196,7 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 ## Variáveis
 
 As descrições e os códigos vêm do dicionário de variáveis (xlsx), com as abas `DICIONÁRIO DE VARIÁVEIS - ENADE`, `DICIONÁRIO DE VARIÁVEIS - DP` e `DICIONÁRIO - PARÂMETROS`. Quando uma coluna existe nos dois públicos com descrição diferente, a descrição junta as duas versões.
-A coluna *Arquivos* indica em quais arquivos do lake a coluna aparece (o nome do arquivo sem o ano); a coluna `inu_ano` está em todos os arquivos de dados. Os códigos de resposta do Questionário do Estudante são letras (A, B, …); `.` marca "sem resposta" nas respostas de texto e nos números.
+A coluna *Arquivos* indica em quais arquivos do lake a coluna aparece (o nome do arquivo sem o ano); a coluna `nu_ano` está em todos os arquivos de dados. Os códigos de resposta do Questionário do Estudante são letras (A, B, …); `.` marca "sem resposta" nas respostas de texto e nos números.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período | Arquivos |
 |---|---|---|---|---|---|---|
@@ -207,7 +207,7 @@ A coluna *Arquivos* indica em quais arquivos do lake a coluna aparece (o nome do
 | `cor_bisserial` | `COR_BISSERIAL` | texto | Correlação Bisserial (Min = - 1; Max = 1) | — | todo | `microdados_parametros_itens` |
 | `infit` | `INFIT` | texto | Estatística de Ajuste INFIT na TRI (Min = - 9,9999; Max = 9,9999) | — | todo | `microdados_parametros_itens` |
 | `outfit` | `OUTFIT` | texto | Estatística de Ajuste OUTFIT na TRI (Min = - 9,9999; Max = 9,9999) | — | todo | `microdados_parametros_itens` |
-| `inu_ano` | `INU_ANO` | texto | Ano de realização do exame (2025). Na fonte a coluna se chama `NU_ANO`; o arquivo começa com a marca de ordem de bytes UTF-8 (BOM), que o conversor leu como parte do nome, e a coluna ficou `inu_ano` em todos os arquivos de dados | — | todo | `microdados_demais_part_arq1`, `microdados_demais_part_arq10`, `microdados_demais_part_arq11` e mais 33 |
+| `nu_ano` | `NU_ANO` | texto | Ano de realização do exame (2025). Os arquivos começam com a marca de ordem de bytes UTF-8 (BOM), que o conversor descarta (até a versão 0.13.1 ela era lida como parte do nome e a coluna saía como `inu_ano`) | — | todo | `microdados_demais_part_arq1`, `microdados_demais_part_arq10`, `microdados_demais_part_arq11` e mais 33 |
 | `tp_inscricao` | `TP_INSCRICAO` | texto | Tipo de inscrição | 1 = Concluinte do Enade; 2 = Demais Participantes | todo | `microdados_demais_part_arq1`, `microdados_enade_arq1` |
 | `co_caderno` | `CO_CADERNO` | texto | Código do caderno respondido pelo participante (1 e 2) | — | todo | `microdados_demais_part_arq1`, `microdados_enade_arq3` |
 | `nu_item` | `NU_ITEM` | texto | Número de itens válidos. (90 itens) | — | todo | `microdados_demais_part_arq1`, `microdados_enade_arq3` |
@@ -322,13 +322,13 @@ A coluna *Arquivos* indica em quais arquivos do lake a coluna aparece (o nome do
 ## No lake
 
 - Dataset `inep/enamed`, particionado por `ano` (única partição: 2025); um Parquet por TXT, no padrão `enamed-microdados_2025__microdados_enade_2025_arq<N>.parquet`, `enamed-microdados_2025__microdados_demais_part_2025_arq<N>.parquet` e `enamed-microdados_2025__microdados2025_parametros_itens.parquet`.
-- Todas as colunas são texto, com os nomes normalizados (minúsculas). Em todos os arquivos de dados a coluna `NU_ANO` aparece como `inu_ano` (veja Cuidados de uso).
+- Todas as colunas são texto, com os nomes normalizados (minúsculas). Os TXT são lidos como UTF-8 e a marca BOM do início é descartada: a coluna de ano se chama `nu_ano`, como na fonte (veja Cuidados de uso).
 - A coluna `ano` é a edição, tirada do nome do arquivo.
 
 ## Cuidados de uso
 
-- **A coluna de ano se chama `inu_ano`.** Os 36 TXT de dados começam com a marca de ordem de bytes UTF-8 (BOM), que o conversor lê como latin-1 e junta ao primeiro nome de coluna; `NU_ANO` vira `inu_ano` em todos os arquivos, e não existe coluna `nu_ano` no lake. Use `ano` (a partição) ou `inu_ano`; o dicionário da fonte não conhece esse nome.
-- **Não há ligação entre arquivos por participante, e a chave do dataset fica vazia.** Entre os concluintes, só `co_curso` liga os arquivos (e cada linha de um casa com várias do outro no mesmo curso: agregue por curso antes de juntar). Entre os demais participantes só há `inu_ano`, igual para todos, e nada liga os arquivos. Nunca junte os arquivos por posição de linha.
+- **Lake construído até a versão 0.13.1: a coluna de ano se chama `inu_ano`.** Os 36 TXT de dados começam com a marca de ordem de bytes UTF-8 (BOM), que aquelas versões liam como latin-1 e juntavam ao primeiro nome de coluna (`NU_ANO` virava `inu_ano`, sem coluna `nu_ano`). Depois dela a conversão lê UTF-8 e o nome é `nu_ano`; um lake com Parquet de antes tem `inu_ano` até a reconversão (a revisão 2 da conversão regrava o arquivo sozinha). Use `ano` (a partição), que vale nos dois casos.
+- **Não há ligação entre arquivos por participante, e a chave do dataset fica vazia.** Entre os concluintes, só `co_curso` liga os arquivos (e cada linha de um casa com várias do outro no mesmo curso: agregue por curso antes de juntar). Entre os demais participantes só há `nu_ano`, igual para todos, e nada liga os arquivos. Nunca junte os arquivos por posição de linha.
 - **Presença e notas.** `tp_pres` na fonte: concluintes, 555 (presente com resultado válido) em 39.257 linhas, 222 (ausente) em 517 e 334 (eliminado) em 20; demais participantes, 555 em 49.783, 222 em 7.021 e 334 em 29. O manual diz que `proficiencia` e `nt_ger` ficam em branco para ausentes e eliminados. Filtre `tp_pres` = 555 antes de calcular desempenho.
 - **Dois públicos nas mesmas colunas.** `co_caderno`, `tp_pres`, `proficiencia`, `nt_ger`, `tp_sexo` e `nu_idade` existem nos dois conjuntos de arquivos (a coluna *Arquivos* mostra a origem); some só dentro de cada público. Cuidado com `tp_inscricao` (1 concluinte, 2 demais participantes) ao empilhar `arq3` dos concluintes e `arq1` dos demais participantes.
 - **Decimais com ponto e vazios de dois tipos.** Ao contrário do Enade das Licenciaturas e da PND, o Enamed usa ponto decimal (por exemplo, `2.900` e `-3.655`). O manual manda ler os valores faltantes numéricos como `.` e os de caractere como vazio.

@@ -11,6 +11,10 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 - **Catálogo: ENADE 2004 a 2009 e IDD 2014 a 2019.** As seis edições do ENADE existem na fonte, só com o sufixo `_LGPD` (`microdados_enade_2004_LGPD.zip` a `microdados_enade_2009_LGPD.zip`); o nome sem ele responde 404, e foi isso que as fez passar por removidas. O IDD de 2014 a 2019 está em `microdados_IDD_<ano>.7z` (ZIP responde 404). O `enade` passa a cobrir 2004-2023 (sem 2020) e o `idd`, 2014-2019 e 2021-2023.
 
+### Alterado
+
+- **Mudança de contrato: nomes de coluna e texto de `ana`, `enamed` e `censo-educacao-superior` 2025.** O conversor deixa de ler todo CSV/TXT como latin-1: reconhece o UTF-8 (BOM, ou arquivo inteiro UTF-8 válido com acentos) e o lê como UTF-8; só ASCII e o que não é UTF-8 seguem latin-1, sem mudança na saída. Mudam a coluna `NU_ANO` dos 36 TXT do `enamed`, que saía como `inu_ano` (o BOM, três bytes, colado ao nome) e passa a `nu_ano`; a `NU_ANO_CENSO` dos sete CSV do `censo-educacao-superior` 2025, que saía `inu_ano_censo` e passa a `nu_ano_censo`; e o texto de `ts_item.tipo_item` no `ana` (2014 e 2016) e no `saeb` (2019 e 2021), que saía `ProduÃ§Ã£o Textual` e passa a `Produção Textual`. A revisão da conversão sobe para 2 (`CONVERSAO_REVISAO`): a primeira conversão depois desta versão relê e regrava os ZIP, RAR e planilhas do lake uma vez, e assim nenhuma partição fica com o esquema velho ao lado de uma nova. Datasets a reconverter por causa do texto: `enamed`, `ana`, `censo-educacao-superior` (a edição 2025) e `saeb` (os `ts_item` de 2019 e 2021).
+
 ### Corrigido
 
 - **`talis`: o catálogo pedia a URL errada da edição 2018.** A página da fonte aponta para `microdados_talis_2018.zip`, que responde 404; o arquivo publicado é `microdados_talis_2018.rar`. A verificação de frescor tratava o 404 como arquivo indisponível, sem erro, e a edição nunca foi coletada. A entrada passa a apontar para o `.rar` (`ext="rar"`).
