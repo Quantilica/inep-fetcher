@@ -18,11 +18,12 @@ Datasets in the Lake:
 from __future__ import annotations
 
 import codecs
+import csv
 import datetime as dt
 import hashlib
 import logging
-import os
 import re
+import shutil
 import unicodedata
 import zipfile
 from contextlib import ExitStack
@@ -333,26 +334,35 @@ def _text_encoding(path: Path) -> str:
     O padrão da casa é latin-1 (o ENEM, os censos, o SAEB); alguns arquivos vêm em
     UTF-8, com BOM ou sem (os TXT do Enamed, os CSV do Censo da Educação Superior
     2025, o ``TS_ITEM`` do ANA), e lidos como latin-1 viram ``Ã§`` no dado e ``ï»¿``
-    colado ao nome da primeira coluna (``NU_ANO`` virava ``inu_ano``). Vale o BOM
-    ou, sem ele, o arquivo inteiro ser UTF-8 válido e ter ao menos um byte fora do
-    ASCII. Arquivo só ASCII devolve ``latin-1``, o que não muda nada na saída, e
-    qualquer byte inválido em UTF-8 devolve ``latin-1`` na hora, sem ler o resto.
+    colado ao nome da primeira coluna (``NU_ANO`` virava ``inu_ano``). Vale UTF-8 se
+    o arquivo inteiro é UTF-8 válido e tem o BOM ou ao menos um byte fora do ASCII.
+    Só ASCII devolve ``latin-1``, o que não muda nada na saída. Um byte inválido em
+    UTF-8 devolve ``latin-1`` na hora, sem ler o resto (com aviso, se o arquivo tem
+    BOM: o chamador lê então uma cópia sem o BOM).
     """
     decoder = codecs.getincrementaldecoder("utf-8")()
     non_ascii = False
+    bom = False
     try:
         with open(path, "rb") as fh:
             first = True
             while chunk := fh.read(_ENCODING_CHUNK):
-                if first and chunk.startswith(codecs.BOM_UTF8):
-                    return "utf-8"
-                first = False
+                if first:
+                    bom = chunk.startswith(codecs.BOM_UTF8)
+                    first = False
                 non_ascii = non_ascii or not chunk.isascii()
                 decoder.decode(chunk)
         decoder.decode(b"", final=True)  # sequência cortada no fim do arquivo
-    except UnicodeDecodeError:
+    except UnicodeDecodeError as exc:
+        if bom:
+            logger.warning(
+                "%s: começa com BOM de UTF-8 mas tem bytes que não são UTF-8 "
+                "válido (%s); lido como latin-1, sem o BOM",
+                path.name,
+                exc.reason,
+            )
         return "latin-1"
-    return "utf-8" if non_ascii else "latin-1"
+    return "utf-8" if bom or non_ascii else "latin-1"
 
 
 #: Linha de arquivo de checksum: hash hex de MD5 (32), SHA-1 (40), SHA-256 (64) ou
@@ -739,18 +749,40 @@ def _convert_fixed_width(
     return _output_keys(outputs)
 
 
-#: Datasets cujos decimais vêm com vírgula nos TXT ("-2,46117"), apesar de o manual
-#: mandar ponto. As colunas decimais saem como ``DOUBLE``; as demais seguem texto.
-DATASETS_DECIMAL_VIRGULA = frozenset({"talis", "enade-licenciaturas", "pnd"})
+#: Colunas decimais de cada dataset, fixas para todas as edições e arquivos (nome no
+#: lake). O tipo é decidido pelo nome, nunca pelo conteúdo de um arquivo: com uma
+#: decisão por arquivo, a mesma coluna sairia ``DOUBLE`` numa edição e texto noutra
+#: (uma edição com decimal de ponto, ou sem nenhum valor decimal), e as partições
+#: do dataset deixariam de ter o mesmo esquema. Os TXT do Enade das Licenciaturas e
+#: da PND trazem decimais com vírgula (``-2,46117``); o ``talis`` 2024, com vírgula
+#: (``304,64572547``) e o de 2018, com ponto (``299.26258``).
+#:
+#: ``talis``: os pesos (``*wgt*``, dos 100 pesos de replicação) e as escalas e razões
+#: derivadas, ``t3``/``t4`` e a sigla da escala (``t4stratio``, ``t3coop``), mais
+#: ``stratio``, ``taratio`` e ``tpratio`` sem prefixo (2018). Fora ficam as variáveis
+#: derivadas de código (``t4tagegr``, ``t3placma``), os itens de questionário e a
+#: ``version``, que é código de arquivo.
+_TALIS_ESCALAS = (
+    "adle|advdrt|autch|blfdrt|chfat|clain|clasm|clibul|clsdis|cogac|coles|comsel|coop"
+    "|disc|divp|drtiia|drtwci|effpd|emps|exch|exinf|fulfil|gromst|instle|jobsa|jobsat"
+    "|joytch|jsenv|jsenvt|jspro|jsprot|mopu|mosu|oppart|pacad|pacadt|pble|pcom|pdbar"
+    "|pdbr|pdeli|pdgenp|pdiv|pdivb|pdivbf|pdped|pdsubmp|perut|pjobsa|pjobsat|pjsenv"
+    "|pjsenvt|pjspro|pjsprot|placsn|pleadp|pleads|poppart|porgin|ptlead|pwels|pwload"
+    "|relead|satat|secls|sedrt|seeng|sefe|seins|self|semul|sesdev|sesen|socut|stake"
+    "|stbeh|stratio|stud|stuhar|taratio|team|tlead|tpra|tpratio|ttaratio|ttlratio"
+    "|ttnratio|valp|wels|wload|wloadt"
+)
+_NOTAS = re.compile(r"proficiencia|nt_obj|nt_dis|nt_ger")
+COLUNAS_DECIMAIS: dict[str, re.Pattern[str]] = {
+    "pnd": _NOTAS,
+    "enade-licenciaturas": _NOTAS,
+    "talis": re.compile(rf".*wgt.*|t[34](?:{_TALIS_ESCALAS})|stratio|taratio|tpratio"),
+}
 
-#: Decimal com vírgula (``-2,46117``; o SAS também grava ``,6``, sem parte inteira) e
-#: número em geral (inteiro ou decimal com vírgula), em expressão regular do DuckDB.
-_COM_VIRGULA = "^-?[0-9]*,[0-9]+$"
-_NUMERO = "^-?([0-9]+(,[0-9]+)?|,[0-9]+)$"
-
-#: Valores (sem os espaços das pontas) que marcam ausência e não contam para dizer se
-#: a coluna é decimal: o campo vazio, ``NA``, ``.`` e o espaço da fonte (``" "``).
-_AUSENTES = ("", "NA", ".")
+#: Versão do contrato dos datasets de ``COLUNAS_DECIMAIS``: sobe quando a lista muda.
+#: Todo Parquet desses datasets (CSV e planilha) a grava no rodapé, com ou sem coluna
+#: decimal, e o pulo (``origin_complete``, ``is_current``) a confere.
+CONTRATO_VERSAO = 1
 
 
 def _column_name(raw: str) -> str:
@@ -770,55 +802,69 @@ def _column_names(raws: list[str]) -> list[str]:
     return out
 
 
-def _decimal_contract(
-    dataset_id: str, path: Path, separator: str, encoding: str
-) -> DataContract | None:
-    """Contrato que tipa como ``DOUBLE`` as colunas decimais com vírgula de ``path``.
+def _header_names(path: Path, separator: str, encoding: str) -> list[str]:
+    """Nomes das colunas na primeira linha de ``path`` (sem ler o resto do arquivo)."""
+    with open(path, encoding=_python_codec(encoding), newline="") as fh:
+        line = fh.readline()
+    rows = list(csv.reader([line], delimiter=separator))
+    return rows[0] if rows else []
 
-    Coluna decimal é a que tem ao menos um valor ``-1,5`` (ou ``,5``) e em que todos
-    os valores (fora os de :data:`_AUSENTES`) são número, com ou sem parte decimal
-    (a nota ``0`` ao lado de ``19,6``). Os marcadores de ausência (``NA``, ``.``,
-    espaço) viram nulos (contados em ``quantilica.cast_nulls``). Coluna sem nenhum
-    valor com vírgula (código, contagem, texto) fica como está, texto. ``None`` se
-    não há coluna decimal.
+
+def _python_codec(encoding: str) -> str:
+    """``utf-8-sig`` para ``utf-8`` (descarta o BOM), o próprio nome nos demais."""
+    return "utf-8-sig" if encoding == "utf-8" else encoding
+
+
+def _contract(dataset_id: str, columns: list[str] | None = None) -> DataContract | None:
+    """Contrato do dataset: as colunas decimais entre ``columns`` e a versão fixa.
+
+    ``None`` se o dataset não tem lista de colunas decimais. Sem ``columns`` (ou sem
+    nenhuma coluna da lista no arquivo) o contrato é vazio: só carrega a versão, que
+    o rodapé de todo Parquet do dataset registra e o pulo confere. Um valor que não é
+    número, numa coluna da lista, vira nulo (``TRY_CAST``; o ponto e a vírgula valem
+    como separador decimal) e nunca muda o tipo da coluna.
     """
-    read = (
-        f"read_csv('{str(path).replace(chr(39), chr(39) * 2)}', "
-        f"delim='{separator}', header=true, all_varchar=true, "
-        f"encoding='{encoding}', null_padding=true, strict_mode=false, comment='')"
-    )
-    absent = ", ".join(f"'{v}'" for v in _AUSENTES)
-    conn = duckdb.connect()
-    try:
-        for variable, setting in (
-            ("QUANTILICA_DUCKDB_MEMORY", "memory_limit"),
-            ("QUANTILICA_DUCKDB_THREADS", "threads"),
-        ):
-            value = os.environ.get(variable, "").strip()
-            if re.fullmatch(r"[0-9.]+ ?[A-Za-z]*", value):
-                conn.execute(f"SET {setting} = '{value}'")
-        raws = [r[0] for r in conn.execute(f"DESCRIBE SELECT * FROM {read}").fetchall()]
-        if not raws:
-            return None
-        aggregates = []
-        for raw in raws:
-            col = '"' + raw.replace('"', '""') + '"'
-            aggregates.append(
-                f"count(*) FILTER (WHERE trim({col}) ~ '{_COM_VIRGULA}')"
-                f", count(*) FILTER (WHERE trim({col}) NOT IN ({absent}) "
-                f"AND trim({col}) !~ '{_NUMERO}')"
-            )
-        row = conn.execute(f"SELECT {', '.join(aggregates)} FROM {read}").fetchall()[0]
-    finally:
-        conn.close()
+    pattern = COLUNAS_DECIMAIS.get(dataset_id)
+    if pattern is None:
+        return None
     fields = [
         Field(name, pl.Float64, required=False)
-        for i, name in enumerate(_column_names(raws))
-        if row[2 * i] and not row[2 * i + 1]
+        for name in columns or ()
+        if pattern.fullmatch(name)
     ]
-    if not fields:
-        return None
-    return DataContract(dataset_id=f"inep.{dataset_id}", fields=fields, version=1)
+    return DataContract(
+        dataset_id=f"inep.{dataset_id}", fields=fields, version=CONTRATO_VERSAO
+    )
+
+
+def _warn_cast_nulls(label: str, cast_nulls: dict[str, int]) -> None:
+    """Avisa, por coluna, dos valores que não viraram número e ficaram nulos.
+
+    A contagem inclui os marcadores de ausência da fonte (``NA``, ``.``, o espaço),
+    que também viram nulo; o tipo da coluna não muda.
+    """
+    lost = {name: n for name, n in cast_nulls.items() if n}
+    if lost:
+        logger.warning(
+            "%s: valores que não são número viraram nulo nas colunas decimais "
+            "(inclui NA, '.' e espaço): %s",
+            label,
+            ", ".join(f"{name}={n}" for name, n in sorted(lost.items())),
+        )
+
+
+def _has_bom(path: Path) -> bool:
+    with open(path, "rb") as fh:
+        return fh.read(3) == codecs.BOM_UTF8
+
+
+def _without_bom(src: Path, work: Path) -> Path:
+    """Cópia de ``src`` sem o BOM, para ler como latin-1 o que não é UTF-8 válido."""
+    out = Path(work) / f"sem-bom-{src.name}"
+    with open(src, "rb") as fin, open(out, "wb") as fout:
+        fin.seek(3)
+        shutil.copyfileobj(fin, fout, 1 << 24)
+    return out
 
 
 def _write_csv(
@@ -837,19 +883,27 @@ def _write_csv(
     cabeçalho é pulado (``skip``) e as colunas finais sem nome e sem valor
     saem (o CSV é reescrito); os microdados seguem direto para o DuckDB.
     """
-    sep = _detect_separator(src)
     indicator = dataset_id in INDICADORES_GROUPS
     encoding = _text_encoding(src)
-    if indicator:
-        # o título pode não ter o separador do dado: confere na linha do cabeçalho
-        sep = detect_separator(src, _SEPARATORS, sep, encoding=encoding)
-    fallback_sep = "," if sep == ";" else ";"
     with scratch_dir() as work:
+        source = src
+        if encoding != "utf-8" and _has_bom(src):
+            # BOM num arquivo que não é UTF-8 válido: lê como latin-1 sem o BOM
+            source = _without_bom(src, Path(work))
+        sep = _detect_separator(source)
+        if indicator:
+            # o título pode não ter o separador do dado: confere na linha do cabeçalho
+            sep = detect_separator(source, _SEPARATORS, sep, encoding=encoding)
+        fallback_sep = "," if sep == ";" else ";"
 
         def attempt(use_sep: str) -> Any:
-            read_from, skip, origin = src, 0, src_origin
+            read_from, skip, origin = source, 0, src_origin
+            if source is not src:
+                origin = src_origin or src
             plan = (
-                clean_csv(src, use_sep, work, encoding=encoding) if indicator else None
+                clean_csv(source, use_sep, work, encoding=encoding)
+                if indicator
+                else None
             )
             if plan is not None:
                 skip = plan.skip
@@ -862,10 +916,14 @@ def _write_csv(
                 "encoding": encoding,
                 "converter": _converter_tag(),
             }
-            if dataset_id in DATASETS_DECIMAL_VIRGULA:
-                contract = _decimal_contract(dataset_id, read_from, use_sep, encoding)
-                if contract is not None:
-                    kwargs["contract"] = contract
+            contract = _contract(
+                dataset_id,
+                _column_names(_header_names(read_from, use_sep, encoding))
+                if dataset_id in COLUNAS_DECIMAIS
+                else None,
+            )
+            if contract is not None:
+                kwargs["contract"] = contract
             if skip:
                 kwargs["skip"] = skip
             if file_key_name is not None:
@@ -874,7 +932,9 @@ def _write_csv(
                 kwargs["src_origin"] = origin
             if origin_outputs is not None:
                 kwargs["origin_outputs"] = origin_outputs
-            return writer.write_duckdb(read_from, **kwargs)
+            written = writer.write_duckdb(read_from, **kwargs)
+            _warn_cast_nulls(src.name, written.cast_nulls)
+            return written
 
         try:
             return attempt(sep)
@@ -1238,6 +1298,7 @@ def _write_workbook(
             file_key_name=None if solo else _member_key(origin, label),
             converter=_converter_tag(),
             origin_outputs=declared,
+            contract=_contract(dataset_id),
         )
         if written.status == "skipped":
             result.skipped += 1
@@ -1463,21 +1524,38 @@ class LakeConverter:
                     # (origin_outputs) e o pulo exige que todas existam: conversão
                     # interrompida, membro que falha ou sem layout deixam a declaração
                     # incompleta e o arquivo é reaberto, repetindo o erro.
+                    # a versão do contrato que o rodapé dos Parquets do dataset registra
+                    contract = _contract(dataset_id)
+                    contract_version = contract.version if contract else None
                     if suffix in _TABULAR_SUFFIXES:
-                        if writer.is_current(path, partitions=part_vals):
+                        if writer.is_current(
+                            path, partitions=part_vals, contract=contract
+                        ):
                             result.skipped += 1
                             sweep({file_key(path.name)})
                             continue
                         if suffix in _PLANILHA_SUFFIXES and writer.origin_complete(
-                            path
+                            path, contract_version=contract_version
                         ):
                             # planilha de várias abas: um Parquet por aba
-                            declared = writer.origin_outputs(path) or ()
+                            declared = (
+                                writer.origin_outputs(
+                                    path, contract_version=contract_version
+                                )
+                                or ()
+                            )
                             result.skipped += len(declared) or 1
                             sweep(_output_keys(declared))
                             continue
-                    elif writer.origin_complete(path):
-                        declared = writer.origin_outputs(path) or ()
+                    elif writer.origin_complete(
+                        path, contract_version=contract_version
+                    ):
+                        declared = (
+                            writer.origin_outputs(
+                                path, contract_version=contract_version
+                            )
+                            or ()
+                        )
                         result.skipped += len(declared) or 1
                         sweep(_output_keys(declared))
                         continue

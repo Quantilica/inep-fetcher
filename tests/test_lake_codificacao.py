@@ -51,7 +51,7 @@ def _footer(root: Path, key: str) -> dict[str, str]:
         (b"a;b\n1;2\n", "latin-1"),  # só ASCII: tanto faz, fica o padrão da casa
         (b"", "latin-1"),
         (b"\xef\xbb\xbfNU_ANO;CO\n2025;1\n", "utf-8"),  # BOM
-        (b"\xef\xbb\xbfNU_ANO;CO\n2025;1\n\xe9\n", "utf-8"),  # BOM manda
+        (b"\xef\xbb\xbfNU_ANO;CO\n2025;1\n\xe9\n", "latin-1"),  # BOM, mas byte inválido
         ("a;b\nProdução;1\n".encode(), "utf-8"),
         ("a;b\nProdução;1\n".encode("latin-1"), "latin-1"),
         (b"a;b\n\x80\x81;1\n", "latin-1"),  # bytes C1 não são UTF-8 válido

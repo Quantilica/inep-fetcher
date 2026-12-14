@@ -3753,7 +3753,7 @@
     {
       "nome": "version",
       "tipos": [
-        "double"
+        "string"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
