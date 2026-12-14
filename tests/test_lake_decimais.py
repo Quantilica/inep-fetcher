@@ -67,7 +67,11 @@ NOTAS = ("proficiencia", "nt_obj", "nt_dis", "nt_ger")
     ],
 )
 def test_notas_sao_double_pelo_nome(
-    tmp_path: Path, dataset: str, pasta: str, arquivo: str
+    tmp_path: Path,
+    caplog: pytest.LogCaptureFixture,
+    dataset: str,
+    pasta: str,
+    arquivo: str,
 ) -> None:
     """``proficiencia`` e ``nt_*`` são ``DOUBLE`` sempre, mesmo a coluna só de
     inteiros (``nt_obj``) ou só de ausentes (``nt_dis``); o resto segue texto."""
@@ -75,8 +79,11 @@ def test_notas_sao_double_pelo_nome(
         tmp_path / "raw" / dataset / f"{dataset}-microdados_2025@20260909.zip",
         {f"{pasta}/{arquivo}": ARQ1},
     )
-    result, root = _convert(tmp_path, dataset)
+    with caplog.at_level("WARNING", logger="inep_fetcher.lake"):
+        result, root = _convert(tmp_path, dataset)
     assert result.errors == []
+    # NA, "." e espaço são ausência: viram nulo sem aviso
+    assert "não são número" not in caplog.text
     df = _read(root, Path(arquivo).stem.lower())
     for coluna in NOTAS:
         assert df.schema[coluna] == pl.Float64, coluna
@@ -87,7 +94,7 @@ def test_notas_sao_double_pelo_nome(
     for coluna in ("nu_ano", "co_grupo", "ds_vt_gab_obj", "qt_acertos"):
         assert df.schema[coluna] == pl.String, coluna
     assert df["co_grupo"].to_list() == ["702", "703", "704", "705"]
-    # o que não é número vira nulo e entra na contagem do rodapé (NA e espaço)
+    # a ausência (NA e espaço) vira nulo e entra na contagem do rodapé
     cast_nulls = _footer(root, Path(arquivo).stem.lower())["quantilica.cast_nulls"]
     assert '"proficiencia": 2' in cast_nulls
 
@@ -95,7 +102,7 @@ def test_notas_sao_double_pelo_nome(
 def test_valor_que_nao_e_numero_vira_nulo_com_aviso_e_nao_muda_o_tipo(
     tmp_path: Path, caplog: pytest.LogCaptureFixture
 ) -> None:
-    csv = b"NT_GER;NT_OBJ;OUTRA\n1,5;x;3,5\n2,5;7;y\n"
+    csv = b"NT_GER;NT_OBJ;OUTRA\n1,5;x;3,5\n2,5;7;y\n3,5;NA;z\n"
     _zip(
         tmp_path / "raw" / "pnd" / "pnd-microdados_2025@20260909.zip",
         {"2.DADOS/microdados2025_pnd_arq1.txt": csv},
@@ -104,11 +111,12 @@ def test_valor_que_nao_e_numero_vira_nulo_com_aviso_e_nao_muda_o_tipo(
         result, root = _convert(tmp_path, "pnd")
     assert result.errors == []
     df = _read(root, "pnd_arq1")
-    assert df["nt_ger"].to_list() == [1.5, 2.5]
-    assert df["nt_obj"].to_list() == [None, 7.0]
+    assert df["nt_ger"].to_list() == [1.5, 2.5, 3.5]
+    assert df["nt_obj"].to_list() == [None, 7.0, None]
     assert df.schema["nt_obj"] == pl.Float64
-    assert df["outra"].to_list() == ["3,5", "y"]  # fora da lista: texto, intacta
-    assert "nt_obj=1" in caplog.text
+    assert df["outra"].to_list() == ["3,5", "y", "z"]  # fora da lista: texto, intacta
+    assert "nt_obj=1" in caplog.text  # o "x"; o "NA" não conta
+    assert "nt_ger" not in caplog.text
 
 
 # talis: a edição de 2018 tem decimal com ponto e vírgula como separador de campo;
@@ -378,7 +386,9 @@ def test_segunda_rodada_pula_o_compactado_sem_reabri_lo(
     assert result.errors == []
     assert result.converted == 3
     for chave in ("pnd_arq1", "pnd_arq2", "parametros_itens"):
-        assert _footer(root, chave)["quantilica.contract.version"] == "1"
+        assert _footer(root, chave)["quantilica.contract.version"] == str(
+            lake.CONTRATO_VERSAO
+        )
 
     abertos: list[Path] = []
     original = lake.extract_archive
@@ -402,7 +412,7 @@ def test_descritor_tem_contrato_fixo_qualquer_que_seja_o_ultimo_arquivo(
     _, root = _convert(tmp_path, "pnd")
     desc = (root / "_dataset.json").read_text()
     assert '"contract_id": "inep.pnd"' in desc
-    assert '"contract_version": 1' in desc
+    assert f'"contract_version": {lake.CONTRATO_VERSAO}' in desc
 
 
 def test_bom_com_bytes_que_nao_sao_utf8_le_como_latin1_sem_o_bom(
@@ -436,3 +446,47 @@ def test_bytes_c1_do_cp1252_nao_derrubam_o_compactado_de_decimais(
     df = _read(root, "pnd_arq1")
     assert df["nt_ger"].to_list() == [1.5]
     assert df["no_curso"].to_list() == ["\x93Letras\x94"]
+
+
+def test_coluna_da_lista_so_com_texto_e_erro_do_membro_e_nao_grava_nada(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    """Anular a coluna em silêncio perderia o dado, e deixá-la texto misturaria tipos
+    entre as partições: o membro é um erro claro do build, os outros seguem."""
+    _zip(
+        tmp_path / "raw" / "pnd" / "pnd-microdados_2025@20260909.zip",
+        {
+            "2.DADOS/microdados2025_pnd_arq1.txt": b"NT_GER;NT_OBJ\nbom;1,5\nruim;2\n",
+            "2.DADOS/microdados2025_pnd_arq2.txt": b"NT_GER;CO\n1,5;1\n",
+        },
+    )
+    result, root = _convert(tmp_path, "pnd")
+    assert len(result.errors) == 1
+    assert "nt_ger" in result.errors[0]
+    assert "pnd_arq1" in result.errors[0] or "arq1.txt" in result.errors[0]
+    assert sorted(p.name.split("__")[1] for p in root.rglob("*.parquet")) == [
+        "microdados2025_pnd_arq2.parquet"
+    ]
+    # o ZIP fica incompleto: a próxima rodada reabre e repete o erro
+    again, _ = _convert(tmp_path, "pnd")
+    assert len(again.errors) == 1
+
+
+def test_contrato_de_versao_antiga_e_regravado(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Um lake gravado com a decisão por arquivo (contrato 1) não fica preso."""
+    _pnd_com_planilha(tmp_path)
+    with monkeypatch.context() as m:
+        m.setattr(lake, "CONTRATO_VERSAO", lake.CONTRATO_VERSAO - 1)
+        result, root = _convert(tmp_path, "pnd")
+    assert result.errors == []
+    assert _footer(root, "pnd_arq1")["quantilica.contract.version"] == "1"
+
+    result, root = _convert(tmp_path, "pnd")
+    assert (result.converted, result.errors) == (3, [])
+    for chave in ("pnd_arq1", "pnd_arq2", "parametros_itens"):
+        versao = _footer(root, chave)["quantilica.contract.version"]
+        assert versao == str(lake.CONTRATO_VERSAO)
+    result, _ = _convert(tmp_path, "pnd")
+    assert (result.converted, result.skipped) == (0, 3)

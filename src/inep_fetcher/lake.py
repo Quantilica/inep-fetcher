@@ -22,6 +22,7 @@ import csv
 import datetime as dt
 import hashlib
 import logging
+import os
 import re
 import shutil
 import unicodedata
@@ -621,6 +622,7 @@ def _convert_fixed_width(
     writer: LakeWriter,
     part_vals: dict[str, Any],
     result: ConvertResult,
+    dataset_id: str,
 ) -> set[str] | None:
     """SAEB 1995-2005: TXT de largura fixa em ``DADOS/`` + scripts SAS de layout.
 
@@ -737,6 +739,7 @@ def _convert_fixed_width(
                     file_key_name=_member_key(path, names[txt]),
                     converter=_converter_tag(),
                     origin_outputs=outputs,
+                    contract=_contract(dataset_id),
                 )
         except Exception as exc:
             first_line = (str(exc).strip().splitlines() or [repr(exc)])[0]
@@ -779,10 +782,11 @@ COLUNAS_DECIMAIS: dict[str, re.Pattern[str]] = {
     "talis": re.compile(rf".*wgt.*|t[34](?:{_TALIS_ESCALAS})|stratio|taratio|tpratio"),
 }
 
-#: Versão do contrato dos datasets de ``COLUNAS_DECIMAIS``: sobe quando a lista muda.
+#: Versão do contrato dos datasets de ``COLUNAS_DECIMAIS``: sobe quando a lista muda
+#: (a 1 era a decisão por arquivo, a 2 é a lista fixa por nome).
 #: Todo Parquet desses datasets (CSV e planilha) a grava no rodapé, com ou sem coluna
 #: decimal, e o pulo (``origin_complete``, ``is_current``) a confere.
-CONTRATO_VERSAO = 1
+CONTRATO_VERSAO = 2
 
 
 def _column_name(raw: str) -> str:
@@ -837,18 +841,101 @@ def _contract(dataset_id: str, columns: list[str] | None = None) -> DataContract
     )
 
 
-def _warn_cast_nulls(label: str, cast_nulls: dict[str, int]) -> None:
-    """Avisa, por coluna, dos valores que não viraram número e ficaram nulos.
+class DecimalLayoutError(ValueError):
+    """Coluna da lista decimal sem nenhum valor numérico no arquivo (só texto)."""
 
-    A contagem inclui os marcadores de ausência da fonte (``NA``, ``.``, o espaço),
-    que também viram nulo; o tipo da coluna não muda.
+
+#: Marcadores de ausência da fonte numa coluna decimal: viram nulo sem aviso.
+_AUSENTES = ("NA", ".")
+
+
+def _audit_decimals(
+    path: Path,
+    separator: str,
+    encoding: str,
+    raws: list[str],
+    columns: list[str],
+    listed: list[str],
+) -> dict[str, tuple[int, int]] | None:
+    """``{coluna: (valores numéricos, valores que não são número)}`` das colunas
+    decimais de ``path``, sem contar a ausência (campo vazio, ``NA``, ``.``, espaço).
+
+    Uma passada do DuckDB sobre só as colunas da lista, com o mesmo cast do escritor
+    (``TRY_CAST`` com a vírgula trocada por ponto). ``None`` se o DuckDB não consegue
+    ler o arquivo (bytes C1 do cp1252, por exemplo): a conversão segue e o aviso
+    cai para a contagem total do escritor.
     """
-    lost = {name: n for name, n in cast_nulls.items() if n}
+    wanted = {name: raw for raw, name in zip(raws, columns, strict=True)}
+    read = (
+        f"read_csv('{str(path).replace(chr(39), chr(39) * 2)}', "
+        f"delim='{separator}', header=true, all_varchar=true, "
+        f"encoding='{encoding}', null_padding=true, strict_mode=false, comment='')"
+    )
+    absent = ", ".join(f"'{v}'" for v in ("", *_AUSENTES))
+    aggregates = []
+    for name in listed:
+        col = '"' + wanted[name].replace('"', '""') + '"'
+        cast = f"try_cast(replace(trim({col}), ',', '.') AS DOUBLE)"
+        aggregates.append(
+            f"count(*) FILTER (WHERE {cast} IS NOT NULL), "
+            f"count(*) FILTER (WHERE {col} IS NOT NULL AND trim({col}) NOT IN "
+            f"({absent}) AND {cast} IS NULL)"
+        )
+    conn = duckdb.connect()
+    try:
+        for variable, setting in (
+            ("QUANTILICA_DUCKDB_MEMORY", "memory_limit"),
+            ("QUANTILICA_DUCKDB_THREADS", "threads"),
+        ):
+            value = os.environ.get(variable, "").strip()
+            if re.fullmatch(r"[0-9.]+ ?[A-Za-z]*", value):
+                conn.execute(f"SET {setting} = '{value}'")
+        row = conn.execute(f"SELECT {', '.join(aggregates)} FROM {read}").fetchall()[0]
+    except duckdb.Error as exc:
+        logger.info("%s: contagem das colunas decimais não feita: %s", path.name, exc)
+        return None
+    finally:
+        conn.close()
+    return {name: (row[2 * i], row[2 * i + 1]) for i, name in enumerate(listed)}
+
+
+def _require_decimal_numbers(audit: dict[str, tuple[int, int]]) -> None:
+    """Coluna da lista sem nenhum número e com texto é erro do arquivo.
+
+    Checado antes de gravar: anulá-la em silêncio perderia o dado, e mantê-la texto
+    deixaria a coluna com tipos diferentes entre as partições. O erro
+    (:class:`DecimalLayoutError`) aparece no resultado da conversão e o arquivo é
+    refeito a cada build, até alguém olhar. Coluna só de ausência segue ``DOUBLE``.
+    """
+    for name, (numeric, bad) in audit.items():
+        if bad and not numeric:
+            raise DecimalLayoutError(
+                f"coluna decimal {name!r} só tem texto ({bad} valores, nenhum "
+                "número): o layout do arquivo mudou? (nada foi gravado)"
+            )
+
+
+def _warn_decimals(
+    label: str,
+    audit: dict[str, tuple[int, int]] | None,
+    cast_nulls: dict[str, int],
+) -> None:
+    """Avisa, por arquivo, dos valores que não são número e viraram nulo.
+
+    ``audit`` (sem a ausência: campo vazio, ``NA``, ``.``, espaço) é a contagem
+    exata. Sem ela (``None``), o aviso usa o total do escritor, que inclui a ausência.
+    """
+    if audit is not None:
+        lost = {name: bad for name, (_, bad) in audit.items() if bad}
+        note = ""
+    else:
+        lost = {name: n for name, n in cast_nulls.items() if n}
+        note = " (inclui NA, '.' e espaço)"
     if lost:
         logger.warning(
-            "%s: valores que não são número viraram nulo nas colunas decimais "
-            "(inclui NA, '.' e espaço): %s",
+            "%s: valores que não são número viraram nulo nas colunas decimais%s: %s",
             label,
+            note,
             ", ".join(f"{name}={n}" for name, n in sorted(lost.items())),
         )
 
@@ -916,12 +1003,13 @@ def _write_csv(
                 "encoding": encoding,
                 "converter": _converter_tag(),
             }
-            contract = _contract(
-                dataset_id,
-                _column_names(_header_names(read_from, use_sep, encoding))
+            raws = (
+                _header_names(read_from, use_sep, encoding)
                 if dataset_id in COLUNAS_DECIMAIS
-                else None,
+                else None
             )
+            columns = _column_names(raws) if raws is not None else None
+            contract = _contract(dataset_id, columns)
             if contract is not None:
                 kwargs["contract"] = contract
             if skip:
@@ -932,8 +1020,25 @@ def _write_csv(
                 kwargs["src_origin"] = origin
             if origin_outputs is not None:
                 kwargs["origin_outputs"] = origin_outputs
+            listed = [f.name for f in contract.fields] if contract else []
+            audit = None
+            if listed and not writer.is_current(
+                read_from,
+                partitions=part_vals,
+                file_key_name=file_key_name,
+                src_origin=origin,
+                contract=contract,
+                origin_outputs=origin_outputs,
+            ):
+                assert raws is not None and columns is not None
+                audit = _audit_decimals(
+                    read_from, use_sep, encoding, raws, columns, listed
+                )
+                if audit is not None:
+                    _require_decimal_numbers(audit)
             written = writer.write_duckdb(read_from, **kwargs)
-            _warn_cast_nulls(src.name, written.cast_nulls)
+            if listed and written.status != "skipped":
+                _warn_decimals(src.name, audit, written.cast_nulls)
             return written
 
         try:
@@ -1586,7 +1691,7 @@ class LakeConverter:
                         with scratch_dir() as tmp:
                             extracted_files = extract_archive(path, tmp)
                             written_keys = _convert_fixed_width(
-                                path, tmp, year, writer, part_vals, result
+                                path, tmp, year, writer, part_vals, result, dataset_id
                             )
                             if written_keys is not None:
                                 if len(result.errors) == errors_before:
@@ -1682,15 +1787,22 @@ class LakeConverter:
                                 except LakeError as exc:
                                     result.errors.append(f"{path.name}: {exc}")
                                     continue
-                                written = _write_csv(
-                                    writer,
-                                    member,
-                                    dataset_id,
-                                    part_vals,
-                                    file_key_name=key,
-                                    src_origin=path,
-                                    origin_outputs=outputs,
-                                )
+                                try:
+                                    written = _write_csv(
+                                        writer,
+                                        member,
+                                        dataset_id,
+                                        part_vals,
+                                        file_key_name=key,
+                                        src_origin=path,
+                                        origin_outputs=outputs,
+                                    )
+                                except DecimalLayoutError as exc:
+                                    # só este membro fica sem Parquet; o ZIP segue
+                                    result.errors.append(
+                                        f"{path.name}: {member.name}: {exc}"
+                                    )
+                                    continue
 
                                 if written.status == "skipped":
                                     result.skipped += 1

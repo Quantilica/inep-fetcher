@@ -259,6 +259,34 @@ def test_field_after_the_end_of_the_records_is_a_null_column(
     assert df.schema["gab_bl1"] == pl.String
 
 
+def test_fixed_width_with_contract_dataset_skips_on_second_run(
+    tmp_path: Path, raw: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Num dataset com contrato (``COLUNAS_DECIMAIS``) o caminho de largura fixa
+    também grava a versão do contrato; sem isso o pulo, que a confere, nunca valeria."""
+    import re
+
+    from inep_fetcher import lake
+
+    monkeypatch.setitem(lake.COLUNAS_DECIMAIS, "saeb", re.compile("nenhuma"))
+    _zip(
+        raw / "saeb-microdados_1995@20240101.zip",
+        {
+            "INPUTS_SAS_SPSS/DIRETOR/INPUT_SAS_DIRETOR_95.sas": _fx(
+                "INPUT_SAS_DIRETOR_95.sas"
+            ),
+            "DADOS/DIRETOR/DIRETOR_95.TXT": _fx("DIRETOR_95.TXT"),
+        },
+    )
+    result, root = _convert(tmp_path)
+    assert result.errors == [] and result.converted == 1
+    (path,) = list(root.rglob("saeb-microdados_1995__diretor_95.parquet"))
+    meta = pq.read_metadata(path).metadata
+    assert meta[b"quantilica.contract.version"] == str(lake.CONTRATO_VERSAO).encode()
+    again, _ = _convert(tmp_path)
+    assert (again.converted, again.skipped, again.errors) == (0, 1, [])
+
+
 def test_zip_2007_csv_is_unchanged(tmp_path: Path, raw: Path) -> None:
     _zip(
         raw / "saeb-microdados_2021@20240101.zip",
