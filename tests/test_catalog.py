@@ -141,13 +141,13 @@ def test_semester_and_month_always_none():
 def test_total_dataset_count():
     """Contagem exata confirmada durante a implementação (regressão).
 
-    156 = microdados (16 grupos, com o ENADE 2004-2009 e o IDD 2014-2019) +
+    157 = microdados (16 grupos, com o ENADE 2004-2009 e 2025 e o IDD 2014-2019) +
     647 = indicadores educacionais (18 grupos). O ENEM cresce um por ano (o
-    catálogo vai até o ano corrente; 156 vale para 2025).
+    catálogo vai até o ano corrente; 157 vale para 2025).
     """
     extra_enem = dt.date.today().year - 2025
-    assert len(list_datasets()) == 156 + extra_enem + 647
-    assert len(list_datasets()) == 803 + extra_enem
+    assert len(list_datasets()) == 157 + extra_enem + 647
+    assert len(list_datasets()) == 804 + extra_enem
 
 
 # ---------------------------------------------------------------------------
@@ -276,6 +276,25 @@ def test_enade_has_no_2020_entry():
     assert 2020 not in years
 
 
+def test_enade_2025_bacharelado_cst():
+    """O Enade 2025 de bacharelados e CST tem o nome ``bacharelado_CST`` no
+    arquivo, sem sufixo ``_LGPD``; as licenciaturas de 2025 ficam em outro grupo."""
+    entry = next(e for e in GROUPS["enade"]["entries"] if e["year"] == 2025)
+    assert (
+        entry["url"]
+        == "https://download.inep.gov.br/microdados/microdados_enade_bacharelado_CST_2025.zip"
+    )
+    assert entry["ext"] == "zip"
+    assert entry["id"] == "enade-microdados-2025"
+    assert entry["base_id"] == "enade-microdados"
+    assert entry["name"] == "ENADE Microdados — 2025"
+    assert entry["group"] == "enade"
+    lic = GROUPS["enade_licenciaturas"]["entries"]
+    assert [e["year"] for e in lic] == [2025]
+    assert "licenciaturas" in lic[0]["url"]
+    assert 2024 not in {e["year"] for e in GROUPS["enade"]["entries"]}
+
+
 def test_enade_2022_is_rar():
     entry = next(e for e in GROUPS["enade"]["entries"] if e["year"] == 2022)
     assert entry["ext"] == "rar"
@@ -295,8 +314,8 @@ def test_enade_lgpd_suffix_years():
 
 
 def test_enade_total_entry_count():
-    """2004-2009 (6) + 2010-2019 (10) + 2021, 2022 e 2023 (3); sem 2020."""
-    assert len(GROUPS["enade"]["entries"]) == 19
+    """2004-2009 (6) + 2010-2019 (10) + 2021, 2022, 2023 e 2025 (4); sem 2020 e 2024."""
+    assert len(GROUPS["enade"]["entries"]) == 20
 
 
 # ---------------------------------------------------------------------------

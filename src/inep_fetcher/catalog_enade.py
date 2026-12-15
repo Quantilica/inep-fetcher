@@ -6,6 +6,9 @@ não existe (ENADE não aplicado — pandemia), e 2022 é o único ENADE em .rar
 As edições de 2004 a 2009 só existem com o sufixo ``_LGPD``: o nome sem ele
 (``microdados_enade_2004.zip``) responde 404, o que levou, em 2026-10-12, a
 tomá-las por removidas.
+O Enade de 2025 foi dividido pela fonte: bacharelados e CST estão em
+``microdados_enade_bacharelado_CST_2025.zip`` (aqui) e as licenciaturas em
+``microdados_enade_licenciaturas_2025.zip`` (grupo ``enade_licenciaturas``).
 """
 
 from ._catalog_base import DatasetEntry, GroupInfo
@@ -37,6 +40,11 @@ _enade_entries: list[DatasetEntry] = [
     _entry(2021, f"{_BASE}/microdados_enade_2021.zip"),
     _entry(2022, f"{_BASE}/microdados_enade_2022_LGPD.rar", ext="rar"),
     _entry(2023, f"{_BASE}/microdados_enade_2023.zip"),
+    # 2024: a fonte não publica microdados
+    # 2025: ciclo de bacharelados e cursos superiores de tecnologia (CST); o
+    # nome do arquivo traz "bacharelado_CST" antes do ano. As licenciaturas de
+    # 2025 têm grupo próprio (catalog_enade_licenciaturas.py).
+    _entry(2025, f"{_BASE}/microdados_enade_bacharelado_CST_2025.zip"),
 ]
 
 GROUPS_ENADE: dict[str, GroupInfo] = {
