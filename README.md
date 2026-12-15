@@ -92,7 +92,7 @@ quantilica inep pipeline enem -o ./dados/inep --lake ./lake
 | `censo_escolar` | Censo Escolar (Educação Básica) | 1995-presente, anual |
 | `censo_educacao_superior` | Censo da Educação Superior | 1995-2024, anual |
 | `saeb` | SAEB | 1995-2023, bienal |
-| `enade` | ENADE | 2004-2023, anual (sem 2020) |
+| `enade` | ENADE (bacharelados e CST em 2025) | 2004-2023 e 2025, anual (sem 2020 e 2024) |
 | `ana` | Avaliação Nacional da Alfabetização | 2014, 2016 |
 | `encceja` | Encceja | 2013-2025, com lacunas |
 | `censo_magisterio` | Censo dos Profissionais do Magistério | 2003 |
@@ -106,7 +106,7 @@ quantilica inep pipeline enem -o ./dados/inep --lake ./lake
 | `talis` | TALIS (pesquisa internacional de docência) | 2018, 2024 |
 
 **Microdados em arquivos separados (ENADE, ENADE das Licenciaturas, Enamed).**
-Nessas avaliações (`enade` 2010-2023, `enade_licenciaturas` 2025 e `enamed` 2025)
+Nessas avaliações (`enade` 2010-2023 e 2025, `enade_licenciaturas` 2025 e `enamed` 2025)
 o Inep divide os microdados em vários arquivos temáticos (`arq1`, `arq2`, ...) e,
 por exigência da LGPD, ordena cada um por variáveis diferentes de propósito: a
 primeira linha de um arquivo não é a mesma pessoa da primeira linha de outro. **Não
