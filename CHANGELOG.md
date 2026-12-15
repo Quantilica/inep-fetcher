@@ -7,6 +7,8 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+## [0.14.0] - 2026-12-15
+
 ### Adicionado
 
 - **Catálogo: ENADE 2025 (bacharelados e cursos superiores de tecnologia).** A página de microdados do Enade lista `microdados_enade_bacharelado_CST_2025.zip` (ZIP de 48,9 MB), que não estava no catálogo. Entra como a edição 2025 do dataset `enade` (id `enade-microdados-2025`, `year=2025`): o Inep publicou o Enade 2025 em dois pacotes, e as licenciaturas seguem no grupo `enade_licenciaturas`. O `enade` passa a cobrir 2004-2023 (sem 2020) e 2025 (a fonte não publica microdados de 2024). Conversão conferida com o pacote completo, sem erro: 25 `.txt` (498.792 linhas cada, de 3 a 27 colunas, todas texto, como nas edições anteriores) e as 9 abas da planilha `Mapa de rotação dos itens por caderno.xlsx` (um Parquet por aba, de 75 linhas e 7 colunas, que é novidade do pacote). O layout muda: `arq3` ganha as colunas `co_caderno`, `ds_vt_gab_obj`, `ds_vt_esc_obj`, `ds_vt_ace_obj`, `tp_sit_disc`, `nt_obj`, `nt_dis` e `qt_acertos` (e perde as de formação geral e componente específico), o Questionário do Estudante é outro e o decimal das notas vem com vírgula (`10,287`, ponto nas edições anteriores), e por isso as notas `nt_*` do `enade` passam a ser gravadas como número em todas as edições (ver "Alterado"). A página do dataset e o esquema (175 colunas) descrevem a edição.
