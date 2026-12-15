@@ -508,18 +508,18 @@ A coluna *Arquivos* indica em quais arquivos do lake a coluna aparece (o nome do
 | `tp_sce_d1` | `TP_SCE_D1` | texto | Tipo de situação da questão 1 da parte discursiva do componente específico (lista de códigos no dicionário da fonte) Códigos da edição 2023; podem mudar em edições anteriores. | — | 2010 a 2023 | `microdados_arq3` |
 | `tp_sce_d2` | `TP_SCE_D2` | texto | Tipo de situação da questão 2 da parte discursiva do componente específico (lista de códigos no dicionário da fonte) Códigos da edição 2022; podem mudar em edições anteriores. | — | 2010 a 2022 | `microdados_arq3` |
 | `tp_sce_d3` | `TP_SCE_D3` | texto | Tipo de situação da questão 3 da parte discursiva do componente específico (lista de códigos no dicionário da fonte) Códigos da edição 2022; podem mudar em edições anteriores. | — | 2010 a 2022 | `microdados_arq3` |
-| `nt_ger` | `NT_GER` | texto | Nota bruta da prova (valor de 0 a 100): média ponderada da formação geral (25%) e do componente específico (75%) até 2023; em 2025, da prova objetiva (80%) e da questão discursiva (20%). Em 2025 o decimal vem com vírgula (`10,287`). | — | todo | `microdados_arq3` |
-| `nt_fg` | `NT_FG` | texto | Nota bruta na formação geral - Média ponderada da parte objetiva (60%) e discursiva (40%) na formação geral. (valor de 0 a 100) | — | 2010 a 2023 | `microdados_arq3` |
-| `nt_obj_fg` | `NT_OBJ_FG` | texto | Nota bruta na parte objetiva da formação geral. (valor de 0 a 100) | — | 2010 a 2023 | `microdados_arq3` |
-| `nt_dis_fg` | `NT_DIS_FG` | texto | Nota bruta na parte discursiva da formação geral. (valor de 0 a 100) | — | 2010 a 2023 | `microdados_arq3` |
-| `nt_fg_d1` | `NT_FG_D1` | texto | Nota da questão 1 da parte discursiva da formação geral - Média ponderada da parte de Língua Portuguesa (20%) e Conteúdo (80%) da Questão 1 da parte discursiva (valor de 0 a 100) | — | 2010 a 2023 | `microdados_arq3` |
-| `nt_fg_d2` | `NT_FG_D2` | texto | Nota da questão 2 da parte discursiva na formação geral - Média ponderada da parte de Língua Portuguesa (20%) e Conteúdo (80%) da Questão 2 da parte discursiva. (valor de 0 a 100) | — | 2010 a 2022 | `microdados_arq3` |
-| `nt_ce` | `NT_CE` | texto | Nota bruta no componente específico - Média ponderada da parte objetiva (85%) e discursiva (15%) no componente específico. (valor de 0 a 100) | — | 2010 a 2023 | `microdados_arq3` |
-| `nt_obj_ce` | `NT_OBJ_CE` | texto | Nota bruta na parte objetiva do componente específico. (valor de 0 a 100) | — | 2010 a 2023 | `microdados_arq3` |
-| `nt_dis_ce` | `NT_DIS_CE` | texto | Nota bruta na parte discursiva do componente específico. (valor de 0 a 100) | — | 2010 a 2023 | `microdados_arq3` |
-| `nt_ce_d1` | `NT_CE_D1` | texto | Nota da questão 1 da parte discursiva do componente específico. (valor de 0 a 100) | — | 2010 a 2023 | `microdados_arq3` |
-| `nt_ce_d2` | `NT_CE_D2` | texto | Nota da questão 2 da parte discursiva do componente específico. (valor de 0 a 100) | — | 2010 a 2022 | `microdados_arq3` |
-| `nt_ce_d3` | `NT_CE_D3` | texto | Nota da questão 3 da parte discursiva do componente específico. (valor de 0 a 100) | — | 2010 a 2022 | `microdados_arq3` |
+| `nt_ger` | `NT_GER` | decimal | Nota bruta da prova (valor de 0 a 100): média ponderada da formação geral (25%) e do componente específico (75%) até 2023; em 2025, da prova objetiva (80%) e da questão discursiva (20%). Em 2025 o decimal vem com vírgula (`10,287`). | — | todo | `microdados_arq3` |
+| `nt_fg` | `NT_FG` | decimal | Nota bruta na formação geral - Média ponderada da parte objetiva (60%) e discursiva (40%) na formação geral. (valor de 0 a 100) | — | 2010 a 2023 | `microdados_arq3` |
+| `nt_obj_fg` | `NT_OBJ_FG` | decimal | Nota bruta na parte objetiva da formação geral. (valor de 0 a 100) | — | 2010 a 2023 | `microdados_arq3` |
+| `nt_dis_fg` | `NT_DIS_FG` | decimal | Nota bruta na parte discursiva da formação geral. (valor de 0 a 100) | — | 2010 a 2023 | `microdados_arq3` |
+| `nt_fg_d1` | `NT_FG_D1` | decimal | Nota da questão 1 da parte discursiva da formação geral - Média ponderada da parte de Língua Portuguesa (20%) e Conteúdo (80%) da Questão 1 da parte discursiva (valor de 0 a 100) | — | 2010 a 2023 | `microdados_arq3` |
+| `nt_fg_d2` | `NT_FG_D2` | decimal | Nota da questão 2 da parte discursiva na formação geral - Média ponderada da parte de Língua Portuguesa (20%) e Conteúdo (80%) da Questão 2 da parte discursiva. (valor de 0 a 100) | — | 2010 a 2022 | `microdados_arq3` |
+| `nt_ce` | `NT_CE` | decimal | Nota bruta no componente específico - Média ponderada da parte objetiva (85%) e discursiva (15%) no componente específico. (valor de 0 a 100) | — | 2010 a 2023 | `microdados_arq3` |
+| `nt_obj_ce` | `NT_OBJ_CE` | decimal | Nota bruta na parte objetiva do componente específico. (valor de 0 a 100) | — | 2010 a 2023 | `microdados_arq3` |
+| `nt_dis_ce` | `NT_DIS_CE` | decimal | Nota bruta na parte discursiva do componente específico. (valor de 0 a 100) | — | 2010 a 2023 | `microdados_arq3` |
+| `nt_ce_d1` | `NT_CE_D1` | decimal | Nota da questão 1 da parte discursiva do componente específico. (valor de 0 a 100) | — | 2010 a 2023 | `microdados_arq3` |
+| `nt_ce_d2` | `NT_CE_D2` | decimal | Nota da questão 2 da parte discursiva do componente específico. (valor de 0 a 100) | — | 2010 a 2022 | `microdados_arq3` |
+| `nt_ce_d3` | `NT_CE_D3` | decimal | Nota da questão 3 da parte discursiva do componente específico. (valor de 0 a 100) | — | 2010 a 2022 | `microdados_arq3` |
 | `co_rs_i1` | `CO_RS_I1` | texto | 1 - Qual o grau de dificuldade desta prova na parte de Formação Geral? (A = Muito fácil; B = Fácil; C = Médio; D = Difícil; E = Muito difícil; * = Resposta anulada; . = Sem resposta; Valor em branco= Resposta não válida) | — | todo | `microdados_arq3` |
 | `co_rs_i2` | `CO_RS_I2` | texto | 2 - Qual o grau de dificuldade desta prova na parte do Componente Específico? (A = Muito fácil; B = Fácil; C = Médio; D = Difícil; E = Muito difícil; * = Resposta anulada; . = Sem resposta; Valor em branco= Resposta não válida) | — | todo | `microdados_arq3` |
 | `co_rs_i3` | `CO_RS_I3` | texto | 3 - Considerando a extensão da prova, em relação ao tempo total, você considera que a prova foi: (A = Muito longa; B = Longa; C = Adequada; D = Curta; E = Muito curta; * = Resposta anulada; . = Sem resposta; Valor em branco= Resposta não válida) | — | todo | `microdados_arq3` |
@@ -567,10 +567,10 @@ A coluna *Arquivos* indica em quais arquivos do lake a coluna aparece (o nome do
 | `qe_i01` | `QE_I01` | texto | Item do questionário; as alternativas de resposta mudam entre as edições (aqui, 2025): Qual o seu estado civil? (A = Solteiro(a); B = Casado(a) ou vivendo em união estável; C = Separado(a) judicialmente/divorciado(a); D = Viúvo(a); E = Outro) | — | todo | `microdados_arq7` |
 | `qe_i02` | `QE_I02` | texto | Item do questionário cujo enunciado muda entre as edições. Em 2025: Você tem filhos? Em 2010: Como você se considera [raça/cor]? | — | todo | `microdados_arq8` |
 | `qe_i03` | `QE_I03` | texto | Item do questionário cujo enunciado muda entre as edições. Em 2025: Qual é a sua cor ou raça? Em 2010: Onde e com quem você mora atualmente? | — | todo | `microdados_arq9` |
-| `nt_fg_d1_pt` | `NT_FG_D1_PT` | texto | Nota de Língua Portuguesa da questão 1 da parte discursiva da formação geral. (valor de 0 a 100) | — | 2013 a 2023 | `microdados_arq3` |
-| `nt_fg_d1_ct` | `NT_FG_D1_CT` | texto | Nota de Conteúdo da questão 1 da parte discursiva da formação geral. (valor de 0 a 100) | — | 2013 a 2023 | `microdados_arq3` |
-| `nt_fg_d2_pt` | `NT_FG_D2_PT` | texto | Nota de Língua Portuguesa da questão 2 da parte discursiva da formação geral. (valor de 0 a 100) | — | 2013 a 2022 | `microdados_arq3` |
-| `nt_fg_d2_ct` | `NT_FG_D2_CT` | texto | Nota de Conteúdo da questão 2 da parte discursiva da formação geral. (valor de 0 a 100) | — | 2013 a 2022 | `microdados_arq3` |
+| `nt_fg_d1_pt` | `NT_FG_D1_PT` | decimal | Nota de Língua Portuguesa da questão 1 da parte discursiva da formação geral. (valor de 0 a 100) | — | 2013 a 2023 | `microdados_arq3` |
+| `nt_fg_d1_ct` | `NT_FG_D1_CT` | decimal | Nota de Conteúdo da questão 1 da parte discursiva da formação geral. (valor de 0 a 100) | — | 2013 a 2023 | `microdados_arq3` |
+| `nt_fg_d2_pt` | `NT_FG_D2_PT` | decimal | Nota de Língua Portuguesa da questão 2 da parte discursiva da formação geral. (valor de 0 a 100) | — | 2013 a 2022 | `microdados_arq3` |
+| `nt_fg_d2_ct` | `NT_FG_D2_CT` | decimal | Nota de Conteúdo da questão 2 da parte discursiva da formação geral. (valor de 0 a 100) | — | 2013 a 2022 | `microdados_arq3` |
 | `qe_i55` | `QE_I55` | texto | Item do questionário cujo enunciado muda entre as edições. Em 2023: As avaliações de aprendizagem realizadas durante o curso foram compatíveis com os conteúdos ou temas trabalhados pelos professores. Em 2013: Os professores apresentaram disponibilidade para atender os estudantes. | — | 2013 a 2023 | `microdados_arq4` |
 | `qe_i56` | `QE_I56` | texto | Item do questionário cujo enunciado muda entre as edições. Em 2023: Os professores apresentaram disponibilidade para atender os estudantes fora do horário das aulas. Em 2013: Os professores demonstraram domínio do conteúdo das disciplinas que ministraram. | — | 2013 a 2023 | `microdados_arq4` |
 | `qe_i57` | `QE_I57` | texto | Item do questionário cujo enunciado muda entre as edições. Em 2023: Os professores demonstraram domínio dos conteúdos abordados nas disciplinas. Em 2013: Os professores utilizaram tecnologias de informação e comunicação (TICs) no processo de ensino‐aprendizagem. | — | 2013 a 2023 | `microdados_arq4` |
@@ -621,8 +621,8 @@ A coluna *Arquivos* indica em quais arquivos do lake a coluna aparece (o nome do
 | `ds_vt_esc_obj` | `DS_VT_ESC_OBJ` | texto | Vetor que representa a escolha de resposta das questões objetivas (uma letra por item, de A a D) | . = em branco; * = múltiplas escolhas | 2025 | `microdados_arq3` |
 | `ds_vt_ace_obj` | `DS_VT_ACE_OBJ` | texto | Vetor que representa os acertos das questões objetivas (resultado de cada item) | 0 = Errada; 1 = Correta; 4 = Participante eliminado; 6 = Questão anulada pela Comissão Assessora de Área; 7 = Questão que não faz parte do caderno; 8 = Questão desconsiderada pelo coeficiente de correlação bisserial; 9 = Participante ausente | 2025 | `microdados_arq3` |
 | `tp_sit_disc` | `TP_SIT_DISC` | texto | Tipo de situação na parte discursiva (um asterisco: resultado considerado no cálculo da nota do estudante; dois: desconsiderado) | 222 = Não se aplica (estudante ausente)**; 333 = Questão em branco - estudante presente (nota=zero)*; 335 = Questão zerada por motivo de resposta nula (nota=zero)*; 336 = Questão com resposta divergente da temática (nota=zero)*; 555 = Questão com resultado válido*; . = Ausência de ensalamento | 2025 | `microdados_arq3` |
-| `nt_obj` | `NT_OBJ` | texto | Nota da prova objetiva (valor de 0 a 100); decimal com vírgula (`10,287`) | — | 2025 | `microdados_arq3` |
-| `nt_dis` | `NT_DIS` | texto | Nota da questão discursiva (valor de 0 a 20); decimal com vírgula (`0,75`) | — | 2025 | `microdados_arq3` |
+| `nt_obj` | `NT_OBJ` | decimal | Nota da prova objetiva (valor de 0 a 100); decimal com vírgula na fonte (`10,287`), `double` no lake | — | 2025 | `microdados_arq3` |
+| `nt_dis` | `NT_DIS` | decimal | Nota da questão discursiva (valor de 0 a 20); decimal com vírgula na fonte (`0,75`), `double` no lake | — | 2025 | `microdados_arq3` |
 | `qt_acertos` | `QT_ACERTOS` | texto | Quantidade de acertos na prova objetiva (de 0 a 45) | — | 2025 | `microdados_arq3` |
 | `CODIGO_ITEM` | `CODIGO_ITEM` | inteiro | Código do item (questão) na planilha do mapa de rotação dos itens por caderno (coluna em maiúsculas; a planilha tem uma aba por área de avaliação) | — | 2025 | `mapa_de_rotacao_dos_itens_por_caderno_18`, `mapa_de_rotacao_dos_itens_por_caderno_19`, `mapa_de_rotacao_dos_itens_por_caderno_20` e mais 6 |
 | `ORDEM_ITEM` | `ORDEM_ITEM` | inteiro | Ordem do item na sequência de referência do mapa de rotação (de 1 a 75), no mapa de rotação dos itens por caderno | — | 2025 | `mapa_de_rotacao_dos_itens_por_caderno_18`, `mapa_de_rotacao_dos_itens_por_caderno_19`, `mapa_de_rotacao_dos_itens_por_caderno_20` e mais 6 |
@@ -635,7 +635,7 @@ A coluna *Arquivos* indica em quais arquivos do lake a coluna aparece (o nome do
 ## No lake
 
 - Dataset `inep/enade`, particionado por `ano`; um Parquet por `.txt` de `DADOS`, no padrão `enade-microdados_<ano>__microdados<ano>_arq<N>.parquet`. Não há arquivo único por edição, e os `arqN` não são intercambiáveis entre edições: consulte a tabela de conteúdo.
-- Todas as colunas dos `.txt` são texto: o DuckDB lê o arquivo sem inferir tipos, e os nomes saem normalizados (minúsculas); inclusive as notas (`nt_*`), que em 2025 trazem vírgula decimal. Só a planilha do mapa de rotação (2025) tem tipos do leitor de planilha: `CODIGO_ITEM` e `ORDEM_ITEM` inteiros, `01` a `05` texto, com os nomes de coluna como na planilha (maiúsculas e números).
+- As colunas dos `.txt` são texto (o DuckDB lê o arquivo sem inferir tipos; os nomes saem normalizados, em minúsculas), menos as notas `nt_*`, que saem como número (`double`) em todas as edições: `nt_ger`, `nt_fg`, `nt_obj_fg`, `nt_dis_fg`, `nt_fg_d1`, `nt_fg_d2`, `nt_fg_d1_pt`, `nt_fg_d1_ct`, `nt_fg_d2_pt`, `nt_fg_d2_ct`, `nt_ce`, `nt_obj_ce`, `nt_dis_ce`, `nt_ce_d1`, `nt_ce_d2`, `nt_ce_d3`, `nt_obj` e `nt_dis`. A lista é fixa por nome e vale para todas as edições, de modo que a mesma coluna tem o mesmo tipo em 2010 e em 2025 (o decimal vem com ponto até 2023 e com vírgula em 2025; os dois valem como separador). Campo vazio, `NA` e `.` viram nulo; um valor que não é número, numa coluna com números, vira nulo com um aviso por arquivo, sem mudar o tipo; uma coluna da lista que só tem texto é erro do arquivo (nada é gravado). Contagens (`nu_item_*`, `qt_acertos`), idade, anos, códigos e vetores de resposta seguem texto. Um lake construído até a versão 0.13.1 as tem como texto; a reconversão regrava todas as edições sozinha, sem `--force`. Só a planilha do mapa de rotação (2025) tem tipos do leitor de planilha: `CODIGO_ITEM` e `ORDEM_ITEM` inteiros, `01` a `05` texto, com os nomes de coluna como na planilha (maiúsculas e números).
 - A coluna `ano` é a edição, tirada do nome do arquivo; `nu_ano` (do dicionário) é o ano dentro do dado.
 - Campos em branco no `.txt` ficam vazios no Parquet. Onde o manual define o ponto como valor faltante, ele chega como texto (`.`), por exemplo em `co_rs_i1` e, por item, nos vetores `ds_vt_esc_ofg` (`........`).
 
@@ -647,23 +647,23 @@ A coluna *Arquivos* indica em quais arquivos do lake a coluna aparece (o nome do
 - **A numeração dos arquivos também muda.** No questionário geral a pergunta QE`n` está em `arq<6+n>` em todas as edições, mas o número de perguntas varia (21, 25 ou 26) e os arquivos extras de licenciatura e pandemia aparecem só em algumas, com números de arquivo diferentes.
 - **A estrutura de colunas dos arquivos de prova e de turno muda.** `arq2` tem 7 colunas até 2016 (turnos em indicadores) e 5 desde 2017; `arq3` tem 42 colunas em 2010 a 2012, 46 em 2013, 52 de 2014 a 2022, 44 em 2023 e 21 em 2025 (prova no layout do Enade das Licenciaturas, ver Conteúdo).
 - **Valores de `tp_pres` e de situação das questões mudam.** Os históricos dos manuais de 2017 e 2019 registram a criação do código 334 (eliminado por participação indevida) nos campos de situação da prova e a padronização, em 2022, das descrições dos tipos de presença; os códigos disponíveis variam por edição (em 2025: 222, 334, 444, 555, 571 e `.`; o 571 é o dispensado pelo Inep em município com poucos inscritos). Nas notas e vetores, filtre por `tp_pres = '555'` (presente com resultado válido) antes de calcular médias.
-- **Bacharelados e CST em 2025; licenciaturas à parte.** Este dataset traz só os cursos de bacharelado e tecnologia de 2025; os estudantes de licenciatura estão em `enade-licenciaturas` (e a PND, em `pnd`). Somar os dois pacotes para ter o Enade 2025 completo exige alinhar as colunas das provas, que têm o mesmo layout, mas tipos diferentes no lake (`nt_*` texto aqui, `double` lá).
+- **Bacharelados e CST em 2025; licenciaturas à parte.** Este dataset traz só os cursos de bacharelado e tecnologia de 2025; os estudantes de licenciatura estão em `enade-licenciaturas` (e a PND, em `pnd`). Somar os dois pacotes para ter o Enade 2025 completo exige alinhar as colunas das provas, que têm o mesmo layout, e as mesmas colunas de nota (`nt_obj`, `nt_dis`, `nt_ger`), `double` nos dois datasets.
 - **Exclusões.** Cursos com apenas um estudante com resultado válido e questionários de cursos com apenas um respondente foram retirados dos microdados (Manual 2021 e 2023); os números por curso podem ser menores que os da divulgação oficial. Inscrições indevidas atestadas pelas IES também ficam fora.
-- **Formato numérico: em 2025 a nota vem com vírgula.** De 2010 a 2023 a nota usa ponto decimal (`10.7`), embora o dicionário de 2010 a 2012 mostre a faixa com vírgula; nos arquivos de 2025 as notas (`nt_obj`, `nt_dis`, `nt_ger`) vêm com vírgula (`10,287`; no Enade das Licenciaturas e na PND o lake as grava como número, mas aqui seguem texto como nas outras edições). `try_cast(nt_ger AS DOUBLE)` dá `NULL` para esses valores: troque a vírgula por ponto antes (`replace(nt_ger, ',', '.')`) ao empilhar 2025 com as edições anteriores. `nt_*` vai de 0 a 100 no dicionário; vetores como `ds_vt_ace_ofg` são texto e podem começar com dígitos, não os converta.
+- **Formato numérico: as notas são `double`, com ponto ou vírgula na fonte.** De 2010 a 2023 a nota usa ponto decimal (`10.7`), embora o dicionário de 2010 a 2012 mostre a faixa com vírgula; nos arquivos de 2025 as notas (`nt_obj`, `nt_dis`, `nt_ger`) vêm com vírgula (`10,287`). O lake grava as `nt_*` como `double` em todas as edições, então `avg(nt_ger)` e a união das edições funcionam sem conversão. `nt_*` vai de 0 a 100 no dicionário (a discursiva de 2025, `nt_dis`, de 0 a 20); vetores como `ds_vt_ace_ofg` são texto e podem começar com dígitos, não os converta.
 - **Anonimização.** Não há código nem nome do estudante. Mesmo assim sexo, idade, cor ou raça e renda aparecem em arquivos por estudante; use só agregados e respeite a regra de cursos com poucos respondentes.
 - **O pacote de 2022 é RAR.** É o único do catálogo; o conversor o lê, mas sem manual do usuário na pasta `LEIA-ME`.
 - **Edições de 2004 a 2009: no catálogo, ainda não documentadas.** O fetcher as coleta depois da versão 0.13.1, mas esta página descreve só 2010 em diante e o layout dessas edições (arquivos, colunas, questionário) não foi conferido. O Manual diz que o exame é censitário desde 2010 e que só concluintes fazem a prova desde 2011, de modo que a edição de 2010 já é anterior a essa regra e as séries não são comparáveis sem cuidado.
 
 ## Exemplos
 
-Número de estudantes e média da nota geral por tipo de presença na edição 2019 (`arq3`; colunas em texto, nota convertida para número):
+Número de estudantes e média da nota geral por tipo de presença na edição 2019 (`arq3`; `nt_ger` já é número):
 
 ```python
 import duckdb
 
 duckdb.sql("""
     SELECT tp_pres, count(*) AS estudantes,
-           round(avg(try_cast(nt_ger AS DOUBLE)), 1) AS media_nt_ger
+           round(avg(nt_ger), 1) AS media_nt_ger
     FROM read_parquet('lake/inep/enade/ano=2019/*arq3.parquet')
     GROUP BY ALL
     ORDER BY tp_pres
@@ -677,7 +677,7 @@ import duckdb
 
 duckdb.sql("""
     WITH nota AS (
-        SELECT co_curso, avg(try_cast(nt_ger AS DOUBLE)) AS media_nt_ger
+        SELECT co_curso, avg(nt_ger) AS media_nt_ger
         FROM read_parquet('lake/inep/enade/ano=2019/*arq3.parquet')
         WHERE tp_pres = '555'
         GROUP BY co_curso

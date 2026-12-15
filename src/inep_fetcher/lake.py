@@ -758,7 +758,8 @@ def _convert_fixed_width(
 #: (uma edição com decimal de ponto, ou sem nenhum valor decimal), e as partições
 #: do dataset deixariam de ter o mesmo esquema. Os TXT do Enade das Licenciaturas e
 #: da PND trazem decimais com vírgula (``-2,46117``); o ``talis`` 2024, com vírgula
-#: (``304,64572547``) e o de 2018, com ponto (``299.26258``).
+#: (``304,64572547``) e o de 2018, com ponto (``299.26258``). O ``enade`` tem ponto
+#: de 2010 a 2023 e vírgula em 2025 (``10,287``).
 #:
 #: ``talis``: os pesos (``*wgt*``, dos 100 pesos de replicação) e as escalas e razões
 #: derivadas, ``t3``/``t4`` e a sigla da escala (``t4stratio``, ``t3coop``), mais
@@ -776,7 +777,13 @@ _TALIS_ESCALAS = (
     "|ttnratio|valp|wels|wload|wloadt"
 )
 _NOTAS = re.compile(r"proficiencia|nt_obj|nt_dis|nt_ger")
+#: ``enade``: as notas ``nt_*`` (geral, formação geral e componente específico, com as
+#: partes objetiva e discursiva, as dimensões ``_d1``..``_d3`` e as da língua e das
+#: ciências, ``_pt``/``_ct``). Fora ficam as contagens (``nu_item_*``, ``qt_acertos``,
+#: ``nu_idade``), que são inteiros, e os códigos e vetores de resposta.
+_NOTAS_ENADE = re.compile(r"nt_(?:ger|fg|ce|obj|dis)(?:_[a-z0-9]+)*")
 COLUNAS_DECIMAIS: dict[str, re.Pattern[str]] = {
+    "enade": _NOTAS_ENADE,
     "pnd": _NOTAS,
     "enade-licenciaturas": _NOTAS,
     "talis": re.compile(rf".*wgt.*|t[34](?:{_TALIS_ESCALAS})|stratio|taratio|tpratio"),

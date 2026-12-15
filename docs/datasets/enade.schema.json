@@ -425,7 +425,7 @@
     {
       "nome": "nt_ger",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2025"
@@ -433,7 +433,7 @@
     {
       "nome": "nt_fg",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2023"
@@ -441,7 +441,7 @@
     {
       "nome": "nt_obj_fg",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2023"
@@ -449,7 +449,7 @@
     {
       "nome": "nt_dis_fg",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2023"
@@ -457,7 +457,7 @@
     {
       "nome": "nt_fg_d1",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2023"
@@ -465,7 +465,7 @@
     {
       "nome": "nt_fg_d2",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2022"
@@ -473,7 +473,7 @@
     {
       "nome": "nt_ce",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2023"
@@ -481,7 +481,7 @@
     {
       "nome": "nt_obj_ce",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2023"
@@ -489,7 +489,7 @@
     {
       "nome": "nt_dis_ce",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2023"
@@ -497,7 +497,7 @@
     {
       "nome": "nt_ce_d1",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2023"
@@ -505,7 +505,7 @@
     {
       "nome": "nt_ce_d2",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2022"
@@ -513,7 +513,7 @@
     {
       "nome": "nt_ce_d3",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2022"
@@ -897,7 +897,7 @@
     {
       "nome": "nt_fg_d1_pt",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2013",
       "periodo_fim": "2023"
@@ -905,7 +905,7 @@
     {
       "nome": "nt_fg_d1_ct",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2013",
       "periodo_fim": "2023"
@@ -913,7 +913,7 @@
     {
       "nome": "nt_fg_d2_pt",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2013",
       "periodo_fim": "2022"
@@ -921,7 +921,7 @@
     {
       "nome": "nt_fg_d2_ct",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2013",
       "periodo_fim": "2022"
@@ -1385,7 +1385,7 @@
     {
       "nome": "nt_obj",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2025",
       "periodo_fim": "2025"
@@ -1393,7 +1393,7 @@
     {
       "nome": "nt_dis",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2025",
       "periodo_fim": "2025"

@@ -206,13 +206,40 @@ def test_lista_de_colunas_decimais_do_talis() -> None:
         assert not padrao.fullmatch(nome), nome
 
 
+def test_lista_de_colunas_decimais_do_enade() -> None:
+    """As 16 notas ``nt_*`` de 2010 a 2025 entram; contagens, idade e códigos não."""
+    padrao = lake.COLUNAS_DECIMAIS["enade"]
+    notas = (
+        "nt_ger nt_fg nt_obj_fg nt_dis_fg nt_fg_d1 nt_fg_d1_pt nt_fg_d1_ct nt_fg_d2"
+        " nt_fg_d2_pt nt_fg_d2_ct nt_ce nt_obj_ce nt_dis_ce nt_ce_d1 nt_ce_d2"
+        " nt_ce_d3 nt_obj nt_dis"
+    ).split()
+    for nome in notas:
+        assert padrao.fullmatch(nome), nome
+    for nome in (
+        "nu_ano",
+        "co_curso",
+        "nu_item_ofg",
+        "nu_item_oce_z",
+        "nu_idade",
+        "qt_acertos",
+        "ds_vt_ace_ofg",
+        "tp_pr_ger",
+        "tp_sfg_d1",
+        "ano_fim_em",
+        "qe_i08",
+        "01",
+    ):
+        assert not padrao.fullmatch(nome), nome
+
+
 def test_dataset_fora_da_lista_nao_tipa_decimal(tmp_path: Path) -> None:
-    """O ``enade`` usa ponto decimal e fica todo em texto, como sempre."""
+    """Dataset sem lista (``enamed``) fica todo em texto, mesmo com ``nt_*``."""
     _zip(
-        tmp_path / "raw" / "enade" / "enade-microdados_2019@20220629.zip",
-        {"DADOS/microdados_enade_2019.arq3.txt": ARQ1},
+        tmp_path / "raw" / "enamed" / "enamed-microdados_2025@20260514.zip",
+        {"DADOS/Enade/microdados_enade_2025_arq3.txt": ARQ1},
     )
-    result, root = _convert(tmp_path, "enade")
+    result, root = _convert(tmp_path, "enamed")
     assert result.errors == []
     df = _read(root, "arq3")
     assert set(df.schema.values()) == {pl.String}
@@ -490,3 +517,130 @@ def test_contrato_de_versao_antiga_e_regravado(
         assert versao == str(lake.CONTRATO_VERSAO)
     result, _ = _convert(tmp_path, "pnd")
     assert (result.converted, result.skipped) == (0, 3)
+
+
+# ------------------------------------------------ enade: texto antigo vira número
+
+ENADE_2013 = (
+    '"NU_ANO";"CO_CURSO";"NU_ITEM_OFG";"DS_VT_ACE_OFG";"TP_PRES";"NT_GER";"NT_FG";'
+    '"NT_OBJ_FG";"NT_FG_D1_PT";"NT_CE_D3"\r\n'
+    '2013;7;8;"0010";555;47.9;62.5;70;0;33.3\r\n'
+    "2013;7;8;0100;555;;;;;\r\n"  # sem prova: vazio
+    "2013;8;8;1111;555;100;88.8;90;50;75.25\r\n"
+).encode("latin-1")
+ENADE_2025 = (
+    "NU_ANO;CO_CURSO;NT_OBJ;NT_DIS;NT_GER;QT_ACERTOS;NU_IDADE\r\n"
+    "2025;7;10,287;15,5;11,3;12;22\r\n"
+    "2025;7;0;NA;;3;30\r\n"
+    "2025;8;100;20;100;27;41\r\n"
+).encode("latin-1")
+ENADE_NOTAS = ("nt_ger", "nt_fg", "nt_obj_fg", "nt_fg_d1_pt", "nt_ce_d3", "nt_obj")
+
+
+def _enade_raw(tmp_path: Path) -> None:
+    _zip(
+        tmp_path / "raw" / "enade" / "enade-microdados_2013@20220729.zip",
+        {"microdados_Enade_2013_LGPD/2.DADOS/microdados2013_arq3.txt": ENADE_2013},
+    )
+    xlsx = tmp_path / "mapa.xlsx"
+    wb = xlsxwriter.Workbook(xlsx)
+    ws = wb.add_worksheet("Mapa")
+    ws.write_row(0, 0, ["CO_CADERNO", "ITEM"])
+    ws.write_row(1, 0, [1, 2.5])
+    wb.close()
+    _zip(
+        tmp_path / "raw" / "enade" / "enade-microdados_2025@20261210.zip",
+        {
+            "Microdados_Enade_Bach_CST_2025/2. DADOS/microdados2025_arq3.txt": (
+                ENADE_2025
+            ),
+            "Microdados_Enade_Bach_CST_2025/2. DADOS/Mapa de rotação.xlsx": (
+                xlsx.read_bytes()
+            ),
+        },
+    )
+
+
+def _notas_enade(root: Path) -> dict[str, pl.DataFrame]:
+    return {
+        "2013": _read(root, "microdados2013_arq3"),
+        "2025": _read(root, "microdados2025_arq3"),
+    }
+
+
+def test_enade_notas_sao_double_nas_duas_edicoes(tmp_path: Path) -> None:
+    """Ponto (2010-2023) e vírgula (2025) viram ``DOUBLE``; contagens, idade e
+    códigos seguem texto, e as duas edições têm o mesmo tipo por coluna."""
+    _enade_raw(tmp_path)
+    result, root = _convert(tmp_path, "enade")
+    assert result.errors == []
+    dfs = _notas_enade(root)
+    for ano, df in dfs.items():
+        for coluna in ENADE_NOTAS:
+            if coluna in df.columns:
+                assert df.schema[coluna] == pl.Float64, (ano, coluna)
+        for coluna in ("nu_ano", "co_curso", "nu_item_ofg", "ds_vt_ace_ofg", "tp_pres"):
+            if coluna in df.columns:
+                assert df.schema[coluna] == pl.String, (ano, coluna)
+    assert dfs["2013"]["nt_ger"].to_list() == [47.9, None, 100.0]
+    assert dfs["2013"]["nt_ce_d3"].to_list() == [33.3, None, 75.25]
+    assert dfs["2013"]["ds_vt_ace_ofg"].to_list() == ["0010", "0100", "1111"]
+    assert dfs["2025"]["nt_obj"].to_list() == [10.287, 0.0, 100.0]
+    assert dfs["2025"]["nt_dis"].to_list() == [15.5, None, 20.0]
+    assert dfs["2025"]["qt_acertos"].dtype == pl.String
+    assert dfs["2025"]["nu_idade"].dtype == pl.String
+    # a leitura conjunta das duas edições tem um tipo só por coluna
+    unido = pl.concat(list(dfs.values()), how="diagonal")
+    assert unido.schema["nt_ger"] == pl.Float64
+
+
+def test_enade_com_lake_antigo_em_texto_regrava_tudo_sem_force(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Lake do ``enade`` gravado sem contrato (notas em texto): a conversão nova, sem
+    ``force``, regrava todas as partições, e a seguinte pula sem abrir o compactado.
+    O contrato dos outros datasets não é tocado (a versão segue a mesma)."""
+    _enade_raw(tmp_path)
+    with monkeypatch.context() as m:
+        m.delitem(lake.COLUNAS_DECIMAIS, "enade")  # como o conversor anterior
+        result, root = _convert(tmp_path, "enade")
+    assert result.errors == []
+    for df in _notas_enade(root).values():
+        assert df.schema["nt_ger"] == pl.String
+    assert "quantilica.contract.version" not in _footer(root, "microdados2013_arq3")
+    assert lake.CONTRATO_VERSAO == 2
+
+    result, root = _convert(tmp_path, "enade")
+    assert result.errors == []
+    assert result.converted == 3  # os dois TXT e a planilha
+    dfs = _notas_enade(root)
+    assert dfs["2013"].schema["nt_ger"] == pl.Float64
+    assert dfs["2025"].schema["nt_ger"] == pl.Float64
+    assert dfs["2025"]["nt_ger"].to_list() == [11.3, None, 100.0]
+    for chave in ("microdados2013_arq3", "microdados2025_arq3"):
+        assert _footer(root, chave)["quantilica.contract.version"] == "2"
+    # nenhum Parquet de textos antigos sobrou ao lado dos novos
+    assert len(list(root.rglob("*.parquet"))) == 3
+
+    abertos: list[Path] = []
+    original = lake.extract_archive
+
+    def contando(path: Path, *args, **kwargs):
+        abertos.append(path)
+        return original(path, *args, **kwargs)
+
+    monkeypatch.setattr(lake, "extract_archive", contando)
+    result, _ = _convert(tmp_path, "enade")
+    assert (result.converted, result.errors) == (0, [])
+    assert result.skipped == 3
+    assert abertos == []
+
+
+def test_enade_nao_reabre_os_outros_datasets(tmp_path: Path) -> None:
+    """``pnd`` gravado antes da lista do ``enade`` segue pulado: a versão do contrato
+    (2) não mudou, só o ``enade`` entrou na lista."""
+    _pnd_com_planilha(tmp_path)
+    _convert(tmp_path, "pnd")
+    result, _ = _convert(tmp_path, "pnd")
+    assert (result.converted, result.errors) == (0, [])
+    assert result.skipped == 3
