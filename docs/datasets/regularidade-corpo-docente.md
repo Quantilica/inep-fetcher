@@ -23,14 +23,14 @@ dataset:
     chave: []
     colunas: 17
   unidades_de_medida:
-    Ano: ano ou código
-    Código do Município: ano ou código
-    Código da Escola: ano ou código
+    ano_indicador: ano ou código
+    codigo_municipio_ibge: ano ou código
+    codigo_escola: ano ou código
     Baixa regularidade (0-/2): '%'
     Média-baixa (2-/3): '%'
     Média-alta (3-/4): '%'
     Alta (4-/5): '%'
-    Média do Indicador de Regularidade do Docente (IRD): '%'
+    media_indicador_regularidade_docente: '%'
   dados_pessoais: nenhum
   eras: []
   revisado_em: '2026-11-15'
@@ -62,7 +62,7 @@ O Indicador de Regularidade do Docente (IRD) do Inep avalia a regularidade do co
 | Partições | `ano` |
 | Chave | — |
 | Colunas | 17 |
-| Unidades de medida | `Ano`: ano ou código; `Código do Município`: ano ou código; `Código da Escola`: ano ou código; `Baixa regularidade (0-/2)`: %; `Média-baixa (2-/3)`: %; `Média-alta (3-/4)`: %; `Alta (4-/5)`: %; `Média do Indicador de Regularidade do Docente (IRD)`: % |
+| Unidades de medida | `ano_indicador`: ano ou código; `codigo_municipio_ibge`: ano ou código; `codigo_escola`: ano ou código; `Baixa regularidade (0-/2)`: %; `Média-baixa (2-/3)`: %; `Média-alta (3-/4)`: %; `Alta (4-/5)`: %; `media_indicador_regularidade_docente`: % |
 | Dados pessoais | nenhum |
 | Eras | nenhuma |
 | Revisado em | 2026-11-15 |
@@ -103,28 +103,29 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 A fonte não publica dicionário de variáveis para estes indicadores: o significado de cada coluna está no título da planilha, nos cabeçalhos e nas notas de rodapé. A descrição de cada coluna abaixo é derivada do nome da coluna no lake, que reúne os níveis do cabeçalho da planilha separados por ` - `.
 A coluna *Arquivos* diz de que arquivo do lake vem a coluna (o nome do arquivo sem o ano); a coluna *Período* diz em que edições ela existe.
 
-| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período | Arquivos |
-|---|---|---|---|---|---|---|
-| `Ano` | `Ano` | inteiro | Ano de referência do arquivo: o ano do nome do arquivo de origem (nos arquivos que cobrem um período, o primeiro ano). | — | todo | `ird_brasil`, `ird_brasil_regioes_ufs`, `ird_escolas` e mais 3 |
-| `Abrangência` | `Abrangência` | texto | Abrangência geográfica da linha: Brasil, grande região ou UF (nos arquivos de Brasil, regiões e UFs). | — | 2013 a 2016 | `ird_brasil`, `ird_regioes` |
-| `Localização` | `Localização` | texto | Localização da escola (urbana, rural ou total), conforme a planilha. | — | todo | `ird_brasil`, `ird_brasil_regioes_ufs`, `ird_escolas` e mais 3 |
-| `Dependência Administrativa` | `Dependência Administrativa` | texto | Dependência administrativa da escola (federal, estadual, municipal, privada ou total), conforme a planilha. | — | todo | `ird_brasil`, `ird_brasil_regioes_ufs`, `ird_escolas` e mais 3 |
-| `Baixa regularidade (0-/2)` | `Baixa regularidade (0-/2)` | decimal | Coluna «Baixa regularidade (0-/2)» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo | `ird_brasil`, `ird_brasil_regioes_ufs`, `ird_municipios` e mais 2 |
-| `Média-baixa (2-/3)` | `Média-baixa (2-/3)` | decimal | Coluna «Média-baixa (2-/3)» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo | `ird_brasil`, `ird_brasil_regioes_ufs`, `ird_municipios` e mais 2 |
-| `Média-alta (3-/4)` | `Média-alta (3-/4)` | decimal | Coluna «Média-alta (3-/4)» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo | `ird_brasil`, `ird_brasil_regioes_ufs`, `ird_municipios` e mais 2 |
-| `Alta (4-/5)` | `Alta (4-/5)` | decimal | Coluna «Alta (4-/5)» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo | `ird_brasil`, `ird_brasil_regioes_ufs`, `ird_municipios` e mais 2 |
-| `Região` | `Região` | texto | Brasil ou grande região da linha, conforme a planilha. | — | todo | `ird_escolas`, `ird_municipios`, `ird_ufs` |
-| `Unidades da Federação` | `Unidades da Federação` | texto | Coluna «Unidades da Federação» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2013 a 2016 | `ird_ufs` |
-| `Unidade Geográfica` | `Unidade Geográfica` | texto | Unidade geográfica da linha: Brasil, grande região, UF ou município, conforme o arquivo. | — | 2017 a 2025 | `ird_brasil_regioes_ufs` |
-| `UF` | `UF` | texto | Coluna «UF» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2025 | `ird_escolas`, `ird_municipios` |
-| `Código do Município` | `Código do Município` | inteiro | Coluna «Código do Município» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2025 | `ird_escolas`, `ird_municipios` |
-| `Nome do Município` | `Nome do Município` | texto | Coluna «Nome do Município» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2025 | `ird_escolas`, `ird_municipios` |
-| `Código da Escola` | `Código da Escola` | inteiro | Coluna «Código da Escola» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2025 | `ird_escolas` |
-| `Nome da Escola` | `Nome da Escola` | texto | Coluna «Nome da Escola» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2025 | `ird_escolas` |
-| `Média do Indicador de Regularidade do Docente (IRD)` | `Média do Indicador de Regularidade do Docente (IRD)` | decimal | Coluna «Média do Indicador de Regularidade do Docente (IRD)» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2025 | `ird_escolas` |
+| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
+|---|---|---|---|---|---|
+| `ano_indicador` | `Ano` | inteiro | Ano de referência do arquivo: o ano do nome do arquivo de origem (nos arquivos que cobrem um período, o primeiro ano). | — | 2013 a 2025 |
+| `abrangencia` | `Abrangência` | texto | Abrangência geográfica da linha: Brasil, grande região ou UF (nos arquivos de Brasil, regiões e UFs). | — | 2013 a 2016 |
+| `localizacao` | `Localização` | texto | Localização da escola (urbana, rural ou total), conforme a planilha. | — | 2013 a 2025 |
+| `dependencia_administrativa` | `Dependência Administrativa` | texto | Dependência administrativa da escola (federal, estadual, municipal, privada ou total), conforme a planilha. | — | 2013 a 2025 |
+| `percentual_docentes_baixa_regularidade` | `Baixa regularidade (0-\|2)` | número | Variável BAIXA REGULARIDADE (0-\|2) da fonte. | — | 2013 a 2025 |
+| `percentual_docentes_media_baixa_regularidade` | `Média-baixa (2-\|3)` | número | Variável MÉDIA-BAIXA (2-\|3) da fonte. | — | 2013 a 2025 |
+| `percentual_docentes_media_alta_regularidade` | `Média-alta (3-\|4)` | número | Variável MÉDIA-ALTA (3-\|4) da fonte. | — | 2013 a 2025 |
+| `percentual_docentes_alta_regularidade` | `Alta (4-\|5)` | número | Variável ALTA (4-\|5) da fonte. | — | 2013 a 2025 |
+| `nome_regiao` | `Região` | texto | Brasil ou grande região da linha, conforme a planilha. | — | 2013 a 2025 |
+| `nome_uf` | `Unidades da Federação` | texto | Coluna «Unidades da Federação» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte. | — | 2013 a 2016 |
+| `sigla_uf` | `UF` | texto | Coluna «UF» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte. | — | 2013 a 2025 |
+| `codigo_municipio_ibge` | `Código do Município` | texto | Coluna «Código do Município» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte. | — | 2013 a 2025 |
+| `nome_municipio` | `Nome do Município` | texto | Coluna «Nome do Município» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte. | — | 2013 a 2025 |
+| `codigo_escola` | `Código da Escola` | texto | Coluna «Código da Escola» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte. | — | 2013 a 2025 |
+| `nome_escola` | `Nome da Escola` | texto | Coluna «Nome da Escola» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte. | — | 2013 a 2025 |
+| `media_indicador_regularidade_docente` | `Média do Indicador de Regularidade do Docente (IRD)` | número | Coluna «Média do Indicador de Regularidade do Docente (IRD)» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte. | — | 2013 a 2025 |
+| `unidade_geografica` | `Unidade Geográfica` | texto | Unidade geográfica da linha: Brasil, grande região, UF ou município, conforme o arquivo. | — | 2017 a 2025 |
 
 ## No lake
 
+- **Parquet tipado, com nomes descritivos.** O conversor grava cada coluna com o tipo do contrato de colunas do dataset (`quantilica.schema_version` 2; texto, inteiros, decimais, datas e lógicos, sem coluna nula) e com o nome descritivo da primeira coluna da tabela *Variáveis*; a coluna *Na fonte* lista os nomes que a fonte usa (e o lake anterior, em texto, gravava em minúsculas). Códigos e identificadores seguem como texto, com os zeros à esquerda.
 - Dataset `inep/regularidade-corpo-docente`, particionado por `ano` (tirado do nome do arquivo de origem)
 - Um Parquet por planilha. O conversor acha o cabeçalho real, junta os níveis num nome só (` - `), tira título, notas e rodapé e tipa as colunas (número ou texto).
 - Nesta documentação, o esquema de referência vem de conversão local de amostra: todas as edições do catálogo para Brasil, regiões e UFs e, nos arquivos de municípios e de escolas, só a edição mais recente (as colunas de identificação desses arquivos podem variar nas edições não amostradas).
@@ -145,7 +146,7 @@ Primeiras linhas do arquivo `ird_brasil_regioes_ufs_2025.parquet` da edição ma
 import duckdb
 
 duckdb.sql("""
-    SELECT "Ano", "Unidade Geográfica", "Localização", "Baixa regularidade (0-|2)"
+    SELECT "Ano", "unidade_geografica", "localizacao", "Baixa regularidade (0-|2)"
     FROM read_parquet('lake/inep/regularidade-corpo-docente/ano=2025/regularidade-corpo-docente-ird-2025-brasil-regioes-ufs__ird_brasil_regioes_ufs_2025.parquet')
     LIMIT 10
 """).show()

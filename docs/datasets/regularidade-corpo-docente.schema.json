@@ -1,45 +1,45 @@
 {
   "fonte": "inep",
   "dataset": "regularidade-corpo-docente",
-  "gerado_em": "2026-11-16T03:34:41+00:00",
+  "gerado_em": "2026-12-17T20:29:29+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "Ano",
+      "nome": "ano_indicador",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2013",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Abrangência",
+      "nome": "abrangencia",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2013",
       "periodo_fim": "2016"
     },
     {
-      "nome": "Localização",
+      "nome": "localizacao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2013",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Dependência Administrativa",
+      "nome": "dependencia_administrativa",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2013",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Baixa regularidade (0-/2)",
+      "nome": "percentual_docentes_baixa_regularidade",
       "tipos": [
         "double"
       ],
@@ -47,7 +47,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "Média-baixa (2-/3)",
+      "nome": "percentual_docentes_media_baixa_regularidade",
       "tipos": [
         "double"
       ],
@@ -55,7 +55,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "Média-alta (3-/4)",
+      "nome": "percentual_docentes_media_alta_regularidade",
       "tipos": [
         "double"
       ],
@@ -63,7 +63,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "Alta (4-/5)",
+      "nome": "percentual_docentes_alta_regularidade",
       "tipos": [
         "double"
       ],
@@ -71,75 +71,75 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "Região",
+      "nome": "nome_regiao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2013",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Unidades da Federação",
+      "nome": "nome_uf",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2013",
       "periodo_fim": "2016"
     },
     {
-      "nome": "Unidade Geográfica",
+      "nome": "sigla_uf",
       "tipos": [
-        "large_string"
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "codigo_municipio_ibge",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "nome_municipio",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "codigo_escola",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "nome_escola",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "media_indicador_regularidade_docente",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "unidade_geografica",
+      "tipos": [
+        "string"
       ],
       "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "UF",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2025",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Código do Município",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2025",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Nome do Município",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2025",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Código da Escola",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2025",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Nome da Escola",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2025",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Média do Indicador de Regularidade do Docente (IRD)",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2025",
       "periodo_fim": "2025"
     }
   ],

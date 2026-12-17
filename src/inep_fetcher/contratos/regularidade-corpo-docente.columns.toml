@@ -1,0 +1,114 @@
+# Contrato de colunas do dataset inep/regularidade-corpo-docente.
+# Lido por inep_fetcher.lake.contrato(); descreve o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "regularidade-corpo-docente"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "ano_indicador"
+nome_na_fonte = ["Ano"]
+tipo = "int32"
+descricao = "Ano de referência do arquivo: o ano do nome do arquivo de origem (nos arquivos que cobrem um período, o primeiro ano)."
+
+[[coluna]]
+nome = "abrangencia"
+nome_na_fonte = ["Abrangência"]
+tipo = "string"
+descricao = "Abrangência geográfica da linha: Brasil, grande região ou UF (nos arquivos de Brasil, regiões e UFs)."
+
+[[coluna]]
+nome = "localizacao"
+nome_na_fonte = ["Localização"]
+tipo = "string"
+descricao = "Localização da escola (urbana, rural ou total), conforme a planilha."
+
+[[coluna]]
+nome = "dependencia_administrativa"
+nome_na_fonte = ["Dependência Administrativa"]
+tipo = "string"
+descricao = "Dependência administrativa da escola (federal, estadual, municipal, privada ou total), conforme a planilha."
+
+[[coluna]]
+nome = "percentual_docentes_baixa_regularidade"
+nome_na_fonte = ["Baixa regularidade (0-|2)"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Variável BAIXA REGULARIDADE (0-|2) da fonte."
+
+[[coluna]]
+nome = "percentual_docentes_media_baixa_regularidade"
+nome_na_fonte = ["Média-baixa (2-|3)"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Variável MÉDIA-BAIXA (2-|3) da fonte."
+
+[[coluna]]
+nome = "percentual_docentes_media_alta_regularidade"
+nome_na_fonte = ["Média-alta (3-|4)"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Variável MÉDIA-ALTA (3-|4) da fonte."
+
+[[coluna]]
+nome = "percentual_docentes_alta_regularidade"
+nome_na_fonte = ["Alta (4-|5)"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Variável ALTA (4-|5) da fonte."
+
+[[coluna]]
+nome = "nome_regiao"
+nome_na_fonte = ["Região"]
+tipo = "string"
+descricao = "Brasil ou grande região da linha, conforme a planilha."
+
+[[coluna]]
+nome = "nome_uf"
+nome_na_fonte = ["Unidades da Federação"]
+tipo = "string"
+descricao = "Coluna «Unidades da Federação» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["UF"]
+tipo = "string"
+descricao = "Coluna «UF» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte."
+
+[[coluna]]
+nome = "codigo_municipio_ibge"
+nome_na_fonte = ["Código do Município"]
+tipo = "string"
+descricao = "Coluna «Código do Município» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte."
+
+[[coluna]]
+nome = "nome_municipio"
+nome_na_fonte = ["Nome do Município"]
+tipo = "string"
+descricao = "Coluna «Nome do Município» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte."
+
+[[coluna]]
+nome = "codigo_escola"
+nome_na_fonte = ["Código da Escola"]
+tipo = "string"
+descricao = "Coluna «Código da Escola» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte."
+
+[[coluna]]
+nome = "nome_escola"
+nome_na_fonte = ["Nome da Escola"]
+tipo = "string"
+descricao = "Coluna «Nome da Escola» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte."
+
+[[coluna]]
+nome = "media_indicador_regularidade_docente"
+nome_na_fonte = ["Média do Indicador de Regularidade do Docente (IRD)"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Coluna «Média do Indicador de Regularidade do Docente (IRD)» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte."
+
+[[coluna]]
+nome = "unidade_geografica"
+nome_na_fonte = ["Unidade Geográfica"]
+tipo = "string"
+descricao = "Unidade geográfica da linha: Brasil, grande região, UF ou município, conforme o arquivo."
