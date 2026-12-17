@@ -506,8 +506,15 @@ def _workbook_names(
     return merged
 
 
-def _fixed_width_frame(txt: Path, layout: SasLayout, workdir: Path) -> pl.LazyFrame:
+def _fixed_width_frame(
+    txt: Path, layout: SasLayout, workdir: Path, *, as_text: bool = False
+) -> pl.LazyFrame:
     """TXT de largura fixa (latin-1) como LazyFrame com uma coluna por campo.
+
+    Com ``as_text`` (dataset com contrato de colunas), o campo numérico sem casas
+    decimais sai como texto, sem espaços e com o ``.`` do SAS (ausente) como nulo: o
+    contrato decide se é código (zeros à esquerda preservados) ou inteiro. O campo com
+    casas decimais continua ``Float64``.
 
     O arquivo é regravado em UTF-8 por blocos (o Polars só lê latin-1 pelo
     modo com perda), depois lido como uma coluna de linhas inteiras e fatiado
@@ -547,7 +554,7 @@ def _fixed_width_frame(txt: Path, layout: SasLayout, workdir: Path) -> pl.LazyFr
             )
             dtype = (
                 pl.String
-                if not f.numeric
+                if not f.numeric or (as_text and f.decimals == 0)
                 else (pl.Int64 if f.decimals == 0 else pl.Float64)
             )
             exprs.append(pl.lit(None, dtype=dtype).alias(f.name))
@@ -555,6 +562,8 @@ def _fixed_width_frame(txt: Path, layout: SasLayout, workdir: Path) -> pl.LazyFr
         raw = pl.col("linha").str.slice(f.start - 1, f.width).str.strip_chars()
         if not f.numeric:
             expr = pl.when(raw.str.len_chars() > 0).then(raw)
+        elif f.decimals == 0 and as_text:
+            expr = pl.when((raw.str.len_chars() > 0) & (raw != ".")).then(raw)
         elif f.decimals == 0:
             expr = raw.cast(pl.Int64, strict=False)
         else:
@@ -742,7 +751,9 @@ def _convert_fixed_width(
             _check_layout_fix(txt, layout)
             with scratch_dir() as work:
                 written = writer.write_polars(
-                    _fixed_width_frame(txt, layout, Path(work)),
+                    _fixed_width_frame(
+                        txt, layout, Path(work), as_text=tem_contrato(dataset_id)
+                    ),
                     path,
                     partitions=part_vals,
                     file_key_name=_member_key(path, names[txt]),

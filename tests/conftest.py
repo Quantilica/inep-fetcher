@@ -1,0 +1,28 @@
+"""Fixtures comuns.
+
+Os testes do mecanismo do conversor (arquivos compactados, pulo, revisão, sessão,
+codificação, planilhas) usam arquivos sintéticos com colunas inventadas. Os datasets
+reais têm contrato de colunas com ``colunas_extras = "erro"``, que recusaria essas
+colunas; por isso, fora dos testes do contrato (``test_lake_tipado`` e ``test_docs``), o
+conversor roda pelo caminho dos datasets sem contrato, que continua existindo para
+um dataset novo ainda sem contrato empacotado.
+"""
+
+from __future__ import annotations
+
+import pytest
+
+CONTRATO = {"test_lake_tipado", "test_docs", "test_registry_info"}
+
+
+@pytest.fixture(autouse=True)
+def _sem_contrato_nos_testes_do_mecanismo(
+    request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    if request.module.__name__.rsplit(".", 1)[-1] in CONTRATO:
+        return
+    try:
+        from inep_fetcher import lake
+    except ImportError:  # extra analysis ausente
+        return
+    monkeypatch.setattr(lake, "tem_contrato", lambda dataset_id: False)

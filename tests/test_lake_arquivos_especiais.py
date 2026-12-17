@@ -168,10 +168,6 @@ def _rar_legivel(tmp_path: Path) -> bool:
     return True
 
 
-#: colunas do contrato de colunas do idd (``NU_ANO`` é a partição ``ano``)
-CSV_IDD = "NU_ANO;CO_IES\n2022;1\n2022;2\n"
-
-
 def test_rar_com_extensao_zip_e_convertido(tmp_path: Path) -> None:
     if not _rar_legivel(tmp_path):
         pytest.skip("nem 7-Zip com codec RAR nem libarchive disponíveis")
@@ -182,16 +178,14 @@ def test_rar_com_extensao_zip_e_convertido(tmp_path: Path) -> None:
         build_rar5(
             {
                 "Microdados_IDD_2022/1.LEIA-ME/Manual.txt": b"leia-me",
-                "Microdados_IDD_2022/2.DADOS/MICRODADOS_IDD_2022.txt": CSV_IDD.encode(),
+                "Microdados_IDD_2022/2.DADOS/MICRODADOS_IDD_2022.txt": CSV.encode(),
             }
         )
     )
     res = LakeConverter().convert(tmp_path / "raw", tmp_path / "lake")
     assert not res.errors
     assert res.converted == 1
-    df = pl.read_parquet(_parquets(tmp_path / "lake")[0])
-    assert df.height == 2
-    assert df["codigo_ies"].to_list() == ["1", "2"]
+    assert pl.read_parquet(_parquets(tmp_path / "lake")[0]).shape == (2, 2)
 
 
 @pytest.mark.skipif(shutil.which("rar") is None, reason="utilitário rar ausente")

@@ -141,6 +141,31 @@ brutos, publicados por ano/período em brasil-regiões-UF, município e escola):
 | `taxas_rendimento_escolar` | Taxas de Rendimento Escolar |
 | `taxas_transicao` | Taxas de Transição |
 
+### Contrato de colunas do lake
+
+O Parquet que `convert` grava é tipado: cada dataset tem um contrato de colunas em
+`src/inep_fetcher/contratos/<dataset>.columns.toml` (lido por
+`inep_fetcher.lake.contrato(dataset)`), que dá o nome descritivo de cada coluna, os nomes
+que a fonte usa em cada edição (`nome_na_fonte`), o tipo, a descrição e a unidade. As
+regras principais:
+
+- **Nomes em português, sem os prefixos do Inep.** `CO_ENTIDADE` vira `codigo_escola`,
+  `NO_MUNICIPIO` vira `nome_municipio`, `SG_UF` vira `sigla_uf`, `QT_MAT_BAS` vira
+  `quantidade_matriculas_educacao_basica`, `NU_NOTA_*` viram `nota_*`, e a coluna `NU_ANO*`
+  que é o ano da edição é a partição `ano`. As colunas `IN_*` de domínio 0/1 viram lógicos
+  com nome de predicado.
+- **Códigos são texto.** Identificadores e códigos (escola, município, curso, `TP_*`) ficam
+  como texto, com os zeros à esquerda; contagens são `int32`; notas, proficiências e
+  percentuais são `double`.
+- **Uma coluna por conceito.** Quando a fonte muda o nome de uma coluna entre as edições,
+  todos os nomes vão no `nome_na_fonte` da mesma coluna.
+- **A fonte é conferida.** Uma coluna que o contrato não declara, ou um valor que não
+  converte além da tolerância do contrato, derruba a conversão do arquivo, com a coluna e
+  alguns valores de exemplo na mensagem.
+
+A tabela *Variáveis* de cada página em `docs/datasets/` é gerada do contrato, com a coluna
+*Na fonte* ligando o nome novo ao antigo.
+
 ### Nota sobre TLS
 
 `download.inep.gov.br` não envia a cadeia de certificado completa no
