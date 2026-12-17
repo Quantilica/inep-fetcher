@@ -1,0 +1,137 @@
+# Contrato de colunas do dataset inep/idd.
+# Lido por inep_fetcher.lake.contrato(); descreve o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "idd"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["NU_ANO"]
+tipo = "int32"
+chave_cruzamento = true
+descricao = "Ano de realização do Enade da edição; é também a partição `ano` do lake."
+
+[[coluna]]
+nome = "codigo_ies"
+nome_na_fonte = ["CO_IES"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código da IES (e-Mec)."
+
+[[coluna]]
+nome = "codigo_categoria_administrativa"
+nome_na_fonte = ["CO_CATEGAD"]
+tipo = "string"
+descricao = "Código da categoria administrativa da IES. Códigos: 1. Pública Federal; 2. Pública Estadual; 3. Pública Municipal; 4. Privada com fins lucrativos; 5. Privada sem fins lucrativos; 7. Especial; 8. Comunitária/Confessional."
+
+[[coluna]]
+nome = "codigo_organizacao_academica"
+nome_na_fonte = ["CO_ORGACAD"]
+tipo = "string"
+descricao = "Código da organização acadêmica da IES. Códigos: 10019 = Centro Federal de Educação Tecnológica; 10020 = Centro Universitário; 10022 = Faculdade; 10026 = Instituto Federal de Educação, Ciência e Tecnologia; 10028 = Universidade."
+
+[[coluna]]
+nome = "codigo_area_enquadramento_enade"
+nome_na_fonte = ["CO_GRUPO"]
+tipo = "string"
+descricao = "Código da Área de enquadramento do curso no Enade. Códigos: 5 = Medicina Veterinária (Bacharelado); 6 = Odontologia (Bacharelado); 12 = Medicina (Bacharelado); 17 = Agronomia (Bacharelado); 19 = Farmácia (Bacharelado); 21 = Arquitetura E Urbanismo (Bacharelado); 23 = Enfermagem (Bacharelado); 27 = Fonoaudiologia (Bacharelado); 28 = Nutrição (Bacharelado); 36 = Fisioterapia (Bacharelado); 51 = Zootecnia (Bacharelado); demais códigos no dicionário da fonte."
+
+[[coluna]]
+nome = "codigo_curso"
+nome_na_fonte = ["CO_CURSO"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do curso (e-Mec)."
+
+[[coluna]]
+nome = "codigo_modalidade_ensino"
+nome_na_fonte = ["CO_MODALIDADE"]
+tipo = "string"
+descricao = "Modalidade de Ensino. Códigos: 0 = EaD; 1 = Presencial."
+
+[[coluna]]
+nome = "codigo_municipio_ibge"
+nome_na_fonte = ["CO_MUNIC_CURSO"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE (7 dígitos) do município de funcionamento do curso."
+
+[[coluna]]
+nome = "codigo_tipo_inscricao"
+nome_na_fonte = ["TP_INSCRICAO"]
+tipo = "string"
+descricao = "Tipo de inscrição. Códigos: 1 = Concluinte."
+
+[[coluna]]
+nome = "inscricao_regular"
+nome_na_fonte = ["IN_REGULAR"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indica se a inscrição do estudante é regular; na fonte o único valor é 1 (regular)."
+
+[[coluna]]
+nome = "codigo_origem_inscricao"
+nome_na_fonte = ["TP_INSCRICAO_ADM"]
+tipo = "string"
+descricao = "Tipo da origem da inscrição. Códigos: 0 = Tradicional; 2 = Administrativo."
+
+[[coluna]]
+nome = "ano_inicio_graduacao"
+nome_na_fonte = ["ANO_IN_GRAD", "ANO_INICIO_GRAD"]
+tipo = "int32"
+descricao = "Ano de início da graduação."
+
+[[coluna]]
+nome = "codigo_presenca"
+nome_na_fonte = ["TP_PRES"]
+tipo = "string"
+descricao = "Tipo de presença. Códigos: 555 = Presente com resultado válido."
+
+[[coluna]]
+nome = "nota_bruta_geral"
+nome_na_fonte = ["NT_GER"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 100)"
+descricao = "Nota bruta da prova do Enade: média ponderada da formação geral (25%) e do componente específico (75%), de 0 a 100."
+
+[[coluna]]
+nome = "ano_enem"
+nome_na_fonte = ["ANO_ENEM"]
+tipo = "int32"
+descricao = "Identificação do ano de Enem selecionado."
+
+[[coluna]]
+nome = "nota_enem_ciencias_natureza"
+nome_na_fonte = ["ENEM_NT_CN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos na escala do Enem"
+descricao = "Nota da prova de Ciências da Natureza."
+
+[[coluna]]
+nome = "nota_enem_ciencias_humanas"
+nome_na_fonte = ["ENEM_NT_CH"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos na escala do Enem"
+descricao = "Nota da prova de Ciências Humanas."
+
+[[coluna]]
+nome = "nota_enem_linguagens_codigos"
+nome_na_fonte = ["ENEM_NT_LC"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos na escala do Enem"
+descricao = "Nota da prova de Linguagens e Códigos."
+
+[[coluna]]
+nome = "nota_enem_matematica"
+nome_na_fonte = ["ENEM_NT_MT"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos na escala do Enem"
+descricao = "Nota da prova de Matemática."

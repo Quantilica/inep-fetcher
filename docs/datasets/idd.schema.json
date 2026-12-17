@@ -1,13 +1,13 @@
 {
   "fonte": "inep",
   "dataset": "idd",
-  "gerado_em": "2026-11-16T00:41:36+00:00",
+  "gerado_em": "2026-12-17T20:24:46+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "nu_ano",
+      "nome": "codigo_ies",
       "tipos": [
         "string"
       ],
@@ -15,7 +15,7 @@
       "periodo_fim": "2023"
     },
     {
-      "nome": "co_ies",
+      "nome": "codigo_categoria_administrativa",
       "tipos": [
         "string"
       ],
@@ -23,7 +23,7 @@
       "periodo_fim": "2023"
     },
     {
-      "nome": "co_categad",
+      "nome": "codigo_organizacao_academica",
       "tipos": [
         "string"
       ],
@@ -31,7 +31,7 @@
       "periodo_fim": "2023"
     },
     {
-      "nome": "co_orgacad",
+      "nome": "codigo_area_enquadramento_enade",
       "tipos": [
         "string"
       ],
@@ -39,7 +39,7 @@
       "periodo_fim": "2023"
     },
     {
-      "nome": "co_grupo",
+      "nome": "codigo_curso",
       "tipos": [
         "string"
       ],
@@ -47,7 +47,7 @@
       "periodo_fim": "2023"
     },
     {
-      "nome": "co_curso",
+      "nome": "codigo_modalidade_ensino",
       "tipos": [
         "string"
       ],
@@ -55,7 +55,7 @@
       "periodo_fim": "2023"
     },
     {
-      "nome": "co_modalidade",
+      "nome": "codigo_municipio_ibge",
       "tipos": [
         "string"
       ],
@@ -63,7 +63,7 @@
       "periodo_fim": "2023"
     },
     {
-      "nome": "co_munic_curso",
+      "nome": "codigo_tipo_inscricao",
       "tipos": [
         "string"
       ],
@@ -71,7 +71,15 @@
       "periodo_fim": "2023"
     },
     {
-      "nome": "tp_inscricao",
+      "nome": "inscricao_regular",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2021",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "codigo_origem_inscricao",
       "tipos": [
         "string"
       ],
@@ -79,7 +87,15 @@
       "periodo_fim": "2023"
     },
     {
-      "nome": "in_regular",
+      "nome": "ano_inicio_graduacao",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2021",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "codigo_presenca",
       "tipos": [
         "string"
       ],
@@ -87,33 +103,9 @@
       "periodo_fim": "2023"
     },
     {
-      "nome": "tp_inscricao_adm",
+      "nome": "nota_bruta_geral",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2021",
-      "periodo_fim": "2023"
-    },
-    {
-      "nome": "ano_in_grad",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2021",
-      "periodo_fim": "2022"
-    },
-    {
-      "nome": "tp_pres",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2021",
-      "periodo_fim": "2023"
-    },
-    {
-      "nome": "nt_ger",
-      "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2021",
       "periodo_fim": "2023"
@@ -121,49 +113,41 @@
     {
       "nome": "ano_enem",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2021",
       "periodo_fim": "2023"
     },
     {
-      "nome": "enem_nt_cn",
+      "nome": "nota_enem_ciencias_natureza",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2021",
       "periodo_fim": "2023"
     },
     {
-      "nome": "enem_nt_ch",
+      "nome": "nota_enem_ciencias_humanas",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2021",
       "periodo_fim": "2023"
     },
     {
-      "nome": "enem_nt_lc",
+      "nome": "nota_enem_linguagens_codigos",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2021",
       "periodo_fim": "2023"
     },
     {
-      "nome": "enem_nt_mt",
+      "nome": "nota_enem_matematica",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
-    },
-    {
-      "nome": "ano_inicio_grad",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2023",
       "periodo_fim": "2023"
     }
   ],

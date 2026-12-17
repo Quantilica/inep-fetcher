@@ -13,6 +13,13 @@ Datasets in the Lake:
   ``regularidade-corpo-docente``, ``remuneracao-docentes``,
   ``taxas-distorcao-idade-serie``, ``taxas-nao-resposta``,
   ``taxas-rendimento-escolar``, ``taxas-transicao``).
+
+The Parquet is typed (``quantilica.schema_version`` 2) wherever the dataset has a
+packaged column contract (``contratos/<dataset_id>.columns.toml``, read by
+:func:`contrato`): the contract names the lake columns, matches them to the header
+of every edition (``nome_na_fonte``) and says how each value is parsed. A column of
+the source that the contract does not declare, or a value that does not parse beyond
+the contract's tolerance, fails the file with the engine's full message.
 """
 
 from __future__ import annotations
@@ -30,6 +37,7 @@ import zipfile
 from contextlib import ExitStack
 from dataclasses import dataclass, field
 from functools import cache
+from importlib import resources
 from pathlib import Path
 from typing import Any
 
@@ -47,6 +55,7 @@ try:
         output_id,
     )
     from quantilica.core.lake import (
+        SCHEMA_VERSION,
         DatasetDescriptor,
         Planned,
         composite_file_key,
@@ -742,8 +751,7 @@ def _convert_fixed_width(
                     contract=_contract(dataset_id),
                 )
         except Exception as exc:
-            first_line = (str(exc).strip().splitlines() or [repr(exc)])[0]
-            result.errors.append(f"{path.name}: {txt.name}: {first_line}")
+            result.errors.append(f"{path.name}: {txt.name}: {_one_line(exc)}")
             continue
         if written.status == "skipped":
             result.skipped += 1
@@ -796,6 +804,54 @@ COLUNAS_DECIMAIS: dict[str, re.Pattern[str]] = {
 CONTRATO_VERSAO = 2
 
 
+CONTRACTS_PACKAGE = "inep_fetcher"
+CONTRACTS_DIR = "contratos"
+CONTRACT_SUFFIX = ".columns.toml"
+
+
+def _contract_resource(dataset_id: str) -> Any:
+    return (
+        resources.files(CONTRACTS_PACKAGE)
+        / CONTRACTS_DIR
+        / f"{dataset_id}{CONTRACT_SUFFIX}"
+    )
+
+
+def tem_contrato(dataset_id: str) -> bool:
+    """Whether ``dataset_id`` has a packaged typed column contract."""
+    return _contract_resource(dataset_id).is_file()
+
+
+@cache
+def contrato(dataset_id: str) -> DataContract:
+    """Return the packaged column contract of ``dataset_id`` (cached).
+
+    The contract is ``contratos/<dataset_id>.columns.toml`` inside the package,
+    read through :mod:`importlib.resources` so it also works from a wheel.
+
+    Raises:
+        FileNotFoundError: The dataset has no packaged contract.
+        ContratoInvalido: The contract breaks the rules of a typed contract.
+    """
+    resource = _contract_resource(dataset_id)
+    if not resource.is_file():
+        raise FileNotFoundError(
+            f"sem contrato de colunas empacotado para {dataset_id!r}"
+        )
+    return DataContract.from_toml(resource.read_text(encoding="utf-8"))
+
+
+def _one_line(exc: BaseException, limit: int = 1500) -> str:
+    """The error message on one line, so a cast failure keeps its column and examples.
+
+    The engine's message for a failed cast lists the columns on the lines after the
+    first; keeping only the first would hide which column broke.
+    """
+    parts = [line.strip() for line in str(exc).splitlines() if line.strip()]
+    text = " ".join(parts) if parts else repr(exc)
+    return text if len(text) <= limit else text[: limit - 1] + "…"
+
+
 def _column_name(raw: str) -> str:
     """Nome da coluna no lake, como o escritor o normaliza (``Nº Ano`` -> ``n_ano``)."""
     text = unicodedata.normalize("NFKD", raw).encode("ascii", "ignore").decode()
@@ -835,6 +891,8 @@ def _contract(dataset_id: str, columns: list[str] | None = None) -> DataContract
     número, numa coluna da lista, vira nulo (``TRY_CAST``; o ponto e a vírgula valem
     como separador decimal) e nunca muda o tipo da coluna.
     """
+    if tem_contrato(dataset_id):
+        return contrato(dataset_id)
     pattern = COLUNAS_DECIMAIS.get(dataset_id)
     if pattern is None:
         return None
@@ -1010,9 +1068,10 @@ def _write_csv(
                 "encoding": encoding,
                 "converter": _converter_tag(),
             }
+            typed = tem_contrato(dataset_id)
             raws = (
                 _header_names(read_from, use_sep, encoding)
-                if dataset_id in COLUNAS_DECIMAIS
+                if dataset_id in COLUNAS_DECIMAIS and not typed
                 else None
             )
             columns = _column_names(raws) if raws is not None else None
@@ -1027,7 +1086,7 @@ def _write_csv(
                 kwargs["src_origin"] = origin
             if origin_outputs is not None:
                 kwargs["origin_outputs"] = origin_outputs
-            listed = [f.name for f in contract.fields] if contract else []
+            listed = [f.name for f in contract.fields] if contract and not typed else []
             audit = None
             if listed and not writer.is_current(
                 read_from,
@@ -1050,9 +1109,14 @@ def _write_csv(
 
         try:
             return attempt(sep)
-        except (LakeError, duckdb.Error):
-            # reserva com o outro separador: a limpeza é refeita com ele
-            return attempt(fallback_sep)
+        except (LakeError, duckdb.Error) as first:
+            # reserva com o outro separador: a limpeza é refeita com ele. Se a
+            # reserva também falha, vale o erro do separador detectado (com contrato
+            # tipado, é o que diz a coluna que não casou ou não converteu).
+            try:
+                return attempt(fallback_sep)
+            except (LakeError, duckdb.Error):
+                raise first from None
 
 
 #: Tamanho máximo do trecho do membro (aba, arquivo dentro do ZIP) na chave do
@@ -1089,8 +1153,9 @@ def _member_key(origin: Path | str, member: str | None = None) -> str:
 #: nova do pacote que não muda a saída **não** mexe aqui, e não reabre nada.
 #: Revisões: 1 (0.12.0) grava a revisão e varre as saídas órfãs; 2 lê UTF-8 como UTF-8
 #: (``ana``, ``enamed``, ``censo-educacao-superior`` 2025) e tipa como ``DOUBLE`` as
-#: colunas decimais com vírgula de ``talis``, ``enade-licenciaturas`` e ``pnd``.
-CONVERSAO_REVISAO = 2
+#: colunas decimais com vírgula de ``talis``, ``enade-licenciaturas`` e ``pnd``;
+#: 3 grava o Parquet tipado por contrato de colunas (nomes descritivos e tipos fixos).
+CONVERSAO_REVISAO = 3
 _CONVERSAO = re.compile(r"\bconversao=(\d+)")
 
 
@@ -1591,6 +1656,9 @@ class LakeConverter:
                             alias=dataset_id.replace("-", "_"),
                             partition_keys=part_keys,
                             partition_types=partition_types_for(part_keys),
+                            schema_version=(
+                                SCHEMA_VERSION if tem_contrato(dataset_id) else None
+                            ),
                         ),
                         force=force,
                     )
@@ -1830,9 +1898,7 @@ class LakeConverter:
                     pl.exceptions.PolarsError,
                     Exception,
                 ) as exc:
-                    message = str(exc).strip()
-                    first_line = message.splitlines()[0] if message else repr(exc)
-                    result.errors.append(f"{path.name}: {first_line}")
+                    result.errors.append(f"{path.name}: {_one_line(exc)}")
                     continue
                 finally:
                     writer.force = force

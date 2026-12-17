@@ -276,7 +276,7 @@ def test_revisao_da_conversao_reconverte_o_que_mudou(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Parquet gravado pela revisão 1 (decimal em texto, BOM colado) é regravado."""
-    assert lake.CONVERSAO_REVISAO == 2
+    assert lake.CONVERSAO_REVISAO >= 2
     csv = "NU_ANO;NT_GER\r\n2025;19,6\r\n".encode("utf-8-sig")
     _zip(
         tmp_path / "raw" / "pnd" / "pnd-microdados_2025@20260909.zip",
@@ -301,7 +301,10 @@ def test_revisao_da_conversao_reconverte_o_que_mudou(
     novo = _read(root, "pnd_arq1")
     assert novo.columns == ["nu_ano", "nt_ger"]
     assert novo["nt_ger"].to_list() == [19.6]
-    assert "conversao=2" in _footer(root, "pnd_arq1")["quantilica.converter"]
+    assert (
+        f"conversao={lake.CONVERSAO_REVISAO}"
+        in _footer(root, "pnd_arq1")["quantilica.converter"]
+    )
     # e a seguinte pula
     result, _ = _convert(tmp_path, "pnd")
     assert (result.converted, result.skipped, result.errors) == (0, 1, [])
