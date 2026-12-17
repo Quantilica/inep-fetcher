@@ -1,0 +1,744 @@
+# Contrato de colunas do dataset inep/enamed.
+# Lido por inep_fetcher.lake.contrato(); descreve o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "enamed"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "ano_realizacao"
+nome_na_fonte = ["NU_ANO"]
+tipo = "int32"
+chave_cruzamento = true
+descricao = "Ano de realização do exame (2025), como gravado em cada arquivo de dados; a tabela de parâmetros dos itens não traz a coluna. A partição `ano` do lake traz o mesmo ano em todos os arquivos."
+
+[[coluna]]
+nome = "codigo_tipo_inscricao"
+nome_na_fonte = ["TP_INSCRICAO"]
+tipo = "string"
+descricao = "Tipo de inscrição. Códigos: 1 = Concluinte do Enade; 2 = Demais Participantes."
+
+[[coluna]]
+nome = "codigo_curso"
+nome_na_fonte = ["CO_CURSO"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do curso no Enade."
+
+[[coluna]]
+nome = "codigo_ies"
+nome_na_fonte = ["CO_IES"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código da IES (e-MEC)."
+
+[[coluna]]
+nome = "codigo_categoria_administrativa"
+nome_na_fonte = ["CO_CATEGAD"]
+tipo = "string"
+descricao = "Código da categoria administrativa da IES. Códigos: 1 = Pública Federal; 2 = Pública Estadual; 3 = Pública Municipal; 4 = Privada com fins lucrativos; 5 = Privada sem fins lucrativos; 7 = Especial; 8 = Comunitária/Confessional."
+
+[[coluna]]
+nome = "codigo_organizacao_academica"
+nome_na_fonte = ["CO_ORGACAD"]
+tipo = "string"
+descricao = "Código da organização acadêmica da IES. Códigos: 10020 = Centro Universitário; 10022 = Faculdade; 10028 = Universidade."
+
+[[coluna]]
+nome = "codigo_area_enquadramento_enade"
+nome_na_fonte = ["CO_GRUPO"]
+tipo = "string"
+descricao = "Código da Área de enquadramento do curso no Enade. Códigos: 12 = MEDICINA."
+
+[[coluna]]
+nome = "codigo_municipio_ibge"
+nome_na_fonte = ["CO_MUNIC_CURSO"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE (7 dígitos) do município de funcionamento do curso."
+
+[[coluna]]
+nome = "codigo_uf"
+nome_na_fonte = ["CO_UF_CURSO"]
+tipo = "string"
+descricao = "Código IBGE (2 dígitos) da unidade da federação de funcionamento do curso."
+
+[[coluna]]
+nome = "codigo_regiao"
+nome_na_fonte = ["CO_REGIAO_CURSO"]
+tipo = "string"
+descricao = "Código da região de funcionamento do curso. Códigos: 1 = Região Norte (N); 2 = Região Nordeste (NE); 3 = Região Sudeste (SE); 4 = Região Sul (SUL); 5 = Região Centro-Oeste (CO)."
+
+[[coluna]]
+nome = "sexo"
+nome_na_fonte = ["TP_SEXO"]
+tipo = "string"
+descricao = "Sexo do inscrito: M = masculino; F = feminino; 9 = indefinido."
+
+[[coluna]]
+nome = "idade"
+nome_na_fonte = ["NU_IDADE"]
+tipo = "int32"
+unidade = "anos"
+descricao = "Idade do inscrito em 19/10/2025, com dados da base da Receita Federal."
+
+[[coluna]]
+nome = "ano_conclusao_curso"
+nome_na_fonte = ["NU_ANO_CURSO"]
+tipo = "int32"
+descricao = "Ano de conclusão do curso (AAAA, conforme lançado pelo coordenador do curso)."
+
+[[coluna]]
+nome = "ano_conclusao_ensino_medio"
+nome_na_fonte = ["ANO_FIM_EM"]
+tipo = "int32"
+descricao = "Ano de conclusão do Ensino Médio (AAAA, conforme lançado pelo estudante)."
+
+[[coluna]]
+nome = "ano_inicio_graduacao"
+nome_na_fonte = ["ANO_IN_GRAD"]
+tipo = "int32"
+descricao = "Ano de início da graduação (AAAA, conforme lançado pelo estudante)."
+
+[[coluna]]
+nome = "codigo_turno_graduacao"
+nome_na_fonte = ["CO_TURNO_GRADUACAO"]
+tipo = "string"
+descricao = "Código do turno de graduação cursado pelo estudante. Códigos: 1 = Matutino; 2 = Vespertino; 3 = Integral; 4 = Noturno."
+
+[[coluna]]
+nome = "optou_por_usar_resultado_no_enare"
+nome_na_fonte = ["IN_USO_ENARE"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indica se o estudante optou por utilizar o resultado do Enamed para fins do Enare: 1 = sim (verdadeiro); 0 = não (falso)."
+
+[[coluna]]
+nome = "semestre_conclusao_curso"
+nome_na_fonte = ["IN_SEMESTRE_CURSO"]
+tipo = "int32"
+descricao = "Semestre de conclusão do curso (1 ou 2), conforme lançado pelo coordenador do curso."
+
+[[coluna]]
+nome = "codigo_caderno"
+nome_na_fonte = ["CO_CADERNO"]
+tipo = "string"
+descricao = "Código do caderno respondido pelo participante (1 e 2)."
+
+[[coluna]]
+nome = "quantidade_itens_anulados"
+nome_na_fonte = ["NU_ITEM_Z"]
+tipo = "int32"
+unidade = "itens"
+descricao = "Número de itens que foram anulados pela Comissão Assessora de Área ou administrativamente pelo Inep (7 itens)."
+
+[[coluna]]
+nome = "quantidade_itens_desconsiderados"
+nome_na_fonte = ["NU_ITEM_X"]
+tipo = "int32"
+unidade = "itens"
+descricao = "Número de itens que foram desconsiderdos devido à correlação bisserial menor ou igual a 0. (3 itens)."
+
+[[coluna]]
+nome = "quantidade_itens_validos"
+nome_na_fonte = ["NU_ITEM"]
+tipo = "int32"
+unidade = "itens"
+descricao = "Número de itens válidos. (90 itens)."
+
+[[coluna]]
+nome = "vetor_acerto_prova_objetiva"
+nome_na_fonte = ["DS_VT_ACE_OBJ"]
+tipo = "string"
+descricao = "Vetor que representa os acertos da prova. Códigos: 0 = Errado; 1 = Certo; 6 = Questão anulada pela Comissão Assessora de Área ou administrativamente pelo Inep; 4 = Eliminado; 8 = Questão desconsiderada pela TRI; 9 = Ausente."
+
+[[coluna]]
+nome = "vetor_gabarito_prova_objetiva"
+nome_na_fonte = ["DS_VT_GAB_OBJ"]
+tipo = "string"
+descricao = "Vetor que representa o gabarito final da prova. (1 letra por item (intervalo de A a D)). Códigos: 6 = Questão anulada pela Comissão Assessora de Área ou administrativamente pelo Inep."
+
+[[coluna]]
+nome = "vetor_resposta_prova_objetiva"
+nome_na_fonte = ["DS_VT_ESC_OBJ"]
+tipo = "string"
+descricao = "Vetor que representa a escolha de resposta da prova. (1 letra por item (intervalo de A a D)). Códigos: . = em branco; * = múltiplo."
+
+[[coluna]]
+nome = "codigo_tipo_presenca"
+nome_na_fonte = ["TP_PRES"]
+tipo = "string"
+descricao = "Tipo de presença na prova. Códigos: 222 = Ausente; 334 = Eliminado por participação indevida; 555 = Presente com resultado válido."
+
+[[coluna]]
+nome = "proficiencia"
+nome_na_fonte = ["PROFICIENCIA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "theta (escala da TRI)"
+descricao = "Proficiência da TRI na prova objetiva (valor de theta, de -9,999 a 9,999); vazia para quem não tem resultado válido (ausente ou eliminado)."
+
+[[coluna]]
+nome = "nota_bruta_geral"
+nome_na_fonte = ["NT_GER"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 100)"
+descricao = "Nota da prova objetiva, de 0 a 100; vazia para quem não tem resultado válido (ausente ou eliminado)."
+
+[[coluna]]
+nome = "quantidade_acertos_cirurgia_geral"
+nome_na_fonte = ["QT_ACERTO_AREA_3"]
+tipo = "int32"
+unidade = "acertos"
+descricao = "Número de acertos na Área 3 (Cirurgia Geral) (Min = 0; Max = 20)."
+
+[[coluna]]
+nome = "quantidade_acertos_clinica_medica"
+nome_na_fonte = ["QT_ACERTO_AREA_1"]
+tipo = "int32"
+unidade = "acertos"
+descricao = "Número de acertos na Área 1 (Clínica Médica) (Min = 0; Max = 20)."
+
+[[coluna]]
+nome = "quantidade_acertos_ginecologia_obstetricia"
+nome_na_fonte = ["QT_ACERTO_AREA_4"]
+tipo = "int32"
+unidade = "acertos"
+descricao = "Número de acertos na Área 4 (Ginecologia e Obstetrícia) (Min = 0; Max = 20)."
+
+[[coluna]]
+nome = "quantidade_acertos_medicina_familia_saude_coletiva"
+nome_na_fonte = ["QT_ACERTO_AREA_5"]
+tipo = "int32"
+unidade = "acertos"
+descricao = "Número de acertos na Área 5 (Medicina da Família e Comunidade/Saúde Coletiva) (Min = 0; Max = 20)."
+
+[[coluna]]
+nome = "quantidade_acertos_pediatria"
+nome_na_fonte = ["QT_ACERTO_AREA_2"]
+tipo = "int32"
+unidade = "acertos"
+descricao = "Número de acertos na Área 2 (Pediatria) (Min = 0; Max = 20)."
+
+[[coluna]]
+nome = "percentual_acertos_enare"
+nome_na_fonte = ["PER_ACERTO_ENARE"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de acertos para fins do Enare, calculado a partir do número de acertos somados ao número de questões anuladas/desconsideradas. (Min = 0; Max = 100)."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_01"
+nome_na_fonte = ["QE_I01"]
+tipo = "string"
+descricao = "Qual o seu estado civil? O valor \".\" indica sem resposta. Códigos: A = Solteiro(a); B = Casado(a) ou vivendo em união estável; C = Separado(a) judicialmente/divorciado(a); D = Viúvo(a); E = Outro."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_02"
+nome_na_fonte = ["QE_I02"]
+tipo = "string"
+descricao = "Você tem filhos? O valor \".\" indica sem resposta. Códigos: A = Não; B = Sim, 1 filho; C = Sim, 2 filhos; D = Sim, 3 filhos ou mais."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_03"
+nome_na_fonte = ["QE_I03"]
+tipo = "string"
+descricao = "Qual é a sua cor ou raça? O valor \".\" indica sem resposta. Códigos: A = Branca; B = Preta; C = Amarela; D = Parda; E = Indígena; F = Não quero declarar."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_04"
+nome_na_fonte = ["QE_I04"]
+tipo = "string"
+descricao = "Você tem alguma deficiência, transtorno global do desenvolvimento ou altas habilidades? (Você pode marcar quantas alternativas considerar necessárias). O valor \".\" indica sem resposta. Códigos: A = Não possuo; B = Cegueira; C = Baixa Visão; D = Surdez; E = Deficiência Auditiva; F = Deficiência Física; G = Transtorno do Espectro Autista (TEA); H = Altas habilidades/superdotação; I = Deficiência Intelectual; … (lista completa no dicionário da fonte)."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_05"
+nome_na_fonte = ["QE_I05"]
+tipo = "string"
+descricao = "Alguém em sua família concluiu um curso superior? O valor \".\" indica sem resposta. Códigos: A = Sim; B = Não; C = Não sei responder."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_06"
+nome_na_fonte = ["QE_I06"]
+tipo = "string"
+descricao = "Até que etapa de escolarização sua mãe concluiu? O valor \".\" indica sem resposta. Códigos: A = Nenhuma; B = Ensino Fundamental: 1º ao 5º ano (1ª a 4ª série); C = Ensino Fundamental: 6º ao 9º ano (5ª a 8ª série); D = Ensino Médio; E = Ensino Superior - Graduação; F = Pós-graduação (Especialização); G = Pós-Graduação (Mestrado ou Doutorado); … (lista completa no dicionário da fonte)."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_07"
+nome_na_fonte = ["QE_I07"]
+tipo = "string"
+descricao = "Até que etapa de escolarização seu pai concluiu? O valor \".\" indica sem resposta. Códigos: A = Nenhuma; B = Ensino Fundamental: 1º ao 5º ano (1ª a 4ª série); C = Ensino Fundamental: 6º ao 9º ano (5ª a 8ª série); D = Ensino Médio; E = Ensino Superior - Graduação; F = Pós-graduação (Especialização); G = Pós-Graduação (Mestrado ou Doutorado); … (lista completa no dicionário da fonte)."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_08"
+nome_na_fonte = ["QE_I08"]
+tipo = "string"
+descricao = "Qual alternativa a seguir melhor descreve sua situação financeira (incluindo bolsas)? O valor \".\" indica sem resposta. Códigos: A = Não tenho renda e meus gastos são financiados por programas governamentais; B = Não tenho renda e meus gastos são financiados pela minha família ou por outras pessoas; … (lista completa no dicionário da fonte)."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_09"
+nome_na_fonte = ["QE_I09"]
+tipo = "string"
+descricao = "Qual a renda total de sua família, incluindo seus rendimentos? (considere como família a sua unidade de origem composta por pessoas que possuem vínculos consanguíneos e/ou de parentesco, todas moradoras do mesmo domicílio). O valor \".\" indica sem resposta. Códigos: A = Até 1,5 salário mínimo (até R$ 2277,00); B = De 1,5 a 3 salários mínimos (R$ 2277,00 a R$ 4554,00); C = De 3 a 4,5 salários mínimos (R$ 4554,00 a R$ 6831,00); D = De 4,5 a 6 salários mínimos (R$ 6831,00 a R$ 9108,00); … (lista completa no dicionário da fonte)."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_10"
+nome_na_fonte = ["QE_I10"]
+tipo = "string"
+descricao = "Qual alternativa melhor descreve a sua situação de trabalho durante a maior parte do curso? (Excluindo trabalhos acadêmicos e bolsas). O valor \".\" indica sem resposta. Códigos: A = Não trabalhei durante o curso; B = Trabalhei 20 horas semanais; C = Trabalhei 30 horas semanais; D = Trabalhei 40 horas semanais; E = Trabalhei com jornada de trabalho flexível de horários."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_11"
+nome_na_fonte = ["QE_I11"]
+tipo = "string"
+descricao = "Seu ingresso no curso de graduação se deu por meio de políticas de ação afirmativa ou inclusão social? (Exemplos de políticas de ação afirmativa ou inclusão social são as Cotas e o Prouni.). O valor \".\" indica sem resposta. Códigos: A = Não; B = Sim, por critério étnico-racial; C = Sim, por critério de renda; D = Sim, por ter estudado em escola pública ou particular com bolsa de estudos; E = Sim, por sistema que combina dois ou mais critérios anteriores; … (lista completa no dicionário da fonte)."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_12"
+nome_na_fonte = ["QE_I12"]
+tipo = "string"
+descricao = "Qual a principal razão para você ter escolhido a sua instituição de educação superior? O valor \".\" indica sem resposta. Códigos: A = Gratuidade; B = Preço da mensalidade; C = Proximidade da minha residência; D = Proximidade do meu trabalho; E = Facilidade de acesso; F = Qualidade/reputação; G = Foi a única onde tive aprovação; H = Possibilidade de ter bolsa de estudo; I = Outro motivo."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_13"
+nome_na_fonte = ["QE_I13"]
+tipo = "string"
+descricao = "Que tipo de bolsa de estudos ou financiamento do curso você recebeu para custear todas ou a maior parte das mensalidades? No caso de haver mais de uma opção, marcar apenas a bolsa de maior duração. O valor \".\" indica sem resposta. Códigos: A = Nenhum, pois meu curso é gratuito; B = Nenhum, embora meu curso não seja gratuito; C = ProUni integral; D = ProUni parcial, apenas; E = FIES, apenas; F = ProUni Parcial e FIES; G = Bolsa oferecida por governo estadual, distrital ou municipal; … (lista completa no dicionário da fonte)."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_14"
+nome_na_fonte = ["QE_I14"]
+tipo = "string"
+descricao = "Algum fator dificultou sua permanência no ensino superior? O valor \".\" indica sem resposta. Códigos: A = Não tive dificuldades; B = Falta de recursos financeiros para pagar mensalidades; C = Falta de recursos financeiros para se manter estudando; D = Falta de recursos financeiros para comprar material e/ou equipamentos requeridos pelo curso; … (lista completa no dicionário da fonte)."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_15"
+nome_na_fonte = ["QE_I15"]
+tipo = "string"
+descricao = "Ao longo da sua trajetória acadêmica, você recebeu algum tipo de auxílio permanência? No caso de haver mais de uma opção, marcar apenas a bolsa de maior duração. O valor \".\" indica sem resposta. Códigos: A = Nenhum; B = Auxílio moradia; C = Auxílio alimentação; D = Auxílio moradia e alimentação; E = Auxílio permanência; F = Outro tipo de auxílio."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_16"
+nome_na_fonte = ["QE_I16"]
+tipo = "string"
+descricao = "Ao longo da sua trajetória acadêmica, você recebeu algum tipo de bolsa acadêmica? (Você pode marcar quantas alternativas considerar necessário). O valor \".\" indica sem resposta. Códigos: A = Nenhum; B = Bolsa de iniciação científica; C = Bolsa de extensão; D = Bolsa de monitoria/tutoria; E = Bolsa PET; F = Bolsa PIBID; G = Bolsa Residência Pedagógica; H = Outro tipo de bolsa acadêmica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_17"
+nome_na_fonte = ["QE_I17"]
+tipo = "string"
+descricao = "Quantas horas por semana, aproximadamente, você dedicou aos estudos, excetuando as horas de aula? O valor \".\" indica sem resposta. Códigos: A = Nenhuma, apenas assisto às aulas; B = De uma a três; C = De quatro a sete; D = De oito a doze; E = Mais de doze."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_18"
+nome_na_fonte = ["QE_I18"]
+tipo = "string"
+descricao = "Foram oferecidas oportunidades para os estudantes participarem de programas, projetos ou atividades de extensão universitária. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_19"
+nome_na_fonte = ["QE_I19"]
+tipo = "string"
+descricao = "Foram oferecidas oportunidades para os estudantes participarem de projetos de iniciação científica e/ou de atividades que estimularam a investigação acadêmica. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_20"
+nome_na_fonte = ["QE_I20"]
+tipo = "string"
+descricao = "As atividades realizadas durante seu trabalho de conclusão de curso contribuíram para qualificar sua formação profissional. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_21"
+nome_na_fonte = ["QE_I21"]
+tipo = "string"
+descricao = "As relações professor-aluno ao longo do curso foram positivas, estimulando os estudantes a estudar e aprender. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_22"
+nome_na_fonte = ["QE_I22"]
+tipo = "string"
+descricao = "Os professores apresentaram e discutiram os planos de ensino/curso das disciplinas com os estudantes. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_23"
+nome_na_fonte = ["QE_I23"]
+tipo = "string"
+descricao = "As referências bibliográficas indicadas pelos professores contribuíram para seus estudos e aprendizagens. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_24"
+nome_na_fonte = ["QE_I24"]
+tipo = "string"
+descricao = "As avaliações da aprendizagem realizadas durante o curso foram compatíveis com os conteúdos ou temas trabalhados pelos professores. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_25"
+nome_na_fonte = ["QE_I25"]
+tipo = "string"
+descricao = "Os professores demonstraram domínio dos conteúdos abordados nas disciplinas. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_26"
+nome_na_fonte = ["QE_I26"]
+tipo = "string"
+descricao = "Os professores utilizaram estratégias e instrumentos de avaliação diversificados (provas, seminários, trabalhos em grupo, portfólio, autoavaliação etc.). O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_27"
+nome_na_fonte = ["QE_I27"]
+tipo = "string"
+descricao = "Os professores ofereceram devolutivas das avaliações (comentários, explicações, sugestões para melhoria) que auxiliaram os estudantes a avançar em suas aprendizagens. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_28"
+nome_na_fonte = ["QE_I28"]
+tipo = "string"
+descricao = "Os professores estimularam a participação ativa dos estudantes durante as aulas (por meio de atividades em grupo, discussões, seminários etc.) não se limitando às aulas expositivas. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_29"
+nome_na_fonte = ["QE_I29"]
+tipo = "string"
+descricao = "O curso disponibilizou quantidade suficiente de professores e preceptores para auxiliar os estudantes. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_30"
+nome_na_fonte = ["QE_I30"]
+tipo = "string"
+descricao = "As atividades práticas de ensino contemplaram a quantidade adequada de equipamentos em relação aos estudantes. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_31"
+nome_na_fonte = ["QE_I31"]
+tipo = "string"
+descricao = "Foram oferecidas oportunidades para os estudantes superarem dificuldades relacionadas ao processo de formação. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_32"
+nome_na_fonte = ["QE_I32"]
+tipo = "string"
+descricao = "A coordenação do curso esteve disponível para orientação acadêmica dos estudantes. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_33"
+nome_na_fonte = ["QE_I33"]
+tipo = "string"
+descricao = "O curso favoreceu a articulação do conhecimento teórico com atividades práticas. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_34"
+nome_na_fonte = ["QE_I34"]
+tipo = "string"
+descricao = "O curso propiciou acesso a conhecimentos atualizados e/ou contemporâneos em sua área de formação. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_35"
+nome_na_fonte = ["QE_I35"]
+tipo = "string"
+descricao = "As disciplinas cursadas contribuíram para sua formação como profissional. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_36"
+nome_na_fonte = ["QE_I36"]
+tipo = "string"
+descricao = "As metodologias de ensino utilizadas no curso desafiaram você a se posicionar mais criticamente diante do conhecimento. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_37"
+nome_na_fonte = ["QE_I37"]
+tipo = "string"
+descricao = "Os estudantes participaram de avaliações periódicas das condições de formação (disciplinas, atuação dos professores, infraestrutura). O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_38"
+nome_na_fonte = ["QE_I38"]
+tipo = "string"
+descricao = "O curso proporcionou condições de acesso adequado às bibliografias indicadas nas disciplinas, de forma física ou virtual. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_39"
+nome_na_fonte = ["QE_I39"]
+tipo = "string"
+descricao = "As salas de aula apresentaram tamanho, mobiliário e recursos tecnológicos adequados. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_40"
+nome_na_fonte = ["QE_I40"]
+tipo = "string"
+descricao = "Os ambientes e equipamentos destinados às aulas práticas foram adequados ao curso e à quantidade de estudantes. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_41"
+nome_na_fonte = ["QE_I41"]
+tipo = "string"
+descricao = "Os laboratórios de habilidades e simulação de atividade assistencial permitiram a capacitação dos estudantes nas diversas competências desenvolvidas nas diferentes fases do curso. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_42"
+nome_na_fonte = ["QE_I42"]
+tipo = "string"
+descricao = "Foram realizadas simulações de alta fidelidade em diferentes etapas do curso. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_43"
+nome_na_fonte = ["QE_I43"]
+tipo = "string"
+descricao = "A integração do curso com o sistema de saúde viabilizou a formação do estudante em serviço, conforme necessidades locais e regionais. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_44"
+nome_na_fonte = ["QE_I44"]
+tipo = "string"
+descricao = "Integrar conhecimentos básicos e clínicos na atenção integral à saúde de indivíduos e comunidades, considerando os princípios do SUS. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_45"
+nome_na_fonte = ["QE_I45"]
+tipo = "string"
+descricao = "Realizar o cuidado em saúde com base em práticas éticas, humanizadas e orientadas para a promoção, prevenção, recuperação e reabilitação da saúde. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_46"
+nome_na_fonte = ["QE_I46"]
+tipo = "string"
+descricao = "Utilizar evidências científicas para fundamentar a tomada de decisão clínica e terapêutica, em diferentes níveis de atenção à saúde. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_47"
+nome_na_fonte = ["QE_I47"]
+tipo = "string"
+descricao = "Vivenciar a formação a partir de metodologias ativas, como aprendizagem baseada em problemas (PBL) e simulação. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_48"
+nome_na_fonte = ["QE_I48"]
+tipo = "string"
+descricao = "Praticar medicina por meio de estágios supervisionados em diferentes níveis de atenção à saúde (primária, secundária e terciária), articulados às redes públicas de saúde. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_49"
+nome_na_fonte = ["QE_I49"]
+tipo = "string"
+descricao = "Praticar medicina por meio de estágios supervisionados em diferentes níveis de atenção à saúde (primária, secundária e terciária), articulados às redes privadas de saúde. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_50"
+nome_na_fonte = ["QE_I50"]
+tipo = "string"
+descricao = "Estabelecer comunicação efetiva com usuários do sistema de saúde, familiares, equipes de saúde e a comunidade, respeitando aspectos éticos e culturais. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_51"
+nome_na_fonte = ["QE_I51"]
+tipo = "string"
+descricao = "Atuar em equipes multiprofissionais de saúde de forma colaborativa, por meio de vivências em educação interprofissional. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_52"
+nome_na_fonte = ["QE_I52"]
+tipo = "string"
+descricao = "Utilizar recursos tecnológicos e de informação em saúde de maneira crítica, ética e segura. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_53"
+nome_na_fonte = ["QE_I53"]
+tipo = "string"
+descricao = "Desenvolver habilidades de liderança, resolução de conflitos e gestão de processos de trabalho em saúde. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_54"
+nome_na_fonte = ["QE_I54"]
+tipo = "string"
+descricao = "Refletir continuamente sobre a minha formação, buscando atualização permanente e compromisso com a qualidade do cuidado em saúde. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_55"
+nome_na_fonte = ["QE_I55"]
+tipo = "string"
+descricao = "Relacionar as atividades práticas de ensino ao contexto de saúde e bem-estar local e regional. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_56"
+nome_na_fonte = ["QE_I56"]
+tipo = "string"
+descricao = "Desenvolver competências práticas relacionadas a ações de atenção à saúde e ao bem-estar social, em uma perspectiva de integralidade, tanto individual quanto coletiva. O valor \".\" indica sem resposta. Códigos: 1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não sei responder; 8 = Não se aplica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_57"
+nome_na_fonte = ["QE_I57"]
+tipo = "int32"
+sentinelas = ["."]
+descricao = "Em uma escala de 0 a 10, o quanto você recomendaria o seu curso para um amigo ou colega? (1 a 10; . = Sem resposta)."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_58"
+nome_na_fonte = ["QE_I58"]
+tipo = "int32"
+sentinelas = ["."]
+descricao = "Em uma escala de 0 a 10, o quanto você recomendaria a sua Instituição de Educação Superior para um amigo ou colega? (1 a 10; . = Sem resposta)."
+
+[[coluna]]
+nome = "resposta_questionario_contextual_01"
+nome_na_fonte = ["NU_QUESTAO_01"]
+tipo = "string"
+descricao = "Qual o seu estado civil? O valor \".\" indica sem resposta. Códigos: A = Solteiro(a); B = Casado (a) ou vivendo em união estável; C = Separado(a) judicialmente/divorciado(a); D = Viúvo(a); E = Outro."
+
+[[coluna]]
+nome = "resposta_questionario_contextual_02"
+nome_na_fonte = ["NU_QUESTAO_02"]
+tipo = "string"
+descricao = "Você tem filhos? O valor \".\" indica sem resposta. Códigos: A = Não; B = Sim, 1 filho; C = Sim, 2 filhos; D = Sim, 3 filhos ou mais."
+
+[[coluna]]
+nome = "resposta_questionario_contextual_03"
+nome_na_fonte = ["NU_QUESTAO_03"]
+tipo = "string"
+descricao = "Qual é a sua cor ou raça? O valor \".\" indica sem resposta. Códigos: A = Branca; B = Preta; C = Amarela; D = Parda; E = Indígena; F = Não quero declarar."
+
+[[coluna]]
+nome = "resposta_questionario_contextual_04"
+nome_na_fonte = ["NU_QUESTAO_04"]
+tipo = "string"
+descricao = "Você tem alguma deficiência, transtorno global do desenvolvimento ou altas habilidades? (Você pode marcar quantas alternativas considerar necessárias). O valor \".\" indica sem resposta. Códigos: A = Não possuo; B = Cegueira; C = Baixa Visão; D = Surdez; E = Deficiência Auditiva; F = Deficiência Física; G = Transtorno do Espectro Autista (TEA); H = Altas habilidades/superdotação; I = Deficiência Intelectual; … (lista completa no dicionário da fonte)."
+
+[[coluna]]
+nome = "resposta_questionario_contextual_05"
+nome_na_fonte = ["NU_QUESTAO_05"]
+tipo = "string"
+descricao = "Qual a renda total de sua família, incluindo seus rendimentos? (considere como família a sua unidade de origem composta por pessoas que possuem vínculos consanguíneos e/ou de parentesco, todas moradoras do mesmo domicílio). O valor \".\" indica sem resposta. Códigos: A = Até 1,5 salário mínimo (até R$ 2.277,00); B = De 1,5 a 3 salários mínimos (R$ 2.277,00 a R$ 4.554,00); C = De 3 a 4,5 salários mínimos (R$ 4.554,00 a R$ 6.831,00); D = De 4,5 a 6 salários mínimos (R$ 6.831,00 a R$ 9.108,00); … (lista completa no dicionário da fonte)."
+
+[[coluna]]
+nome = "resposta_questionario_contextual_06"
+nome_na_fonte = ["NU_QUESTAO_06"]
+tipo = "string"
+descricao = "Há quanto tempo você concluiu o curso de medicina? O valor \".\" indica sem resposta. Códigos: A = Menos de 1 ano; B = Entre 1 e 2 anos; C = Entre 3 e 5 anos; D = Entre 6 e 10 anos; E = Mais de 10 anos; F = Não concluí."
+
+[[coluna]]
+nome = "resposta_questionario_contextual_07"
+nome_na_fonte = ["NU_QUESTAO_07"]
+tipo = "string"
+descricao = "Você está trabalhando atualmente? O valor \".\" indica sem resposta. Códigos: A = Não; B = Sim, mas não na minha área de formação; C = Sim, na minha área de formação."
+
+[[coluna]]
+nome = "resposta_questionario_contextual_08"
+nome_na_fonte = ["NU_QUESTAO_08"]
+tipo = "string"
+descricao = "Há quanto tempo você atua profissionalmente como médico? O valor \".\" indica sem resposta. Códigos: A = Nunca atuei como médico; B = Menos de 1 ano; C = Entre 1 e 2 anos; D = Entre 3 e 5 anos; E = Entre 6 e 10 anos; F = Mais de 10 anos."
+
+[[coluna]]
+nome = "resposta_questionario_contextual_09"
+nome_na_fonte = ["NU_QUESTAO_09"]
+tipo = "string"
+descricao = "Qual sua carga horária atual de trabalho semanal como médico? O valor \".\" indica sem resposta. Códigos: A = Não estou trabalhando atualmente como médico; B = 20 horas semanais ou menos; C = 30 horas semanais; D = 40 horas semanais; E = Mais de 40 horas semanais."
+
+[[coluna]]
+nome = "resposta_questionario_contextual_10"
+nome_na_fonte = ["NU_QUESTAO_10"]
+tipo = "string"
+descricao = "A partir da obtenção de especialidade médico-profissional, por meio de Residência Médica, você pretende inserir-se em quais esferas profissionais listadas a seguir: O valor \".\" indica sem resposta. Códigos: A = Prestação de serviço no Sistema único de Saúde (SUS); B = Prestação de serviço na rede hospitalar privada; C = Pesquisa aplicada no setor privado; D = Pesquisa e Ensino na área da formação médica; E = Outras."
+
+[[coluna]]
+nome = "resposta_percepcao_prova_01"
+nome_na_fonte = ["CO_RS_I1"]
+tipo = "string"
+descricao = "Qual o grau de dificuldade das questões? O valor \".\" indica sem resposta. Códigos: A = Muito fácil; B = Fácil; C = Médio; D = Difícil; E = Muito difícil; * = Resposta anulada."
+
+[[coluna]]
+nome = "resposta_percepcao_prova_02"
+nome_na_fonte = ["CO_RS_I2"]
+tipo = "string"
+descricao = "Qual foi o tempo gasto por você para concluir a prova? O valor \".\" indica sem resposta. Códigos: A = Menos de uma hora; B = Entre uma e duas horas; C = Entre três e quatro horas; D = Entre quatro e cinco horas; E = Cinco horas, e não consegui terminar; * = Resposta anulada."
+
+[[coluna]]
+nome = "resposta_percepcao_prova_03"
+nome_na_fonte = ["CO_RS_I3"]
+tipo = "string"
+descricao = "Em relação ao tempo total de aplicação, você considera que a prova foi. O valor \".\" indica sem resposta. Códigos: A = Muito longa; B = Longa; C = Adequada; D = Curta; E = Muito curta; * = Resposta anulada."
+
+[[coluna]]
+nome = "resposta_percepcao_prova_04"
+nome_na_fonte = ["CO_RS_I4"]
+tipo = "string"
+descricao = "Os enunciados das questões estavam claros e objetivos? O valor \".\" indica sem resposta. Códigos: A = Sim, todos; B = Sim, a maioria; C = Apenas cerca da metade; D = Poucos; E = Não, nenhum; * = Resposta anulada."
+
+[[coluna]]
+nome = "resposta_percepcao_prova_05"
+nome_na_fonte = ["CO_RS_I5"]
+tipo = "string"
+descricao = "As informações/instruções fornecidas para a resolução das questões foram suficientes para resolvê-las? O valor \".\" indica sem resposta. Códigos: A = Sim, até excessivas; B = Sim, em todas elas; C = Sim, na maioria delas; D = Sim, somente em algumas; E = Não, em nenhuma delas; * = Resposta anulada."
+
+[[coluna]]
+nome = "resposta_percepcao_prova_06"
+nome_na_fonte = ["CO_RS_I6"]
+tipo = "string"
+descricao = "Você se deparou com alguma dificuldade ao responder à prova? Qual? O valor \".\" indica sem resposta. Códigos: A = Desconhecimento do conteúdo; B = Forma diferente de abordagem do conteúdo; C = Espaço insuficiente para responder às questões; D = Falta de motivação para fazer a prova; E = Não tive qualquer tipo de dificuldade para responder à prova; * = Resposta anulada."
+
+[[coluna]]
+nome = "resposta_percepcao_prova_07"
+nome_na_fonte = ["CO_RS_I7"]
+tipo = "string"
+descricao = "Considerando as questões da prova, você percebeu que. O valor \".\" indica sem resposta. Códigos: A = Não estudou ainda a maioria desses conteúdos; B = Estudou alguns desses conteúdos, mas não os aprendeu; C = Estudou a maioria desses conteúdos, mas não os aprendeu; D = Estudou e aprendeu muitos desses conteúdos; … (lista completa no dicionário da fonte)."
+
+[[coluna]]
+nome = "resposta_percepcao_prova_08"
+nome_na_fonte = ["CO_RS_I8"]
+tipo = "string"
+descricao = "Como você avalia a sequência das questões na prova? O valor \".\" indica sem resposta. Códigos: A = A sequência não interferiu nas minhas respostas; B = Preferiria a sequência por área; C = Preferiria a sequência por grau de dificuldade; D = A sequência dificultou meu raciocínio durante a prova; … (lista completa no dicionário da fonte)."
+
+[[coluna]]
+nome = "resposta_percepcao_prova_09"
+nome_na_fonte = ["CO_RS_I9"]
+tipo = "string"
+descricao = "As atividades práticas desenvolvidas ao longo do seu curso contribuíram para a resolução das questões dessa prova? O valor \".\" indica sem resposta. Códigos: A = Sim; B = Não; * = Resposta anulada."
+
+[[coluna]]
+nome = "numero_item_prova_1"
+nome_na_fonte = ["NU_ITEM_PROVA_1"]
+tipo = "int32"
+descricao = "Número do item na prova 1 (1 a 100)."
+
+[[coluna]]
+nome = "numero_item_prova_2"
+nome_na_fonte = ["NU_ITEM_PROVA_2"]
+tipo = "int32"
+descricao = "Número do item na prova 2 (1 a 100)."
+
+[[coluna]]
+nome = "item_foi_mantido"
+nome_na_fonte = ["ITEM_MANTIDO"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indica se o item foi mantido no cálculo da proficiência: 1 = sim (verdadeiro); 0 = não (falso)."
+
+[[coluna]]
+nome = "parametro_dificuldade"
+nome_na_fonte = ["PARAMETRO_B"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Parâmetro de dificuldade (Min = - 9,9999; Max = 9,9999)."
+
+[[coluna]]
+nome = "correlacao_bisserial"
+nome_na_fonte = ["COR_BISSERIAL"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Correlação Bisserial (Min = - 1; Max = 1)."
+
+[[coluna]]
+nome = "estatistica_infit"
+nome_na_fonte = ["INFIT"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Estatística de Ajuste INFIT na TRI (Min = - 9,9999; Max = 9,9999)."
+
+[[coluna]]
+nome = "estatistica_outfit"
+nome_na_fonte = ["OUTFIT"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Estatística de Ajuste OUTFIT na TRI (Min = - 9,9999; Max = 9,9999)."

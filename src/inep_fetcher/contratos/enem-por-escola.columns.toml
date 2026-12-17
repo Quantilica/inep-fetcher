@@ -1,0 +1,202 @@
+# Contrato de colunas do dataset inep/enem-por-escola.
+# Lido por inep_fetcher.lake.contrato(); descreve o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "enem-por-escola"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["NU_ANO"]
+tipo = "int32"
+chave_cruzamento = true
+descricao = "Ano da edição do Enem por Escola (2005 a 2015)."
+
+[[coluna]]
+nome = "codigo_uf"
+nome_na_fonte = ["CO_UF_ESCOLA"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE (2 dígitos) da unidade da federação da escola."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["SG_UF_ESCOLA"]
+tipo = "string"
+descricao = "Sigla da unidade da federação da escola."
+
+[[coluna]]
+nome = "codigo_municipio_ibge"
+nome_na_fonte = ["CO_MUNICIPIO_ESCOLA"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE (7 dígitos) do município da escola: 1º dígito a região, 1º e 2º a UF, 3º ao 6º o município e 7º o dígito verificador."
+
+[[coluna]]
+nome = "nome_municipio"
+nome_na_fonte = ["NO_MUNICIPIO_ESCOLA"]
+tipo = "string"
+descricao = "Nome do município da escola."
+
+[[coluna]]
+nome = "codigo_escola"
+nome_na_fonte = ["CO_ESCOLA_EDUCACENSO"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código da escola no Educacenso, número gerado como identificador da escola; pode mudar entre edições."
+
+[[coluna]]
+nome = "nome_escola"
+nome_na_fonte = ["NO_ESCOLA_EDUCACENSO"]
+tipo = "string"
+descricao = "Nome da escola no Educacenso do ano anterior à edição."
+
+[[coluna]]
+nome = "codigo_tipo_dependencia_administrativa"
+nome_na_fonte = ["TP_DEPENDENCIA_ADM_ESCOLA"]
+tipo = "string"
+descricao = "Código da dependência administrativa da escola no Educacenso: 1 = federal; 2 = estadual; 3 = municipal; 4 = privada."
+
+[[coluna]]
+nome = "codigo_tipo_localizacao"
+nome_na_fonte = ["TP_LOCALIZACAO_ESCOLA"]
+tipo = "string"
+descricao = "Código da localização da escola: 1 = urbana; 2 = rural."
+
+[[coluna]]
+nome = "quantidade_matriculas"
+nome_na_fonte = ["NU_MATRICULAS"]
+tipo = "int32"
+unidade = "alunos"
+descricao = "Número de alunos matriculados no Censo Escolar na 3ª e na 4ª séries do ensino médio."
+
+[[coluna]]
+nome = "quantidade_participantes_necessidade_especial"
+nome_na_fonte = ["NU_PARTICIPANTES_NEC_ESP"]
+tipo = "int32"
+unidade = "participantes"
+descricao = "Número de participantes do Enem que cumprem os requisitos de participação no cálculo da média e têm necessidade especial; só nas edições de 2013 a 2015."
+
+[[coluna]]
+nome = "quantidade_participantes"
+nome_na_fonte = ["NU_PARTICIPANTES"]
+tipo = "int32"
+unidade = "participantes"
+descricao = "Número de participantes do Enem que cumprem os requisitos de participação no cálculo da média."
+
+[[coluna]]
+nome = "percentual_participacao"
+nome_na_fonte = ["NU_TAXA_PARTICIPACAO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de participação: participantes do Enem da escola divididos pelos matriculados nos anos finais do ensino médio da escola, segundo o Censo Escolar; só nas edições de 2009 a 2015."
+
+[[coluna]]
+nome = "nota_media_ciencias_natureza"
+nome_na_fonte = ["NU_MEDIA_CN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (escala de 0 a 100 até 2008 e escala TRI de 2009 em diante)"
+descricao = "Média das notas de Ciências da Natureza do ensino médio regular da escola; só nas edições de 2009 a 2015."
+
+[[coluna]]
+nome = "nota_media_ciencias_humanas"
+nome_na_fonte = ["NU_MEDIA_CH"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (escala de 0 a 100 até 2008 e escala TRI de 2009 em diante)"
+descricao = "Média das notas de Ciências Humanas do ensino médio regular da escola; só nas edições de 2009 a 2015."
+
+[[coluna]]
+nome = "nota_media_linguagens_codigos"
+nome_na_fonte = ["NU_MEDIA_LP"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (escala de 0 a 100 até 2008 e escala TRI de 2009 em diante)"
+descricao = "Média das notas de Linguagens e Códigos do ensino médio regular da escola; só nas edições de 2009 a 2015."
+
+[[coluna]]
+nome = "nota_media_matematica"
+nome_na_fonte = ["NU_MEDIA_MT"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (escala de 0 a 100 até 2008 e escala TRI de 2009 em diante)"
+descricao = "Média das notas de Matemática do ensino médio regular da escola; só nas edições de 2009 a 2015."
+
+[[coluna]]
+nome = "nota_media_redacao"
+nome_na_fonte = ["NU_MEDIA_RED"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (escala de 0 a 100 até 2008 e escala TRI de 2009 em diante)"
+descricao = "Média das notas de Redação do ensino médio regular da escola; só nas edições de 2008 a 2015."
+
+[[coluna]]
+nome = "nota_media_prova_objetiva"
+nome_na_fonte = ["NU_MEDIA_OBJ"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (escala de 0 a 100 até 2008 e escala TRI de 2009 em diante)"
+descricao = "Média da prova objetiva do ensino médio regular da escola; só na edição de 2008."
+
+[[coluna]]
+nome = "nota_media_total"
+nome_na_fonte = ["NU_MEDIA_TOT"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (escala de 0 a 100 até 2008 e escala TRI de 2009 em diante)"
+descricao = "Média total (redação e prova objetiva) do ensino médio regular da escola, corrigida pelo número de participantes; só nas edições de 2005 a 2007."
+
+[[coluna]]
+nome = "grupo_inse"
+nome_na_fonte = ["INSE"]
+tipo = "string"
+descricao = "Grupo do Indicador de Nível Socioeconômico da escola, de \"Grupo 1\" (Inse médio mais baixo) a \"Grupo 6\" (mais alto); só na edição de 2015."
+
+[[coluna]]
+nome = "percentual_adequacao_formacao_docente"
+nome_na_fonte = ["PC_FORMACAO_DOCENTE"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Indicador de adequação da formação docente da escola para lecionar no ensino médio; só nas edições de 2013 a 2015."
+
+[[coluna]]
+nome = "percentual_permanencia"
+nome_na_fonte = ["NU_TAXA_PERMANENCIA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Indicador de permanência na escola no ensino médio; só nas edições de 2014 e 2015."
+
+[[coluna]]
+nome = "percentual_aprovacao"
+nome_na_fonte = ["NU_TAXA_APROVACAO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de aprovação dos alunos do ensino médio; nas edições de 2005 e de 2007 a 2015."
+
+[[coluna]]
+nome = "percentual_reprovacao"
+nome_na_fonte = ["NU_TAXA_REPROVACAO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de reprovação dos alunos do ensino médio; nas edições de 2005 e de 2007 a 2015."
+
+[[coluna]]
+nome = "percentual_abandono"
+nome_na_fonte = ["NU_TAXA_ABANDONO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de abandono dos alunos do ensino médio; nas edições de 2005 e de 2007 a 2015."
+
+[[coluna]]
+nome = "porte_escola"
+nome_na_fonte = ["PORTE_ESCOLA"]
+tipo = "string"
+descricao = "Porte da escola pelo número de alunos matriculados no último ano do ensino médio: \"De 1 a 30 alunos\", \"De 31 a 60 alunos\", \"De 61 a 90 alunos\" ou \"Maior que 90 alunos\"."

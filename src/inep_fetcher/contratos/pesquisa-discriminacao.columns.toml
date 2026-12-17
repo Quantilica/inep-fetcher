@@ -1,0 +1,1958 @@
+# Contrato de colunas do dataset inep/pesquisa-discriminacao.
+# Lido por inep_fetcher.lake.contrato(); descreve o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "pesquisa-discriminacao"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_estrato"
+nome_na_fonte = ["ESTRATO"]
+tipo = "string"
+descricao = "Estrato."
+
+[[coluna]]
+nome = "matricula_total_estrato"
+nome_na_fonte = ["M_OH"]
+tipo = "int32"
+descricao = "Matricula total no estrato."
+
+[[coluna]]
+nome = "numero_escolas_estrato"
+nome_na_fonte = ["N_H"]
+tipo = "int32"
+descricao = "Numero de escolas no estrato."
+
+[[coluna]]
+nome = "matricula_escola_estrato"
+nome_na_fonte = ["M_HI"]
+tipo = "int32"
+descricao = "Matricula na escola i do estrato h."
+
+[[coluna]]
+nome = "numero_pais_maes_escola_estrato"
+nome_na_fonte = ["N_HI"]
+tipo = "int32"
+descricao = "Numero de pais / maes estudados na escola i do estrato h."
+
+[[coluna]]
+nome = "peso_amostral"
+nome_na_fonte = ["PESO"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Peso."
+
+[[coluna]]
+nome = "codigo_regiao"
+nome_na_fonte = ["REGIAO"]
+tipo = "string"
+descricao = "Região da escola."
+
+[[coluna]]
+nome = "codigo_uf"
+nome_na_fonte = ["UF"]
+tipo = "string"
+descricao = "Uf da escola."
+
+[[coluna]]
+nome = "v0001"
+nome_na_fonte = ["V0001"]
+tipo = "int32"
+descricao = "Prof/Alun - Modalidade."
+
+[[coluna]]
+nome = "v0002"
+nome_na_fonte = ["V0002"]
+tipo = "int32"
+descricao = "Todos - Código do Município (código de 7 dígitos, como 3550308; o dicionário não diz se é o do respondente ou o da escola)."
+
+[[coluna]]
+nome = "v0003"
+nome_na_fonte = ["V0003"]
+tipo = "int32"
+descricao = "Todos - Assiste televisão."
+
+[[coluna]]
+nome = "v0004"
+nome_na_fonte = ["V0004"]
+tipo = "int32"
+descricao = "Todos - Ouve rádio."
+
+[[coluna]]
+nome = "v0005"
+nome_na_fonte = ["V0005"]
+tipo = "int32"
+descricao = "Todos - Lê jornal."
+
+[[coluna]]
+nome = "v0006"
+nome_na_fonte = ["V0006"]
+tipo = "int32"
+descricao = "Todos - Lê revistas de notícias/atualidades."
+
+[[coluna]]
+nome = "v0007"
+nome_na_fonte = ["V0007"]
+tipo = "int32"
+descricao = "Todos - Utiliza/acessa internet."
+
+[[coluna]]
+nome = "v0008"
+nome_na_fonte = ["V0008"]
+tipo = "int32"
+descricao = "Todos - Tem religião."
+
+[[coluna]]
+nome = "v0009"
+nome_na_fonte = ["V0009"]
+tipo = "int32"
+descricao = "Todos - Religião."
+
+[[coluna]]
+nome = "v0010"
+nome_na_fonte = ["V0010"]
+tipo = "int32"
+descricao = "Todos - Como considera a participação religiosa."
+
+[[coluna]]
+nome = "v0011"
+nome_na_fonte = ["V0011"]
+tipo = "int32"
+descricao = "Todos - Frase com maior concordância com relação a uma pessoa POBRE."
+
+[[coluna]]
+nome = "v0012"
+nome_na_fonte = ["V0012"]
+tipo = "int32"
+descricao = "Todos - Frase com maior concordância com relação a uma pessoa NEGRA."
+
+[[coluna]]
+nome = "v0013"
+nome_na_fonte = ["V0013"]
+tipo = "int32"
+descricao = "Todos - Frase com maior concordância com relação a uma pessoa da RAÇA INDÍGENA."
+
+[[coluna]]
+nome = "v0014"
+nome_na_fonte = ["V0014"]
+tipo = "int32"
+descricao = "Todos - Frase com maior concordância com relação a um CIGANO(A)."
+
+[[coluna]]
+nome = "v0015"
+nome_na_fonte = ["V0015"]
+tipo = "int32"
+descricao = "Todos - Frase com maior concordância com relação a um(a) HOMOSSEXUAL."
+
+[[coluna]]
+nome = "v0016"
+nome_na_fonte = ["V0016"]
+tipo = "int32"
+descricao = "Todos - Frase com maior concordância com relação a um(a) MORADOR(A) DE PERIFERIA OU FAVELA."
+
+[[coluna]]
+nome = "v0017"
+nome_na_fonte = ["V0017"]
+tipo = "int32"
+descricao = "Todos - Frase com maior concordância com relação a um(a) AGRICULTOR(A), TRABALHADOR(A) OU MORADOR(A) DE ÁREA RURAL."
+
+[[coluna]]
+nome = "v0018"
+nome_na_fonte = ["V0018"]
+tipo = "int32"
+descricao = "Todos - Frase com maior concordância com relação a um(a) DEFICIENTE FÍSICO."
+
+[[coluna]]
+nome = "v0019"
+nome_na_fonte = ["V0019"]
+tipo = "int32"
+descricao = "Todos - Frase com maior concordância com relação a um(a) DEFICIENTE MENTAL."
+
+[[coluna]]
+nome = "v0020"
+nome_na_fonte = ["V0020"]
+tipo = "int32"
+descricao = "Todos - ALUNO(A) ter sido humilhado(a) por ser NEGRO(A)."
+
+[[coluna]]
+nome = "v0021"
+nome_na_fonte = ["V0021"]
+tipo = "int32"
+descricao = "Todos - ALUNO(A) ter sido humilhado(a) por ser ÍNDIO(A)."
+
+[[coluna]]
+nome = "v0022"
+nome_na_fonte = ["V0022"]
+tipo = "int32"
+descricao = "Todos - ALUNO(A) ter sido humilhado(a) por ser CIGANO(A)."
+
+[[coluna]]
+nome = "v0023"
+nome_na_fonte = ["V0023"]
+tipo = "int32"
+descricao = "Todos - ALUNO(A) ter sido humilhado(a) por ser HOMOSSEXUAL."
+
+[[coluna]]
+nome = "v0024"
+nome_na_fonte = ["V0024"]
+tipo = "int32"
+descricao = "Todos - ALUNO(A) ter sido humilhado(a) por ser DEFICIENTE FÍSICO."
+
+[[coluna]]
+nome = "v0025"
+nome_na_fonte = ["V0025"]
+tipo = "int32"
+descricao = "Todos - ALUNO(A) ter sido humilhado(a) por ser DEFICIENTE MENTAL."
+
+[[coluna]]
+nome = "v0026"
+nome_na_fonte = ["V0026"]
+tipo = "int32"
+descricao = "Todos - ALUNO(A) ter sido humilhado(a) por ser POBRE."
+
+[[coluna]]
+nome = "v0027"
+nome_na_fonte = ["V0027"]
+tipo = "int32"
+descricao = "Todos - ALUNO(A) ter sido humilhado(a) por ser MORADOR(A) DA PERIFERIA OU FAVELA."
+
+[[coluna]]
+nome = "v0028"
+nome_na_fonte = ["V0028"]
+tipo = "int32"
+descricao = "Todos - ALUNO(A) ter sido humilhado(a) por ser MORADOR(A) DO CAMPO AO ASSENTAMENTO."
+
+[[coluna]]
+nome = "v0029"
+nome_na_fonte = ["V0029"]
+tipo = "int32"
+descricao = "Todos - ALUNO(A) ter sido humilhado(a) por ser MAIS VELHO(A)/IDOSO(A)."
+
+[[coluna]]
+nome = "v0030"
+nome_na_fonte = ["V0030"]
+tipo = "int32"
+descricao = "Todos - ALUNA ter sido humilhada por ser MULHER."
+
+[[coluna]]
+nome = "v0031"
+nome_na_fonte = ["V0031"]
+tipo = "int32"
+descricao = "Todos - PROFESSOR(A) ter sido humilhado(a) por ser NEGRO(A)."
+
+[[coluna]]
+nome = "v0032"
+nome_na_fonte = ["V0032"]
+tipo = "int32"
+descricao = "Todos - PROFESSOR(A) ter sido humilhado(a) por ser ÍNDIO(A)."
+
+[[coluna]]
+nome = "v0033"
+nome_na_fonte = ["V0033"]
+tipo = "int32"
+descricao = "Todos - PROFESSOR(A) ter sido humilhado(a) por ser CIGANO(A)."
+
+[[coluna]]
+nome = "v0034"
+nome_na_fonte = ["V0034"]
+tipo = "int32"
+descricao = "Todos - PROFESSOR(A) ter sido humilhado(a) por ser HOMOSSEXUAL."
+
+[[coluna]]
+nome = "v0035"
+nome_na_fonte = ["V0035"]
+tipo = "int32"
+descricao = "Todos - PROFESSOR(A) ter sido humilhado(a) por ser DEFICIENTE FÍSICO."
+
+[[coluna]]
+nome = "v0036"
+nome_na_fonte = ["V0036"]
+tipo = "int32"
+descricao = "Todos - PROFESSOR(A) ter sido humilhado(a) por ser DEFICIENTE MENTAL."
+
+[[coluna]]
+nome = "v0037"
+nome_na_fonte = ["V0037"]
+tipo = "int32"
+descricao = "Todos - PROFESSOR(A) ter sido humilhado(a) por ser POBRE."
+
+[[coluna]]
+nome = "v0038"
+nome_na_fonte = ["V0038"]
+tipo = "int32"
+descricao = "Todos - PROFESSOR(A) ter sido humilhado(a) por ser MORADOR(A) DA PERIFERIA OU FAVELA."
+
+[[coluna]]
+nome = "v0039"
+nome_na_fonte = ["V0039"]
+tipo = "int32"
+descricao = "Todos - PROFESSOR(A) ter sido humilhado(a) por ser MORADOR(A) DO CAMPO AO ASSENTAMENTO."
+
+[[coluna]]
+nome = "v0040"
+nome_na_fonte = ["V0040"]
+tipo = "int32"
+descricao = "Todos - PROFESSOR(A) ter sido humilhado(a) por ser MAIS VELHO(A)/IDOSO(A)."
+
+[[coluna]]
+nome = "v0041"
+nome_na_fonte = ["V0041"]
+tipo = "int32"
+descricao = "Todos - PROFESSORA ter sido humilhada por ser MULHER."
+
+[[coluna]]
+nome = "v0042"
+nome_na_fonte = ["V0042"]
+tipo = "int32"
+descricao = "Todos - FUNCIONÁRIO(A) ter sido humilhado(a) por ser NEGRO(A)."
+
+[[coluna]]
+nome = "v0043"
+nome_na_fonte = ["V0043"]
+tipo = "int32"
+descricao = "Todos - FUNCIONÁRIO(A) ter sido humilhado(a) por ser ÍNDIO(A)."
+
+[[coluna]]
+nome = "v0044"
+nome_na_fonte = ["V0044"]
+tipo = "int32"
+descricao = "Todos - FUNCIONÁRIO(A) ter sido humilhado(a) por ser CIGANO(A)."
+
+[[coluna]]
+nome = "v0045"
+nome_na_fonte = ["V0045"]
+tipo = "int32"
+descricao = "Todos - FUNCIONÁRIO(A) ter sido humilhado(a) por ser HOMOSSEXUAL."
+
+[[coluna]]
+nome = "v0046"
+nome_na_fonte = ["V0046"]
+tipo = "int32"
+descricao = "Todos - FUNCIONÁRIO(A) ter sido humilhado(a) por ser DEFICIENTE FÍSICO."
+
+[[coluna]]
+nome = "v0047"
+nome_na_fonte = ["V0047"]
+tipo = "int32"
+descricao = "Todos - FUNCIONÁRIO(A) ter sido humilhado(a) por ser DEFICIENTE MENTAL."
+
+[[coluna]]
+nome = "v0048"
+nome_na_fonte = ["V0048"]
+tipo = "int32"
+descricao = "Todos - FUNCIONÁRIO(A) ter sido humilhado(a) por ser POBRE."
+
+[[coluna]]
+nome = "v0049"
+nome_na_fonte = ["V0049"]
+tipo = "int32"
+descricao = "Todos - FUNCIONÁRIO(A) ter sido humilhado(a) por ser MORADOR(A) DA PERIFERIA OU FAVELA."
+
+[[coluna]]
+nome = "v0050"
+nome_na_fonte = ["V0050"]
+tipo = "int32"
+descricao = "Todos - FUNCIONÁRIO(A) ter sido humilhado(a) por ser MORADOR(A) DO CAMPO AO ASSENTAMENTO."
+
+[[coluna]]
+nome = "v0051"
+nome_na_fonte = ["V0051"]
+tipo = "int32"
+descricao = "Todos - FUNCIONÁRIO(A) ter sido humilhado(a) por ser MAIS VELHO(A)/IDOSO(A)."
+
+[[coluna]]
+nome = "v0052"
+nome_na_fonte = ["V0052"]
+tipo = "int32"
+descricao = "Todos - FUNCIONÁRIA ter sido humilhada por ser MULHER."
+
+[[coluna]]
+nome = "v0053"
+nome_na_fonte = ["V0053"]
+tipo = "int32"
+descricao = "Todos - ALUNO(A) ter sido agredido(a) fisicamente por ser NEGRO(A)."
+
+[[coluna]]
+nome = "v0054"
+nome_na_fonte = ["V0054"]
+tipo = "int32"
+descricao = "Todos - ALUNO(A) ter sido agredido(a) fisicamente por ser ÍNDIO(A)."
+
+[[coluna]]
+nome = "v0055"
+nome_na_fonte = ["V0055"]
+tipo = "int32"
+descricao = "Todos - ALUNO(A) ter sido agredido(a) fisicamente por ser CIGANO(A)."
+
+[[coluna]]
+nome = "v0056"
+nome_na_fonte = ["V0056"]
+tipo = "int32"
+descricao = "Todos - ALUNO(A) ter sido agredido(a) fisicamente por ser HOMOSSEXUAL."
+
+[[coluna]]
+nome = "v0057"
+nome_na_fonte = ["V0057"]
+tipo = "int32"
+descricao = "Todos - ALUNO(A) ter sido agredido(a) fisicamente por ser DEFICIENTE FÍSICO."
+
+[[coluna]]
+nome = "v0058"
+nome_na_fonte = ["V0058"]
+tipo = "int32"
+descricao = "Todos - ALUNO(A) ter sido agredido(a) fisicamente por ser DEFICIENTE MENTAL."
+
+[[coluna]]
+nome = "v0059"
+nome_na_fonte = ["V0059"]
+tipo = "int32"
+descricao = "Todos - ALUNO(A) ter sido agredido(a) fisicamente por ser POBRE."
+
+[[coluna]]
+nome = "v0060"
+nome_na_fonte = ["V0060"]
+tipo = "int32"
+descricao = "Todos - ALUNO(A) ter sido agredido(a) fisicamente por ser MORADOR(A) DA PERIFERIA OU FAVELA."
+
+[[coluna]]
+nome = "v0061"
+nome_na_fonte = ["V0061"]
+tipo = "int32"
+descricao = "Todos - ALUNO(A) ter sido agredido(a) fisicamente por ser MORADOR(A) DO CAMPO AO ASSENTAMENTO."
+
+[[coluna]]
+nome = "v0062"
+nome_na_fonte = ["V0062"]
+tipo = "int32"
+descricao = "Todos - ALUNO(A) ter sido agredido(a) fisicamente por ser MAIS VELHO(A)/IDOSO(A)."
+
+[[coluna]]
+nome = "v0063"
+nome_na_fonte = ["V0063"]
+tipo = "int32"
+descricao = "Todos - ALUNA ter sido agredida fisicamente por ser MULHER."
+
+[[coluna]]
+nome = "v0064"
+nome_na_fonte = ["V0064"]
+tipo = "int32"
+descricao = "Todos - PROFESSOR(A) ter sido agredido(a) fisicamente por ser NEGRO(A)."
+
+[[coluna]]
+nome = "v0065"
+nome_na_fonte = ["V0065"]
+tipo = "int32"
+descricao = "Todos - PROFESSOR(A) ter sido agredido(a) fisicamente por ser ÍNDIO(A)."
+
+[[coluna]]
+nome = "v0066"
+nome_na_fonte = ["V0066"]
+tipo = "int32"
+descricao = "Todos - PROFESSOR(A) ter sido agredido(a) fisicamente por ser CIGANO(A)."
+
+[[coluna]]
+nome = "v0067"
+nome_na_fonte = ["V0067"]
+tipo = "int32"
+descricao = "Todos - PROFESSOR(A) ter sido agredido(a) fisicamente por ser HOMOSSEXUAL."
+
+[[coluna]]
+nome = "v0068"
+nome_na_fonte = ["V0068"]
+tipo = "int32"
+descricao = "Todos - PROFESSOR(A) ter sido agredido(a) fisicamente por ser DEFICIENTE FÍSICO."
+
+[[coluna]]
+nome = "v0069"
+nome_na_fonte = ["V0069"]
+tipo = "int32"
+descricao = "Todos - PROFESSOR(A) ter sido agredido(a) fisicamente por ser DEFICIENTE MENTAL."
+
+[[coluna]]
+nome = "v0070"
+nome_na_fonte = ["V0070"]
+tipo = "int32"
+descricao = "Todos - PROFESSOR(A) ter sido agredido(a) fisicamente por ser POBRE."
+
+[[coluna]]
+nome = "v0071"
+nome_na_fonte = ["V0071"]
+tipo = "int32"
+descricao = "Todos - PROFESSOR(A) ter sido agredido(a) fisicamente por ser MORADOR(A) DA PERIFERIA OU FAVELA."
+
+[[coluna]]
+nome = "v0072"
+nome_na_fonte = ["V0072"]
+tipo = "int32"
+descricao = "Todos - PROFESSOR(A) ter sido agredido(a) fisicamente por ser MORADOR(A) DO CAMPO AO ASSENTAMENTO."
+
+[[coluna]]
+nome = "v0073"
+nome_na_fonte = ["V0073"]
+tipo = "int32"
+descricao = "Todos - PROFESSOR(A) ter sido agredido(a) fisicamente por ser MAIS VELHO(A)/IDOSO(A)."
+
+[[coluna]]
+nome = "v0074"
+nome_na_fonte = ["V0074"]
+tipo = "int32"
+descricao = "Todos - PROFESSORA ter sido agredida fisicamente por ser MULHER."
+
+[[coluna]]
+nome = "v0075"
+nome_na_fonte = ["V0075"]
+tipo = "int32"
+descricao = "Todos - FUNCIONÁRIO(A) ter sido agredido(a) fisicamente por ser NEGRO(A)."
+
+[[coluna]]
+nome = "v0076"
+nome_na_fonte = ["V0076"]
+tipo = "int32"
+descricao = "Todos - FUNCIONÁRIO(A) ter sido agredido(a) fisicamente por ser ÍNDIO(A)."
+
+[[coluna]]
+nome = "v0077"
+nome_na_fonte = ["V0077"]
+tipo = "int32"
+descricao = "Todos - FUNCIONÁRIO(A) ter sido agredido(a) fisicamente por ser CIGANO(A)."
+
+[[coluna]]
+nome = "v0078"
+nome_na_fonte = ["V0078"]
+tipo = "int32"
+descricao = "Todos - FUNCIONÁRIO(A) ter sido agredido(a) fisicamente por ser HOMOSSEXUAL."
+
+[[coluna]]
+nome = "v0079"
+nome_na_fonte = ["V0079"]
+tipo = "int32"
+descricao = "Todos - FUNCIONÁRIO(A) ter sido agredido(a) fisicamente por ser DEFICIENTE FÍSICO."
+
+[[coluna]]
+nome = "v0080"
+nome_na_fonte = ["V0080"]
+tipo = "int32"
+descricao = "Todos - FUNCIONÁRIO(A) ter sido agredido(a) fisicamente por ser DEFICIENTE MENTAL."
+
+[[coluna]]
+nome = "v0081"
+nome_na_fonte = ["V0081"]
+tipo = "int32"
+descricao = "Todos - FUNCIONÁRIO(A) ter sido agredido(a) fisicamente por ser POBRE."
+
+[[coluna]]
+nome = "v0082"
+nome_na_fonte = ["V0082"]
+tipo = "int32"
+descricao = "Todos - FUNCIONÁRIO(A) ter sido agredido(a) fisicamente por ser MORADOR(A) DA PERIFERIA OU FAVELA."
+
+[[coluna]]
+nome = "v0083"
+nome_na_fonte = ["V0083"]
+tipo = "int32"
+descricao = "Todos - FUNCIONÁRIO(A) ter sido agredido(a) fisicamente por ser MORADOR(A) DO CAMPO AO ASSENTAMENTO."
+
+[[coluna]]
+nome = "v0084"
+nome_na_fonte = ["V0084"]
+tipo = "int32"
+descricao = "Todos - FUNCIONÁRIO(A) ter sido agredido(a) fisicamente por ser MAIS VELHO(A)/IDOSO(A)."
+
+[[coluna]]
+nome = "v0085"
+nome_na_fonte = ["V0085"]
+tipo = "int32"
+descricao = "Todos - FUNCIONÁRIA ter sido agredida fisicamente por ser MULHER."
+
+[[coluna]]
+nome = "v0086"
+nome_na_fonte = ["V0086"]
+tipo = "int32"
+descricao = "Todos - ALUNO(A) ter sido acusado(a) injustamente por ser NEGRO(A)."
+
+[[coluna]]
+nome = "v0087"
+nome_na_fonte = ["V0087"]
+tipo = "int32"
+descricao = "Todos - ALUNO(A) ter sido acusado(a) injustamente por ser ÍNDIO(A)."
+
+[[coluna]]
+nome = "v0088"
+nome_na_fonte = ["V0088"]
+tipo = "int32"
+descricao = "Todos - ALUNO(A) ter sido acusado(a) injustamente por ser CIGANO(A)."
+
+[[coluna]]
+nome = "v0089"
+nome_na_fonte = ["V0089"]
+tipo = "int32"
+descricao = "Todos - ALUNO(A) ter sido acusado(a) injustamente por ser HOMOSSEXUAL."
+
+[[coluna]]
+nome = "v0090"
+nome_na_fonte = ["V0090"]
+tipo = "int32"
+descricao = "Todos - ALUNO(A) ter sido acusado(a) injustamente por ser DEFICIENTE FÍSICO."
+
+[[coluna]]
+nome = "v0091"
+nome_na_fonte = ["V0091"]
+tipo = "int32"
+descricao = "Todos - ALUNO(A) ter sido acusado(a) injustamente por ser DEFICIENTE MENTAL."
+
+[[coluna]]
+nome = "v0092"
+nome_na_fonte = ["V0092"]
+tipo = "int32"
+descricao = "Todos - ALUNO(A) ter sido acusado(a) injustamente por ser POBRE."
+
+[[coluna]]
+nome = "v0093"
+nome_na_fonte = ["V0093"]
+tipo = "int32"
+descricao = "Todos - ALUNO(A) ter sido acusado(a) injustamente por ser MORADOR(A) DA PERIFERIA OU FAVELA."
+
+[[coluna]]
+nome = "v0094"
+nome_na_fonte = ["V0094"]
+tipo = "int32"
+descricao = "Todos - ALUNO(A) ter sido acusado(a) injustamente por ser MORADOR(A) DO CAMPO AO ASSENTAMENTO."
+
+[[coluna]]
+nome = "v0095"
+nome_na_fonte = ["V0095"]
+tipo = "int32"
+descricao = "Todos - ALUNO(A) ter sido acusado(a) injustamente por ser MAIS VELHO(A)/IDOSO(A)."
+
+[[coluna]]
+nome = "v0096"
+nome_na_fonte = ["V0096"]
+tipo = "int32"
+descricao = "Todos - ALUNA ter sido acusada injustamente por ser MULHER."
+
+[[coluna]]
+nome = "v0097"
+nome_na_fonte = ["V0097"]
+tipo = "int32"
+descricao = "Todos - PROFESSOR(A) ter sido acusado(a) injustamente por ser NEGRO(A)."
+
+[[coluna]]
+nome = "v0098"
+nome_na_fonte = ["V0098"]
+tipo = "int32"
+descricao = "Todos - PROFESSOR(A) ter sido acusado(a) injustamente por ser ÍNDIO(A)."
+
+[[coluna]]
+nome = "v0099"
+nome_na_fonte = ["V0099"]
+tipo = "int32"
+descricao = "Todos - PROFESSOR(A) ter sido acusado(a) injustamente por ser CIGANO(A)."
+
+[[coluna]]
+nome = "v0100"
+nome_na_fonte = ["V0100"]
+tipo = "int32"
+descricao = "Todos - PROFESSOR(A) ter sido acusado(a) injustamente por ser HOMOSSEXUAL."
+
+[[coluna]]
+nome = "v0101"
+nome_na_fonte = ["V0101"]
+tipo = "int32"
+descricao = "Todos - PROFESSOR(A) ter sido acusado(a) injustamente por ser DEFICIENTE FÍSICO."
+
+[[coluna]]
+nome = "v0102"
+nome_na_fonte = ["V0102"]
+tipo = "int32"
+descricao = "Todos - PROFESSOR(A) ter sido acusado(a) injustamente por ser DEFICIENTE MENTAL."
+
+[[coluna]]
+nome = "v0103"
+nome_na_fonte = ["V0103"]
+tipo = "int32"
+descricao = "Todos - PROFESSOR(A) ter sido acusado(a) injustamente por ser POBRE."
+
+[[coluna]]
+nome = "v0104"
+nome_na_fonte = ["V0104"]
+tipo = "int32"
+descricao = "Todos - PROFESSOR(A) ter sido acusado(a) injustamente por ser MORADOR(A) DA PERIFERIA OU FAVELA."
+
+[[coluna]]
+nome = "v0105"
+nome_na_fonte = ["V0105"]
+tipo = "int32"
+descricao = "Todos - PROFESSOR(A) ter sido acusado(a) injustamente por ser MORADOR(A) DO CAMPO AO ASSENTAMENTO."
+
+[[coluna]]
+nome = "v0106"
+nome_na_fonte = ["V0106"]
+tipo = "int32"
+descricao = "Todos - PROFESSOR(A) ter sido acusado(a) injustamente por ser MAIS VELHO(A)/IDOSO(A)."
+
+[[coluna]]
+nome = "v0107"
+nome_na_fonte = ["V0107"]
+tipo = "int32"
+descricao = "Todos - PROFESSORA ter sido acusada injustamente por ser MULHER."
+
+[[coluna]]
+nome = "v0108"
+nome_na_fonte = ["V0108"]
+tipo = "int32"
+descricao = "Todos - FUNCIONÁRIO(A) ter sido acusado(a) injustamente por ser NEGRO(A)."
+
+[[coluna]]
+nome = "v0109"
+nome_na_fonte = ["V0109"]
+tipo = "int32"
+descricao = "Todos - FUNCIONÁRIO(A) ter sido acusado(a) injustamente por ser ÍNDIO(A)."
+
+[[coluna]]
+nome = "v0110"
+nome_na_fonte = ["V0110"]
+tipo = "int32"
+descricao = "Todos - FUNCIONÁRIO(A) ter sido acusado(a) injustamente por ser CIGANO(A)."
+
+[[coluna]]
+nome = "v0111"
+nome_na_fonte = ["V0111"]
+tipo = "int32"
+descricao = "Todos - FUNCIONÁRIO(A) ter sido acusado(a) injustamente por ser HOMOSSEXUAL."
+
+[[coluna]]
+nome = "v0112"
+nome_na_fonte = ["V0112"]
+tipo = "int32"
+descricao = "Todos - FUNCIONÁRIO(A) ter sido acusado(a) injustamente por ser DEFICIENTE FÍSICO."
+
+[[coluna]]
+nome = "v0113"
+nome_na_fonte = ["V0113"]
+tipo = "int32"
+descricao = "Todos - FUNCIONÁRIO(A) ter sido acusado(a) injustamente por ser DEFICIENTE MENTAL."
+
+[[coluna]]
+nome = "v0114"
+nome_na_fonte = ["V0114"]
+tipo = "int32"
+descricao = "Todos - FUNCIONÁRIO(A) ter sido acusado(a) injustamente por ser POBRE."
+
+[[coluna]]
+nome = "v0115"
+nome_na_fonte = ["V0115"]
+tipo = "int32"
+descricao = "Todos - FUNCIONÁRIO(A) ter sido acusado(a) injustamente por ser MORADOR(A) DA PERIFERIA OU FAVELA."
+
+[[coluna]]
+nome = "v0116"
+nome_na_fonte = ["V0116"]
+tipo = "int32"
+descricao = "Todos - FUNCIONÁRIO(A) ter sido acusado(a) injustamente por ser MORADOR(A) DO CAMPO AO ASSENTAMENTO."
+
+[[coluna]]
+nome = "v0117"
+nome_na_fonte = ["V0117"]
+tipo = "int32"
+descricao = "Todos - FUNCIONÁRIO(A) ter sido acusado(a) injustamente por ser MAIS VELHO(A)/IDOSO(A)."
+
+[[coluna]]
+nome = "v0118"
+nome_na_fonte = ["V0118"]
+tipo = "int32"
+descricao = "Todos - FUNCIONÁRIA ter sido acusada injustamente por ser MULHER."
+
+[[coluna]]
+nome = "v0119"
+nome_na_fonte = ["V0119"]
+tipo = "int32"
+descricao = "Alun/Pais - ALUNO(A) ser tratado(a) com desprezo ou falta de consideração por ser NEGRO(A)."
+
+[[coluna]]
+nome = "v0120"
+nome_na_fonte = ["V0120"]
+tipo = "int32"
+descricao = "Alun/Pais - ALUNO(A) ser tratado(a) com desprezo ou falta de consideração por ser ÍNDIO(A)."
+
+[[coluna]]
+nome = "v0121"
+nome_na_fonte = ["V0121"]
+tipo = "int32"
+descricao = "Alun/Pais - ALUNO(A) ser tratado(a) com desprezo ou falta de consideração por ser CIGANO(A)."
+
+[[coluna]]
+nome = "v0122"
+nome_na_fonte = ["V0122"]
+tipo = "int32"
+descricao = "Alun/Pais - ALUNO(A) ser tratado(a) com desprezo ou falta de consideração por ser HOMOSSEXUAL."
+
+[[coluna]]
+nome = "v0123"
+nome_na_fonte = ["V0123"]
+tipo = "int32"
+descricao = "Alun/Pais - ALUNO(A) ser tratado(a) com desprezo ou falta de consideração por ser DEFICIENTE FÍSICO."
+
+[[coluna]]
+nome = "v0124"
+nome_na_fonte = ["V0124"]
+tipo = "int32"
+descricao = "Alun/Pais - ALUNO(A) ser tratado(a) com desprezo ou falta de consideração por ser DEFICIENTE MENTAL."
+
+[[coluna]]
+nome = "v0125"
+nome_na_fonte = ["V0125"]
+tipo = "int32"
+descricao = "Alun/Pais - ALUNO(A) ser tratado(a) com desprezo ou falta de consideração por ser POBRE."
+
+[[coluna]]
+nome = "v0126"
+nome_na_fonte = ["V0126"]
+tipo = "int32"
+descricao = "Alun/Pais - ALUNO(A) ser tratado(a) com desprezo ou falta de consideração por ser MORADOR(A) DA PERIFERIA OU FAVELA."
+
+[[coluna]]
+nome = "v0127"
+nome_na_fonte = ["V0127"]
+tipo = "int32"
+descricao = "Alun/Pais - ALUNO(A) ser tratado(a) com desprezo ou falta de consideração por ser MORADOR(A) DO CAMPO AO ASSENTAMENTO."
+
+[[coluna]]
+nome = "v0128"
+nome_na_fonte = ["V0128"]
+tipo = "int32"
+descricao = "Alun/Pais - ALUNO(A) ser tratado(a) com desprezo ou falta de consideração por ser MAIS VELHO(A)/IDOSO(A)."
+
+[[coluna]]
+nome = "v0129"
+nome_na_fonte = ["V0129"]
+tipo = "int32"
+descricao = "Alun/Pais - ALUNA ser tratada com desprezo ou falta de consideração por ser MULHER."
+
+[[coluna]]
+nome = "v0130"
+nome_na_fonte = ["V0130"]
+tipo = "int32"
+descricao = "Prof/Pais - Ter sido negada vaga na escola a um(a) aluno(a) por ser NEGRO(A)."
+
+[[coluna]]
+nome = "v0131"
+nome_na_fonte = ["V0131"]
+tipo = "int32"
+descricao = "Prof/Pais - Ter sido negada vaga na escola a um(a) aluno(a) por ser ÍNDIO(A)."
+
+[[coluna]]
+nome = "v0132"
+nome_na_fonte = ["V0132"]
+tipo = "int32"
+descricao = "Prof/Pais - Ter sido negada vaga na escola a um(a) aluno(a) por ser CIGANO(A)."
+
+[[coluna]]
+nome = "v0133"
+nome_na_fonte = ["V0133"]
+tipo = "int32"
+descricao = "Prof/Pais - Ter sido negada vaga na escola a um(a) aluno(a) por ser HOMOSSEXUAL."
+
+[[coluna]]
+nome = "v0134"
+nome_na_fonte = ["V0134"]
+tipo = "int32"
+descricao = "Prof/Pais - Ter sido negada vaga na escola a um(a) aluno(a) por ser DEFICIENTE FÍSICO."
+
+[[coluna]]
+nome = "v0135"
+nome_na_fonte = ["V0135"]
+tipo = "int32"
+descricao = "Prof/Pais - Ter sido negada vaga na escola a um(a) aluno(a) por ser DEFICIENTE MENTAL."
+
+[[coluna]]
+nome = "v0136"
+nome_na_fonte = ["V0136"]
+tipo = "int32"
+descricao = "Prof/Pais - Ter sido negada vaga na escola a um(a) aluno(a) por ser POBRE."
+
+[[coluna]]
+nome = "v0137"
+nome_na_fonte = ["V0137"]
+tipo = "int32"
+descricao = "Prof/Pais - Ter sido negada vaga na escola a um(a) aluno(a) por ser MORADOR(A) DA PERIFERIA OU FAVELA."
+
+[[coluna]]
+nome = "v0138"
+nome_na_fonte = ["V0138"]
+tipo = "int32"
+descricao = "Prof/Pais - Ter sido negada vaga na escola a um(a) aluno(a) por ser MORADOR(A) DO CAMPO AO ASSENTAMENTO."
+
+[[coluna]]
+nome = "v0139"
+nome_na_fonte = ["V0139"]
+tipo = "int32"
+descricao = "Prof/Pais - Ter sido negada vaga na escola a um(a) aluno(a) por ser MAIS VELHO(A)/IDOSO(A)."
+
+[[coluna]]
+nome = "v0140"
+nome_na_fonte = ["V0140"]
+tipo = "int32"
+descricao = "Prof/Pais - Ter sido negada vaga na escola a uma alunoa por ser MULHER."
+
+[[coluna]]
+nome = "v0141"
+nome_na_fonte = ["V0141"]
+tipo = "int32"
+descricao = "Todos - Pessoas (alunos, professores, funcionários) perseguidos ou maltratados por outros alunos."
+
+[[coluna]]
+nome = "v0142"
+nome_na_fonte = ["V0142"]
+tipo = "int32"
+descricao = "Todos - Alunos deixarem ou abandonarem a escola por causa de outros alunos."
+
+[[coluna]]
+nome = "v0143"
+nome_na_fonte = ["V0143"]
+tipo = "int32"
+descricao = "Todos - Pessoas (alunos, professores, funcionários) com apelidos preconceituosos."
+
+[[coluna]]
+nome = "v0144"
+nome_na_fonte = ["V0144"]
+tipo = "int32"
+descricao = "Todos - Alunos serem excluídos de atividades na escola por preconceito ou discriminação."
+
+[[coluna]]
+nome = "v0145"
+nome_na_fonte = ["V0145"]
+tipo = "int32"
+descricao = "Todos - Os brancos em geral, são mais estudiosos que os negros."
+
+[[coluna]]
+nome = "v0146"
+nome_na_fonte = ["V0146"]
+tipo = "int32"
+descricao = "Todos - O número de deficientes físicos na escola é muito pequeno para se preocupar com eles."
+
+[[coluna]]
+nome = "v0147"
+nome_na_fonte = ["V0147"]
+tipo = "int32"
+descricao = "Todos - Pessoas homossexuais não são confiáveis."
+
+[[coluna]]
+nome = "v0148"
+nome_na_fonte = ["V0148"]
+tipo = "int32"
+descricao = "Todos - Depois de certa idade é mais difícil aprender."
+
+[[coluna]]
+nome = "v0149"
+nome_na_fonte = ["V0149"]
+tipo = "int32"
+descricao = "Todos - Ciganos não gostam de trabalhar."
+
+[[coluna]]
+nome = "v0150"
+nome_na_fonte = ["V0150"]
+tipo = "int32"
+descricao = "Todos - Para dar aulas nas escolas do campo os professores não precisam ser tão preparados quando os da cidade."
+
+[[coluna]]
+nome = "v0151"
+nome_na_fonte = ["V0151"]
+tipo = "int32"
+descricao = "Todos - A mulher é melhor do que o homem na cozinha."
+
+[[coluna]]
+nome = "v0152"
+nome_na_fonte = ["V0152"]
+tipo = "int32"
+descricao = "Todos - Crianças brancas aprendem mais rápido que crianças negras."
+
+[[coluna]]
+nome = "v0153"
+nome_na_fonte = ["V0153"]
+tipo = "int32"
+descricao = "Todos - Os estudantes pobres são mais revoltados."
+
+[[coluna]]
+nome = "v0154"
+nome_na_fonte = ["V0154"]
+tipo = "int32"
+descricao = "Todos - Os índios pertencem a uma raça inferior."
+
+[[coluna]]
+nome = "v0155"
+nome_na_fonte = ["V0155"]
+tipo = "int32"
+descricao = "Todos - Os estudantes cegos deveriam estudar numa escola especial para portadores de deficiência visual."
+
+[[coluna]]
+nome = "v0156"
+nome_na_fonte = ["V0156"]
+tipo = "int32"
+descricao = "Todos - Os negros são mais violentos que os brancos."
+
+[[coluna]]
+nome = "v0157"
+nome_na_fonte = ["V0157"]
+tipo = "int32"
+descricao = "Todos - Não evito, mas também não procuro chegar perto de homossexuais."
+
+[[coluna]]
+nome = "v0158"
+nome_na_fonte = ["V0158"]
+tipo = "int32"
+descricao = "Todos - Os estudantes do campo são mais lentos para aprender."
+
+[[coluna]]
+nome = "v0159"
+nome_na_fonte = ["V0159"]
+tipo = "int32"
+descricao = "Todos - Os professores mais velhos têm menos capacidade para ensinar."
+
+[[coluna]]
+nome = "v0160"
+nome_na_fonte = ["V0160"]
+tipo = "int32"
+descricao = "Todos - Homens não devem trabalhar na cantina das escolas."
+
+[[coluna]]
+nome = "v0161"
+nome_na_fonte = ["V0161"]
+tipo = "int32"
+descricao = "Todos - Professor de escola de periferia não precisa se vestir bem."
+
+[[coluna]]
+nome = "v0162"
+nome_na_fonte = ["V0162"]
+tipo = "int32"
+descricao = "Todos - Índio não tem cabeça para estudar coisas de branco."
+
+[[coluna]]
+nome = "v0163"
+nome_na_fonte = ["V0163"]
+tipo = "int32"
+descricao = "Todos - Negro tem corpo bom para trabalho braçal."
+
+[[coluna]]
+nome = "v0164"
+nome_na_fonte = ["V0164"]
+tipo = "int32"
+descricao = "Todos - Um professor deficiente físico tem dificuldade de controlar a turma."
+
+[[coluna]]
+nome = "v0165"
+nome_na_fonte = ["V0165"]
+tipo = "int32"
+descricao = "Todos - Ciganos vivem roubando."
+
+[[coluna]]
+nome = "v0166"
+nome_na_fonte = ["V0166"]
+tipo = "int32"
+descricao = "Todos - Os estudantes da cidade são mais inteligentes, mais rápidos para aprender que os estudantes do campo."
+
+[[coluna]]
+nome = "v0167"
+nome_na_fonte = ["V0167"]
+tipo = "int32"
+descricao = "Todos - Os estudantes negros costumam fazer baderna na escola."
+
+[[coluna]]
+nome = "v0168"
+nome_na_fonte = ["V0168"]
+tipo = "int32"
+descricao = "Todos - Os estudantes de escola pobre se envolvem mais com atos de violência."
+
+[[coluna]]
+nome = "v0169"
+nome_na_fonte = ["V0169"]
+tipo = "int32"
+descricao = "Todos - Uma lésbica é mais aceita na escola do que um gay."
+
+[[coluna]]
+nome = "v0170"
+nome_na_fonte = ["V0170"]
+tipo = "int32"
+descricao = "Todos - Estudantes com deficiência vão à escola somente para socializar."
+
+[[coluna]]
+nome = "v0171"
+nome_na_fonte = ["V0171"]
+tipo = "int32"
+descricao = "Todos - Os brancos merecem trabalhos mais valorizados do que os negros."
+
+[[coluna]]
+nome = "v0172"
+nome_na_fonte = ["V0172"]
+tipo = "int32"
+descricao = "Todos - Os alunos homossexuais não são alunos normais."
+
+[[coluna]]
+nome = "v0173"
+nome_na_fonte = ["V0173"]
+tipo = "int32"
+descricao = "Todos - Os estudantes da periferia são mais lentos para aprender."
+
+[[coluna]]
+nome = "v0174"
+nome_na_fonte = ["V0174"]
+tipo = "int32"
+descricao = "Todos - Tem que separar uma sala para alunos normais e outra sala para alunos com deficiência."
+
+[[coluna]]
+nome = "v0175"
+nome_na_fonte = ["V0175"]
+tipo = "int32"
+descricao = "Todos - Brancos gostam mais de estudar do que os negros."
+
+[[coluna]]
+nome = "v0176"
+nome_na_fonte = ["V0176"]
+tipo = "int32"
+descricao = "Todos - Mulher como porteira deixaria os alunos entrando e saindo a toda hora."
+
+[[coluna]]
+nome = "v0177"
+nome_na_fonte = ["V0177"]
+tipo = "int32"
+descricao = "Todos - Os professores mais velhos não compreendem a linguagem dos estudantes."
+
+[[coluna]]
+nome = "v0178"
+nome_na_fonte = ["V0178"]
+tipo = "int32"
+descricao = "Todos - Todo professor deficiente tem dificuldade de dar aulas."
+
+[[coluna]]
+nome = "v0179"
+nome_na_fonte = ["V0179"]
+tipo = "int32"
+descricao = "Todos - Os negros costumam se exibir mais do que os brancos em ocasiões sociais."
+
+[[coluna]]
+nome = "v0180"
+nome_na_fonte = ["V0180"]
+tipo = "int32"
+descricao = "Todos - Os estudantes da periferia só se interessam pela merenda."
+
+[[coluna]]
+nome = "v0181"
+nome_na_fonte = ["V0181"]
+tipo = "int32"
+descricao = "Todos - Existem trabalhos que devem ser realizados apenas por homens."
+
+[[coluna]]
+nome = "v0182"
+nome_na_fonte = ["V0182"]
+tipo = "int32"
+descricao = "Todos - Acho muito difícil aceitar a homossexualidade masculina."
+
+[[coluna]]
+nome = "v0183"
+nome_na_fonte = ["V0183"]
+tipo = "int32"
+descricao = "Todos - Os estudantes de escola de reforma agrária se envolvem mais com atos de violência."
+
+[[coluna]]
+nome = "v0184"
+nome_na_fonte = ["V0184"]
+tipo = "int32"
+descricao = "Todos - O estudante que entra mais velho na escola tem mais dificuldade para aprender."
+
+[[coluna]]
+nome = "v0185"
+nome_na_fonte = ["V0185"]
+tipo = "int32"
+descricao = "Todos - As negras têm mais jeito para domésticas do que as brancas."
+
+[[coluna]]
+nome = "v0186"
+nome_na_fonte = ["V0186"]
+tipo = "int32"
+descricao = "Todos - O número de deficientes na escola é muito pequeno para se preocupar com eles."
+
+[[coluna]]
+nome = "v0187"
+nome_na_fonte = ["V0187"]
+tipo = "int32"
+descricao = "Todos - Apenas mulheres devem trabalhar nas cantinas da escola."
+
+[[coluna]]
+nome = "v0188"
+nome_na_fonte = ["V0188"]
+tipo = "int32"
+descricao = "Todos - Os brancos são mais evoluídos que os negros."
+
+[[coluna]]
+nome = "v0189"
+nome_na_fonte = ["V0189"]
+tipo = "int32"
+descricao = "Todos - Os índios têm conseguido mais direitos do que merecem."
+
+[[coluna]]
+nome = "v0190"
+nome_na_fonte = ["V0190"]
+tipo = "int32"
+descricao = "Todos - A mulher é mais habilidosa para cuidar da casa."
+
+[[coluna]]
+nome = "v0191"
+nome_na_fonte = ["V0191"]
+tipo = "int32"
+descricao = "Todos - Ciganos detestam responsabilidades."
+
+[[coluna]]
+nome = "v0192"
+nome_na_fonte = ["V0192"]
+tipo = "int32"
+descricao = "Todos - Para dar aulas para deficientes, só se o professor ganhar mais."
+
+[[coluna]]
+nome = "v0193"
+nome_na_fonte = ["V0193"]
+tipo = "int32"
+descricao = "Todos - Os estudantes brancos são mais comportados em sala de aula."
+
+[[coluna]]
+nome = "v0194"
+nome_na_fonte = ["V0194"]
+tipo = "int32"
+descricao = "Todos - Os estudantes da periferia assaltam sua própria escola."
+
+[[coluna]]
+nome = "v0195"
+nome_na_fonte = ["V0195"]
+tipo = "int32"
+descricao = "Todos - Quanto mais jovem a diretora da escola, mais ela irá entender os estudantes."
+
+[[coluna]]
+nome = "v0196"
+nome_na_fonte = ["V0196"]
+tipo = "int32"
+descricao = "Todos - Os estudantes surdos deveriam estudar numa escola especial para portadores de deficiências auditivas."
+
+[[coluna]]
+nome = "v0197"
+nome_na_fonte = ["V0197"]
+tipo = "int32"
+descricao = "Todos - Os brancos são superiores aos negros."
+
+[[coluna]]
+nome = "v0198"
+nome_na_fonte = ["V0198"]
+tipo = "int32"
+descricao = "Todos - As escolas deveriam demitir os professores homossexuais."
+
+[[coluna]]
+nome = "v0199"
+nome_na_fonte = ["V0199"]
+tipo = "int32"
+descricao = "Todos - Professor de escola de periferia não precisa ser bem preparado."
+
+[[coluna]]
+nome = "v0200"
+nome_na_fonte = ["V0200"]
+tipo = "int32"
+descricao = "Todos - Os estudantes que vêm do campo faltam às aulas por preguiça."
+
+[[coluna]]
+nome = "v0201"
+nome_na_fonte = ["V0201"]
+tipo = "int32"
+descricao = "Todos - Eu não aceito a homossexualidade."
+
+[[coluna]]
+nome = "v0202"
+nome_na_fonte = ["V0202"]
+tipo = "int32"
+descricao = "Todos - Um professor surdo só pode dar aula para estudante surdo."
+
+[[coluna]]
+nome = "v0203"
+nome_na_fonte = ["V0203"]
+tipo = "int32"
+descricao = "Todos - Os alunos homossexuais deveriam estudar em salas separadas dos demais alunos."
+
+[[coluna]]
+nome = "v0204"
+nome_na_fonte = ["V0204"]
+tipo = "int32"
+descricao = "Todos - Os negros têm conseguido mais do que merecem."
+
+[[coluna]]
+nome = "v0205"
+nome_na_fonte = ["V0205"]
+tipo = "int32"
+descricao = "Todos - Estudante mais velho tem problema com aprendizagem."
+
+[[coluna]]
+nome = "v0206"
+nome_na_fonte = ["V0206"]
+tipo = "int32"
+descricao = "Todos - As escolas do campo não precisam ser tão bem construídas quanto às da cidade."
+
+[[coluna]]
+nome = "v0207"
+nome_na_fonte = ["V0207"]
+tipo = "int32"
+descricao = "Todos - Para cuidar de alunos deficientes, só se o funcionário ganhar mais."
+
+[[coluna]]
+nome = "v0208"
+nome_na_fonte = ["V0208"]
+tipo = "int32"
+descricao = "Todos - Os negros não devem se queixar, eles estão onde devem estar."
+
+[[coluna]]
+nome = "v0209"
+nome_na_fonte = ["V0209"]
+tipo = "int32"
+descricao = "Todos - Lugar de índio é no mato."
+
+[[coluna]]
+nome = "v0210"
+nome_na_fonte = ["V0210"]
+tipo = "int32"
+descricao = "Todos - Caso exista um homossexual na sala de aula, os pais devem transferir seu filho da escola."
+
+[[coluna]]
+nome = "v0211"
+nome_na_fonte = ["V0211"]
+tipo = "int32"
+descricao = "Todos - Os estudantes pobres são mais indisciplinados."
+
+[[coluna]]
+nome = "v0212"
+nome_na_fonte = ["V0212"]
+tipo = "int32"
+descricao = "Todos - O número de cegos na escola é muito pequeno para se preocupar com eles."
+
+[[coluna]]
+nome = "v0213"
+nome_na_fonte = ["V0213"]
+tipo = "int32"
+descricao = "Todos - O estudante com deficiência cria problemas na escola."
+
+[[coluna]]
+nome = "v0214"
+nome_na_fonte = ["V0214"]
+tipo = "int32"
+descricao = "Todos - Pais de estudantes normais preferem que seus filhos convivam com estudantes normais."
+
+[[coluna]]
+nome = "v0215"
+nome_na_fonte = ["V0215"]
+tipo = "int32"
+descricao = "Todos - Índio não precisa das coisas dos brancos."
+
+[[coluna]]
+nome = "v0216"
+nome_na_fonte = ["V0216"]
+tipo = "int32"
+descricao = "Todos - Alunos homossexuais deveriam ser afastados da escola."
+
+[[coluna]]
+nome = "v0217"
+nome_na_fonte = ["V0217"]
+tipo = "int32"
+descricao = "Todos - Os negros deveriam tentar ser como os brancos."
+
+[[coluna]]
+nome = "v0218"
+nome_na_fonte = ["V0218"]
+tipo = "int32"
+descricao = "Todos - Ciganos não cumprem as obrigações."
+
+[[coluna]]
+nome = "v0219"
+nome_na_fonte = ["V0219"]
+tipo = "int32"
+descricao = "Todos - Os professores mais novos entendem melhor os alunos."
+
+[[coluna]]
+nome = "v0220"
+nome_na_fonte = ["V0220"]
+tipo = "int32"
+descricao = "Todos - Atualmente os negros têm mais influência política do que merecem."
+
+[[coluna]]
+nome = "v0221"
+nome_na_fonte = ["V0221"]
+tipo = "int32"
+descricao = "Todos - Para a escola do campo, qualquer professor serve."
+
+[[coluna]]
+nome = "v0222"
+nome_na_fonte = ["V0222"]
+tipo = "int32"
+descricao = "Todos - A homossexualidade é uma doença."
+
+[[coluna]]
+nome = "v0223"
+nome_na_fonte = ["V0223"]
+tipo = "int32"
+descricao = "Todos - Os negros sabem cozinhar melhor."
+
+[[coluna]]
+nome = "v0224"
+nome_na_fonte = ["V0224"]
+tipo = "int32"
+descricao = "Todos - Existem trabalhos que devem ser realizados apenas por mulheres."
+
+[[coluna]]
+nome = "v0225"
+nome_na_fonte = ["V0225"]
+tipo = "int32"
+descricao = "Todos - Os brancos, em geral, são mais estudiosos que os índios."
+
+[[coluna]]
+nome = "v0226"
+nome_na_fonte = ["V0226"]
+tipo = "int32"
+descricao = "Todos - Os professores que não são gays são mais respeitados pelos estudantes."
+
+[[coluna]]
+nome = "v0227"
+nome_na_fonte = ["V0227"]
+tipo = "int32"
+descricao = "Todos - Os negros têm mais habilidade em trabalhos manuais."
+
+[[coluna]]
+nome = "v0228"
+nome_na_fonte = ["V0228"]
+tipo = "int32"
+descricao = "Todos - Sexo."
+
+[[coluna]]
+nome = "v0229"
+nome_na_fonte = ["V0229"]
+tipo = "int32"
+descricao = "Todos - Como se classifica (cor/etnia)."
+
+[[coluna]]
+nome = "v0230"
+nome_na_fonte = ["V0230"]
+tipo = "int32"
+descricao = "Dir/Prof/Func - Exerce outra atividade remunerada além de lecionar na escola."
+
+[[coluna]]
+nome = "v0231"
+nome_na_fonte = ["V0231"]
+tipo = "int32"
+descricao = "Dir - Está estudando atualmente."
+
+[[coluna]]
+nome = "v0232"
+nome_na_fonte = ["V0232"]
+tipo = "int32"
+descricao = "Dir/Prof - Curso de formação continuada que fez/está fazendo - EDUCAÇÃO PARA RELAÇÕES ÉTNICO-RACIAIS."
+
+[[coluna]]
+nome = "v0233"
+nome_na_fonte = ["V0233"]
+tipo = "int32"
+descricao = "Dir/Prof - Carga horária do curso de formação continuada que fez/está fazendo - EDUCAÇÃO PARA RELAÇÕES ÉTNICO-RACIAIS."
+
+[[coluna]]
+nome = "v0234"
+nome_na_fonte = ["V0234"]
+tipo = "int32"
+descricao = "Dir/Prof - Ano em que fez o curso de formação continuada - EDUCAÇÃO PARA RELAÇÕES ÉTNICO-RACIAIS."
+
+[[coluna]]
+nome = "v0235"
+nome_na_fonte = ["V0235"]
+tipo = "int32"
+descricao = "Dir/Prof - Curso de formação continuada que fez/está fazendo - DIREITOS HUMANOS."
+
+[[coluna]]
+nome = "v0236"
+nome_na_fonte = ["V0236"]
+tipo = "int32"
+descricao = "Dir/Prof - Carga horária do curso de formação continuada que fez/está fazendo - DIREITOS HUMANOS."
+
+[[coluna]]
+nome = "v0237"
+nome_na_fonte = ["V0237"]
+tipo = "int32"
+descricao = "Dir/Prof - Ano em que fez o curso de formação continuada - DIREITOS HUMANOS."
+
+[[coluna]]
+nome = "v0238"
+nome_na_fonte = ["V0238"]
+tipo = "int32"
+descricao = "Dir/Prof - Curso de formação continuada que fez/está fazendo - EDUCAÇÃO AMBIENTAL."
+
+[[coluna]]
+nome = "v0239"
+nome_na_fonte = ["V0239"]
+tipo = "int32"
+descricao = "Dir/Prof - Carga horária do curso de formação continuada que fez/está fazendo - EDUCAÇÃO AMBIENTAL."
+
+[[coluna]]
+nome = "v0240"
+nome_na_fonte = ["V0240"]
+tipo = "int32"
+descricao = "Dir/Prof - Ano em que fez o curso de formação continuada - EDUCAÇÃO AMBIENTAL."
+
+[[coluna]]
+nome = "v0241"
+nome_na_fonte = ["V0241"]
+tipo = "int32"
+descricao = "Dir/Prof - Curso de formação continuada que fez/está fazendo - GÊNERO E IDENTIDADE DO GÊNERO."
+
+[[coluna]]
+nome = "v0242"
+nome_na_fonte = ["V0242"]
+tipo = "int32"
+descricao = "Dir/Prof - Carga horária do curso de formação continuada que fez/está fazendo - GÊNERO E IDENTIDADE DO GÊNERO."
+
+[[coluna]]
+nome = "v0243"
+nome_na_fonte = ["V0243"]
+tipo = "int32"
+descricao = "Dir/Prof - Ano em que fez o curso de formação continuada - GÊNERO E IDENTIDADE DO GÊNERO."
+
+[[coluna]]
+nome = "v0244"
+nome_na_fonte = ["V0244"]
+tipo = "int32"
+descricao = "Dir/Prof - Curso de formação continuada que fez/está fazendo - EDUCAÇÃO NO CAMPO."
+
+[[coluna]]
+nome = "v0245"
+nome_na_fonte = ["V0245"]
+tipo = "int32"
+descricao = "Dir/Prof - Carga horária do curso de formação continuada que fez/está fazendo - EDUCAÇÃO NO CAMPO."
+
+[[coluna]]
+nome = "v0246"
+nome_na_fonte = ["V0246"]
+tipo = "int32"
+descricao = "Dir/Prof - Ano em que fez o curso de formação continuada - EDUCAÇÃO NO CAMPO."
+
+[[coluna]]
+nome = "v0247"
+nome_na_fonte = ["V0247"]
+tipo = "int32"
+descricao = "Dir/Prof - Curso de formação continuada que fez/está fazendo - HISTÓRIA E CULTURA DA ÁFRICA E SEUS AFRO-DESCENDENTES."
+
+[[coluna]]
+nome = "v0248"
+nome_na_fonte = ["V0248"]
+tipo = "int32"
+descricao = "Dir/Prof - Carga horária do curso de formação continuada que fez/está fazendo - HISTÓRIA E CULTURA DA ÁFRICA E SEUS AFRO-DESCENDENTES."
+
+[[coluna]]
+nome = "v0249"
+nome_na_fonte = ["V0249"]
+tipo = "int32"
+descricao = "Dir/Prof - Ano em que fez o curso de formação continuada - HISTÓRIA E CULTURA DA ÁFRICA E SEUS AFRO-DESCENDENTES."
+
+[[coluna]]
+nome = "v0250"
+nome_na_fonte = ["V0250"]
+tipo = "int32"
+descricao = "Dir/Prof - Curso de formação continuada que fez/está fazendo - HISTÓRIA E CULTURA INDÍGENA."
+
+[[coluna]]
+nome = "v0251"
+nome_na_fonte = ["V0251"]
+tipo = "int32"
+descricao = "Dir/Prof - Carga horária do curso de formação continuada que fez/está fazendo - HISTÓRIA E CULTURA INDÍGENA."
+
+[[coluna]]
+nome = "v0252"
+nome_na_fonte = ["V0252"]
+tipo = "int32"
+descricao = "Dir/Prof - Ano em que fez o curso de formação continuada - HISTÓRIA E CULTURA INDÍGENA."
+
+[[coluna]]
+nome = "v0253"
+nome_na_fonte = ["V0253"]
+tipo = "int32"
+descricao = "Dir/Prof - Curso de formação continuada que fez/está fazendo - IDENTIFICAÇÃO DE EXPLORAÇÃO DO TRABALHO INFANTIL."
+
+[[coluna]]
+nome = "v0254"
+nome_na_fonte = ["V0254"]
+tipo = "int32"
+descricao = "Dir/Prof - Carga horária do curso de formação continuada que fez/está fazendo - IDENTIFICAÇÃO DE EXPLORAÇÃO DO TRABALHO INFANTIL."
+
+[[coluna]]
+nome = "v0255"
+nome_na_fonte = ["V0255"]
+tipo = "int32"
+descricao = "Dir/Prof - Ano em que fez o curso de formação continuada - IDENTIFICAÇÃO DE EXPLORAÇÃO DO TRABALHO INFANTIL."
+
+[[coluna]]
+nome = "v0256"
+nome_na_fonte = ["V0256"]
+tipo = "int32"
+descricao = "Dir - Tempo que lecionou (em anos)."
+
+[[coluna]]
+nome = "v0257"
+nome_na_fonte = ["V0257"]
+tipo = "int32"
+descricao = "Dir - Nunca lecionou (1 = nunca lecionou; vazio caso contrário)."
+
+[[coluna]]
+nome = "v0258"
+nome_na_fonte = ["V0258"]
+tipo = "int32"
+descricao = "Dir - Tempo que trabalha nesta escola (em anos)."
+
+[[coluna]]
+nome = "v0259"
+nome_na_fonte = ["V0259"]
+tipo = "int32"
+descricao = "Dir - Tempo como diretor nesta escola (em anos)."
+
+[[coluna]]
+nome = "v0260"
+nome_na_fonte = ["V0260"]
+tipo = "int32"
+descricao = "Dir - Carga horária de trabalho nesta escola."
+
+[[coluna]]
+nome = "v0261"
+nome_na_fonte = ["V0261"]
+tipo = "int32"
+descricao = "Dir - Forma como assumiu a direção da escola."
+
+[[coluna]]
+nome = "v0262"
+nome_na_fonte = ["V0262"]
+tipo = "int32"
+descricao = "Dir - A escola consegue oferecer vagas para todos os alunos que a procuram."
+
+[[coluna]]
+nome = "v0263"
+nome_na_fonte = ["V0263"]
+tipo = "int32"
+descricao = "Dir - Principal critério para a admissão de alunos na escola."
+
+[[coluna]]
+nome = "v0264"
+nome_na_fonte = ["V0264"]
+tipo = "int32"
+descricao = "Dir - Escola oferece atividades extra-curriculares nos finais de semana."
+
+[[coluna]]
+nome = "v0265"
+nome_na_fonte = ["V0265"]
+tipo = "int32"
+descricao = "Prof - Tempo que leciona."
+
+[[coluna]]
+nome = "v0266"
+nome_na_fonte = ["V0266"]
+tipo = "int32"
+descricao = "Prof - Tempo que leciona nesta escola (em anos)."
+
+[[coluna]]
+nome = "v0267"
+nome_na_fonte = ["V0267"]
+tipo = "int32"
+descricao = "Func - Nível de escolaridade mais elevado."
+
+[[coluna]]
+nome = "v0268"
+nome_na_fonte = ["V0268"]
+tipo = "int32"
+descricao = "Func - Tempo em anos que trabalha na escola."
+
+[[coluna]]
+nome = "v0269"
+nome_na_fonte = ["V0269"]
+tipo = "int32"
+descricao = "Func - Tempo em meses que trabalha na escola."
+
+[[coluna]]
+nome = "v0270"
+nome_na_fonte = ["V0270"]
+tipo = "int32"
+descricao = "Func - Carga horária de trabalho na escola."
+
+[[coluna]]
+nome = "v0271"
+nome_na_fonte = ["V0271"]
+tipo = "int32"
+descricao = "Func - Participa ou trabalha em atividades extra-curriculares nos finais de semana."
+
+[[coluna]]
+nome = "v0272"
+nome_na_fonte = ["V0272"]
+tipo = "int32"
+descricao = "Alun - Mora com ... (a coluna traz um código numérico quando a opção foi marcada e fica vazia caso contrário; o dicionário não lista o código)."
+
+[[coluna]]
+nome = "v0273"
+nome_na_fonte = ["V0273"]
+tipo = "int32"
+descricao = "Alun - Mora com ... (a coluna traz um código numérico quando a opção foi marcada e fica vazia caso contrário; o dicionário não lista o código)."
+
+[[coluna]]
+nome = "v0274"
+nome_na_fonte = ["V0274"]
+tipo = "int32"
+descricao = "Alun - Mora com ... (a coluna traz um código numérico quando a opção foi marcada e fica vazia caso contrário; o dicionário não lista o código)."
+
+[[coluna]]
+nome = "v0275"
+nome_na_fonte = ["V0275"]
+tipo = "int32"
+descricao = "Alun - Mora com ... (a coluna traz um código numérico quando a opção foi marcada e fica vazia caso contrário; o dicionário não lista o código)."
+
+[[coluna]]
+nome = "v0276"
+nome_na_fonte = ["V0276"]
+tipo = "int32"
+descricao = "Alun - Mora com ... (a coluna traz um código numérico quando a opção foi marcada e fica vazia caso contrário; o dicionário não lista o código)."
+
+[[coluna]]
+nome = "v0277"
+nome_na_fonte = ["V0277"]
+tipo = "int32"
+descricao = "Alun - Mora com ... (a coluna traz um código numérico quando a opção foi marcada e fica vazia caso contrário; o dicionário não lista o código)."
+
+[[coluna]]
+nome = "v0278"
+nome_na_fonte = ["V0278"]
+tipo = "int32"
+descricao = "Alun - Mora com ... (a coluna traz um código numérico quando a opção foi marcada e fica vazia caso contrário; o dicionário não lista o código)."
+
+[[coluna]]
+nome = "v0279"
+nome_na_fonte = ["V0279"]
+tipo = "int32"
+descricao = "Alun - Mora com ... (a coluna traz um código numérico quando a opção foi marcada e fica vazia caso contrário; o dicionário não lista o código)."
+
+[[coluna]]
+nome = "v0280"
+nome_na_fonte = ["V0280"]
+tipo = "int32"
+descricao = "Alun - Mora com ... (a coluna traz um código numérico quando a opção foi marcada e fica vazia caso contrário; o dicionário não lista o código)."
+
+[[coluna]]
+nome = "v0281"
+nome_na_fonte = ["V0281"]
+tipo = "int32"
+descricao = "Alun - Mora com ... (a coluna traz um código numérico quando a opção foi marcada e fica vazia caso contrário; o dicionário não lista o código)."
+
+[[coluna]]
+nome = "v0282"
+nome_na_fonte = ["V0282"]
+tipo = "int32"
+descricao = "Alun - Mora com ... (a coluna traz um código numérico quando a opção foi marcada e fica vazia caso contrário; o dicionário não lista o código)."
+
+[[coluna]]
+nome = "v0283"
+nome_na_fonte = ["V0283"]
+tipo = "int32"
+descricao = "Alun - Número de irmãos com quem mora."
+
+[[coluna]]
+nome = "v0284"
+nome_na_fonte = ["V0284"]
+tipo = "int32"
+descricao = "Alun - Número de filhos com quem mora."
+
+[[coluna]]
+nome = "v0285"
+nome_na_fonte = ["V0285"]
+tipo = "int32"
+descricao = "Alun - Número de outros parentes/pessoas com quem mora."
+
+[[coluna]]
+nome = "v0286"
+nome_na_fonte = ["V0286"]
+tipo = "int32"
+descricao = "Alun - Pai ou padrasto sabe ou sabia ler e escrever."
+
+[[coluna]]
+nome = "v0287"
+nome_na_fonte = ["V0287"]
+tipo = "int32"
+descricao = "Alun - Mãe ou madrasta sabe ou sabia ler e escrever."
+
+[[coluna]]
+nome = "v0288"
+nome_na_fonte = ["V0288"]
+tipo = "int32"
+descricao = "Alun - Nível de escolaridade da mãe ou madrasta."
+
+[[coluna]]
+nome = "v0289"
+nome_na_fonte = ["V0289"]
+tipo = "int32"
+descricao = "Alun - Quando entrou na escola."
+
+[[coluna]]
+nome = "v0290"
+nome_na_fonte = ["V0290"]
+tipo = "int32"
+descricao = "Alun - Da quinta série do Ensino Fundamental até hoje, sempre estudou nesta escola."
+
+[[coluna]]
+nome = "v0291"
+nome_na_fonte = ["V0291"]
+tipo = "int32"
+descricao = "Alun - Há quanto tempo estuda nesta escola."
+
+[[coluna]]
+nome = "v0292"
+nome_na_fonte = ["V0292"]
+tipo = "int32"
+descricao = "Alun - Está cursando a série pela primeira vez."
+
+[[coluna]]
+nome = "v0293"
+nome_na_fonte = ["V0293"]
+tipo = "int32"
+descricao = "Alun - Desde que começou a estudar, já repetiu de ano."
+
+[[coluna]]
+nome = "v0294"
+nome_na_fonte = ["V0294"]
+tipo = "int32"
+descricao = "Alun - Desde que começou a estudar, abandonou a escola durante algum tempo."
+
+[[coluna]]
+nome = "v0295"
+nome_na_fonte = ["V0295"]
+tipo = "int32"
+descricao = "Alun - Quando terminar o nível que está cursando, pretende:."
+
+[[coluna]]
+nome = "v0296"
+nome_na_fonte = ["V0296"]
+tipo = "int32"
+descricao = "Alun - Se encontra com colegas/amigos de sala, fora da escola."
+
+[[coluna]]
+nome = "v0297"
+nome_na_fonte = ["V0297"]
+tipo = "int32"
+descricao = "Alun - Se sente deixado de lado na sala de aula pelos professores."
+
+[[coluna]]
+nome = "v0298"
+nome_na_fonte = ["V0298"]
+tipo = "int32"
+descricao = "Alun - Relação com colegas/amigos da turma."
+
+[[coluna]]
+nome = "v0299"
+nome_na_fonte = ["V0299"]
+tipo = "int32"
+descricao = "Alun - Pessoa que acompanha de perto a vida escolar."
+
+[[coluna]]
+nome = "v0300"
+nome_na_fonte = ["V0300"]
+tipo = "int32"
+descricao = "Alun - Frequência com que os pais conversam com você sobre situações preconceituosas ou de discriminação."
+
+[[coluna]]
+nome = "v0301"
+nome_na_fonte = ["V0301"]
+tipo = "int32"
+descricao = "Alun - Frequência com que os pais conversam com seus colegas sobre ocorrência de situações preconceituosas na classe."
+
+[[coluna]]
+nome = "v0302"
+nome_na_fonte = ["V0302"]
+tipo = "int32"
+descricao = "Alun - Frequência com que os pais conversam com seus professores sobre ocorrência de situações preconceituosas na classe."
+
+[[coluna]]
+nome = "v0303"
+nome_na_fonte = ["V0303"]
+tipo = "int32"
+descricao = "Alun - Frequência com que os pais conversam com seu diretor sobre ocorrência de situações preconceituosas na classe."
+
+[[coluna]]
+nome = "v0304"
+nome_na_fonte = ["V0304"]
+tipo = "int32"
+descricao = "Alun - Participa DURANTE A SEMANA de atividades fora do horário de aula."
+
+[[coluna]]
+nome = "v0305"
+nome_na_fonte = ["V0305"]
+tipo = "int32"
+descricao = "Alun - Participa NOS FINAIS DE SEMANA de atividades fora do horário de aula."
+
+[[coluna]]
+nome = "v0306"
+nome_na_fonte = ["V0306"]
+tipo = "int32"
+descricao = "Pais - Tempo que o(a) filho(a) está estudando nesta escola."
+
+[[coluna]]
+nome = "v0307"
+nome_na_fonte = ["V0307"]
+tipo = "int32"
+descricao = "Pais - Tempo que participa do Conselho Escolar."
+
+[[coluna]]
+nome = "v0308"
+nome_na_fonte = ["V0308"]
+tipo = "int32"
+descricao = "Pais - Participa de alguma atividade nesta escola no final de semana."
+
+[[coluna]]
+nome = "v0309"
+nome_na_fonte = ["V0309"]
+tipo = "int32"
+descricao = "Pais - Ajuda seu filho nas tarefas escolares."
+
+[[coluna]]
+nome = "v0310"
+nome_na_fonte = ["V0310"]
+tipo = "int32"
+descricao = "Pais - Ajuda seu filho nas tarefas escolares."
+
+[[coluna]]
+nome = "v0311"
+nome_na_fonte = ["V0311"]
+tipo = "int32"
+descricao = "Pais - Ajuda seu filho nas tarefas escolares."
+
+[[coluna]]
+nome = "v0312"
+nome_na_fonte = ["V0312"]
+tipo = "int32"
+descricao = "Pais - Nível de escolaridade mais elevado."
+
+[[coluna]]
+nome = "v0313"
+nome_na_fonte = ["V0313"]
+tipo = "int32"
+descricao = "Prof - Está estudando atualmente."
+
+[[coluna]]
+nome = "v0314"
+nome_na_fonte = ["V0314"]
+tipo = "int32"
+descricao = "Func - Está estudando atualmente."
+
+[[coluna]]
+nome = "v0315"
+nome_na_fonte = ["V0315"]
+tipo = "int32"
+descricao = "Pais - Está estudando atualmente."
+
+[[coluna]]
+nome = "v0316"
+nome_na_fonte = ["V0316"]
+tipo = "int32"
+descricao = "Todos - Idade."
+
+[[coluna]]
+nome = "codigo_publico"
+nome_na_fonte = ["PUBLICO"]
+tipo = "string"
+descricao = "Publico."

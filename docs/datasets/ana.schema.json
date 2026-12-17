@@ -1,13 +1,13 @@
 {
   "fonte": "inep",
   "dataset": "ana",
-  "gerado_em": "2026-11-16T00:28:35+00:00",
+  "gerado_em": "2026-12-17T20:42:58+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "id_exame_ana",
+      "nome": "codigo_regiao",
       "tipos": [
         "string"
       ],
@@ -15,7 +15,7 @@
       "periodo_fim": "2016"
     },
     {
-      "nome": "id_regiao",
+      "nome": "codigo_uf",
       "tipos": [
         "string"
       ],
@@ -23,7 +23,7 @@
       "periodo_fim": "2016"
     },
     {
-      "nome": "id_uf",
+      "nome": "codigo_municipio_ibge",
       "tipos": [
         "string"
       ],
@@ -31,7 +31,7 @@
       "periodo_fim": "2016"
     },
     {
-      "nome": "id_municipio",
+      "nome": "codigo_capital_interior",
       "tipos": [
         "string"
       ],
@@ -39,7 +39,7 @@
       "periodo_fim": "2016"
     },
     {
-      "nome": "id_area",
+      "nome": "codigo_escola",
       "tipos": [
         "string"
       ],
@@ -47,7 +47,15 @@
       "periodo_fim": "2016"
     },
     {
-      "nome": "id_escola",
+      "nome": "escola_publica",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "codigo_localizacao",
       "tipos": [
         "string"
       ],
@@ -55,7 +63,7 @@
       "periodo_fim": "2016"
     },
     {
-      "nome": "in_publica",
+      "nome": "codigo_turma",
       "tipos": [
         "string"
       ],
@@ -63,7 +71,7 @@
       "periodo_fim": "2016"
     },
     {
-      "nome": "id_localizacao",
+      "nome": "codigo_serie",
       "tipos": [
         "string"
       ],
@@ -71,7 +79,7 @@
       "periodo_fim": "2016"
     },
     {
-      "nome": "id_turma",
+      "nome": "codigo_aluno",
       "tipos": [
         "string"
       ],
@@ -79,63 +87,47 @@
       "periodo_fim": "2016"
     },
     {
-      "nome": "id_serie",
+      "nome": "consistente_com_censo_escolar",
       "tipos": [
-        "string"
+        "bool"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2016"
     },
     {
-      "nome": "id_aluno",
+      "nome": "presente_teste_lingua_portuguesa",
       "tipos": [
-        "string"
+        "bool"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2016"
     },
     {
-      "nome": "in_situacao_censo",
+      "nome": "presente_teste_matematica",
       "tipos": [
-        "string"
+        "bool"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2016"
     },
     {
-      "nome": "in_presenca_lp",
+      "nome": "prova_lingua_portuguesa_preenchida",
       "tipos": [
-        "string"
+        "bool"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2016"
     },
     {
-      "nome": "in_presenca_mt",
+      "nome": "prova_matematica_preenchida",
       "tipos": [
-        "string"
+        "bool"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2016"
     },
     {
-      "nome": "in_preenchimento_lp",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "in_preenchimento_mt",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "co_caderno_prova_lp",
+      "nome": "codigo_caderno_prova_lingua_portuguesa",
       "tipos": [
         "string"
       ],
@@ -143,7 +135,7 @@
       "periodo_fim": "2014"
     },
     {
-      "nome": "co_caderno_prova_mt",
+      "nome": "codigo_caderno_prova_matematica",
       "tipos": [
         "string"
       ],
@@ -151,7 +143,7 @@
       "periodo_fim": "2016"
     },
     {
-      "nome": "tx_resposta_lp",
+      "nome": "respostas_teste_lingua_portuguesa",
       "tipos": [
         "string"
       ],
@@ -159,7 +151,7 @@
       "periodo_fim": "2016"
     },
     {
-      "nome": "tx_resposta_mt",
+      "nome": "respostas_teste_matematica",
       "tipos": [
         "string"
       ],
@@ -167,7 +159,7 @@
       "periodo_fim": "2016"
     },
     {
-      "nome": "conceito_q1",
+      "nome": "conceito_escrita_questao_1",
       "tipos": [
         "string"
       ],
@@ -175,7 +167,7 @@
       "periodo_fim": "2016"
     },
     {
-      "nome": "conceito_q2",
+      "nome": "conceito_escrita_questao_2",
       "tipos": [
         "string"
       ],
@@ -183,7 +175,7 @@
       "periodo_fim": "2016"
     },
     {
-      "nome": "conceito_q3_ortografia",
+      "nome": "conceito_escrita_questao_3_ortografia",
       "tipos": [
         "string"
       ],
@@ -191,7 +183,7 @@
       "periodo_fim": "2016"
     },
     {
-      "nome": "conceito_q3_coesao",
+      "nome": "conceito_escrita_questao_3_coesao",
       "tipos": [
         "string"
       ],
@@ -199,7 +191,7 @@
       "periodo_fim": "2016"
     },
     {
-      "nome": "conceito_q3_segmentacao",
+      "nome": "conceito_escrita_questao_3_segmentacao",
       "tipos": [
         "string"
       ],
@@ -207,7 +199,7 @@
       "periodo_fim": "2016"
     },
     {
-      "nome": "conceito_q3_pontuacao",
+      "nome": "conceito_escrita_questao_3_pontuacao",
       "tipos": [
         "string"
       ],
@@ -215,7 +207,7 @@
       "periodo_fim": "2016"
     },
     {
-      "nome": "conceito_q3_progressao_tematica",
+      "nome": "conceito_escrita_questao_3_progressao_tematica",
       "tipos": [
         "string"
       ],
@@ -223,7 +215,7 @@
       "periodo_fim": "2016"
     },
     {
-      "nome": "conceito_q3_elementos_narrativa",
+      "nome": "conceito_escrita_questao_3_elementos_narrativa",
       "tipos": [
         "string"
       ],
@@ -231,143 +223,447 @@
       "periodo_fim": "2016"
     },
     {
-      "nome": "peso_aluno_lp",
+      "nome": "peso_aluno_lingua_portuguesa",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2014"
-    },
-    {
-      "nome": "nivel_lpo",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "proficiencia_lpo",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "desvio_padrao_lpo",
-      "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2014"
     },
     {
-      "nome": "proficiencia_lpo_ana",
+      "nome": "nivel_proficiencia_leitura",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2016"
     },
     {
-      "nome": "desvio_padrao_lpo_ana",
+      "nome": "proficiencia_leitura",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2014"
-    },
-    {
-      "nome": "nivel_lpd",
-      "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2016"
     },
     {
-      "nome": "proficiencia_lpd",
+      "nome": "desvio_padrao_proficiencia_leitura",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "desvio_padrao_lpd",
-      "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2014"
     },
     {
-      "nome": "proficiencia_lpd_ana",
+      "nome": "proficiencia_leitura_escala_ana",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2016"
     },
     {
-      "nome": "desvio_padrao_lpd_ana",
+      "nome": "desvio_padrao_proficiencia_leitura_escala_ana",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2014"
-    },
-    {
-      "nome": "peso_aluno_mt",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "nivel_mt",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "proficiencia_mt",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "desvio_padrao_mt",
-      "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2014"
     },
     {
-      "nome": "proficiencia_mt_ana",
+      "nome": "nivel_proficiencia_escrita",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2016"
     },
     {
-      "nome": "desvio_padrao_mt_ana",
+      "nome": "proficiencia_escrita",
       "tipos": [
-        "string"
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "desvio_padrao_proficiencia_escrita",
+      "tipos": [
+        "double"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2014"
     },
     {
-      "nome": "pc_formacao_docente",
+      "nome": "proficiencia_escrita_escala_ana",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "desvio_padrao_proficiencia_escrita_escala_ana",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "peso_aluno_matematica",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "nivel_proficiencia_matematica",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "proficiencia_matematica",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "desvio_padrao_proficiencia_matematica",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "proficiencia_matematica_escala_ana",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "desvio_padrao_proficiencia_matematica_escala_ana",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "indicador_adequacao_formacao_docente",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "nivel_socioeconomico",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "quantidade_matriculados_censo",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "quantidade_presentes_lingua_portuguesa",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "quantidade_validos_lingua_portuguesa",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "percentual_participacao_lingua_portuguesa",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "media_leitura",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "percentual_estudantes_nivel_1_leitura",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "percentual_estudantes_nivel_2_leitura",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "percentual_estudantes_nivel_3_leitura",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "percentual_estudantes_nivel_4_leitura",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "percentual_estudantes_escolas_similares_nivel_1_leitura",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "percentual_estudantes_escolas_similares_nivel_2_leitura",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "percentual_estudantes_escolas_similares_nivel_3_leitura",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "percentual_estudantes_escolas_similares_nivel_4_leitura",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "media_escrita",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "percentual_estudantes_nivel_1_escrita",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "percentual_estudantes_nivel_2_escrita",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "percentual_estudantes_nivel_3_escrita",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "percentual_estudantes_nivel_4_escrita",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "percentual_estudantes_nivel_5_escrita",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "percentual_estudantes_escolas_similares_nivel_1_escrita",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "percentual_estudantes_escolas_similares_nivel_2_escrita",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "percentual_estudantes_escolas_similares_nivel_3_escrita",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "percentual_estudantes_escolas_similares_nivel_4_escrita",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "percentual_estudantes_escolas_similares_nivel_5_escrita",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "quantidade_presentes_matematica",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "quantidade_validos_matematica",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "percentual_participacao_matematica",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "media_matematica",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "percentual_estudantes_nivel_1_matematica",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "percentual_estudantes_nivel_2_matematica",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "percentual_estudantes_nivel_3_matematica",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "percentual_estudantes_nivel_4_matematica",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "percentual_estudantes_escolas_similares_nivel_1_matematica",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "percentual_estudantes_escolas_similares_nivel_2_matematica",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "percentual_estudantes_escolas_similares_nivel_3_matematica",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "percentual_estudantes_escolas_similares_nivel_4_matematica",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "area_conhecimento_item",
       "tipos": [
         "string"
       ],
@@ -375,7 +671,23 @@
       "periodo_fim": "2016"
     },
     {
-      "nome": "nivel_socio_economico",
+      "nome": "bloco_item",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "posicao_item_bloco",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "codigo_item",
       "tipos": [
         "string"
       ],
@@ -383,7 +695,7 @@
       "periodo_fim": "2016"
     },
     {
-      "nome": "nu_matriculados_censo",
+      "nome": "codigo_quesito",
       "tipos": [
         "string"
       ],
@@ -391,7 +703,7 @@
       "periodo_fim": "2016"
     },
     {
-      "nome": "nu_presentes_lp",
+      "nome": "codigo_descritor_habilidade",
       "tipos": [
         "string"
       ],
@@ -399,7 +711,7 @@
       "periodo_fim": "2016"
     },
     {
-      "nome": "nu_validos_lp",
+      "nome": "gabarito_item",
       "tipos": [
         "string"
       ],
@@ -407,7 +719,7 @@
       "periodo_fim": "2016"
     },
     {
-      "nome": "taxa_participacao_lp",
+      "nome": "tipo_resposta_item",
       "tipos": [
         "string"
       ],
@@ -415,7 +727,7 @@
       "periodo_fim": "2016"
     },
     {
-      "nome": "media_lpo",
+      "nome": "modelo_resposta_item",
       "tipos": [
         "string"
       ],
@@ -423,351 +735,31 @@
       "periodo_fim": "2016"
     },
     {
-      "nome": "nivel_1_lpo",
+      "nome": "parametro_discriminacao",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2016"
     },
     {
-      "nome": "nivel_2_lpo",
+      "nome": "parametro_dificuldade",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2016"
     },
     {
-      "nome": "nivel_3_lpo",
+      "nome": "parametro_acerto_acaso",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2016"
     },
     {
-      "nome": "nivel_4_lpo",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "esc_sim_n1_lpo",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "esc_sim_n2_lpo",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "esc_sim_n3_lpo",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "esc_sim_n4_lpo",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "media_lpd",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "nivel_1_lpd",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "nivel_2_lpd",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "nivel_3_lpd",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "nivel_4_lpd",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "nivel_5_lpd",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "esc_sim_n1_lpd",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "esc_sim_n2_lpd",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "esc_sim_n3_lpd",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "esc_sim_n4_lpd",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "esc_sim_n5_lpd",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "nu_presentes_mt",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "nu_validos_mt",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "taxa_participacao_mt",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "media_mt",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "nivel_1_mt",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "nivel_2_mt",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "nivel_3_mt",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "nivel_4_mt",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "esc_sim_n1_mt",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "esc_sim_n2_mt",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "esc_sim_n3_mt",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "esc_sim_n4_mt",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "disciplina",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "bloco",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "posicao",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "id_item",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "co_quesito",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "nu_descritor_habilidade",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "gabarito",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "tipo_item",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "item_modelo",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "a",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "b",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "c",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "tp_situacao_presenca_lp",
+      "nome": "codigo_situacao_presenca_lingua_portuguesa",
       "tipos": [
         "string"
       ],
@@ -775,7 +767,7 @@
       "periodo_fim": "2016"
     },
     {
-      "nome": "tp_situacao_presenca_mt",
+      "nome": "codigo_situacao_presenca_matematica",
       "tipos": [
         "string"
       ],
@@ -783,7 +775,223 @@
       "periodo_fim": "2016"
     },
     {
-      "nome": "in_sala_separada_lp",
+      "nome": "sala_separada_lingua_portuguesa",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "sala_separada_matematica",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "recurso_escola_auxilio_leitura",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "recurso_escola_auxilio_transcricao",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "recurso_escola_interprete_libras",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "recurso_escola_guia_interprete",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "recurso_escola_nenhum",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "recurso_escola_aparelho_cd",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "recurso_escola_aparelho_dvd",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "recurso_escola_computador",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "recurso_escola_maquina_escrever_perkins",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "recurso_escola_monitor_televisao",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "recurso_escola_puncao",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "recurso_escola_reglete",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "recurso_escola_sorabam",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "recurso_escola_software_tela",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "recurso_inep_auxilio_leitura",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "recurso_inep_auxilio_transcricao",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "recurso_inep_interprete_libras",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "recurso_inep_leitor_labial",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "recurso_inep_guia_interprete",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "recurso_inep_nenhum",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "recurso_inep_aplicador_extra",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "recurso_inep_prova_adaptada_surdos",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "recurso_inep_prova_ampliada",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "recurso_inep_prova_superampliada",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "recurso_inep_prova_braille",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2016",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "codigo_caderno_prova_leitura",
       "tipos": [
         "string"
       ],
@@ -791,7 +999,7 @@
       "periodo_fim": "2016"
     },
     {
-      "nome": "in_sala_separada_mt",
+      "nome": "codigo_caderno_prova_escrita",
       "tipos": [
         "string"
       ],
@@ -799,295 +1007,79 @@
       "periodo_fim": "2016"
     },
     {
-      "nome": "in_rec_esc1",
+      "nome": "peso_aluno_leitura",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2016"
     },
     {
-      "nome": "in_rec_esc2",
+      "nome": "erro_padrao_proficiencia_leitura",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2016"
     },
     {
-      "nome": "in_rec_esc3",
+      "nome": "erro_padrao_proficiencia_leitura_escala_ana",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2016"
     },
     {
-      "nome": "in_rec_esc5",
+      "nome": "peso_aluno_escrita",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2016"
     },
     {
-      "nome": "in_rec_esc6",
+      "nome": "erro_padrao_proficiencia_escrita",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2016"
     },
     {
-      "nome": "in_rec_esc12",
+      "nome": "erro_padrao_proficiencia_escrita_escala_ana",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2016"
     },
     {
-      "nome": "in_rec_esc13",
+      "nome": "erro_padrao_proficiencia_matematica",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2016"
     },
     {
-      "nome": "in_rec_esc14",
+      "nome": "erro_padrao_proficiencia_matematica_escala_ana",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2016"
     },
     {
-      "nome": "in_rec_esc15",
+      "nome": "item_adaptado_acessibilidade",
       "tipos": [
-        "string"
+        "bool"
       ],
       "periodo_inicio": "2016",
       "periodo_fim": "2016"
     },
     {
-      "nome": "in_rec_esc16",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "in_rec_esc17",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "in_rec_esc18",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "in_rec_esc19",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "in_rec_esc20",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "in_rec_inep1",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "in_rec_inep2",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "in_rec_inep3",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "in_rec_inep4",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "in_rec_inep5",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "in_rec_inep6",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "in_rec_inep7",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "in_rec_inep8",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "in_rec_inep9",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "in_rec_inep10",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "in_rec_inep11",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "co_caderno_prova_lpo",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "co_caderno_prova_lpd",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "peso_aluno_lpo",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "erro_padrao_lpo",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "erro_padrao_lpo_ana",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "peso_aluno_lpd",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "erro_padrao_lpd",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "erro_padrao_lpd_ana",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "erro_padrao_mt",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "erro_padrao_mt_ana",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "in_item_adaptado",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "tp_adaptacao",
+      "nome": "publico_adaptacao_item",
       "tipos": [
         "string"
       ],

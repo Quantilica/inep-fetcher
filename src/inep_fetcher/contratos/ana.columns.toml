@@ -1,0 +1,988 @@
+# Contrato de colunas do dataset inep/ana.
+# Lido por inep_fetcher.lake.contrato(); descreve o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "ana"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["ID_EXAME_ANA"]
+tipo = "int32"
+chave_cruzamento = true
+descricao = "Ano da edição da ANA (Avaliação Nacional da Alfabetização); é também a partição `ano` do lake."
+
+[[coluna]]
+nome = "codigo_regiao"
+nome_na_fonte = ["ID_REGIAO"]
+tipo = "string"
+descricao = "Código da Região (1 = Norte; 2 = Nordeste; 3 = Sudeste; 4 = Sul; 5 = Centro-Oeste). Códigos: 1 - Norte."
+
+[[coluna]]
+nome = "codigo_uf"
+nome_na_fonte = ["ID_UF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código da Unidade da Federação (código IBGE da UF, de 11 = RO a 53 = DF). Códigos: 11-RO."
+
+[[coluna]]
+nome = "codigo_municipio_ibge"
+nome_na_fonte = ["ID_MUNICIPIO"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do Município."
+
+[[coluna]]
+nome = "codigo_capital_interior"
+nome_na_fonte = ["ID_AREA"]
+tipo = "string"
+descricao = "Área (1 = capital; 2 = interior). Códigos: 1 - Capital."
+
+[[coluna]]
+nome = "codigo_escola"
+nome_na_fonte = ["ID_ESCOLA"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código da Escola."
+
+[[coluna]]
+nome = "escola_publica"
+nome_na_fonte = ["IN_PUBLICA"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Dependência administrativa reduzida a indicador de escola pública (0 = privada; 1 = pública), em lugar da dependência detalhada (Leia-me). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "codigo_localizacao"
+nome_na_fonte = ["ID_LOCALIZACAO"]
+tipo = "string"
+descricao = "Localização (1 = urbana; 2 = rural). Códigos: 1 - Urbana."
+
+[[coluna]]
+nome = "codigo_turma"
+nome_na_fonte = ["ID_TURMA"]
+tipo = "string"
+descricao = "Código da turma na ANA."
+
+[[coluna]]
+nome = "codigo_serie"
+nome_na_fonte = ["ID_SERIE"]
+tipo = "string"
+descricao = "Série (3 = 3º ano do ensino fundamental). Códigos: 3 - 3º ano do Ensino Fundamental."
+
+[[coluna]]
+nome = "codigo_aluno"
+nome_na_fonte = ["ID_ALUNO"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do aluno na ANA."
+
+[[coluna]]
+nome = "consistente_com_censo_escolar"
+nome_na_fonte = ["IN_SITUACAO_CENSO"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de consistência com o Censo Escolar do ano da edição (0 = não consistente; 1 = consistente). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "presente_teste_lingua_portuguesa"
+nome_na_fonte = ["IN_PRESENCA_LP"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de presença no dia dos testes de Língua Portuguesa (Leitura e Escrita) (0 = aluno ausente; 1 = aluno presente). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "presente_teste_matematica"
+nome_na_fonte = ["IN_PRESENCA_MT"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de presença no dia dos testes de Matemática (0 = aluno ausente; 1 = aluno presente). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "prova_lingua_portuguesa_preenchida"
+nome_na_fonte = ["IN_PREENCHIMENTO_LP"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de preenchimento dos testes de Língua Portuguesa (Leitura e Escrita) (0 = prova não preenchida; 1 = prova preenchida). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "prova_matematica_preenchida"
+nome_na_fonte = ["IN_PREENCHIMENTO_MT"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de preenchimento dos testes de Matemática (0 = prova não preenchida; 1 = prova preenchida). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "codigo_caderno_prova_lingua_portuguesa"
+nome_na_fonte = ["CO_CADERNO_PROVA_LP"]
+tipo = "string"
+descricao = "Código do Caderno de Provas do Teste de Língua Portuguesa (Leitura e Escrita) (0 = caderno não identificado; 1 a 16 = prova regular; 17 = macrotipo)."
+
+[[coluna]]
+nome = "codigo_caderno_prova_matematica"
+nome_na_fonte = ["CO_CADERNO_PROVA_MT"]
+tipo = "string"
+descricao = "Código do Caderno de Provas do Teste de Matemática (0 = caderno não identificado; 1 a 16 = prova regular; 17 = macrotipo; 18 = surdos e 19 = ledor ou braille, só em 2016)."
+
+[[coluna]]
+nome = "respostas_teste_lingua_portuguesa"
+nome_na_fonte = ["TX_RESPOSTA_LP"]
+tipo = "string"
+descricao = "Resposta do Aluno ao Teste de Leitura em Língua Portuguesa (A, B, C, D; `.` = em branco; `*` = nulo)."
+
+[[coluna]]
+nome = "respostas_teste_matematica"
+nome_na_fonte = ["TX_RESPOSTA_MT"]
+tipo = "string"
+descricao = "Resposta do Aluno ao Teste de Matemática (A, B, C, D; `.` = em branco; `*` = nulo)."
+
+[[coluna]]
+nome = "conceito_escrita_questao_1"
+nome_na_fonte = ["CONCEITO_Q1"]
+tipo = "string"
+descricao = "Conceito obtido na questão 1 do teste de Escrita em Língua portuguesa (escrita de palavras) (A, B ou C; BR = em branco; NL = nulo; NR = não respondeu)."
+
+[[coluna]]
+nome = "conceito_escrita_questao_2"
+nome_na_fonte = ["CONCEITO_Q2"]
+tipo = "string"
+descricao = "Conceito obtido na questão 2 do teste de Escrita em Língua portuguesa (escrita de palavras) (A, B ou C; BR = em branco; NL = nulo; NR = não respondeu)."
+
+[[coluna]]
+nome = "conceito_escrita_questao_3_ortografia"
+nome_na_fonte = ["CONCEITO_Q3_ORTOGRAFIA"]
+tipo = "string"
+descricao = "Conceito obtido para ortografia na questão 3 do teste de Escrita em Língua portuguesa (produção de textos) (A, B ou C; BR = em branco; NL = nulo; NR = não respondeu; TI = texto incipiente)."
+
+[[coluna]]
+nome = "conceito_escrita_questao_3_coesao"
+nome_na_fonte = ["CONCEITO_Q3_COESAO"]
+tipo = "string"
+descricao = "Conceito obtido para coesão na questão 3 do teste de Escrita em Língua portuguesa (produção de textos) (A, B ou C; BR = em branco; NL = nulo; NR = não respondeu; TI = texto incipiente). Códigos: A - Produz texto articulando as ideias por meio do uso de conexões, substituições ou marcas linguísticas; que constroem a compreensão do texto."
+
+[[coluna]]
+nome = "conceito_escrita_questao_3_segmentacao"
+nome_na_fonte = ["CONCEITO_Q3_SEGMENTACAO"]
+tipo = "string"
+descricao = "Conceito obtido para segmentação na questão 3 do teste de Escrita em Língua portuguesa (produção de textos) (A, B ou C; BR = em branco; NL = nulo; NR = não respondeu; TI = texto incipiente)."
+
+[[coluna]]
+nome = "conceito_escrita_questao_3_pontuacao"
+nome_na_fonte = ["CONCEITO_Q3_PONTUACAO"]
+tipo = "string"
+descricao = "Conceito obtido para pontuação na questão 3 do teste de Escrita em Língua portuguesa (produção de textos) (A, B ou C; BR = em branco; NL = nulo; NR = não respondeu; TI = texto incipiente)."
+
+[[coluna]]
+nome = "conceito_escrita_questao_3_progressao_tematica"
+nome_na_fonte = ["CONCEITO_Q3_PROGRESSAO_TEMATICA"]
+tipo = "string"
+descricao = "Conceito obtido para progressão temática na questão 3 do teste de Escrita em Língua portuguesa (produção de textos) (A, B ou C; BR = em branco; NL = nulo; NR = não respondeu; TI = texto incipiente). Códigos: A - O texto narra uma sequência de fatos (linear ou não linear) em que há uma situação central e uma; situação final."
+
+[[coluna]]
+nome = "conceito_escrita_questao_3_elementos_narrativa"
+nome_na_fonte = ["CONCEITO_Q3_ELEMENTOS_NARRATIVA"]
+tipo = "string"
+descricao = "Conceito obtido para elementos da narrativa na questão 3 do teste de Escrita em Língua portuguesa (produção de textos) (A, B ou C; BR = em branco; NL = nulo; NR = não respondeu; TI = texto incipiente)."
+
+[[coluna]]
+nome = "peso_aluno_lingua_portuguesa"
+nome_na_fonte = ["PESO_ALUNO_LP"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Peso do Aluno em Língua Portuguesa (Leitura e Escrita)."
+
+[[coluna]]
+nome = "nivel_proficiencia_leitura"
+nome_na_fonte = ["NIVEL_LPO"]
+tipo = "int32"
+descricao = "Posicionamento do aluno na escala de proficiência em Leitura em Língua Portuguesa (1 a 4). 1 - Nível 1."
+
+[[coluna]]
+nome = "proficiencia_leitura"
+nome_na_fonte = ["PROFICIENCIA_LPO"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Proficiência do aluno em Leitura em Língua Portuguesa calculada na escala única da ANA, com média = 0 e desvio = 1 na população de referência."
+
+[[coluna]]
+nome = "desvio_padrao_proficiencia_leitura"
+nome_na_fonte = ["DESVIO_PADRAO_LPO"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Desvio padrão da proficiência em Leitura em Língua Portuguesa."
+
+[[coluna]]
+nome = "proficiencia_leitura_escala_ana"
+nome_na_fonte = ["PROFICIENCIA_LPO_ANA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos na escala da ANA"
+descricao = "Proficiência em Leitura em Língua Portuguesa transformada na escala única da ANA, com média = 500, desvio = 100."
+
+[[coluna]]
+nome = "desvio_padrao_proficiencia_leitura_escala_ana"
+nome_na_fonte = ["DESVIO_PADRAO_LPO_ANA"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Desvio padrão da proficiência transformada em Leitura em Língua Portuguesa."
+
+[[coluna]]
+nome = "nivel_proficiencia_escrita"
+nome_na_fonte = ["NIVEL_LPD"]
+tipo = "int32"
+descricao = "Posicionamento do aluno na escala de proficiência em Escrita em Língua Portuguesa (1 a 5). 1 - Nível 1."
+
+[[coluna]]
+nome = "proficiencia_escrita"
+nome_na_fonte = ["PROFICIENCIA_LPD"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Proficiência do aluno em Escrita em Língua Portuguesa calculada na escala única da ANA, com média = 0 e desvio = 1 na população de referência."
+
+[[coluna]]
+nome = "desvio_padrao_proficiencia_escrita"
+nome_na_fonte = ["DESVIO_PADRAO_LPD"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Desvio padrão da proficiência em Escrita em Língua Portuguesa."
+
+[[coluna]]
+nome = "proficiencia_escrita_escala_ana"
+nome_na_fonte = ["PROFICIENCIA_LPD_ANA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos na escala da ANA"
+descricao = "Proficiência em Escrita em Língua Portuguesa transformada na escala única da ANA, com média = 500, desvio = 100."
+
+[[coluna]]
+nome = "desvio_padrao_proficiencia_escrita_escala_ana"
+nome_na_fonte = ["DESVIO_PADRAO_LPD_ANA"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Desvio padrão da proficiência transformada em Escrita em Língua Portuguesa."
+
+[[coluna]]
+nome = "peso_aluno_matematica"
+nome_na_fonte = ["PESO_ALUNO_MT"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Peso do Aluno em Matemática."
+
+[[coluna]]
+nome = "nivel_proficiencia_matematica"
+nome_na_fonte = ["NIVEL_MT"]
+tipo = "int32"
+descricao = "Posicionamento do aluno na escala de proficiência em Matemática (1 a 4). 1 - Nível 1."
+
+[[coluna]]
+nome = "proficiencia_matematica"
+nome_na_fonte = ["PROFICIENCIA_MT"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Proficiência do aluno em Matemática calculada na escala única da ANA, com média = 0 e desvio = 1 na população de referência."
+
+[[coluna]]
+nome = "desvio_padrao_proficiencia_matematica"
+nome_na_fonte = ["DESVIO_PADRAO_MT"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Desvio padrão da proficiência em Matemática."
+
+[[coluna]]
+nome = "proficiencia_matematica_escala_ana"
+nome_na_fonte = ["PROFICIENCIA_MT_ANA"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos na escala da ANA"
+descricao = "Proficiência do aluno em Matemática transformada na escala única da ANA, com média = 500, desvio = 100."
+
+[[coluna]]
+nome = "desvio_padrao_proficiencia_matematica_escala_ana"
+nome_na_fonte = ["DESVIO_PADRAO_MT_ANA"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Desvio padrão da proficiência transformada em Matemática."
+
+[[coluna]]
+nome = "indicador_adequacao_formacao_docente"
+nome_na_fonte = ["PC_FORMACAO_DOCENTE"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Indicador de Adequação da Formação Docente (Informação referente ao Grupo 1, para os Anos Iniciais do EF)."
+
+[[coluna]]
+nome = "nivel_socioeconomico"
+nome_na_fonte = ["NIVEL_SOCIO_ECONOMICO"]
+tipo = "int32"
+descricao = "Nível socioecônomico da escola (2014: 8 = muito baixo a 14 = muito alto; 2016: 15 = muito baixo a 21 = muito alto). 15- Muito Baixo."
+
+[[coluna]]
+nome = "quantidade_matriculados_censo"
+nome_na_fonte = ["NU_MATRICULADOS_CENSO"]
+tipo = "int32"
+descricao = "Número de alunos matriculados no 3º ano do ensino fundamental de 9 anos no censo 2016."
+
+[[coluna]]
+nome = "quantidade_presentes_lingua_portuguesa"
+nome_na_fonte = ["NU_PRESENTES_LP"]
+tipo = "int32"
+descricao = "Número de alunos, que estavam presentes no dia da aplicação dos testes de Língua Portuguesa (Leitura e Escrita) da ANA."
+
+[[coluna]]
+nome = "quantidade_validos_lingua_portuguesa"
+nome_na_fonte = ["NU_VALIDOS_LP"]
+tipo = "int32"
+descricao = "Número de alunos do no 3º ano, que responderam a três ou mais questões dos testes de Língua Portuguesa (Leitura) da ANA."
+
+[[coluna]]
+nome = "percentual_participacao_lingua_portuguesa"
+nome_na_fonte = ["TAXA_PARTICIPACAO_LP"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de participação nos testes de Língua Portuguesa: alunos presentes (`nu_presentes_lp`) sobre matriculados no 3º ano pelo Censo Escolar (`nu_matriculados_censo`); o dicionário diz \"Matemática\" por engano."
+
+[[coluna]]
+nome = "media_leitura"
+nome_na_fonte = ["MEDIA_LPO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos"
+descricao = "Média em Leitura em Língua Portuguesa."
+
+[[coluna]]
+nome = "percentual_estudantes_nivel_1_leitura"
+nome_na_fonte = ["NIVEL_1_LPO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de estudantes com proficiência menor ou igual a 425 pontos."
+
+[[coluna]]
+nome = "percentual_estudantes_nivel_2_leitura"
+nome_na_fonte = ["NIVEL_2_LPO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de estudantes com proficiencia maior que 425 e menor ou igual a 525 pontos."
+
+[[coluna]]
+nome = "percentual_estudantes_nivel_3_leitura"
+nome_na_fonte = ["NIVEL_3_LPO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de estudantes com proficiencia maior que 525 e menor ou igual a 625 pontos."
+
+[[coluna]]
+nome = "percentual_estudantes_nivel_4_leitura"
+nome_na_fonte = ["NIVEL_4_LPO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de estudantes com proficiencia maior que 625 pontos."
+
+[[coluna]]
+nome = "percentual_estudantes_escolas_similares_nivel_1_leitura"
+nome_na_fonte = ["ESC_SIM_N1_LPO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de estudantes do Perfil de Escola Similar com proficiência menor ou igual a 425 pontos."
+
+[[coluna]]
+nome = "percentual_estudantes_escolas_similares_nivel_2_leitura"
+nome_na_fonte = ["ESC_SIM_N2_LPO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de estudantes do Perfil de Escola Similar com proficiencia maior que 425 e menor ou igual a 525 pontos."
+
+[[coluna]]
+nome = "percentual_estudantes_escolas_similares_nivel_3_leitura"
+nome_na_fonte = ["ESC_SIM_N3_LPO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de estudantes do Perfil de Escola Similar com proficiencia maior que 525 e menor ou igual a 625 pontos."
+
+[[coluna]]
+nome = "percentual_estudantes_escolas_similares_nivel_4_leitura"
+nome_na_fonte = ["ESC_SIM_N4_LPO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de estudantes do Perfil de Escola Similar com proficiencia maior que 625 pontos."
+
+[[coluna]]
+nome = "media_escrita"
+nome_na_fonte = ["MEDIA_LPD"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos"
+descricao = "Média em Escrita em Língua Portuguesa."
+
+[[coluna]]
+nome = "percentual_estudantes_nivel_1_escrita"
+nome_na_fonte = ["NIVEL_1_LPD"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de estudantes com proficiência menor que 350 pontos."
+
+[[coluna]]
+nome = "percentual_estudantes_nivel_2_escrita"
+nome_na_fonte = ["NIVEL_2_LPD"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de estudantes com proficiência maior ou igual a 350 e menor que 450 pontos."
+
+[[coluna]]
+nome = "percentual_estudantes_nivel_3_escrita"
+nome_na_fonte = ["NIVEL_3_LPD"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de estudantes com proficiência maior ou igual a 450 e menor que 500 pontos."
+
+[[coluna]]
+nome = "percentual_estudantes_nivel_4_escrita"
+nome_na_fonte = ["NIVEL_4_LPD"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de estudantes com proficiência maior ou igual a 500 e menor que 600 pontos."
+
+[[coluna]]
+nome = "percentual_estudantes_nivel_5_escrita"
+nome_na_fonte = ["NIVEL_5_LPD"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de estudantes com proficiência maior ou igual a 600 pontos."
+
+[[coluna]]
+nome = "percentual_estudantes_escolas_similares_nivel_1_escrita"
+nome_na_fonte = ["ESC_SIM_N1_LPD"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de estudantes do Perfil de Escola Similar com proficiência menor que 350 pontos."
+
+[[coluna]]
+nome = "percentual_estudantes_escolas_similares_nivel_2_escrita"
+nome_na_fonte = ["ESC_SIM_N2_LPD"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de estudantes do Perfil de Escola Similar com proficiência maior ou igual a 350 e menor que 450 pontos."
+
+[[coluna]]
+nome = "percentual_estudantes_escolas_similares_nivel_3_escrita"
+nome_na_fonte = ["ESC_SIM_N3_LPD"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de estudantes do Perfil de Escola Similar com proficiência maior ou igual a 450 e menor que 500 pontos."
+
+[[coluna]]
+nome = "percentual_estudantes_escolas_similares_nivel_4_escrita"
+nome_na_fonte = ["ESC_SIM_N4_LPD"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de estudantes do Perfil de Escola Similar com proficiência maior ou igual a 500 e menor que 600 pontos."
+
+[[coluna]]
+nome = "percentual_estudantes_escolas_similares_nivel_5_escrita"
+nome_na_fonte = ["ESC_SIM_N5_LPD"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de estudantes do Perfil de Escola Similar com proficiência maior ou igual a 600 pontos."
+
+[[coluna]]
+nome = "quantidade_presentes_matematica"
+nome_na_fonte = ["NU_PRESENTES_MT"]
+tipo = "int32"
+descricao = "Número de alunos do no 3º ano, que estavam presentes no dia da aplicação dos testes de Matemática da ANA."
+
+[[coluna]]
+nome = "quantidade_validos_matematica"
+nome_na_fonte = ["NU_VALIDOS_MT"]
+tipo = "int32"
+descricao = "Número de alunos do no 3º ano, que responderam a três ou mais questões dos testes de Matemática da ANA."
+
+[[coluna]]
+nome = "percentual_participacao_matematica"
+nome_na_fonte = ["TAXA_PARTICIPACAO_MT"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de participação nos testes de Matemática calculada pela razão entre o total de alunos presentes na ANA (QT_ALUNO_PRESENTE_MT) e o total de alunos cadastrados no Censo Escolar que são público alvo da ANA (NU_MATRICULADOS_CENSO)."
+
+[[coluna]]
+nome = "media_matematica"
+nome_na_fonte = ["MEDIA_MT"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos"
+descricao = "Média em Matemática."
+
+[[coluna]]
+nome = "percentual_estudantes_nivel_1_matematica"
+nome_na_fonte = ["NIVEL_1_MT"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de estudantes com proficiência menor ou igual a 425 pontos."
+
+[[coluna]]
+nome = "percentual_estudantes_nivel_2_matematica"
+nome_na_fonte = ["NIVEL_2_MT"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de estudantes com proficiência maior que 425 e menor ou igual a 525 pontos."
+
+[[coluna]]
+nome = "percentual_estudantes_nivel_3_matematica"
+nome_na_fonte = ["NIVEL_3_MT"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de estudantes com proficiência maior que 525 e menor ou igual a 575 pontos."
+
+[[coluna]]
+nome = "percentual_estudantes_nivel_4_matematica"
+nome_na_fonte = ["NIVEL_4_MT"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de estudantes com proficiência maior que 575 pontos."
+
+[[coluna]]
+nome = "percentual_estudantes_escolas_similares_nivel_1_matematica"
+nome_na_fonte = ["ESC_SIM_N1_MT"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de estudantes do Perfil de Escola Similar com proficiência menor ou igual a 425 pontos."
+
+[[coluna]]
+nome = "percentual_estudantes_escolas_similares_nivel_2_matematica"
+nome_na_fonte = ["ESC_SIM_N2_MT"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de estudantes do Perfil de Escola Similar com proficiência maior que 425 e menor ou igual a 525 pontos."
+
+[[coluna]]
+nome = "percentual_estudantes_escolas_similares_nivel_3_matematica"
+nome_na_fonte = ["ESC_SIM_N3_MT"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de estudantes do Perfil de Escola Similar com proficiência maior que 525 e menor ou igual a 575 pontos."
+
+[[coluna]]
+nome = "percentual_estudantes_escolas_similares_nivel_4_matematica"
+nome_na_fonte = ["ESC_SIM_N4_MT"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de estudantes do Perfil de Escola Similar com proficiência maior que 575 pontos."
+
+[[coluna]]
+nome = "area_conhecimento_item"
+nome_na_fonte = ["DISCIPLINA"]
+tipo = "string"
+descricao = "Área de conhecimento do item (LC = Linguagens e Códigos; MT = Matemática)."
+
+[[coluna]]
+nome = "bloco_item"
+nome_na_fonte = ["BLOCO"]
+tipo = "int32"
+descricao = "Identificador do bloco."
+
+[[coluna]]
+nome = "posicao_item_bloco"
+nome_na_fonte = ["POSICAO"]
+tipo = "int32"
+descricao = "Identificador da posição do item no bloco."
+
+[[coluna]]
+nome = "codigo_item"
+nome_na_fonte = ["ID_ITEM"]
+tipo = "string"
+descricao = "Código do item."
+
+[[coluna]]
+nome = "codigo_quesito"
+nome_na_fonte = ["CO_QUESITO"]
+tipo = "string"
+descricao = "Quesito avaliado no item de produção textual (2014: 9 = ortografia, 10 = coesão, 11 = segmentação, 12 = pontuação, 13 = sequência narrativa, 14 = elementos da narrativa; 2016: 16 a 21, na mesma ordem). Códigos: 16 - Ortografica; 17 - Coesão; 18 - Segmentação; 19 - Pontuação; 20 - Sequencia Narrativa; 21 - Elementos da Narrativa."
+
+[[coluna]]
+nome = "codigo_descritor_habilidade"
+nome_na_fonte = ["NU_DESCRITOR_HABILIDADE"]
+tipo = "string"
+descricao = "Identificador do descritor do item."
+
+[[coluna]]
+nome = "gabarito_item"
+nome_na_fonte = ["GABARITO"]
+tipo = "string"
+descricao = "Gabarito do item (A a D; X = anulado) ou conceito dos itens de escrita de palavras e de produção textual; itens com acerto parcial trazem a sequência dos conceitos (por exemplo `B/A`). Códigos: A, B, C, D; X - Item anulado; B/A, C/B/A, FT/TI/C/B/A - Item permite resposta de acerto total e acerto parcial."
+
+[[coluna]]
+nome = "tipo_resposta_item"
+nome_na_fonte = ["TIPO_ITEM"]
+tipo = "string"
+descricao = "Tipo de resposta esperada para o item (Escrita de Palavras, Produção Textual ou Resposta Objetiva); o texto acentuado sai corrompido no lake. Códigos: Escrita de Palavras; Produção Textual; Resposta Objetiva."
+
+[[coluna]]
+nome = "modelo_resposta_item"
+nome_na_fonte = ["ITEM_MODELO"]
+tipo = "string"
+descricao = "Modelo da Teoria de Resposta ao Item (M3PL = logístico de 3 parâmetros; MRG = resposta gradual). Códigos: M3PL - Modelo Logístico de 3 parâmetros; MRG - Modelo de resposta gradual; A = Parâmetro de discriminação: é o poder de discriminação do item para diferenciar os participantes que dominam dos participantes que não dominam a habilidade avaliada.; B = Parâmetro de dificuldade: associado à dificuldade do item, sendo que quanto maior seu valor, mais difícil é o item.; demais códigos no dicionário da fonte."
+
+[[coluna]]
+nome = "parametro_discriminacao"
+nome_na_fonte = ["A"]
+tipo = "float64"
+separador_decimal = "ambos"
+descricao = "Parâmetro de discriminação do item: poder do item de diferenciar quem domina de quem não domina a habilidade avaliada."
+
+[[coluna]]
+nome = "parametro_dificuldade"
+nome_na_fonte = ["B"]
+tipo = "float64"
+separador_decimal = "ambos"
+descricao = "Parâmetro de dificuldade do item: quanto maior, mais difícil o item."
+
+[[coluna]]
+nome = "parametro_acerto_acaso"
+nome_na_fonte = ["C"]
+tipo = "float64"
+separador_decimal = "ambos"
+descricao = "Parâmetro de acerto ao acaso: probabilidade de acertar sem dominar a habilidade (vazio nos itens de modelo gradual `MRG`)."
+
+[[coluna]]
+nome = "codigo_situacao_presenca_lingua_portuguesa"
+nome_na_fonte = ["TP_SITUACAO_PRESENCA_LP"]
+tipo = "string"
+descricao = "Tipo da situação de presença na aplicação dos testes de Língua Portuguesa (Leitura e Escrita). Informação contida na Lista de Presença. (0 = aluno regular; 1 = inserido; 2 = transferido; 3 = instrumento não retornou). Códigos: 0 - Aluno regular."
+
+[[coluna]]
+nome = "codigo_situacao_presenca_matematica"
+nome_na_fonte = ["TP_SITUACAO_PRESENCA_MT"]
+tipo = "string"
+descricao = "Tipo da situação de presença na aplicação do teste de Matemática (Leitura e Escrita). Informação contida na Lista de Presença. (0 = aluno regular; 1 = inserido; 2 = transferido; 3 = instrumento não retornou). Códigos: 0 - Aluno regular."
+
+[[coluna]]
+nome = "sala_separada_lingua_portuguesa"
+nome_na_fonte = ["IN_SALA_SEPARADA_LP"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de atendimento em sala exclusiva para candidatos com necessidades especiais que realizaram testes de Língua Portuguesa (Leitura e Escrita) (0 = não; 1 = sim). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "sala_separada_matematica"
+nome_na_fonte = ["IN_SALA_SEPARADA_MT"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de atendimento em sala exclusiva para candidatos com necessidades especiais que realizaram testes de Matemática (0 = não; 1 = sim). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "recurso_escola_auxilio_leitura"
+nome_na_fonte = ["IN_REC_ESC1"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de solicitação de recurso disponibilizado pela ESCOLA: Auxílio para leitura (0 = não; 1 = sim). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "recurso_escola_auxilio_transcricao"
+nome_na_fonte = ["IN_REC_ESC2"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de solicitação de recurso disponibilizado pela ESCOLA: Auxílio para transcrição (0 = não; 1 = sim). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "recurso_escola_interprete_libras"
+nome_na_fonte = ["IN_REC_ESC3"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de solicitação de recurso disponibilizado pela ESCOLA: Intérprete de libras (0 = não; 1 = sim). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "recurso_escola_guia_interprete"
+nome_na_fonte = ["IN_REC_ESC5"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de solicitação de recurso disponibilizado pela ESCOLA: Guia intérprete (para surdocegueira) (0 = não; 1 = sim). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "recurso_escola_nenhum"
+nome_na_fonte = ["IN_REC_ESC6"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de solicitação de recurso disponibilizado pela ESCOLA: Nenhum (0 = não; 1 = sim). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "recurso_escola_aparelho_cd"
+nome_na_fonte = ["IN_REC_ESC12"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de solicitação de recurso disponibilizado pela ESCOLA:Aparelho de CD (0 = não; 1 = sim). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "recurso_escola_aparelho_dvd"
+nome_na_fonte = ["IN_REC_ESC13"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de solicitação de recurso disponibilizado pela ESCOLA:Aparelho de DVD (0 = não; 1 = sim). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "recurso_escola_computador"
+nome_na_fonte = ["IN_REC_ESC14"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de solicitação de recurso disponibilizado pela ESCOLA:Computador (0 = não; 1 = sim). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "recurso_escola_maquina_escrever_perkins"
+nome_na_fonte = ["IN_REC_ESC15"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de solicitação de recurso disponibilizado pela ESCOLA: Máquina de escrever (perkins) (0 = não; 1 = sim). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "recurso_escola_monitor_televisao"
+nome_na_fonte = ["IN_REC_ESC16"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de solicitação de recurso disponibilizado pela ESCOLA: Monitor/televisão (0 = não; 1 = sim). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "recurso_escola_puncao"
+nome_na_fonte = ["IN_REC_ESC17"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de solicitação de recurso disponibilizado pela ESCOLA: Punção (0 = não; 1 = sim). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "recurso_escola_reglete"
+nome_na_fonte = ["IN_REC_ESC18"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de solicitação de recurso disponibilizado pela ESCOLA:Reglete (0 = não; 1 = sim). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "recurso_escola_sorabam"
+nome_na_fonte = ["IN_REC_ESC19"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de solicitação de recurso - ESCOLA: Sorabam (0 = não; 1 = sim). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "recurso_escola_software_tela"
+nome_na_fonte = ["IN_REC_ESC20"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de solicitação de recurso disponibilizado pela ESCOLA:Software de tela (0 = não; 1 = sim). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "recurso_inep_auxilio_leitura"
+nome_na_fonte = ["IN_REC_INEP1"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de solicitação de recurso disponibilizado pelo Inep: Auxílio para leitura (0 = não; 1 = sim). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "recurso_inep_auxilio_transcricao"
+nome_na_fonte = ["IN_REC_INEP2"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de solicitação de recurso disponibilizado pelo Inep: Auxílio para transcrição (0 = não; 1 = sim). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "recurso_inep_interprete_libras"
+nome_na_fonte = ["IN_REC_INEP3"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de solicitação de recurso disponibilizado pelo Inep: Intérprete de libras (0 = não; 1 = sim). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "recurso_inep_leitor_labial"
+nome_na_fonte = ["IN_REC_INEP4"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de solicitação de recurso disponibilizado pelo Inep: Leitor labial (0 = não; 1 = sim). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "recurso_inep_guia_interprete"
+nome_na_fonte = ["IN_REC_INEP5"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de solicitação de recurso disponibilizado pelo Inep: Guia intérprete (para surdocegueira) (0 = não; 1 = sim). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "recurso_inep_nenhum"
+nome_na_fonte = ["IN_REC_INEP6"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de solicitação de recurso disponibilizado pelo Inep: Nenhum (0 = não; 1 = sim). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "recurso_inep_aplicador_extra"
+nome_na_fonte = ["IN_REC_INEP7"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de solicitação de recurso disponibilizado pelo Inep: Aplicador extra (0 = não; 1 = sim). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "recurso_inep_prova_adaptada_surdos"
+nome_na_fonte = ["IN_REC_INEP8"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de solicitação de recurso disponibilizado pelo Inep: Prova adaptada para surdos (0 = não; 1 = sim). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "recurso_inep_prova_ampliada"
+nome_na_fonte = ["IN_REC_INEP9"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de solicitação de recurso disponibilizado pelo Inep: Prova ampliada (fonte 18) (0 = não; 1 = sim). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "recurso_inep_prova_superampliada"
+nome_na_fonte = ["IN_REC_INEP10"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de solicitação de recurso disponibilizado pelo Inep: Prova superampliada (fonte 24) (0 = não; 1 = sim). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "recurso_inep_prova_braille"
+nome_na_fonte = ["IN_REC_INEP11"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de solicitação de recurso disponibilizado pelo Inep: Prova em braille (0 = não; 1 = sim). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "codigo_caderno_prova_leitura"
+nome_na_fonte = ["CO_CADERNO_PROVA_LPO"]
+tipo = "string"
+descricao = "Código do Caderno de Provas do Teste de Língua Portuguesa (Leitura) (0 = caderno não identificado; 1 a 16 = prova regular; 17 = macrotipo; 18 = surdos e 19 = ledor ou braille, só em 2016)."
+
+[[coluna]]
+nome = "codigo_caderno_prova_escrita"
+nome_na_fonte = ["CO_CADERNO_PROVA_LPD"]
+tipo = "string"
+descricao = "Código do Caderno de Provas do Teste de Língua Portuguesa (Escrita) (1 a 4)."
+
+[[coluna]]
+nome = "peso_aluno_leitura"
+nome_na_fonte = ["PESO_ALUNO_LPO"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Peso do Aluno em Língua Portuguesa (Leitura)."
+
+[[coluna]]
+nome = "erro_padrao_proficiencia_leitura"
+nome_na_fonte = ["ERRO_PADRAO_LPO"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Erro padrão da proficiência em Leitura em Língua Portuguesa."
+
+[[coluna]]
+nome = "erro_padrao_proficiencia_leitura_escala_ana"
+nome_na_fonte = ["ERRO_PADRAO_LPO_ANA"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Erro padrão da proficiência transformada em Leitura em Língua Portuguesa."
+
+[[coluna]]
+nome = "peso_aluno_escrita"
+nome_na_fonte = ["PESO_ALUNO_LPD"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Peso do Aluno em Língua Portuguesa (Escrita)."
+
+[[coluna]]
+nome = "erro_padrao_proficiencia_escrita"
+nome_na_fonte = ["ERRO_PADRAO_LPD"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Erro padrão da proficiência em Escrita em Língua Portuguesa."
+
+[[coluna]]
+nome = "erro_padrao_proficiencia_escrita_escala_ana"
+nome_na_fonte = ["ERRO_PADRAO_LPD_ANA"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Erro padrão da proficiência transformada em Escrita em Língua Portuguesa."
+
+[[coluna]]
+nome = "erro_padrao_proficiencia_matematica"
+nome_na_fonte = ["ERRO_PADRAO_MT"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Erro padrão da proficiência em Matemática."
+
+[[coluna]]
+nome = "erro_padrao_proficiencia_matematica_escala_ana"
+nome_na_fonte = ["ERRO_PADRAO_MT_ANA"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Erro padrão da proficiência transformada em Matemática."
+
+[[coluna]]
+nome = "item_adaptado_acessibilidade"
+nome_na_fonte = ["IN_ITEM_ADAPTADO"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de adaptação do item para acessibilidade (0 = não; 1 = sim). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "publico_adaptacao_item"
+nome_na_fonte = ["TP_ADAPTACAO"]
+tipo = "string"
+descricao = "Público para o qual o item foi adaptado (nos dados de 2016: LP-SURDOS ou MT-SURDOS)."

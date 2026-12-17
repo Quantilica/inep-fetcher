@@ -1,163 +1,163 @@
 {
   "fonte": "inep",
   "dataset": "enem-por-escola",
-  "gerado_em": "2026-11-16T00:38:18+00:00",
+  "gerado_em": "2026-12-17T20:35:23+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "nu_ano",
+      "nome": "ano",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "codigo_uf",
       "tipos": [
         "string"
       ]
     },
     {
-      "nome": "co_uf_escola",
+      "nome": "sigla_uf",
       "tipos": [
         "string"
       ]
     },
     {
-      "nome": "sg_uf_escola",
+      "nome": "codigo_municipio_ibge",
       "tipos": [
         "string"
       ]
     },
     {
-      "nome": "co_municipio_escola",
+      "nome": "nome_municipio",
       "tipos": [
         "string"
       ]
     },
     {
-      "nome": "no_municipio_escola",
+      "nome": "codigo_escola",
       "tipos": [
         "string"
       ]
     },
     {
-      "nome": "co_escola_educacenso",
+      "nome": "nome_escola",
       "tipos": [
         "string"
       ]
     },
     {
-      "nome": "no_escola_educacenso",
+      "nome": "codigo_tipo_dependencia_administrativa",
       "tipos": [
         "string"
       ]
     },
     {
-      "nome": "tp_dependencia_adm_escola",
+      "nome": "codigo_tipo_localizacao",
       "tipos": [
         "string"
       ]
     },
     {
-      "nome": "tp_localizacao_escola",
+      "nome": "quantidade_matriculas",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "quantidade_participantes_necessidade_especial",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "quantidade_participantes",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "percentual_participacao",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "nota_media_ciencias_natureza",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "nota_media_ciencias_humanas",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "nota_media_linguagens_codigos",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "nota_media_matematica",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "nota_media_redacao",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "nota_media_prova_objetiva",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "nota_media_total",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "grupo_inse",
       "tipos": [
         "string"
       ]
     },
     {
-      "nome": "nu_matriculas",
+      "nome": "percentual_adequacao_formacao_docente",
       "tipos": [
-        "string"
+        "double"
       ]
     },
     {
-      "nome": "nu_participantes_nec_esp",
+      "nome": "percentual_permanencia",
       "tipos": [
-        "string"
+        "double"
       ]
     },
     {
-      "nome": "nu_participantes",
+      "nome": "percentual_aprovacao",
       "tipos": [
-        "string"
+        "double"
       ]
     },
     {
-      "nome": "nu_taxa_participacao",
+      "nome": "percentual_reprovacao",
       "tipos": [
-        "string"
+        "double"
       ]
     },
     {
-      "nome": "nu_media_cn",
+      "nome": "percentual_abandono",
       "tipos": [
-        "string"
-      ]
-    },
-    {
-      "nome": "nu_media_ch",
-      "tipos": [
-        "string"
-      ]
-    },
-    {
-      "nome": "nu_media_lp",
-      "tipos": [
-        "string"
-      ]
-    },
-    {
-      "nome": "nu_media_mt",
-      "tipos": [
-        "string"
-      ]
-    },
-    {
-      "nome": "nu_media_red",
-      "tipos": [
-        "string"
-      ]
-    },
-    {
-      "nome": "nu_media_obj",
-      "tipos": [
-        "string"
-      ]
-    },
-    {
-      "nome": "nu_media_tot",
-      "tipos": [
-        "string"
-      ]
-    },
-    {
-      "nome": "inse",
-      "tipos": [
-        "string"
-      ]
-    },
-    {
-      "nome": "pc_formacao_docente",
-      "tipos": [
-        "string"
-      ]
-    },
-    {
-      "nome": "nu_taxa_permanencia",
-      "tipos": [
-        "string"
-      ]
-    },
-    {
-      "nome": "nu_taxa_aprovacao",
-      "tipos": [
-        "string"
-      ]
-    },
-    {
-      "nome": "nu_taxa_reprovacao",
-      "tipos": [
-        "string"
-      ]
-    },
-    {
-      "nome": "nu_taxa_abandono",
-      "tipos": [
-        "string"
+        "double"
       ]
     },
     {
