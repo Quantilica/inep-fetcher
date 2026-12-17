@@ -21,46 +21,46 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 48
+    colunas: 46
   unidades_de_medida:
-    Ano: ano ou código
-    Código do Município: ano ou código
-    Código da Escola: ano ou código
-    Educação Infantil - Grupo 1: '%'
-    Educação Infantil - Grupo 2: '%'
-    Educação Infantil - Grupo 3: '%'
-    Educação Infantil - Grupo 4: '%'
-    Educação Infantil - Grupo 5: '%'
-    Ensino Fundamental - Total - Grupo 1: '%'
-    Ensino Fundamental - Total - Grupo 2: '%'
-    Ensino Fundamental - Total - Grupo 3: '%'
-    Ensino Fundamental - Total - Grupo 4: '%'
-    Ensino Fundamental - Total - Grupo 5: '%'
-    Ensino Fundamental - Anos Iniciais - Grupo 1: '%'
-    Ensino Fundamental - Anos Iniciais - Grupo 2: '%'
-    Ensino Fundamental - Anos Iniciais - Grupo 3: '%'
-    Ensino Fundamental - Anos Iniciais - Grupo 4: '%'
-    Ensino Fundamental - Anos Iniciais - Grupo 5: '%'
-    Ensino Fundamental - Anos Finais - Grupo 1: '%'
-    Ensino Fundamental - Anos Finais - Grupo 2: '%'
-    Ensino Fundamental - Anos Finais - Grupo 3: '%'
-    Ensino Fundamental - Anos Finais - Grupo 4: '%'
-    Ensino Fundamental - Anos Finais - Grupo 5: '%'
-    Ensino Médio - Grupo 1: '%'
-    Ensino Médio - Grupo 2: '%'
-    Ensino Médio - Grupo 3: '%'
-    Ensino Médio - Grupo 4: '%'
-    Ensino Médio - Grupo 5: '%'
-    EJA - Fundamental - Grupo 1: '%'
-    EJA - Fundamental - Grupo 2: '%'
-    EJA - Fundamental - Grupo 3: '%'
-    EJA - Fundamental - Grupo 4: '%'
-    EJA - Fundamental - Grupo 5: '%'
-    EJA - Médio - Grupo 1: '%'
-    EJA - Médio - Grupo 2: '%'
-    EJA - Médio - Grupo 3: '%'
-    EJA - Médio - Grupo 4: '%'
-    EJA - Médio - Grupo 5: '%'
+    ano: ano ou código
+    codigo_municipio_ibge: ano ou código
+    codigo_escola: ano ou código
+    percentual_docentes_grupo_1_educacao_infantil: '%'
+    percentual_docentes_grupo_2_educacao_infantil: '%'
+    percentual_docentes_grupo_3_educacao_infantil: '%'
+    percentual_docentes_grupo_4_educacao_infantil: '%'
+    percentual_docentes_grupo_5_educacao_infantil: '%'
+    percentual_docentes_grupo_1_ensino_fundamental_total: '%'
+    percentual_docentes_grupo_2_ensino_fundamental_total: '%'
+    percentual_docentes_grupo_3_ensino_fundamental_total: '%'
+    percentual_docentes_grupo_4_ensino_fundamental_total: '%'
+    percentual_docentes_grupo_5_ensino_fundamental_total: '%'
+    percentual_docentes_grupo_1_ensino_fundamental_anos_iniciais: '%'
+    percentual_docentes_grupo_2_ensino_fundamental_anos_iniciais: '%'
+    percentual_docentes_grupo_3_ensino_fundamental_anos_iniciais: '%'
+    percentual_docentes_grupo_4_ensino_fundamental_anos_iniciais: '%'
+    percentual_docentes_grupo_5_ensino_fundamental_anos_iniciais: '%'
+    percentual_docentes_grupo_1_ensino_fundamental_anos_finais: '%'
+    percentual_docentes_grupo_2_ensino_fundamental_anos_finais: '%'
+    percentual_docentes_grupo_3_ensino_fundamental_anos_finais: '%'
+    percentual_docentes_grupo_4_ensino_fundamental_anos_finais: '%'
+    percentual_docentes_grupo_5_ensino_fundamental_anos_finais: '%'
+    percentual_docentes_grupo_1_ensino_medio: '%'
+    percentual_docentes_grupo_2_ensino_medio: '%'
+    percentual_docentes_grupo_3_ensino_medio: '%'
+    percentual_docentes_grupo_4_ensino_medio: '%'
+    percentual_docentes_grupo_5_ensino_medio: '%'
+    percentual_docentes_grupo_1_eja_fundamental: '%'
+    percentual_docentes_grupo_2_eja_fundamental: '%'
+    percentual_docentes_grupo_3_eja_fundamental: '%'
+    percentual_docentes_grupo_4_eja_fundamental: '%'
+    percentual_docentes_grupo_5_eja_fundamental: '%'
+    percentual_docentes_grupo_1_eja_medio: '%'
+    percentual_docentes_grupo_2_eja_medio: '%'
+    percentual_docentes_grupo_3_eja_medio: '%'
+    percentual_docentes_grupo_4_eja_medio: '%'
+    percentual_docentes_grupo_5_eja_medio: '%'
   dados_pessoais: nenhum
   eras: []
   revisado_em: '2026-11-15'
@@ -91,8 +91,8 @@ O Indicador de Adequação da Formação Docente (AFD) do Inep classifica os doc
 | Estado no lake | convertido |
 | Partições | `ano` |
 | Chave | — |
-| Colunas | 48 |
-| Unidades de medida | `Ano`: ano ou código; `Código do Município`: ano ou código; `Código da Escola`: ano ou código; `Educação Infantil - Grupo 1`: %; `Educação Infantil - Grupo 2`: %; `Educação Infantil - Grupo 3`: %; `Educação Infantil - Grupo 4`: %; `Educação Infantil - Grupo 5`: %; `Ensino Fundamental - Total - Grupo 1`: %; `Ensino Fundamental - Total - Grupo 2`: %; `Ensino Fundamental - Total - Grupo 3`: %; `Ensino Fundamental - Total - Grupo 4`: %; `Ensino Fundamental - Total - Grupo 5`: %; `Ensino Fundamental - Anos Iniciais - Grupo 1`: %; `Ensino Fundamental - Anos Iniciais - Grupo 2`: %; `Ensino Fundamental - Anos Iniciais - Grupo 3`: %; `Ensino Fundamental - Anos Iniciais - Grupo 4`: %; `Ensino Fundamental - Anos Iniciais - Grupo 5`: %; `Ensino Fundamental - Anos Finais - Grupo 1`: %; `Ensino Fundamental - Anos Finais - Grupo 2`: %; `Ensino Fundamental - Anos Finais - Grupo 3`: %; `Ensino Fundamental - Anos Finais - Grupo 4`: %; `Ensino Fundamental - Anos Finais - Grupo 5`: %; `Ensino Médio - Grupo 1`: %; `Ensino Médio - Grupo 2`: %; `Ensino Médio - Grupo 3`: %; `Ensino Médio - Grupo 4`: %; `Ensino Médio - Grupo 5`: %; `EJA - Fundamental - Grupo 1`: %; `EJA - Fundamental - Grupo 2`: %; `EJA - Fundamental - Grupo 3`: %; `EJA - Fundamental - Grupo 4`: %; `EJA - Fundamental - Grupo 5`: %; `EJA - Médio - Grupo 1`: %; `EJA - Médio - Grupo 2`: %; `EJA - Médio - Grupo 3`: %; `EJA - Médio - Grupo 4`: %; `EJA - Médio - Grupo 5`: % |
+| Colunas | 46 |
+| Unidades de medida | `ano`: ano ou código; `codigo_municipio_ibge`: ano ou código; `codigo_escola`: ano ou código; `percentual_docentes_grupo_1_educacao_infantil`: %; `percentual_docentes_grupo_2_educacao_infantil`: %; `percentual_docentes_grupo_3_educacao_infantil`: %; `percentual_docentes_grupo_4_educacao_infantil`: %; `percentual_docentes_grupo_5_educacao_infantil`: %; `percentual_docentes_grupo_1_ensino_fundamental_total`: %; `percentual_docentes_grupo_2_ensino_fundamental_total`: %; `percentual_docentes_grupo_3_ensino_fundamental_total`: %; `percentual_docentes_grupo_4_ensino_fundamental_total`: %; `percentual_docentes_grupo_5_ensino_fundamental_total`: %; `percentual_docentes_grupo_1_ensino_fundamental_anos_iniciais`: %; `percentual_docentes_grupo_2_ensino_fundamental_anos_iniciais`: %; `percentual_docentes_grupo_3_ensino_fundamental_anos_iniciais`: %; `percentual_docentes_grupo_4_ensino_fundamental_anos_iniciais`: %; `percentual_docentes_grupo_5_ensino_fundamental_anos_iniciais`: %; `percentual_docentes_grupo_1_ensino_fundamental_anos_finais`: %; `percentual_docentes_grupo_2_ensino_fundamental_anos_finais`: %; `percentual_docentes_grupo_3_ensino_fundamental_anos_finais`: %; `percentual_docentes_grupo_4_ensino_fundamental_anos_finais`: %; `percentual_docentes_grupo_5_ensino_fundamental_anos_finais`: %; `percentual_docentes_grupo_1_ensino_medio`: %; `percentual_docentes_grupo_2_ensino_medio`: %; `percentual_docentes_grupo_3_ensino_medio`: %; `percentual_docentes_grupo_4_ensino_medio`: %; `percentual_docentes_grupo_5_ensino_medio`: %; `percentual_docentes_grupo_1_eja_fundamental`: %; `percentual_docentes_grupo_2_eja_fundamental`: %; `percentual_docentes_grupo_3_eja_fundamental`: %; `percentual_docentes_grupo_4_eja_fundamental`: %; `percentual_docentes_grupo_5_eja_fundamental`: %; `percentual_docentes_grupo_1_eja_medio`: %; `percentual_docentes_grupo_2_eja_medio`: %; `percentual_docentes_grupo_3_eja_medio`: %; `percentual_docentes_grupo_4_eja_medio`: %; `percentual_docentes_grupo_5_eja_medio`: % |
 | Dados pessoais | nenhum |
 | Eras | nenhuma |
 | Revisado em | 2026-11-15 |
@@ -114,89 +114,88 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 | Ano | Arquivos (colunas) |
 |---|---|
-| 2013 | `afd_brasil` (39); `afd_regioes` (39); `afd_ufs` (40) |
-| 2014 | `afd_brasil` (39); `afd_regioes` (39); `afd_ufs` (40) |
-| 2015 | `afd_brasil` (39); `afd_regioes` (39); `afd_ufs` (40) |
-| 2016 | `afd_brasil` (39); `afd_regioes` (39); `afd_ufs` (40) |
-| 2017 | `afd_brasil_regioes_ufs` (39) |
-| 2018 | `afd_brasil_regioes_ufs` (39) |
-| 2019 | `afd_brasil_regioes_ufs` (39) |
-| 2020 | `afd_brasil_regioes_ufs` (39) |
-| 2021 | `afd_brasil_regioes_ufs` (39) |
-| 2022 | `afd_brasil_regioes_ufs` (39) |
-| 2023 | `afd_brasil_regioes_ufs` (39) |
-| 2024 | `afd_brasil_regioes_ufs` (39) |
-| 2025 | `afd_brasil_regioes_ufs` (39); `afd_escolas` (44); `afd_municipios` (42) |
+| 2013 | `afd_brasil` (38); `afd_regioes` (38); `afd_ufs` (39) |
+| 2014 | `afd_brasil` (38); `afd_regioes` (38); `afd_ufs` (39) |
+| 2015 | `afd_brasil` (38); `afd_regioes` (38); `afd_ufs` (39) |
+| 2016 | `afd_brasil` (38); `afd_regioes` (38); `afd_ufs` (39) |
+| 2017 | `afd_brasil_regioes_ufs` (38) |
+| 2018 | `afd_brasil_regioes_ufs` (38) |
+| 2019 | `afd_brasil_regioes_ufs` (38) |
+| 2020 | `afd_brasil_regioes_ufs` (38) |
+| 2021 | `afd_brasil_regioes_ufs` (38) |
+| 2022 | `afd_brasil_regioes_ufs` (38) |
+| 2023 | `afd_brasil_regioes_ufs` (38) |
+| 2024 | `afd_brasil_regioes_ufs` (38) |
+| 2025 | `afd_brasil_regioes_ufs` (38); `afd_escolas` (43); `afd_municipios` (41) |
 
 ## Variáveis
 
-A fonte não publica dicionário de variáveis para estes indicadores: o significado de cada coluna está no título da planilha, nos cabeçalhos e nas notas de rodapé. A descrição de cada coluna abaixo é derivada do nome da coluna no lake, que reúne os níveis do cabeçalho da planilha separados por ` - `.
-A coluna *Arquivos* diz de que arquivo do lake vem a coluna (o nome do arquivo sem o ano); a coluna *Período* diz em que edições ela existe.
+A fonte não publica dicionário de variáveis para estes indicadores: o significado de cada coluna vem do título da planilha, dos cabeçalhos e das notas de rodapé, e as descrições abaixo foram escritas a partir deles. A coluna *Na fonte* traz o cabeçalho da planilha (todos os que a fonte usou nas edições, quando mudaram) e a coluna *Período* diz em que edições a coluna existe.
 
-| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período | Arquivos |
-|---|---|---|---|---|---|---|
-| `Ano` | `Ano` | inteiro | Ano de referência do arquivo: o ano do nome do arquivo de origem (nos arquivos que cobrem um período, o primeiro ano). | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `Abrangência` | `Abrangência` | texto | Abrangência geográfica da linha: Brasil, grande região ou UF (nos arquivos de Brasil, regiões e UFs). | — | 2013 a 2016 | `afd_brasil`, `afd_regioes` |
-| `Localização` | `Localização` | texto | Localização da escola (urbana, rural ou total), conforme a planilha. | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `Dependência Administrativa` | `Dependência Administrativa` | texto | Dependência administrativa da escola (federal, estadual, municipal, privada ou total), conforme a planilha. | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `Educação Infantil - Grupo 1` | `Educação Infantil - Grupo 1` | decimal | Valor de «Educação Infantil» no recorte «Grupo 1»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `Educação Infantil - Grupo 2` | `Educação Infantil - Grupo 2` | decimal | Valor de «Educação Infantil» no recorte «Grupo 2»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `Educação Infantil - Grupo 3` | `Educação Infantil - Grupo 3` | decimal | Valor de «Educação Infantil» no recorte «Grupo 3»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `Educação Infantil - Grupo 4` | `Educação Infantil - Grupo 4` | decimal | Valor de «Educação Infantil» no recorte «Grupo 4»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `Educação Infantil - Grupo 5` | `Educação Infantil - Grupo 5` | decimal | Valor de «Educação Infantil» no recorte «Grupo 5»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `Ensino Fundamental - Total - Grupo 1` | `Ensino Fundamental - Total - Grupo 1` | decimal | Valor de «Ensino Fundamental» no recorte «Total › Grupo 1»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `Ensino Fundamental - Total - Grupo 2` | `Ensino Fundamental - Total - Grupo 2` | decimal | Valor de «Ensino Fundamental» no recorte «Total › Grupo 2»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `Ensino Fundamental - Total - Grupo 3` | `Ensino Fundamental - Total - Grupo 3` | decimal | Valor de «Ensino Fundamental» no recorte «Total › Grupo 3»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `Ensino Fundamental - Total - Grupo 4` | `Ensino Fundamental - Total - Grupo 4` | decimal | Valor de «Ensino Fundamental» no recorte «Total › Grupo 4»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `Ensino Fundamental - Total - Grupo 5` | `Ensino Fundamental - Total - Grupo 5` | decimal | Valor de «Ensino Fundamental» no recorte «Total › Grupo 5»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `Ensino Fundamental - Anos Iniciais - Grupo 1` | `Ensino Fundamental - Anos Iniciais - Grupo 1` | decimal | Valor de «Ensino Fundamental» no recorte «Anos Iniciais › Grupo 1»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `Ensino Fundamental - Anos Iniciais - Grupo 2` | `Ensino Fundamental - Anos Iniciais - Grupo 2` | decimal | Valor de «Ensino Fundamental» no recorte «Anos Iniciais › Grupo 2»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `Ensino Fundamental - Anos Iniciais - Grupo 3` | `Ensino Fundamental - Anos Iniciais - Grupo 3` | decimal | Valor de «Ensino Fundamental» no recorte «Anos Iniciais › Grupo 3»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `Ensino Fundamental - Anos Iniciais - Grupo 4` | `Ensino Fundamental - Anos Iniciais - Grupo 4` | decimal | Valor de «Ensino Fundamental» no recorte «Anos Iniciais › Grupo 4»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `Ensino Fundamental - Anos Iniciais - Grupo 5` | `Ensino Fundamental - Anos Iniciais - Grupo 5` | decimal | Valor de «Ensino Fundamental» no recorte «Anos Iniciais › Grupo 5»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `Ensino Fundamental - Anos Finais - Grupo 1` | `Ensino Fundamental - Anos Finais - Grupo 1` | decimal | Valor de «Ensino Fundamental» no recorte «Anos Finais › Grupo 1»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `Ensino Fundamental - Anos Finais - Grupo 2` | `Ensino Fundamental - Anos Finais - Grupo 2` | decimal | Valor de «Ensino Fundamental» no recorte «Anos Finais › Grupo 2»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `Ensino Fundamental - Anos Finais - Grupo 3` | `Ensino Fundamental - Anos Finais - Grupo 3` | decimal | Valor de «Ensino Fundamental» no recorte «Anos Finais › Grupo 3»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `Ensino Fundamental - Anos Finais - Grupo 4` | `Ensino Fundamental - Anos Finais - Grupo 4` | decimal | Valor de «Ensino Fundamental» no recorte «Anos Finais › Grupo 4»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `Ensino Fundamental - Anos Finais - Grupo 5` | `Ensino Fundamental - Anos Finais - Grupo 5` | decimal | Valor de «Ensino Fundamental» no recorte «Anos Finais › Grupo 5»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `Ensino Médio - Grupo 1` | `Ensino Médio - Grupo 1` | decimal | Valor de «Ensino Médio» no recorte «Grupo 1»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `Ensino Médio - Grupo 2` | `Ensino Médio - Grupo 2` | decimal | Valor de «Ensino Médio» no recorte «Grupo 2»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `Ensino Médio - Grupo 3` | `Ensino Médio - Grupo 3` | decimal | Valor de «Ensino Médio» no recorte «Grupo 3»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `Ensino Médio - Grupo 4` | `Ensino Médio - Grupo 4` | decimal | Valor de «Ensino Médio» no recorte «Grupo 4»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `Ensino Médio - Grupo 5` | `Ensino Médio - Grupo 5` | decimal | Valor de «Ensino Médio» no recorte «Grupo 5»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `EJA - Fundamental - Grupo 1` | `EJA - Fundamental - Grupo 1` | decimal | Valor de «EJA» no recorte «Fundamental › Grupo 1»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `EJA - Fundamental - Grupo 2` | `EJA - Fundamental - Grupo 2` | decimal/inteiro | Valor de «EJA» no recorte «Fundamental › Grupo 2»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `EJA - Fundamental - Grupo 3` | `EJA - Fundamental - Grupo 3` | decimal | Valor de «EJA» no recorte «Fundamental › Grupo 3»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `EJA - Fundamental - Grupo 4` | `EJA - Fundamental - Grupo 4` | decimal | Valor de «EJA» no recorte «Fundamental › Grupo 4»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `EJA - Fundamental - Grupo 5` | `EJA - Fundamental - Grupo 5` | decimal/inteiro | Valor de «EJA» no recorte «Fundamental › Grupo 5»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `EJA - Médio - Grupo 1` | `EJA - Médio - Grupo 1` | decimal | Valor de «EJA» no recorte «Médio › Grupo 1»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `EJA - Médio - Grupo 2` | `EJA - Médio - Grupo 2` | decimal | Valor de «EJA» no recorte «Médio › Grupo 2»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `EJA - Médio - Grupo 3` | `EJA - Médio - Grupo 3` | decimal | Valor de «EJA» no recorte «Médio › Grupo 3»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `EJA - Médio - Grupo 4` | `EJA - Médio - Grupo 4` | decimal | Valor de «EJA» no recorte «Médio › Grupo 4»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `EJA - Médio - Grupo 5` | `EJA - Médio - Grupo 5` | decimal | Valor de «EJA» no recorte «Médio › Grupo 5»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `afd_brasil`, `afd_brasil_regioes_ufs`, `afd_escolas` e mais 3 |
-| `Região` | `Região` | texto | Brasil ou grande região da linha, conforme a planilha. | — | todo | `afd_escolas`, `afd_municipios`, `afd_ufs` |
-| `Unidade da Federação` | `Unidade da Federação` | texto | Coluna «Unidade da Federação» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2013 a 2016 | `afd_ufs` |
-| `Unidade Geográfica` | `Unidade Geográfica` | texto | Unidade geográfica da linha: Brasil, grande região, UF ou município, conforme o arquivo. | — | 2017 a 2025 | `afd_brasil_regioes_ufs` |
-| `UF` | `UF` | texto | Coluna «UF» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2025 | `afd_escolas` |
-| `Código do Município` | `Código do Município` | inteiro | Coluna «Código do Município» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2025 | `afd_escolas`, `afd_municipios` |
-| `Nome do Município` | `Nome do Município` | texto | Coluna «Nome do Município» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2025 | `afd_escolas`, `afd_municipios` |
-| `Código da Escola` | `Código da Escola` | inteiro | Coluna «Código da Escola» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2025 | `afd_escolas` |
-| `Nome da Escola` | `Nome da Escola` | texto | Coluna «Nome da Escola» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2025 | `afd_escolas` |
-| `Sigla` | `Sigla` | texto | Coluna «Sigla» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2025 | `afd_municipios` |
+| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
+|---|---|---|---|---|---|
+| `ano` | `Ano` | inteiro | Ano de referência do indicador (ano do Censo da Educação Básica); é igual à partição `ano` do lake. | — | — |
+| `abrangencia` | `Abrangência` | texto | Abrangência geográfica da linha: Brasil ou grande região (arquivos de Brasil e de regiões até 2016). | — | 2013 a 2016 |
+| `localizacao` | `Localização` | texto | Localização das escolas do recorte: urbana, rural ou total. | — | 2013 a 2025 |
+| `dependencia_administrativa` | `Dependência Administrativa` | texto | Dependência administrativa das escolas do recorte: federal, estadual, municipal, privada, pública ou total, conforme a planilha. | — | 2013 a 2025 |
+| `percentual_docentes_grupo_1_educacao_infantil` | `Educação Infantil - Grupo 1` | número | Percentual de docentes do recorte no grupo 1 do indicador de adequação da formação docente, na etapa «Educação Infantil»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_2_educacao_infantil` | `Educação Infantil - Grupo 2` | número | Percentual de docentes do recorte no grupo 2 do indicador de adequação da formação docente, na etapa «Educação Infantil»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_3_educacao_infantil` | `Educação Infantil - Grupo 3` | número | Percentual de docentes do recorte no grupo 3 do indicador de adequação da formação docente, na etapa «Educação Infantil»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_4_educacao_infantil` | `Educação Infantil - Grupo 4` | número | Percentual de docentes do recorte no grupo 4 do indicador de adequação da formação docente, na etapa «Educação Infantil»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_5_educacao_infantil` | `Educação Infantil - Grupo 5` | número | Percentual de docentes do recorte no grupo 5 do indicador de adequação da formação docente, na etapa «Educação Infantil»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_1_ensino_fundamental_total` | `Ensino Fundamental - Total - Grupo 1` | número | Percentual de docentes do recorte no grupo 1 do indicador de adequação da formação docente, na etapa «Ensino Fundamental - Total»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_2_ensino_fundamental_total` | `Ensino Fundamental - Total - Grupo 2` | número | Percentual de docentes do recorte no grupo 2 do indicador de adequação da formação docente, na etapa «Ensino Fundamental - Total»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_3_ensino_fundamental_total` | `Ensino Fundamental - Total - Grupo 3` | número | Percentual de docentes do recorte no grupo 3 do indicador de adequação da formação docente, na etapa «Ensino Fundamental - Total»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_4_ensino_fundamental_total` | `Ensino Fundamental - Total - Grupo 4` | número | Percentual de docentes do recorte no grupo 4 do indicador de adequação da formação docente, na etapa «Ensino Fundamental - Total»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_5_ensino_fundamental_total` | `Ensino Fundamental - Total - Grupo 5` | número | Percentual de docentes do recorte no grupo 5 do indicador de adequação da formação docente, na etapa «Ensino Fundamental - Total»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_1_ensino_fundamental_anos_iniciais` | `Ensino Fundamental - Anos Iniciais - Grupo 1` | número | Percentual de docentes do recorte no grupo 1 do indicador de adequação da formação docente, na etapa «Ensino Fundamental - Anos Iniciais»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_2_ensino_fundamental_anos_iniciais` | `Ensino Fundamental - Anos Iniciais - Grupo 2` | número | Percentual de docentes do recorte no grupo 2 do indicador de adequação da formação docente, na etapa «Ensino Fundamental - Anos Iniciais»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_3_ensino_fundamental_anos_iniciais` | `Ensino Fundamental - Anos Iniciais - Grupo 3` | número | Percentual de docentes do recorte no grupo 3 do indicador de adequação da formação docente, na etapa «Ensino Fundamental - Anos Iniciais»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_4_ensino_fundamental_anos_iniciais` | `Ensino Fundamental - Anos Iniciais - Grupo 4` | número | Percentual de docentes do recorte no grupo 4 do indicador de adequação da formação docente, na etapa «Ensino Fundamental - Anos Iniciais»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_5_ensino_fundamental_anos_iniciais` | `Ensino Fundamental - Anos Iniciais - Grupo 5` | número | Percentual de docentes do recorte no grupo 5 do indicador de adequação da formação docente, na etapa «Ensino Fundamental - Anos Iniciais»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_1_ensino_fundamental_anos_finais` | `Ensino Fundamental - Anos Finais - Grupo 1` | número | Percentual de docentes do recorte no grupo 1 do indicador de adequação da formação docente, na etapa «Ensino Fundamental - Anos Finais»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_2_ensino_fundamental_anos_finais` | `Ensino Fundamental - Anos Finais - Grupo 2` | número | Percentual de docentes do recorte no grupo 2 do indicador de adequação da formação docente, na etapa «Ensino Fundamental - Anos Finais»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_3_ensino_fundamental_anos_finais` | `Ensino Fundamental - Anos Finais - Grupo 3` | número | Percentual de docentes do recorte no grupo 3 do indicador de adequação da formação docente, na etapa «Ensino Fundamental - Anos Finais»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_4_ensino_fundamental_anos_finais` | `Ensino Fundamental - Anos Finais - Grupo 4` | número | Percentual de docentes do recorte no grupo 4 do indicador de adequação da formação docente, na etapa «Ensino Fundamental - Anos Finais»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_5_ensino_fundamental_anos_finais` | `Ensino Fundamental - Anos Finais - Grupo 5` | número | Percentual de docentes do recorte no grupo 5 do indicador de adequação da formação docente, na etapa «Ensino Fundamental - Anos Finais»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_1_ensino_medio` | `Ensino Médio - Grupo 1` | número | Percentual de docentes do recorte no grupo 1 do indicador de adequação da formação docente, na etapa «Ensino Médio»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_2_ensino_medio` | `Ensino Médio - Grupo 2` | número | Percentual de docentes do recorte no grupo 2 do indicador de adequação da formação docente, na etapa «Ensino Médio»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_3_ensino_medio` | `Ensino Médio - Grupo 3` | número | Percentual de docentes do recorte no grupo 3 do indicador de adequação da formação docente, na etapa «Ensino Médio»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_4_ensino_medio` | `Ensino Médio - Grupo 4` | número | Percentual de docentes do recorte no grupo 4 do indicador de adequação da formação docente, na etapa «Ensino Médio»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_5_ensino_medio` | `Ensino Médio - Grupo 5` | número | Percentual de docentes do recorte no grupo 5 do indicador de adequação da formação docente, na etapa «Ensino Médio»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_1_eja_fundamental` | `EJA - Fundamental - Grupo 1` | número | Percentual de docentes do recorte no grupo 1 do indicador de adequação da formação docente, na etapa «EJA - Fundamental»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_2_eja_fundamental` | `EJA - Fundamental - Grupo 2` | número | Percentual de docentes do recorte no grupo 2 do indicador de adequação da formação docente, na etapa «EJA - Fundamental»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_3_eja_fundamental` | `EJA - Fundamental - Grupo 3` | número | Percentual de docentes do recorte no grupo 3 do indicador de adequação da formação docente, na etapa «EJA - Fundamental»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_4_eja_fundamental` | `EJA - Fundamental - Grupo 4` | número | Percentual de docentes do recorte no grupo 4 do indicador de adequação da formação docente, na etapa «EJA - Fundamental»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_5_eja_fundamental` | `EJA - Fundamental - Grupo 5` | número | Percentual de docentes do recorte no grupo 5 do indicador de adequação da formação docente, na etapa «EJA - Fundamental»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_1_eja_medio` | `EJA - Médio - Grupo 1` | número | Percentual de docentes do recorte no grupo 1 do indicador de adequação da formação docente, na etapa «EJA - Médio»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_2_eja_medio` | `EJA - Médio - Grupo 2` | número | Percentual de docentes do recorte no grupo 2 do indicador de adequação da formação docente, na etapa «EJA - Médio»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_3_eja_medio` | `EJA - Médio - Grupo 3` | número | Percentual de docentes do recorte no grupo 3 do indicador de adequação da formação docente, na etapa «EJA - Médio»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_4_eja_medio` | `EJA - Médio - Grupo 4` | número | Percentual de docentes do recorte no grupo 4 do indicador de adequação da formação docente, na etapa «EJA - Médio»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `percentual_docentes_grupo_5_eja_medio` | `EJA - Médio - Grupo 5` | número | Percentual de docentes do recorte no grupo 5 do indicador de adequação da formação docente, na etapa «EJA - Médio»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep). | % | 2013 a 2025 |
+| `nome_regiao` | `Região` | texto | Nome da grande região (Norte, Nordeste, Sudeste, Sul, Centro-Oeste) da escola, do município ou da UF da linha, como a planilha publica (a grafia pode variar entre edições). | — | 2013 a 2025 |
+| `nome_uf` | `Unidade da Federação` | texto | Nome da unidade da federação da linha. | — | 2013 a 2016 |
+| `sigla_uf` | `UF` / `Sigla` | texto | Sigla da unidade da federação. | — | 2013 a 2025 |
+| `codigo_municipio_ibge` | `Código do Município` | texto | Código IBGE (7 dígitos) do município. | — | 2013 a 2025 |
+| `nome_municipio` | `Nome do Município` | texto | Nome do município, como a planilha publica. | — | 2013 a 2025 |
+| `codigo_escola` | `Código da Escola` | texto | Código INEP da escola (8 dígitos). | — | 2013 a 2025 |
+| `nome_escola` | `Nome da Escola` | texto | Nome da escola, como a planilha publica. | — | 2013 a 2025 |
+| `unidade_geografica` | `Unidade Geográfica` | texto | Unidade geográfica da linha: Brasil, grande região ou UF, pelo nome (arquivos de Brasil, regiões e UFs a partir de 2017). | — | 2017 a 2025 |
 
 ## No lake
 
+- **Parquet tipado, com nomes descritivos.** O conversor grava cada coluna com o tipo do contrato de colunas do dataset (`quantilica.schema_version` 2; texto, inteiros, decimais, datas e lógicos, sem coluna nula) e com o nome descritivo da primeira coluna da tabela *Variáveis*; a coluna *Na fonte* lista os nomes que a fonte usa (e o lake anterior, em texto, gravava em minúsculas). Códigos e identificadores seguem como texto, com os zeros à esquerda.
 - Dataset `inep/adequacao-formacao-docente`, particionado por `ano` (tirado do nome do arquivo de origem)
 - Um Parquet por planilha. O conversor acha o cabeçalho real, junta os níveis num nome só (` - `), tira título, notas e rodapé e tipa as colunas (número ou texto).
 - Nesta documentação, o esquema de referência vem de conversão local de amostra: todas as edições do catálogo para Brasil, regiões e UFs e, nos arquivos de municípios e de escolas, só a edição mais recente (as colunas de identificação desses arquivos podem variar nas edições não amostradas).
-- Nomes de coluna saem como estão na planilha (com maiúsculas, acentos e espaços). Nesta página, espaços nas pontas foram removidos e `|` virou `/`, porque a verificação da documentação não os aceita.
+- Os nomes das colunas são os do contrato de colunas do dataset (descritivos, em minúsculas, sem acento); a coluna *Na fonte* da tabela *Variáveis* lista os cabeçalhos da planilha que alimentam cada uma. Cabeçalhos que a fonte escreveu de forma diferente em edições distintas para o mesmo conceito alimentam uma só coluna. Remissões de nota no fim do cabeçalho (`*`, `¹`) já saem na leitura da planilha, e os marcadores de sem dado (`--`, `-`, `...`, `*`, `***`) viram nulo.
 
 ## Cuidados de uso
 
-- **Os nomes de coluna mudam entre edições.** Os títulos das planilhas e os níveis do cabeçalho variam; junte edições pelo nome e confira a coluna *Período*.
-- **Tipos mistos.** Uma coluna que aparece com mais de um tipo no esquema (número e texto) é número em umas edições e texto em outras, por exemplo por causa de marcadores de ausência ou sigilo da planilha; faça o cast ao empilhar.
+- **Um conceito, um nome.** O contrato junta numa só coluna os cabeçalhos que a fonte escreveu de forma diferente em cada edição; confira a coluna *Período* para saber em que edições a coluna existe e a nota técnica do Inep quando a definição do indicador mudou.
+- **Tipos fixos.** Cada coluna tem um só tipo em todos os arquivos (contrato de colunas): percentuais e médias em `float64` (unidade na tabela *Variáveis*), contagens em inteiros, códigos e identificadores em texto. Ausência de dado vira nulo; valor que não converte, acima de 0,1% das linhas do arquivo, derruba a conversão.
 - **Colunas de identificação variam por recorte.** Os arquivos de Brasil, regiões e UFs, de municípios e de escolas têm colunas diferentes; as linhas de totais (Brasil, região) convivem com as de UF no mesmo arquivo.
-- **Descrições derivadas do cabeçalho.** A fonte não traz dicionário; consulte o título e as notas da planilha de origem e a nota técnica do Inep para a definição do indicador.
+- **Descrições escritas à mão.** A fonte não traz dicionário; as descrições foram escritas a partir do título e dos cabeçalhos da planilha. Consulte a nota técnica do Inep para a definição exata do indicador.
 
 ## Exemplos
 
@@ -206,7 +205,7 @@ Primeiras linhas do arquivo `afd_brasil_regioes_ufs_2025.parquet` da edição ma
 import duckdb
 
 duckdb.sql("""
-    SELECT "Ano", "Unidade Geográfica", "Localização", "Educação Infantil - Grupo 1"
+    SELECT unidade_geografica, localizacao, percentual_docentes_grupo_1_educacao_infantil
     FROM read_parquet('lake/inep/adequacao-formacao-docente/ano=2025/adequacao-formacao-docente-afd-2025-brasil-regioes-uf__afd_brasil_regioes_ufs_2025.parquet')
     LIMIT 10
 """).show()

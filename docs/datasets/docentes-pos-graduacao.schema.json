@@ -1,69 +1,61 @@
 {
   "fonte": "inep",
   "dataset": "docentes-pos-graduacao",
-  "gerado_em": "2026-11-16T03:34:44+00:00",
+  "gerado_em": "2026-12-17T20:49:16+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "Ano",
+      "nome": "unidade_geografica",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2024"
     },
     {
-      "nome": "Unidade Geográfica",
+      "nome": "categoria_administrativa",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2024"
     },
     {
-      "nome": "Categoria Administrativa",
+      "nome": "organizacao_academica",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2024"
     },
     {
-      "nome": "Organização Acadêmica",
+      "nome": "grau_academico",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2024"
     },
     {
-      "nome": "Grau Acadêmico",
+      "nome": "modalidade_ensino",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2024"
     },
     {
-      "nome": "Modalidade de Ensino",
+      "nome": "area_geral_curso_cine_brasil",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2024"
     },
     {
-      "nome": "Área Geral do Curso (Cine Brasil)",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2024"
-    },
-    {
-      "nome": "Percentual de Docentes com Pós-Graduação Stricto Sensu - Total",
+      "nome": "percentual_docentes_pos_graduacao_stricto_sensu_total",
       "tipos": [
         "double"
       ],
@@ -71,7 +63,7 @@
       "periodo_fim": "2024"
     },
     {
-      "nome": "Percentual de Docentes com Pós-Graduação Stricto Sensu - Grau de Formação - Mestrado",
+      "nome": "percentual_docentes_pos_graduacao_stricto_sensu_mestrado",
       "tipos": [
         "double"
       ],
@@ -79,7 +71,7 @@
       "periodo_fim": "2024"
     },
     {
-      "nome": "Percentual de Docentes com Pós-Graduação Stricto Sensu - Grau de Formação - Doutorado",
+      "nome": "percentual_docentes_pos_graduacao_stricto_sensu_doutorado",
       "tipos": [
         "double"
       ],
@@ -87,73 +79,65 @@
       "periodo_fim": "2024"
     },
     {
-      "nome": "Cógido da Instituição",
+      "nome": "codigo_ies",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2024"
     },
     {
-      "nome": "Nome da Instituição",
+      "nome": "nome_ies",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2024"
     },
     {
-      "nome": "Sigla da Instituição",
+      "nome": "sigla_ies",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2024"
     },
     {
-      "nome": "Região Geográfica",
+      "nome": "nome_regiao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2024"
     },
     {
-      "nome": "Unidade da Federação",
+      "nome": "nome_uf",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2024"
     },
     {
-      "nome": "Região",
+      "nome": "codigo_municipio_ibge",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2024"
     },
     {
-      "nome": "UF",
+      "nome": "nome_municipio",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2024"
     },
     {
-      "nome": "Código do Município",
+      "nome": "codigo_uf",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2024"
-    },
-    {
-      "nome": "Nome do Município",
-      "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2024"

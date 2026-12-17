@@ -1,0 +1,185 @@
+# Contrato de colunas do dataset inep/fluxo-educacao-superior.
+# Lido por inep_fetcher.lake.contrato(); descreve o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "fluxo-educacao-superior"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "periodo_fluxo"
+nome_na_fonte = ["Ano Fluxo"]
+tipo = "string"
+descricao = "Período de dois anos subsequentes que o fluxo cobre, no formato «2010-2011» (ano de referência e ano seguinte). Nas planilhas de regiões e UFs a fonte só preenche a primeira linha de cada bloco (células mescladas), e as demais ficam vazias."
+
+[[coluna]]
+nome = "taxa_total"
+nome_na_fonte = ["Total"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para todos os alunos de graduação do recorte."
+
+[[coluna]]
+nome = "taxa_sexo_feminino"
+nome_na_fonte = ["Sexo - Feminino"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «sexo feminino»."
+
+[[coluna]]
+nome = "taxa_sexo_masculino"
+nome_na_fonte = ["Sexo - Masculino"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «sexo masculino»."
+
+[[coluna]]
+nome = "taxa_cor_raca_amarela"
+nome_na_fonte = ["Cor-Raça - Amarela"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «cor/raça amarela»."
+
+[[coluna]]
+nome = "taxa_cor_raca_branca"
+nome_na_fonte = ["Cor-Raça - Branca"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «cor/raça branca»."
+
+[[coluna]]
+nome = "taxa_cor_raca_indigena"
+nome_na_fonte = ["Cor-Raça - Indígena"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «cor/raça indígena»."
+
+[[coluna]]
+nome = "taxa_cor_raca_parda"
+nome_na_fonte = ["Cor-Raça - Parda"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «cor/raça parda»."
+
+[[coluna]]
+nome = "taxa_cor_raca_preta"
+nome_na_fonte = ["Cor-Raça - Preta"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «cor/raça preta»."
+
+[[coluna]]
+nome = "taxa_cor_raca_sem_declaracao"
+nome_na_fonte = ["Cor-Raça - Sem Declaração 1", "Cor-Raça - Sem Declaração"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «cor/raça sem declaração»."
+
+[[coluna]]
+nome = "taxa_idade_ate_19_anos"
+nome_na_fonte = ["Faixa de Idade - Até 19 anos"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «alunos com até 19 anos»."
+
+[[coluna]]
+nome = "taxa_idade_20_a_22_anos"
+nome_na_fonte = ["Faixa de Idade - 20 a 22 anos"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «alunos de 20 a 22 anos»."
+
+[[coluna]]
+nome = "taxa_idade_23_e_24_anos"
+nome_na_fonte = ["Faixa de Idade - 23 e 24 anos"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «alunos de 23 e 24 anos»."
+
+[[coluna]]
+nome = "taxa_idade_25_a_29_anos"
+nome_na_fonte = ["Faixa de Idade - 25 a 29 anos"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «alunos de 25 a 29 anos»."
+
+[[coluna]]
+nome = "taxa_idade_30_a_39_anos"
+nome_na_fonte = ["Faixa de Idade - 30 a 39 anos"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «alunos de 30 a 39 anos»."
+
+[[coluna]]
+nome = "taxa_idade_40_a_49_anos"
+nome_na_fonte = ["Faixa de Idade - 40 a 49 anos"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «alunos de 40 a 49 anos»."
+
+[[coluna]]
+nome = "taxa_idade_50_anos_ou_mais"
+nome_na_fonte = ["Faixa de Idade - 50 anos ou mais"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «alunos com 50 anos ou mais»."
+
+[[coluna]]
+nome = "taxa_deficiencia_sim"
+nome_na_fonte = ["Deficiência - Sim"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «alunos com deficiência»."
+
+[[coluna]]
+nome = "taxa_deficiencia_nao"
+nome_na_fonte = ["Deficiência - Não"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «alunos sem deficiência»."
+
+[[coluna]]
+nome = "nome_regiao"
+nome_na_fonte = ["Região Geográfica"]
+tipo = "string"
+descricao = "Nome da grande região (Norte, Nordeste, Sudeste, Sul, Centro-Oeste), nas planilhas de regiões."
+
+[[coluna]]
+nome = "nome_uf"
+nome_na_fonte = ["Unidade da Federação"]
+tipo = "string"
+descricao = "Nome da unidade da federação, nas planilhas de UFs."
+
+[[coluna]]
+nome = "taxa_ppi_sim"
+nome_na_fonte = ["Preto/Pardo/Indígena (PPI) - Sim"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «alunos pretos, pardos ou indígenas (PPI)»."
+
+[[coluna]]
+nome = "taxa_ppi_nao"
+nome_na_fonte = ["Preto/Pardo/Indígena (PPI) - Não 1", "Preto/Pardo/Indígena (PPI) - Não"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «alunos que não são pretos, pardos nem indígenas (PPI)»."

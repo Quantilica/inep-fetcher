@@ -1,161 +1,153 @@
 {
   "fonte": "inep",
   "dataset": "complexidade-gestao-escola",
-  "gerado_em": "2026-11-16T03:34:41+00:00",
+  "gerado_em": "2026-12-17T20:38:33+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "Ano",
+      "nome": "abrangencia",
       "tipos": [
-        "int64"
+        "string"
       ],
-      "periodo_inicio": "2016",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Abrangência",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2016",
+      "periodo_inicio": "2013",
       "periodo_fim": "2016"
     },
     {
-      "nome": "Localização",
+      "nome": "localizacao",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2016",
+      "periodo_inicio": "2013",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Dependência Administrativa",
+      "nome": "dependencia_administrativa",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2016",
+      "periodo_inicio": "2013",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Nível 1",
+      "nome": "percentual_escolas_complexidade_nivel_1",
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2016",
+      "periodo_inicio": "2013",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Nível 2",
+      "nome": "percentual_escolas_complexidade_nivel_2",
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2016",
+      "periodo_inicio": "2013",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Nível 3",
+      "nome": "percentual_escolas_complexidade_nivel_3",
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2016",
+      "periodo_inicio": "2013",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Nível 4",
+      "nome": "percentual_escolas_complexidade_nivel_4",
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2016",
+      "periodo_inicio": "2013",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Nível 5",
+      "nome": "percentual_escolas_complexidade_nivel_5",
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2016",
+      "periodo_inicio": "2013",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Nível 6",
+      "nome": "percentual_escolas_complexidade_nivel_6",
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2016",
+      "periodo_inicio": "2013",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Região",
+      "nome": "nome_regiao",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2016",
+      "periodo_inicio": "2013",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Unidade da Federação",
+      "nome": "nome_uf",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2016",
+      "periodo_inicio": "2013",
       "periodo_fim": "2016"
     },
     {
-      "nome": "Unidade Geográfica",
+      "nome": "sigla_uf",
       "tipos": [
-        "large_string"
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "codigo_municipio_ibge",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "nome_municipio",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "codigo_escola",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "nome_escola",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "nivel_complexidade_gestao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "unidade_geografica",
+      "tipos": [
+        "string"
       ],
       "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "UF",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2025",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Código do Município",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2025",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Nome do Município",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2025",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Código da Escola",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2025",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Nome da Escola",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2025",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Nível de complexidade de gestão da escola",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2025",
       "periodo_fim": "2025"
     }
   ],

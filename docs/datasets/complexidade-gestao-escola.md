@@ -21,17 +21,17 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 19
+    colunas: 18
   unidades_de_medida:
-    Ano: ano ou código
-    Código do Município: ano ou código
-    Código da Escola: ano ou código
-    Nível 1: '%'
-    Nível 2: '%'
-    Nível 3: '%'
-    Nível 4: '%'
-    Nível 5: '%'
-    Nível 6: '%'
+    ano: ano ou código
+    codigo_municipio_ibge: ano ou código
+    codigo_escola: ano ou código
+    percentual_escolas_complexidade_nivel_1: '%'
+    percentual_escolas_complexidade_nivel_2: '%'
+    percentual_escolas_complexidade_nivel_3: '%'
+    percentual_escolas_complexidade_nivel_4: '%'
+    percentual_escolas_complexidade_nivel_5: '%'
+    percentual_escolas_complexidade_nivel_6: '%'
   dados_pessoais: nenhum
   eras: []
   revisado_em: '2026-11-15'
@@ -62,8 +62,8 @@ O Indicador de Complexidade de Gestão da Escola (ICG) do Inep classifica as esc
 | Estado no lake | convertido |
 | Partições | `ano` |
 | Chave | — |
-| Colunas | 19 |
-| Unidades de medida | `Ano`: ano ou código; `Código do Município`: ano ou código; `Código da Escola`: ano ou código; `Nível 1`: %; `Nível 2`: %; `Nível 3`: %; `Nível 4`: %; `Nível 5`: %; `Nível 6`: % |
+| Colunas | 18 |
+| Unidades de medida | `ano`: ano ou código; `codigo_municipio_ibge`: ano ou código; `codigo_escola`: ano ou código; `percentual_escolas_complexidade_nivel_1`: %; `percentual_escolas_complexidade_nivel_2`: %; `percentual_escolas_complexidade_nivel_3`: %; `percentual_escolas_complexidade_nivel_4`: %; `percentual_escolas_complexidade_nivel_5`: %; `percentual_escolas_complexidade_nivel_6`: % |
 | Dados pessoais | nenhum |
 | Eras | nenhuma |
 | Revisado em | 2026-11-15 |
@@ -84,57 +84,58 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 | Ano | Arquivos (colunas) |
 |---|---|
-| 2016 | `icg_brasil` (10); `icg_regioes` (10); `icg_ufs` (11) |
-| 2017 | `icg_brasil_regioes_ufs` (10) |
-| 2018 | `icg_brasil_regioes_ufs` (10) |
-| 2019 | `icg_brasil_regioes_ufs` (10) |
-| 2020 | `icg_brasil_regioes_ufs` (10) |
-| 2021 | `icg_brasil_regioes_ufs` (10) |
-| 2022 | `icg_brasil_regioes_ufs` (10) |
-| 2023 | `icg_brasil_regioes_ufs` (10) |
-| 2024 | `icg_brasil_regioes_ufs` (10) |
-| 2025 | `icg_brasil_regioes_ufs` (10); `icg_escolas` (10); `icg_municipios` (13) |
+| 2016 | `icg_brasil` (9); `icg_regioes` (9); `icg_ufs` (10) |
+| 2017 | `icg_brasil_regioes_ufs` (9) |
+| 2018 | `icg_brasil_regioes_ufs` (9) |
+| 2019 | `icg_brasil_regioes_ufs` (9) |
+| 2020 | `icg_brasil_regioes_ufs` (9) |
+| 2021 | `icg_brasil_regioes_ufs` (9) |
+| 2022 | `icg_brasil_regioes_ufs` (9) |
+| 2023 | `icg_brasil_regioes_ufs` (9) |
+| 2024 | `icg_brasil_regioes_ufs` (9) |
+| 2025 | `icg_brasil_regioes_ufs` (9); `icg_escolas` (9); `icg_municipios` (12) |
 
 ## Variáveis
 
-A fonte não publica dicionário de variáveis para estes indicadores: o significado de cada coluna está no título da planilha, nos cabeçalhos e nas notas de rodapé. A descrição de cada coluna abaixo é derivada do nome da coluna no lake, que reúne os níveis do cabeçalho da planilha separados por ` - `.
-A coluna *Arquivos* diz de que arquivo do lake vem a coluna (o nome do arquivo sem o ano); a coluna *Período* diz em que edições ela existe.
+A fonte não publica dicionário de variáveis para estes indicadores: o significado de cada coluna vem do título da planilha, dos cabeçalhos e das notas de rodapé, e as descrições abaixo foram escritas a partir deles. A coluna *Na fonte* traz o cabeçalho da planilha (todos os que a fonte usou nas edições, quando mudaram) e a coluna *Período* diz em que edições a coluna existe.
 
-| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período | Arquivos |
-|---|---|---|---|---|---|---|
-| `Ano` | `Ano` | inteiro | Ano de referência do arquivo: o ano do nome do arquivo de origem (nos arquivos que cobrem um período, o primeiro ano). | — | todo | `icg_brasil`, `icg_brasil_regioes_ufs`, `icg_escolas` e mais 3 |
-| `Abrangência` | `Abrangência` | texto | Abrangência geográfica da linha: Brasil, grande região ou UF (nos arquivos de Brasil, regiões e UFs). | — | 2016 | `icg_brasil`, `icg_regioes` |
-| `Localização` | `Localização` | texto | Localização da escola (urbana, rural ou total), conforme a planilha. | — | todo | `icg_brasil`, `icg_brasil_regioes_ufs`, `icg_escolas` e mais 3 |
-| `Dependência Administrativa` | `Dependência Administrativa` | texto | Dependência administrativa da escola (federal, estadual, municipal, privada ou total), conforme a planilha. | — | todo | `icg_brasil`, `icg_brasil_regioes_ufs`, `icg_escolas` e mais 3 |
-| `Nível 1` | `Nível 1` | decimal | Coluna «Nível 1» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo | `icg_brasil`, `icg_brasil_regioes_ufs`, `icg_municipios` e mais 2 |
-| `Nível 2` | `Nível 2` | decimal | Coluna «Nível 2» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo | `icg_brasil`, `icg_brasil_regioes_ufs`, `icg_municipios` e mais 2 |
-| `Nível 3` | `Nível 3` | decimal | Coluna «Nível 3» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo | `icg_brasil`, `icg_brasil_regioes_ufs`, `icg_municipios` e mais 2 |
-| `Nível 4` | `Nível 4` | decimal | Coluna «Nível 4» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo | `icg_brasil`, `icg_brasil_regioes_ufs`, `icg_municipios` e mais 2 |
-| `Nível 5` | `Nível 5` | decimal | Coluna «Nível 5» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo | `icg_brasil`, `icg_brasil_regioes_ufs`, `icg_municipios` e mais 2 |
-| `Nível 6` | `Nível 6` | decimal | Coluna «Nível 6» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo | `icg_brasil`, `icg_brasil_regioes_ufs`, `icg_municipios` e mais 2 |
-| `Região` | `Região` | texto | Brasil ou grande região da linha, conforme a planilha. | — | todo | `icg_escolas`, `icg_municipios`, `icg_ufs` |
-| `Unidade da Federação` | `Unidade da Federação` | texto | Coluna «Unidade da Federação» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2016 | `icg_ufs` |
-| `Unidade Geográfica` | `Unidade Geográfica` | texto | Unidade geográfica da linha: Brasil, grande região, UF ou município, conforme o arquivo. | — | 2017 a 2025 | `icg_brasil_regioes_ufs` |
-| `UF` | `UF` | texto | Coluna «UF» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2025 | `icg_escolas`, `icg_municipios` |
-| `Código do Município` | `Código do Município` | inteiro | Coluna «Código do Município» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2025 | `icg_escolas`, `icg_municipios` |
-| `Nome do Município` | `Nome do Município` | texto | Coluna «Nome do Município» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2025 | `icg_escolas`, `icg_municipios` |
-| `Código da Escola` | `Código da Escola` | inteiro | Coluna «Código da Escola» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2025 | `icg_escolas` |
-| `Nome da Escola` | `Nome da Escola` | texto | Coluna «Nome da Escola» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2025 | `icg_escolas` |
-| `Nível de complexidade de gestão da escola` | `Nível de complexidade de gestão da escola` | texto | Coluna «Nível de complexidade de gestão da escola» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2025 | `icg_escolas` |
+| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
+|---|---|---|---|---|---|
+| `ano` | `Ano` | inteiro | Ano de referência do indicador (ano do Censo da Educação Básica); é igual à partição `ano` do lake. | — | — |
+| `abrangencia` | `Abrangência` | texto | Abrangência geográfica da linha: Brasil, grande região ou UF (nos arquivos de Brasil, regiões e UFs até 2016). | — | 2013 a 2016 |
+| `localizacao` | `Localização` | texto | Localização das escolas do recorte: urbana, rural ou total. | — | 2013 a 2025 |
+| `dependencia_administrativa` | `Dependência Administrativa` | texto | Dependência administrativa das escolas do recorte: federal, estadual, municipal, privada, pública ou total, conforme a planilha. | — | 2013 a 2025 |
+| `percentual_escolas_complexidade_nivel_1` | `Nível 1` | número | Percentual das escolas do recorte no nível 1 do indicador de complexidade de gestão da escola (nível 1 é o de menor complexidade, nível 6 o de maior). | % | 2013 a 2025 |
+| `percentual_escolas_complexidade_nivel_2` | `Nível 2` | número | Percentual das escolas do recorte no nível 2 do indicador de complexidade de gestão da escola (nível 1 é o de menor complexidade, nível 6 o de maior). | % | 2013 a 2025 |
+| `percentual_escolas_complexidade_nivel_3` | `Nível 3` | número | Percentual das escolas do recorte no nível 3 do indicador de complexidade de gestão da escola (nível 1 é o de menor complexidade, nível 6 o de maior). | % | 2013 a 2025 |
+| `percentual_escolas_complexidade_nivel_4` | `Nível 4` | número | Percentual das escolas do recorte no nível 4 do indicador de complexidade de gestão da escola (nível 1 é o de menor complexidade, nível 6 o de maior). | % | 2013 a 2025 |
+| `percentual_escolas_complexidade_nivel_5` | `Nível 5` | número | Percentual das escolas do recorte no nível 5 do indicador de complexidade de gestão da escola (nível 1 é o de menor complexidade, nível 6 o de maior). | % | 2013 a 2025 |
+| `percentual_escolas_complexidade_nivel_6` | `Nível 6` | número | Percentual das escolas do recorte no nível 6 do indicador de complexidade de gestão da escola (nível 1 é o de menor complexidade, nível 6 o de maior). | % | 2013 a 2025 |
+| `nome_regiao` | `Região` | texto | Nome da grande região da linha, conforme a planilha (nos arquivos de Brasil, regiões e UFs também aparece Brasil). | — | 2013 a 2025 |
+| `nome_uf` | `Unidade da Federação` | texto | Nome da unidade da federação da linha (arquivos de UFs até 2016). | — | 2013 a 2016 |
+| `sigla_uf` | `UF` | texto | Sigla da unidade da federação. | — | 2013 a 2025 |
+| `codigo_municipio_ibge` | `Código do Município` | texto | Código IBGE (7 dígitos) do município. | — | 2013 a 2025 |
+| `nome_municipio` | `Nome do Município` | texto | Nome do município, como a planilha publica. | — | 2013 a 2025 |
+| `codigo_escola` | `Código da Escola` | texto | Código INEP da escola (8 dígitos). | — | 2013 a 2025 |
+| `nome_escola` | `Nome da Escola` | texto | Nome da escola, como a planilha publica. | — | 2013 a 2025 |
+| `nivel_complexidade_gestao` | `Nível de complexidade de gestão da escola` | texto | Nível de complexidade de gestão da escola no indicador, de «Nível 1» (menos complexa) a «Nível 6» (mais complexa), como texto da planilha. | — | 2013 a 2025 |
+| `unidade_geografica` | `Unidade Geográfica` | texto | Unidade geográfica da linha: Brasil, grande região, UF ou município, conforme o arquivo (arquivos de Brasil, regiões e UFs a partir de 2017). | — | 2017 a 2025 |
 
 ## No lake
 
+- **Parquet tipado, com nomes descritivos.** O conversor grava cada coluna com o tipo do contrato de colunas do dataset (`quantilica.schema_version` 2; texto, inteiros, decimais, datas e lógicos, sem coluna nula) e com o nome descritivo da primeira coluna da tabela *Variáveis*; a coluna *Na fonte* lista os nomes que a fonte usa (e o lake anterior, em texto, gravava em minúsculas). Códigos e identificadores seguem como texto, com os zeros à esquerda.
 - Dataset `inep/complexidade-gestao-escola`, particionado por `ano` (tirado do nome do arquivo de origem)
 - Um Parquet por planilha. O conversor acha o cabeçalho real, junta os níveis num nome só (` - `), tira título, notas e rodapé e tipa as colunas (número ou texto).
 - Nesta documentação, o esquema de referência vem de conversão local de amostra: todas as edições do catálogo para Brasil, regiões e UFs e, nos arquivos de municípios e de escolas, só a edição mais recente (as colunas de identificação desses arquivos podem variar nas edições não amostradas).
-- Nomes de coluna saem como estão na planilha (com maiúsculas, acentos e espaços). Nesta página, espaços nas pontas foram removidos e `|` virou `/`, porque a verificação da documentação não os aceita.
+- Os nomes das colunas são os do contrato de colunas do dataset (descritivos, em minúsculas, sem acento); a coluna *Na fonte* da tabela *Variáveis* lista os cabeçalhos da planilha que alimentam cada uma. Cabeçalhos que a fonte escreveu de forma diferente em edições distintas para o mesmo conceito alimentam uma só coluna. Remissões de nota no fim do cabeçalho (`*`, `¹`) já saem na leitura da planilha, e os marcadores de sem dado (`--`, `-`, `...`, `*`, `***`) viram nulo.
 
 ## Cuidados de uso
 
-- **Os nomes de coluna mudam entre edições.** Os títulos das planilhas e os níveis do cabeçalho variam; junte edições pelo nome e confira a coluna *Período*.
-- **Tipos mistos.** Uma coluna que aparece com mais de um tipo no esquema (número e texto) é número em umas edições e texto em outras, por exemplo por causa de marcadores de ausência ou sigilo da planilha; faça o cast ao empilhar.
+- **Colunas trocadas na edição de 2015 dos municípios.** No arquivo de municípios de 2015 a fonte publica as colunas `localizacao` e `dependencia_administrativa` com o conteúdo trocado (a localização traz valores de dependência e a dependência traz urbana, rural ou total); o conversor espelha a planilha como veio.
+- **Um conceito, um nome.** O contrato junta numa só coluna os cabeçalhos que a fonte escreveu de forma diferente em cada edição; confira a coluna *Período* para saber em que edições a coluna existe e a nota técnica do Inep quando a definição do indicador mudou.
+- **Tipos fixos.** Cada coluna tem um só tipo em todos os arquivos (contrato de colunas): percentuais e médias em `float64` (unidade na tabela *Variáveis*), contagens em inteiros, códigos e identificadores em texto. Ausência de dado vira nulo; valor que não converte, acima de 0,1% das linhas do arquivo, derruba a conversão.
 - **Colunas de identificação variam por recorte.** Os arquivos de Brasil, regiões e UFs, de municípios e de escolas têm colunas diferentes; as linhas de totais (Brasil, região) convivem com as de UF no mesmo arquivo.
-- **Descrições derivadas do cabeçalho.** A fonte não traz dicionário; consulte o título e as notas da planilha de origem e a nota técnica do Inep para a definição do indicador.
+- **Descrições escritas à mão.** A fonte não traz dicionário; as descrições foram escritas a partir do título e dos cabeçalhos da planilha. Consulte a nota técnica do Inep para a definição exata do indicador.
 
 ## Exemplos
 
@@ -144,7 +145,7 @@ Primeiras linhas do arquivo `icg_brasil_regioes_ufs_2025.parquet` da edição ma
 import duckdb
 
 duckdb.sql("""
-    SELECT "Ano", "Unidade Geográfica", "Localização", "Nível 1"
+    SELECT unidade_geografica, localizacao, percentual_escolas_complexidade_nivel_1
     FROM read_parquet('lake/inep/complexidade-gestao-escola/ano=2025/complexidade-gestao-escola-icg-2025-brasil-regioes-ufs__icg_brasil_regioes_ufs_2025.parquet')
     LIMIT 10
 """).show()

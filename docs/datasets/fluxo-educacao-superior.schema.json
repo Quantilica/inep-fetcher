@@ -1,29 +1,21 @@
 {
   "fonte": "inep",
   "dataset": "fluxo-educacao-superior",
-  "gerado_em": "2026-11-16T03:34:45+00:00",
+  "gerado_em": "2026-12-17T21:09:06+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "Ano Fluxo",
+      "nome": "periodo_fluxo",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2010",
       "periodo_fim": "2010"
     },
     {
-      "nome": "Total",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2010"
-    },
-    {
-      "nome": "Sexo - Feminino",
+      "nome": "taxa_total",
       "tipos": [
         "double"
       ],
@@ -31,7 +23,7 @@
       "periodo_fim": "2010"
     },
     {
-      "nome": "Sexo - Masculino",
+      "nome": "taxa_sexo_feminino",
       "tipos": [
         "double"
       ],
@@ -39,7 +31,7 @@
       "periodo_fim": "2010"
     },
     {
-      "nome": "Cor-Raça - Amarela",
+      "nome": "taxa_sexo_masculino",
       "tipos": [
         "double"
       ],
@@ -47,7 +39,7 @@
       "periodo_fim": "2010"
     },
     {
-      "nome": "Cor-Raça - Branca",
+      "nome": "taxa_cor_raca_amarela",
       "tipos": [
         "double"
       ],
@@ -55,7 +47,7 @@
       "periodo_fim": "2010"
     },
     {
-      "nome": "Cor-Raça - Indígena",
+      "nome": "taxa_cor_raca_branca",
       "tipos": [
         "double"
       ],
@@ -63,7 +55,7 @@
       "periodo_fim": "2010"
     },
     {
-      "nome": "Cor-Raça - Parda",
+      "nome": "taxa_cor_raca_indigena",
       "tipos": [
         "double"
       ],
@@ -71,7 +63,7 @@
       "periodo_fim": "2010"
     },
     {
-      "nome": "Cor-Raça - Preta",
+      "nome": "taxa_cor_raca_parda",
       "tipos": [
         "double"
       ],
@@ -79,7 +71,7 @@
       "periodo_fim": "2010"
     },
     {
-      "nome": "Cor-Raça - Sem Declaração 1",
+      "nome": "taxa_cor_raca_preta",
       "tipos": [
         "double"
       ],
@@ -87,7 +79,7 @@
       "periodo_fim": "2010"
     },
     {
-      "nome": "Faixa de Idade - Até 19 anos",
+      "nome": "taxa_cor_raca_sem_declaracao",
       "tipos": [
         "double"
       ],
@@ -95,7 +87,7 @@
       "periodo_fim": "2010"
     },
     {
-      "nome": "Faixa de Idade - 20 a 22 anos",
+      "nome": "taxa_idade_ate_19_anos",
       "tipos": [
         "double"
       ],
@@ -103,7 +95,7 @@
       "periodo_fim": "2010"
     },
     {
-      "nome": "Faixa de Idade - 23 e 24 anos",
+      "nome": "taxa_idade_20_a_22_anos",
       "tipos": [
         "double"
       ],
@@ -111,7 +103,7 @@
       "periodo_fim": "2010"
     },
     {
-      "nome": "Faixa de Idade - 25 a 29 anos",
+      "nome": "taxa_idade_23_e_24_anos",
       "tipos": [
         "double"
       ],
@@ -119,7 +111,7 @@
       "periodo_fim": "2010"
     },
     {
-      "nome": "Faixa de Idade - 30 a 39 anos",
+      "nome": "taxa_idade_25_a_29_anos",
       "tipos": [
         "double"
       ],
@@ -127,7 +119,7 @@
       "periodo_fim": "2010"
     },
     {
-      "nome": "Faixa de Idade - 40 a 49 anos",
+      "nome": "taxa_idade_30_a_39_anos",
       "tipos": [
         "double"
       ],
@@ -135,7 +127,7 @@
       "periodo_fim": "2010"
     },
     {
-      "nome": "Faixa de Idade - 50 anos ou mais",
+      "nome": "taxa_idade_40_a_49_anos",
       "tipos": [
         "double"
       ],
@@ -143,7 +135,7 @@
       "periodo_fim": "2010"
     },
     {
-      "nome": "Deficiência - Sim",
+      "nome": "taxa_idade_50_anos_ou_mais",
       "tipos": [
         "double"
       ],
@@ -151,7 +143,7 @@
       "periodo_fim": "2010"
     },
     {
-      "nome": "Deficiência - Não",
+      "nome": "taxa_deficiencia_sim",
       "tipos": [
         "double"
       ],
@@ -159,23 +151,7 @@
       "periodo_fim": "2010"
     },
     {
-      "nome": "Região Geográfica",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2010"
-    },
-    {
-      "nome": "Unidade da Federação",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2010"
-    },
-    {
-      "nome": "Preto/Pardo/Indígena (PPI) - Sim",
+      "nome": "taxa_deficiencia_nao",
       "tipos": [
         "double"
       ],
@@ -183,7 +159,31 @@
       "periodo_fim": "2010"
     },
     {
-      "nome": "Preto/Pardo/Indígena (PPI) - Não 1",
+      "nome": "nome_regiao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2010",
+      "periodo_fim": "2010"
+    },
+    {
+      "nome": "nome_uf",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2010",
+      "periodo_fim": "2010"
+    },
+    {
+      "nome": "taxa_ppi_sim",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2010",
+      "periodo_fim": "2010"
+    },
+    {
+      "nome": "taxa_ppi_nao",
       "tipos": [
         "double"
       ],

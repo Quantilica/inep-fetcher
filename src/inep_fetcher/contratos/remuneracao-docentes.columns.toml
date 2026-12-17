@@ -1,0 +1,137 @@
+# Contrato de colunas do dataset inep/remuneracao-docentes.
+# Lido por inep_fetcher.lake.contrato(); descreve o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "remuneracao-docentes"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["Ano"]
+tipo = "int32"
+chave_cruzamento = true
+descricao = "Ano de referência do indicador (ano do Censo da Educação Básica e ano base da RAIS); é igual à partição `ano` do lake."
+
+[[coluna]]
+nome = "abrangencia"
+nome_na_fonte = ["Abrangência"]
+tipo = "string"
+descricao = "Abrangência geográfica da linha nos arquivos nacionais: Brasil."
+
+[[coluna]]
+nome = "dependencia_administrativa"
+nome_na_fonte = ["Dependência administrativa"]
+tipo = "string"
+descricao = "Dependência administrativa das escolas dos docentes do recorte: federal, estadual, municipal, privada ou pública (federal, estadual e municipal juntas), conforme a planilha."
+
+[[coluna]]
+nome = "escolaridade_docente"
+nome_na_fonte = ["Escolaridade do docente"]
+tipo = "string"
+descricao = "Escolaridade do docente no recorte da linha: total, com superior ou sem superior, conforme a planilha."
+
+[[coluna]]
+nome = "quantidade_docentes_censo_escolar"
+nome_na_fonte = ["Dados gerais - Número de docentes Censo Escolar"]
+tipo = "int32"
+unidade = "docentes"
+descricao = "Número de docentes em exercício na educação básica registrados no Censo Escolar no recorte da linha."
+
+[[coluna]]
+nome = "percentual_docentes_localizados_rais"
+nome_na_fonte = ["Dados gerais - % de docentes localizados na RAIS"]
+tipo = "float64"
+separador_decimal = "."
+sentinelas = ["a", "c", "d"]
+unidade = "%"
+descricao = "Percentual dos docentes do Censo Escolar localizados na RAIS em algum vínculo do recorte (de 0 a 100). Os marcadores da planilha viram nulo: «a» (menos de 4 docentes registrados no Censo Escolar), «c» (valor omitido para não identificar o docente) e «d» (remuneração localizada na RAIS para menos de 40% ou 60% dos docentes do Censo, conforme a planilha); a coluna não distingue qual dos três motivos deixou o valor vazio."
+
+[[coluna]]
+nome = "remuneracao_bruta_primeiro_quartil"
+nome_na_fonte = ["Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - 1º quartil"]
+tipo = "float64"
+separador_decimal = "."
+sentinelas = ["a", "c", "d"]
+unidade = "R$ por mês"
+descricao = "Primeiro quartil da remuneração bruta mensal dos docentes localizados na RAIS, em reais. Os marcadores da planilha viram nulo: «a» (menos de 4 docentes registrados no Censo Escolar), «c» (valor omitido para não identificar o docente) e «d» (remuneração localizada na RAIS para menos de 40% ou 60% dos docentes do Censo, conforme a planilha); a coluna não distingue qual dos três motivos deixou o valor vazio."
+
+[[coluna]]
+nome = "remuneracao_bruta_mediana"
+nome_na_fonte = ["Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - Mediana"]
+tipo = "float64"
+separador_decimal = "."
+sentinelas = ["a", "c", "d"]
+unidade = "R$ por mês"
+descricao = "Mediana da remuneração bruta mensal dos docentes localizados na RAIS, em reais. Os marcadores da planilha viram nulo: «a» (menos de 4 docentes registrados no Censo Escolar), «c» (valor omitido para não identificar o docente) e «d» (remuneração localizada na RAIS para menos de 40% ou 60% dos docentes do Censo, conforme a planilha); a coluna não distingue qual dos três motivos deixou o valor vazio."
+
+[[coluna]]
+nome = "remuneracao_bruta_media"
+nome_na_fonte = ["Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - Média"]
+tipo = "float64"
+separador_decimal = "."
+sentinelas = ["a", "c", "d"]
+unidade = "R$ por mês"
+descricao = "Média da remuneração bruta mensal dos docentes localizados na RAIS, em reais. Os marcadores da planilha viram nulo: «a» (menos de 4 docentes registrados no Censo Escolar), «c» (valor omitido para não identificar o docente) e «d» (remuneração localizada na RAIS para menos de 40% ou 60% dos docentes do Censo, conforme a planilha); a coluna não distingue qual dos três motivos deixou o valor vazio."
+
+[[coluna]]
+nome = "remuneracao_bruta_terceiro_quartil"
+nome_na_fonte = ["Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - 3º quartil"]
+tipo = "float64"
+separador_decimal = "."
+sentinelas = ["a", "c", "d"]
+unidade = "R$ por mês"
+descricao = "Terceiro quartil da remuneração bruta mensal dos docentes localizados na RAIS, em reais. Os marcadores da planilha viram nulo: «a» (menos de 4 docentes registrados no Censo Escolar), «c» (valor omitido para não identificar o docente) e «d» (remuneração localizada na RAIS para menos de 40% ou 60% dos docentes do Censo, conforme a planilha); a coluna não distingue qual dos três motivos deixou o valor vazio."
+
+[[coluna]]
+nome = "remuneracao_bruta_desvio_padrao"
+nome_na_fonte = ["Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - Desvio padrão"]
+tipo = "float64"
+separador_decimal = "."
+sentinelas = ["a", "c", "d"]
+unidade = "R$ por mês"
+descricao = "Desvio padrão da remuneração bruta mensal dos docentes localizados na RAIS, em reais. Os marcadores da planilha viram nulo: «a» (menos de 4 docentes registrados no Censo Escolar), «c» (valor omitido para não identificar o docente) e «d» (remuneração localizada na RAIS para menos de 40% ou 60% dos docentes do Censo, conforme a planilha); a coluna não distingue qual dos três motivos deixou o valor vazio."
+
+[[coluna]]
+nome = "carga_horaria_media_semanal"
+nome_na_fonte = ["Dados de remuneração dos docentes localizados na RAIS - Carga horária média semanal"]
+tipo = "float64"
+separador_decimal = "."
+sentinelas = ["a", "c", "d"]
+unidade = "horas por semana"
+descricao = "Carga horária média semanal contratual dos docentes localizados na RAIS, em horas. Os marcadores da planilha viram nulo: «a» (menos de 4 docentes registrados no Censo Escolar), «c» (valor omitido para não identificar o docente) e «d» (remuneração localizada na RAIS para menos de 40% ou 60% dos docentes do Censo, conforme a planilha); a coluna não distingue qual dos três motivos deixou o valor vazio."
+
+[[coluna]]
+nome = "remuneracao_media_padronizada_40h"
+nome_na_fonte = ["Dados de remuneração dos docentes localizados na RAIS - Remuneração média padronizada para 40h semanais em R$"]
+tipo = "float64"
+separador_decimal = "."
+sentinelas = ["a", "c", "d"]
+unidade = "R$ por mês"
+descricao = "Remuneração média padronizada para 40 horas semanais, em reais: 40 vezes a média da remuneração bruta dividida pela carga horária média semanal. Os marcadores da planilha viram nulo: «a» (menos de 4 docentes registrados no Censo Escolar), «c» (valor omitido para não identificar o docente) e «d» (remuneração localizada na RAIS para menos de 40% ou 60% dos docentes do Censo, conforme a planilha); a coluna não distingue qual dos três motivos deixou o valor vazio."
+
+[[coluna]]
+nome = "nome_regiao"
+nome_na_fonte = ["Região"]
+tipo = "string"
+descricao = "Nome da grande região (Norte, Nordeste, Sudeste, Sul, Centro-Oeste) da linha, como a planilha publica."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["UF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Sigla da unidade da federação da linha."
+
+[[coluna]]
+nome = "codigo_municipio_ibge"
+nome_na_fonte = ["Código do município"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE (7 dígitos) do município."
+
+[[coluna]]
+nome = "nome_municipio"
+nome_na_fonte = ["Nome do município"]
+tipo = "string"
+descricao = "Nome do município, como a planilha publica."

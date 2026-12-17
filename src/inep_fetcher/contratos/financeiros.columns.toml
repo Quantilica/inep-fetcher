@@ -1,0 +1,496 @@
+# Contrato de colunas do dataset inep/financeiros.
+# Lido por inep_fetcher.lake.contrato(); descreve o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "financeiros"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["Ano"]
+tipo = "int32"
+chave_cruzamento = true
+descricao = "Ano de referência da estimativa (2000 a 2021)."
+
+[[coluna]]
+nome = "duracao_teorica_anos_todos_niveis"
+nome_na_fonte = ["Duração Teórica do Ensino (anos) - Todos os Níveis de Ensino"]
+tipo = "int32"
+unidade = "anos"
+descricao = "Duração teórica dos estudos, em anos, usada no cálculo do investimento cumulativo por estudante: todos os níveis de ensino."
+
+[[coluna]]
+nome = "duracao_teorica_anos_educacao_basica"
+nome_na_fonte = ["Duração Teórica do Ensino (anos) - Níveis de Ensino - Educação Básica"]
+tipo = "int32"
+unidade = "anos"
+descricao = "Duração teórica dos estudos, em anos, usada no cálculo do investimento cumulativo por estudante: educação básica."
+
+[[coluna]]
+nome = "duracao_teorica_anos_educacao_infantil"
+nome_na_fonte = ["Duração Teórica do Ensino (anos) - Níveis de Ensino - Educação Infantil"]
+tipo = "int32"
+unidade = "anos"
+descricao = "Duração teórica dos estudos, em anos, usada no cálculo do investimento cumulativo por estudante: educação infantil."
+
+[[coluna]]
+nome = "duracao_teorica_anos_fundamental_anos_iniciais"
+nome_na_fonte = ["Duração Teórica do Ensino (anos) - Níveis de Ensino - Ensino Fundamental - De 1ª a 4ª Séries ou Anos Iniciais"]
+tipo = "int32"
+unidade = "anos"
+descricao = "Duração teórica dos estudos, em anos, usada no cálculo do investimento cumulativo por estudante: ensino fundamental, anos iniciais (1ª a 4ª série ou 1º ao 5º ano)."
+
+[[coluna]]
+nome = "duracao_teorica_anos_fundamental_anos_finais"
+nome_na_fonte = ["Duração Teórica do Ensino (anos) - Níveis de Ensino - Ensino Fundamental - De 5ª a 8ª Séries ou Anos Finais"]
+tipo = "int32"
+unidade = "anos"
+descricao = "Duração teórica dos estudos, em anos, usada no cálculo do investimento cumulativo por estudante: ensino fundamental, anos finais (5ª a 8ª série ou 6º ao 9º ano)."
+
+[[coluna]]
+nome = "duracao_teorica_anos_ensino_medio"
+nome_na_fonte = ["Duração Teórica do Ensino (anos) - Níveis de Ensino - Ensino Médio"]
+tipo = "int32"
+unidade = "anos"
+descricao = "Duração teórica dos estudos, em anos, usada no cálculo do investimento cumulativo por estudante: ensino médio."
+
+[[coluna]]
+nome = "duracao_teorica_anos_educacao_superior"
+nome_na_fonte = ["Duração Teórica do Ensino (anos) - Níveis de Ensino - Educação Superior"]
+tipo = "int32"
+unidade = "anos"
+descricao = "Duração teórica dos estudos, em anos, usada no cálculo do investimento cumulativo por estudante: educação superior."
+
+[[coluna]]
+nome = "investimento_cumulativo_estudante_todos_niveis"
+nome_na_fonte = ["Investimento Público Direto Cumulativo por Estudante R$1,00 - Todos os Níveis de Ensino"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Estimativa do investimento público direto em educação por estudante, cumulativo ao longo da duração teórica dos estudos, em reais de 2021 atualizados pelo IPCA: todos os níveis de ensino."
+
+[[coluna]]
+nome = "investimento_cumulativo_estudante_educacao_basica"
+nome_na_fonte = ["Investimento Público Direto Cumulativo por Estudante R$1,00 - Níveis de Ensino - Educação Básica"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Estimativa do investimento público direto em educação por estudante, cumulativo ao longo da duração teórica dos estudos, em reais de 2021 atualizados pelo IPCA: educação básica."
+
+[[coluna]]
+nome = "investimento_cumulativo_estudante_educacao_infantil"
+nome_na_fonte = ["Investimento Público Direto Cumulativo por Estudante R$1,00 - Níveis de Ensino - Educação Infantil"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Estimativa do investimento público direto em educação por estudante, cumulativo ao longo da duração teórica dos estudos, em reais de 2021 atualizados pelo IPCA: educação infantil."
+
+[[coluna]]
+nome = "indicador_fundamental_anos_iniciais"
+nome_na_fonte = ["Níveis de Ensino - Ensino Fundamental - De 1ª a 4ª Séries ou Anos Iniciais"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Valor do indicador da tabela de origem para ensino fundamental, anos iniciais (1ª a 4ª série ou 1º ao 5º ano); o indicador depende do arquivo do lake: percentual do investimento público direto em relação ao PIB (`investimento_pib_direto`), percentual do investimento público total em relação ao PIB (`investimento_pib_total`), percentual do investimento direto por estudante em relação ao PIB per capita (`investimento_pib_per_capita`) ou percentual do investimento total em relação ao gasto público social (`investimento_total_gps_nivel`); nos anos iniciais e finais do fundamental, o arquivo `investimento_estudante_duracao_teorica` usa a mesma coluna para o investimento direto cumulativo por estudante, em reais."
+
+[[coluna]]
+nome = "indicador_fundamental_anos_finais"
+nome_na_fonte = ["Níveis de Ensino - Ensino Fundamental - De 5ª a 8ª Séries ou Anos Finais"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Valor do indicador da tabela de origem para ensino fundamental, anos finais (5ª a 8ª série ou 6º ao 9º ano); o indicador depende do arquivo do lake: percentual do investimento público direto em relação ao PIB (`investimento_pib_direto`), percentual do investimento público total em relação ao PIB (`investimento_pib_total`), percentual do investimento direto por estudante em relação ao PIB per capita (`investimento_pib_per_capita`) ou percentual do investimento total em relação ao gasto público social (`investimento_total_gps_nivel`); nos anos iniciais e finais do fundamental, o arquivo `investimento_estudante_duracao_teorica` usa a mesma coluna para o investimento direto cumulativo por estudante, em reais."
+
+[[coluna]]
+nome = "investimento_cumulativo_estudante_ensino_medio"
+nome_na_fonte = ["Investimento Público Direto Cumulativo por Estudante R$1,00 - Níveis de Ensino - Ensino Médio"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Estimativa do investimento público direto em educação por estudante, cumulativo ao longo da duração teórica dos estudos, em reais de 2021 atualizados pelo IPCA: ensino médio."
+
+[[coluna]]
+nome = "investimento_cumulativo_estudante_educacao_superior"
+nome_na_fonte = ["Investimento Público Direto Cumulativo por Estudante R$1,00 - Níveis de Ensino - Educação Superior"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Estimativa do investimento público direto em educação por estudante, cumulativo ao longo da duração teórica dos estudos, em reais de 2021 atualizados pelo IPCA: educação superior."
+
+[[coluna]]
+nome = "investimento_direto_estudante_todos_niveis"
+nome_na_fonte = ["Investimento Público Direto por Estudante (R$1,00) - Todos os Níveis de Ensino", "Investimento Público Direto por Estudante R$1,00 - Todos os Níveis de Ensino"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Estimativa do investimento público direto em educação por estudante no ano, em reais, para todos os níveis de ensino. A coluna reúne duas tabelas da fonte, em valores nominais e em valores reais atualizados para 2021 pelo IPCA; a tabela de origem é a do arquivo do lake (`investimento_estudante_valor_nominal` ou `investimento_estudante_valor_real`)."
+
+[[coluna]]
+nome = "investimento_direto_estudante_educacao_basica"
+nome_na_fonte = ["Investimento Público Direto por Estudante (R$1,00) - Níveis de Ensino - Educação Básica", "Investimento Público Direto por Estudante R$1,00 - Níveis de Ensino - Educação Básica"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Estimativa do investimento público direto em educação por estudante no ano, em reais, para educação básica. A coluna reúne duas tabelas da fonte, em valores nominais e em valores reais atualizados para 2021 pelo IPCA; a tabela de origem é a do arquivo do lake (`investimento_estudante_valor_nominal` ou `investimento_estudante_valor_real`)."
+
+[[coluna]]
+nome = "investimento_direto_estudante_educacao_infantil"
+nome_na_fonte = ["Investimento Público Direto por Estudante (R$1,00) - Níveis de Ensino - Educação Infantil", "Investimento Público Direto por Estudante R$1,00 - Níveis de Ensino - Educação Infantil"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Estimativa do investimento público direto em educação por estudante no ano, em reais, para educação infantil. A coluna reúne duas tabelas da fonte, em valores nominais e em valores reais atualizados para 2021 pelo IPCA; a tabela de origem é a do arquivo do lake (`investimento_estudante_valor_nominal` ou `investimento_estudante_valor_real`)."
+
+[[coluna]]
+nome = "investimento_direto_estudante_fundamental_anos_iniciais"
+nome_na_fonte = ["Investimento Público Direto por Estudante (R$1,00) - Níveis de Ensino - Ensino Fundamental - De 1ª a 4ª Séries ou Anos Iniciais", "Investimento Público Direto por Estudante R$1,00 - Níveis de Ensino - Ensino Fundamental - Anos Iniciais"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Estimativa do investimento público direto em educação por estudante no ano, em reais, para ensino fundamental, anos iniciais (1ª a 4ª série ou 1º ao 5º ano). A coluna reúne duas tabelas da fonte, em valores nominais e em valores reais atualizados para 2021 pelo IPCA; a tabela de origem é a do arquivo do lake (`investimento_estudante_valor_nominal` ou `investimento_estudante_valor_real`)."
+
+[[coluna]]
+nome = "investimento_direto_estudante_fundamental_anos_finais"
+nome_na_fonte = ["Investimento Público Direto por Estudante (R$1,00) - Níveis de Ensino - Ensino Fundamental - De 5ª a 8ª Séries ou Anos Finais", "Investimento Público Direto por Estudante R$1,00 - Níveis de Ensino - Ensino Fundamental - Anos Finais"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Estimativa do investimento público direto em educação por estudante no ano, em reais, para ensino fundamental, anos finais (5ª a 8ª série ou 6º ao 9º ano). A coluna reúne duas tabelas da fonte, em valores nominais e em valores reais atualizados para 2021 pelo IPCA; a tabela de origem é a do arquivo do lake (`investimento_estudante_valor_nominal` ou `investimento_estudante_valor_real`)."
+
+[[coluna]]
+nome = "investimento_direto_estudante_ensino_medio"
+nome_na_fonte = ["Investimento Público Direto por Estudante (R$1,00) - Níveis de Ensino - Ensino Médio", "Investimento Público Direto por Estudante R$1,00 - Níveis de Ensino - Ensino Médio"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Estimativa do investimento público direto em educação por estudante no ano, em reais, para ensino médio. A coluna reúne duas tabelas da fonte, em valores nominais e em valores reais atualizados para 2021 pelo IPCA; a tabela de origem é a do arquivo do lake (`investimento_estudante_valor_nominal` ou `investimento_estudante_valor_real`)."
+
+[[coluna]]
+nome = "investimento_direto_estudante_educacao_superior"
+nome_na_fonte = ["Investimento Público Direto por Estudante (R$1,00) - Níveis de Ensino - Educação Superior", "Investimento Público Direto por Estudante R$1,00 - Níveis de Ensino - Educação Superior"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Estimativa do investimento público direto em educação por estudante no ano, em reais, para educação superior. A coluna reúne duas tabelas da fonte, em valores nominais e em valores reais atualizados para 2021 pelo IPCA; a tabela de origem é a do arquivo do lake (`investimento_estudante_valor_nominal` ou `investimento_estudante_valor_real`)."
+
+[[coluna]]
+nome = "indicador_todos_niveis"
+nome_na_fonte = ["Todos os Níveis de Ensino"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Valor do indicador da tabela de origem para todos os níveis de ensino; o indicador depende do arquivo do lake: percentual do investimento público direto em relação ao PIB (`investimento_pib_direto`), percentual do investimento público total em relação ao PIB (`investimento_pib_total`), percentual do investimento direto por estudante em relação ao PIB per capita (`investimento_pib_per_capita`) ou percentual do investimento total em relação ao gasto público social (`investimento_total_gps_nivel`)."
+
+[[coluna]]
+nome = "indicador_educacao_basica"
+nome_na_fonte = ["Níveis de Ensino - Educação Básica"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Valor do indicador da tabela de origem para educação básica; o indicador depende do arquivo do lake: percentual do investimento público direto em relação ao PIB (`investimento_pib_direto`), percentual do investimento público total em relação ao PIB (`investimento_pib_total`), percentual do investimento direto por estudante em relação ao PIB per capita (`investimento_pib_per_capita`) ou percentual do investimento total em relação ao gasto público social (`investimento_total_gps_nivel`)."
+
+[[coluna]]
+nome = "indicador_educacao_infantil"
+nome_na_fonte = ["Níveis de Ensino - Educação Infantil"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Valor do indicador da tabela de origem para educação infantil; o indicador depende do arquivo do lake: percentual do investimento público direto em relação ao PIB (`investimento_pib_direto`), percentual do investimento público total em relação ao PIB (`investimento_pib_total`), percentual do investimento direto por estudante em relação ao PIB per capita (`investimento_pib_per_capita`) ou percentual do investimento total em relação ao gasto público social (`investimento_total_gps_nivel`)."
+
+[[coluna]]
+nome = "indicador_ensino_medio"
+nome_na_fonte = ["Níveis de Ensino - Ensino Médio"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Valor do indicador da tabela de origem para ensino médio; o indicador depende do arquivo do lake: percentual do investimento público direto em relação ao PIB (`investimento_pib_direto`), percentual do investimento público total em relação ao PIB (`investimento_pib_total`), percentual do investimento direto por estudante em relação ao PIB per capita (`investimento_pib_per_capita`) ou percentual do investimento total em relação ao gasto público social (`investimento_total_gps_nivel`)."
+
+[[coluna]]
+nome = "indicador_educacao_superior"
+nome_na_fonte = ["Níveis de Ensino - Educação Superior"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Valor do indicador da tabela de origem para educação superior; o indicador depende do arquivo do lake: percentual do investimento público direto em relação ao PIB (`investimento_pib_direto`), percentual do investimento público total em relação ao PIB (`investimento_pib_total`), percentual do investimento direto por estudante em relação ao PIB per capita (`investimento_pib_per_capita`) ou percentual do investimento total em relação ao gasto público social (`investimento_total_gps_nivel`)."
+
+[[coluna]]
+nome = "percentual_despesa_todos_niveis_total"
+nome_na_fonte = ["Todos os Níveis de Ensino - Total"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Proporção do investimento público direto em educação, por natureza de despesa, em % do total do grupo «todos os níveis de ensino»: total."
+
+[[coluna]]
+nome = "percentual_despesa_todos_niveis_correntes_total"
+nome_na_fonte = ["Todos os Níveis de Ensino - Despesas Correntes - Total"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Proporção do investimento público direto em educação, por natureza de despesa, em % do total do grupo «todos os níveis de ensino»: despesas correntes (total)."
+
+[[coluna]]
+nome = "percentual_despesa_todos_niveis_correntes_pessoal_encargos"
+nome_na_fonte = ["Todos os Níveis de Ensino - Despesas Correntes - Pessoal Ativo e Encargos Sociais"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Proporção do investimento público direto em educação, por natureza de despesa, em % do total do grupo «todos os níveis de ensino»: despesas correntes com pessoal ativo e encargos sociais."
+
+[[coluna]]
+nome = "percentual_despesa_todos_niveis_correntes_outras"
+nome_na_fonte = ["Todos os Níveis de Ensino - Despesas Correntes - Outras Despesas Correntes"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Proporção do investimento público direto em educação, por natureza de despesa, em % do total do grupo «todos os níveis de ensino»: outras despesas correntes."
+
+[[coluna]]
+nome = "percentual_despesa_todos_niveis_capital"
+nome_na_fonte = ["Todos os Níveis de Ensino - Despesas de Capital"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Proporção do investimento público direto em educação, por natureza de despesa, em % do total do grupo «todos os níveis de ensino»: despesas de capital."
+
+[[coluna]]
+nome = "percentual_despesa_educacao_basica_total"
+nome_na_fonte = ["Educação Básica - Total"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Proporção do investimento público direto em educação, por natureza de despesa, em % do total do grupo «educação básica»: total."
+
+[[coluna]]
+nome = "percentual_despesa_educacao_basica_correntes_total"
+nome_na_fonte = ["Educação Básica - Despesas Correntes - Total"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Proporção do investimento público direto em educação, por natureza de despesa, em % do total do grupo «educação básica»: despesas correntes (total)."
+
+[[coluna]]
+nome = "percentual_despesa_educacao_basica_correntes_pessoal_encargos"
+nome_na_fonte = ["Educação Básica - Despesas Correntes - Pessoal Ativo e Encargos Sociais"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Proporção do investimento público direto em educação, por natureza de despesa, em % do total do grupo «educação básica»: despesas correntes com pessoal ativo e encargos sociais."
+
+[[coluna]]
+nome = "percentual_despesa_educacao_basica_correntes_outras"
+nome_na_fonte = ["Educação Básica - Despesas Correntes - Outras Despesas Correntes"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Proporção do investimento público direto em educação, por natureza de despesa, em % do total do grupo «educação básica»: outras despesas correntes."
+
+[[coluna]]
+nome = "percentual_despesa_educacao_basica_capital"
+nome_na_fonte = ["Educação Básica - Despesas de Capital"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Proporção do investimento público direto em educação, por natureza de despesa, em % do total do grupo «educação básica»: despesas de capital."
+
+[[coluna]]
+nome = "percentual_despesa_educacao_superior_total"
+nome_na_fonte = ["Educação Superior - Total"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Proporção do investimento público direto em educação, por natureza de despesa, em % do total do grupo «educação superior»: total."
+
+[[coluna]]
+nome = "percentual_despesa_educacao_superior_correntes_total"
+nome_na_fonte = ["Educação Superior - Despesas Correntes - Total"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Proporção do investimento público direto em educação, por natureza de despesa, em % do total do grupo «educação superior»: despesas correntes (total)."
+
+[[coluna]]
+nome = "percentual_despesa_educacao_superior_correntes_pessoal_encargos"
+nome_na_fonte = ["Educação Superior - Despesas Correntes - Pessoal Ativo e Encargos Sociais"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Proporção do investimento público direto em educação, por natureza de despesa, em % do total do grupo «educação superior»: despesas correntes com pessoal ativo e encargos sociais."
+
+[[coluna]]
+nome = "percentual_despesa_educacao_superior_correntes_outras"
+nome_na_fonte = ["Educação Superior - Despesas Correntes - Outras Despesas Correntes"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Proporção do investimento público direto em educação, por natureza de despesa, em % do total do grupo «educação superior»: outras despesas correntes."
+
+[[coluna]]
+nome = "percentual_despesa_educacao_superior_capital"
+nome_na_fonte = ["Educação Superior - Despesas de Capital"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Proporção do investimento público direto em educação, por natureza de despesa, em % do total do grupo «educação superior»: despesas de capital."
+
+[[coluna]]
+nome = "percentual_investimento_total_todos_niveis"
+nome_na_fonte = ["Proporção do Investimento Público Total (%) - Todos os Níveis de Ensino"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Proporção do investimento público total em educação que cabe a este nível de ensino, em % do total: todos os níveis de ensino."
+
+[[coluna]]
+nome = "percentual_investimento_total_educacao_basica"
+nome_na_fonte = ["Proporção do Investimento Público Total (%) - Níveis de Ensino - Educação Básica"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Proporção do investimento público total em educação que cabe a este nível de ensino, em % do total: educação básica."
+
+[[coluna]]
+nome = "percentual_investimento_total_educacao_infantil"
+nome_na_fonte = ["Proporção do Investimento Público Total (%) - Níveis de Ensino - Educação Infantil"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Proporção do investimento público total em educação que cabe a este nível de ensino, em % do total: educação infantil."
+
+[[coluna]]
+nome = "percentual_investimento_total_fundamental_anos_iniciais"
+nome_na_fonte = ["Proporção do Investimento Público Total (%) - Níveis de Ensino - Ensino Fundamental - De 1ª a 4ª Séries ou Anos Iniciais"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Proporção do investimento público total em educação que cabe a este nível de ensino, em % do total: ensino fundamental, anos iniciais (1ª a 4ª série ou 1º ao 5º ano)."
+
+[[coluna]]
+nome = "percentual_investimento_total_fundamental_anos_finais"
+nome_na_fonte = ["Proporção do Investimento Público Total (%) - Níveis de Ensino - Ensino Fundamental - De 5ª a 8ª Séries ou Anos Finais"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Proporção do investimento público total em educação que cabe a este nível de ensino, em % do total: ensino fundamental, anos finais (5ª a 8ª série ou 6º ao 9º ano)."
+
+[[coluna]]
+nome = "percentual_investimento_total_ensino_medio"
+nome_na_fonte = ["Proporção do Investimento Público Total (%) - Níveis de Ensino - Ensino Médio"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Proporção do investimento público total em educação que cabe a este nível de ensino, em % do total: ensino médio."
+
+[[coluna]]
+nome = "percentual_investimento_total_educacao_superior"
+nome_na_fonte = ["Proporção do Investimento Público Total (%) - Níveis de Ensino - Educação Superior"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Proporção do investimento público total em educação que cabe a este nível de ensino, em % do total: educação superior."
+
+[[coluna]]
+nome = "variacao_investimento_direto_todos_niveis"
+nome_na_fonte = ["Todos os Níveis de Ensino - ∆% Investimento Direto"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Variação percentual anual do investimento público direto em educação: todos os níveis de ensino."
+
+[[coluna]]
+nome = "variacao_investimento_estudante_todos_niveis"
+nome_na_fonte = ["Todos os Níveis de Ensino - ∆% Investimento por Estudante"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Variação percentual anual do investimento público direto em educação por estudante: todos os níveis de ensino."
+
+[[coluna]]
+nome = "variacao_investimento_direto_educacao_basica"
+nome_na_fonte = ["Educação Básica - ∆% Investimento Direto"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Variação percentual anual do investimento público direto em educação: educação básica."
+
+[[coluna]]
+nome = "variacao_investimento_estudante_educacao_basica"
+nome_na_fonte = ["Educação Básica - ∆% Investimento por Estudante"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Variação percentual anual do investimento público direto em educação por estudante: educação básica."
+
+[[coluna]]
+nome = "variacao_investimento_direto_educacao_infantil"
+nome_na_fonte = ["Educação Infantil - ∆% Investimento Direto"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Variação percentual anual do investimento público direto em educação: educação infantil."
+
+[[coluna]]
+nome = "variacao_investimento_estudante_educacao_infantil"
+nome_na_fonte = ["Educação Infantil - ∆% Investimento por Estudante"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Variação percentual anual do investimento público direto em educação por estudante: educação infantil."
+
+[[coluna]]
+nome = "variacao_investimento_direto_fundamental_anos_iniciais"
+nome_na_fonte = ["Ensino Fundamental - De 1ª a 4ª séries ou anos iniciais - ∆% Investimento Direto"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Variação percentual anual do investimento público direto em educação: ensino fundamental, anos iniciais (1ª a 4ª série ou 1º ao 5º ano)."
+
+[[coluna]]
+nome = "variacao_investimento_estudante_fundamental_anos_iniciais"
+nome_na_fonte = ["Ensino Fundamental - De 1ª a 4ª séries ou anos iniciais - ∆% Investimento por Estudante"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Variação percentual anual do investimento público direto em educação por estudante: ensino fundamental, anos iniciais (1ª a 4ª série ou 1º ao 5º ano)."
+
+[[coluna]]
+nome = "variacao_investimento_direto_fundamental_anos_finais"
+nome_na_fonte = ["Ensino Fundamental - De 5ª a 8ª séries ou anos iniciais - ∆% Investimento Direto"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Variação percentual anual do investimento público direto em educação: ensino fundamental, anos finais (5ª a 8ª série ou 6º ao 9º ano)."
+
+[[coluna]]
+nome = "variacao_investimento_estudante_fundamental_anos_finais"
+nome_na_fonte = ["Ensino Fundamental - De 5ª a 8ª séries ou anos iniciais - ∆% Investimento por Estudante"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Variação percentual anual do investimento público direto em educação por estudante: ensino fundamental, anos finais (5ª a 8ª série ou 6º ao 9º ano)."
+
+[[coluna]]
+nome = "variacao_investimento_direto_ensino_medio"
+nome_na_fonte = ["Ensino Médio - ∆% Investimento Direto"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Variação percentual anual do investimento público direto em educação: ensino médio."
+
+[[coluna]]
+nome = "variacao_investimento_estudante_ensino_medio"
+nome_na_fonte = ["Ensino Médio - ∆% Investimento por Estudante"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Variação percentual anual do investimento público direto em educação por estudante: ensino médio."
+
+[[coluna]]
+nome = "variacao_investimento_direto_educacao_superior"
+nome_na_fonte = ["Educação Superior - ∆% Investimento Direto"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Variação percentual anual do investimento público direto em educação: educação superior."
+
+[[coluna]]
+nome = "variacao_investimento_estudante_educacao_superior"
+nome_na_fonte = ["Educação Superior - ∆% Investimento por Estudante"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Variação percentual anual do investimento público direto em educação por estudante: educação superior."

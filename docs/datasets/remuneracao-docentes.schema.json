@@ -1,153 +1,137 @@
 {
   "fonte": "inep",
   "dataset": "remuneracao-docentes",
-  "gerado_em": "2026-11-16T03:34:44+00:00",
+  "gerado_em": "2026-12-17T21:01:15+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "Ano",
+      "nome": "abrangencia",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2021"
     },
     {
-      "nome": "Abrangência",
+      "nome": "dependencia_administrativa",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2021"
     },
     {
-      "nome": "Dependência administrativa",
+      "nome": "escolaridade_docente",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2021"
     },
     {
-      "nome": "Escolaridade do docente",
+      "nome": "quantidade_docentes_censo_escolar",
       "tipos": [
-        "large_string"
+        "int32"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2021"
     },
     {
-      "nome": "Dados gerais - Número de docentes Censo Escolar",
+      "nome": "percentual_docentes_localizados_rais",
       "tipos": [
-        "int64"
+        "double"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2021"
     },
     {
-      "nome": "Dados gerais - % de docentes localizados na RAIS",
+      "nome": "remuneracao_bruta_primeiro_quartil",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2021"
     },
     {
-      "nome": "Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - 1º quartil",
+      "nome": "remuneracao_bruta_mediana",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2021"
     },
     {
-      "nome": "Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - Mediana",
+      "nome": "remuneracao_bruta_media",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2021"
     },
     {
-      "nome": "Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - Média",
+      "nome": "remuneracao_bruta_terceiro_quartil",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2021"
     },
     {
-      "nome": "Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - 3º quartil",
+      "nome": "remuneracao_bruta_desvio_padrao",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2021"
     },
     {
-      "nome": "Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - Desvio padrão",
+      "nome": "carga_horaria_media_semanal",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2021"
     },
     {
-      "nome": "Dados de remuneração dos docentes localizados na RAIS - Carga horária média semanal",
+      "nome": "remuneracao_media_padronizada_40h",
       "tipos": [
-        "double",
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2021"
     },
     {
-      "nome": "Dados de remuneração dos docentes localizados na RAIS - Remuneração média padronizada para 40h semanais em R$",
+      "nome": "nome_regiao",
       "tipos": [
-        "double",
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2021"
     },
     {
-      "nome": "Região",
+      "nome": "sigla_uf",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2021"
     },
     {
-      "nome": "UF",
+      "nome": "codigo_municipio_ibge",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2014",
       "periodo_fim": "2021"
     },
     {
-      "nome": "Código do município",
+      "nome": "nome_municipio",
       "tipos": [
-        "int64"
+        "string"
       ],
-      "periodo_inicio": "2021",
-      "periodo_fim": "2021"
-    },
-    {
-      "nome": "Nome do município",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2021",
+      "periodo_inicio": "2014",
       "periodo_fim": "2021"
     }
   ],

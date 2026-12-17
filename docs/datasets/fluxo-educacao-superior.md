@@ -23,27 +23,27 @@ dataset:
     chave: []
     colunas: 23
   unidades_de_medida:
-    Ano Fluxo: ano ou código
-    Total: '%'
-    Sexo - Feminino: '%'
-    Sexo - Masculino: '%'
-    Cor-Raça - Amarela: '%'
-    Cor-Raça - Branca: '%'
-    Cor-Raça - Indígena: '%'
-    Cor-Raça - Parda: '%'
-    Cor-Raça - Preta: '%'
-    Cor-Raça - Sem Declaração 1: '%'
-    Faixa de Idade - Até 19 anos: '%'
-    Faixa de Idade - 20 a 22 anos: '%'
-    Faixa de Idade - 23 e 24 anos: '%'
-    Faixa de Idade - 25 a 29 anos: '%'
-    Faixa de Idade - 30 a 39 anos: '%'
-    Faixa de Idade - 40 a 49 anos: '%'
-    Faixa de Idade - 50 anos ou mais: '%'
-    Deficiência - Sim: '%'
-    Deficiência - Não: '%'
-    Preto/Pardo/Indígena (PPI) - Sim: '%'
-    Preto/Pardo/Indígena (PPI) - Não 1: '%'
+    periodo_fluxo: ano ou código
+    taxa_total: '%'
+    taxa_sexo_feminino: '%'
+    taxa_sexo_masculino: '%'
+    taxa_cor_raca_amarela: '%'
+    taxa_cor_raca_branca: '%'
+    taxa_cor_raca_indigena: '%'
+    taxa_cor_raca_parda: '%'
+    taxa_cor_raca_preta: '%'
+    taxa_cor_raca_sem_declaracao: '%'
+    taxa_idade_ate_19_anos: '%'
+    taxa_idade_20_a_22_anos: '%'
+    taxa_idade_23_e_24_anos: '%'
+    taxa_idade_25_a_29_anos: '%'
+    taxa_idade_30_a_39_anos: '%'
+    taxa_idade_40_a_49_anos: '%'
+    taxa_idade_50_anos_ou_mais: '%'
+    taxa_deficiencia_sim: '%'
+    taxa_deficiencia_nao: '%'
+    taxa_ppi_sim: '%'
+    taxa_ppi_nao: '%'
   dados_pessoais: nenhum
   eras: []
   revisado_em: '2026-11-15'
@@ -75,7 +75,7 @@ Indicadores de fluxo da educação superior do Inep (taxas de evasão, conclusã
 | Partições | `ano` |
 | Chave | — |
 | Colunas | 23 |
-| Unidades de medida | `Ano Fluxo`: ano ou código; `Total`: %; `Sexo - Feminino`: %; `Sexo - Masculino`: %; `Cor-Raça - Amarela`: %; `Cor-Raça - Branca`: %; `Cor-Raça - Indígena`: %; `Cor-Raça - Parda`: %; `Cor-Raça - Preta`: %; `Cor-Raça - Sem Declaração 1`: %; `Faixa de Idade - Até 19 anos`: %; `Faixa de Idade - 20 a 22 anos`: %; `Faixa de Idade - 23 e 24 anos`: %; `Faixa de Idade - 25 a 29 anos`: %; `Faixa de Idade - 30 a 39 anos`: %; `Faixa de Idade - 40 a 49 anos`: %; `Faixa de Idade - 50 anos ou mais`: %; `Deficiência - Sim`: %; `Deficiência - Não`: %; `Preto/Pardo/Indígena (PPI) - Sim`: %; `Preto/Pardo/Indígena (PPI) - Não 1`: % |
+| Unidades de medida | `periodo_fluxo`: ano ou código; `taxa_total`: %; `taxa_sexo_feminino`: %; `taxa_sexo_masculino`: %; `taxa_cor_raca_amarela`: %; `taxa_cor_raca_branca`: %; `taxa_cor_raca_indigena`: %; `taxa_cor_raca_parda`: %; `taxa_cor_raca_preta`: %; `taxa_cor_raca_sem_declaracao`: %; `taxa_idade_ate_19_anos`: %; `taxa_idade_20_a_22_anos`: %; `taxa_idade_23_e_24_anos`: %; `taxa_idade_25_a_29_anos`: %; `taxa_idade_30_a_39_anos`: %; `taxa_idade_40_a_49_anos`: %; `taxa_idade_50_anos_ou_mais`: %; `taxa_deficiencia_sim`: %; `taxa_deficiencia_nao`: %; `taxa_ppi_sim`: %; `taxa_ppi_nao`: % |
 | Dados pessoais | nenhum |
 | Eras | nenhuma |
 | Revisado em | 2026-11-15 |
@@ -101,59 +101,59 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 ## Variáveis
 
-A fonte não publica dicionário de variáveis para estes indicadores: o significado de cada coluna está no título da planilha, nos cabeçalhos e nas notas de rodapé. A descrição de cada coluna abaixo é derivada do nome da coluna no lake, que reúne os níveis do cabeçalho da planilha separados por ` - `.
-A coluna *Arquivos* diz de que arquivo do lake vem a coluna (o nome do arquivo sem o ano); a coluna *Período* diz em que edições ela existe.
+A fonte não publica dicionário de variáveis para estes indicadores: o significado de cada coluna vem do título da planilha, dos cabeçalhos e das notas de rodapé, e as descrições abaixo foram escritas a partir deles. A coluna *Na fonte* traz o cabeçalho da planilha (todos os que a fonte usou nas edições, quando mudaram) e a coluna *Período* diz em que edições a coluna existe.
 
-| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período | Arquivos |
-|---|---|---|---|---|---|---|
-| `Ano Fluxo` | `Ano Fluxo` | texto | Coluna «Ano Fluxo» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo | `indic_brasil`, `indic_regiao`, `indic_uf` |
-| `Total` | `Total` | decimal | Coluna «Total» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo | `indic_brasil`, `indic_regiao`, `indic_uf` |
-| `Sexo - Feminino` | `Sexo - Feminino` | decimal | Valor de «Sexo» no recorte «Feminino»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `indic_brasil`, `indic_regiao`, `indic_uf` |
-| `Sexo - Masculino` | `Sexo - Masculino` | decimal | Valor de «Sexo» no recorte «Masculino»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `indic_brasil`, `indic_regiao`, `indic_uf` |
-| `Cor-Raça - Amarela` | `Cor-Raça - Amarela` | decimal | Valor de «Cor-Raça» no recorte «Amarela»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `indic_brasil`, `indic_regiao` |
-| `Cor-Raça - Branca` | `Cor-Raça - Branca` | decimal | Valor de «Cor-Raça» no recorte «Branca»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `indic_brasil`, `indic_regiao` |
-| `Cor-Raça - Indígena` | `Cor-Raça - Indígena` | decimal | Valor de «Cor-Raça» no recorte «Indígena»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `indic_brasil`, `indic_regiao` |
-| `Cor-Raça - Parda` | `Cor-Raça - Parda` | decimal | Valor de «Cor-Raça» no recorte «Parda»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `indic_brasil`, `indic_regiao` |
-| `Cor-Raça - Preta` | `Cor-Raça - Preta` | decimal | Valor de «Cor-Raça» no recorte «Preta»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `indic_brasil`, `indic_regiao` |
-| `Cor-Raça - Sem Declaração 1` | `Cor-Raça - Sem Declaração 1` | decimal | Valor de «Cor-Raça» no recorte «Sem Declaração 1»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `indic_brasil`, `indic_regiao` |
-| `Faixa de Idade - Até 19 anos` | `Faixa de Idade - Até 19 anos` | decimal | Valor de «Faixa de Idade» no recorte «Até 19 anos»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `indic_brasil`, `indic_regiao`, `indic_uf` |
-| `Faixa de Idade - 20 a 22 anos` | `Faixa de Idade - 20 a 22 anos` | decimal | Valor de «Faixa de Idade» no recorte «20 a 22 anos»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `indic_brasil`, `indic_regiao`, `indic_uf` |
-| `Faixa de Idade - 23 e 24 anos` | `Faixa de Idade - 23 e 24 anos` | decimal | Valor de «Faixa de Idade» no recorte «23 e 24 anos»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `indic_brasil`, `indic_regiao`, `indic_uf` |
-| `Faixa de Idade - 25 a 29 anos` | `Faixa de Idade - 25 a 29 anos` | decimal | Valor de «Faixa de Idade» no recorte «25 a 29 anos»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `indic_brasil`, `indic_regiao`, `indic_uf` |
-| `Faixa de Idade - 30 a 39 anos` | `Faixa de Idade - 30 a 39 anos` | decimal | Valor de «Faixa de Idade» no recorte «30 a 39 anos»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `indic_brasil`, `indic_regiao`, `indic_uf` |
-| `Faixa de Idade - 40 a 49 anos` | `Faixa de Idade - 40 a 49 anos` | decimal | Valor de «Faixa de Idade» no recorte «40 a 49 anos»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `indic_brasil`, `indic_regiao`, `indic_uf` |
-| `Faixa de Idade - 50 anos ou mais` | `Faixa de Idade - 50 anos ou mais` | decimal | Valor de «Faixa de Idade» no recorte «50 anos ou mais»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `indic_brasil`, `indic_regiao`, `indic_uf` |
-| `Deficiência - Sim` | `Deficiência - Sim` | decimal | Valor de «Deficiência» no recorte «Sim»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `indic_brasil`, `indic_regiao`, `indic_uf` |
-| `Deficiência - Não` | `Deficiência - Não` | decimal | Valor de «Deficiência» no recorte «Não»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `indic_brasil`, `indic_regiao`, `indic_uf` |
-| `Região Geográfica` | `Região Geográfica` | texto | Coluna «Região Geográfica» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo | `indic_regiao` |
-| `Unidade da Federação` | `Unidade da Federação` | texto | Coluna «Unidade da Federação» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo | `indic_uf` |
-| `Preto/Pardo/Indígena (PPI) - Sim` | `Preto/Pardo/Indígena (PPI) - Sim` | decimal | Valor de «Preto/Pardo/Indígena (PPI)» no recorte «Sim»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `indic_uf` |
-| `Preto/Pardo/Indígena (PPI) - Não 1` | `Preto/Pardo/Indígena (PPI) - Não 1` | decimal | Valor de «Preto/Pardo/Indígena (PPI)» no recorte «Não 1»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `indic_uf` |
+| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
+|---|---|---|---|---|---|
+| `periodo_fluxo` | `Ano Fluxo` | texto | Período de dois anos subsequentes que o fluxo cobre, no formato «2010-2011» (ano de referência e ano seguinte). Nas planilhas de regiões e UFs a fonte só preenche a primeira linha de cada bloco (células mescladas), e as demais ficam vazias. | — | 2010 |
+| `taxa_total` | `Total` | número | Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para todos os alunos de graduação do recorte. | % | 2010 |
+| `taxa_sexo_feminino` | `Sexo - Feminino` | número | Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «sexo feminino». | % | 2010 |
+| `taxa_sexo_masculino` | `Sexo - Masculino` | número | Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «sexo masculino». | % | 2010 |
+| `taxa_cor_raca_amarela` | `Cor-Raça - Amarela` | número | Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «cor/raça amarela». | % | 2010 |
+| `taxa_cor_raca_branca` | `Cor-Raça - Branca` | número | Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «cor/raça branca». | % | 2010 |
+| `taxa_cor_raca_indigena` | `Cor-Raça - Indígena` | número | Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «cor/raça indígena». | % | 2010 |
+| `taxa_cor_raca_parda` | `Cor-Raça - Parda` | número | Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «cor/raça parda». | % | 2010 |
+| `taxa_cor_raca_preta` | `Cor-Raça - Preta` | número | Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «cor/raça preta». | % | 2010 |
+| `taxa_cor_raca_sem_declaracao` | `Cor-Raça - Sem Declaração 1` / `Cor-Raça - Sem Declaração` | número | Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «cor/raça sem declaração». | % | 2010 |
+| `taxa_idade_ate_19_anos` | `Faixa de Idade - Até 19 anos` | número | Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «alunos com até 19 anos». | % | 2010 |
+| `taxa_idade_20_a_22_anos` | `Faixa de Idade - 20 a 22 anos` | número | Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «alunos de 20 a 22 anos». | % | 2010 |
+| `taxa_idade_23_e_24_anos` | `Faixa de Idade - 23 e 24 anos` | número | Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «alunos de 23 e 24 anos». | % | 2010 |
+| `taxa_idade_25_a_29_anos` | `Faixa de Idade - 25 a 29 anos` | número | Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «alunos de 25 a 29 anos». | % | 2010 |
+| `taxa_idade_30_a_39_anos` | `Faixa de Idade - 30 a 39 anos` | número | Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «alunos de 30 a 39 anos». | % | 2010 |
+| `taxa_idade_40_a_49_anos` | `Faixa de Idade - 40 a 49 anos` | número | Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «alunos de 40 a 49 anos». | % | 2010 |
+| `taxa_idade_50_anos_ou_mais` | `Faixa de Idade - 50 anos ou mais` | número | Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «alunos com 50 anos ou mais». | % | 2010 |
+| `taxa_deficiencia_sim` | `Deficiência - Sim` | número | Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «alunos com deficiência». | % | 2010 |
+| `taxa_deficiencia_nao` | `Deficiência - Não` | número | Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «alunos sem deficiência». | % | 2010 |
+| `nome_regiao` | `Região Geográfica` | texto | Nome da grande região (Norte, Nordeste, Sudeste, Sul, Centro-Oeste), nas planilhas de regiões. | — | 2010 |
+| `nome_uf` | `Unidade da Federação` | texto | Nome da unidade da federação, nas planilhas de UFs. | — | 2010 |
+| `taxa_ppi_sim` | `Preto/Pardo/Indígena (PPI) - Sim` | número | Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «alunos pretos, pardos ou indígenas (PPI)». | % | 2010 |
+| `taxa_ppi_nao` | `Preto/Pardo/Indígena (PPI) - Não 1` / `Preto/Pardo/Indígena (PPI) - Não` | número | Taxa do indicador de fluxo da planilha de origem, em %: evasão, conclusão, retenção ou permanência, conforme o sufixo do arquivo do lake (`_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia`; um Parquet por indicador), para o grupo «alunos que não são pretos, pardos nem indígenas (PPI)». | % | 2010 |
 
 ## No lake
 
+- **Parquet tipado, com nomes descritivos.** O conversor grava cada coluna com o tipo do contrato de colunas do dataset (`quantilica.schema_version` 2; texto, inteiros, decimais, datas e lógicos, sem coluna nula) e com o nome descritivo da primeira coluna da tabela *Variáveis*; a coluna *Na fonte* lista os nomes que a fonte usa (e o lake anterior, em texto, gravava em minúsculas). Códigos e identificadores seguem como texto, com os zeros à esquerda.
 - Dataset `inep/fluxo-educacao-superior`, particionado por `ano` (tirado do nome do arquivo de origem)
 - Um Parquet por planilha. O conversor acha o cabeçalho real, junta os níveis num nome só (` - `), tira título, notas e rodapé e tipa as colunas (número ou texto).
 - Nesta documentação, o esquema de referência vem de conversão local, com o conversor atual, dos arquivos do catálogo.
-- Nomes de coluna saem como estão na planilha (com maiúsculas, acentos e espaços). Nesta página, espaços nas pontas foram removidos e `|` virou `/`, porque a verificação da documentação não os aceita.
+- Os nomes das colunas são os do contrato de colunas do dataset (descritivos, em minúsculas, sem acento); a coluna *Na fonte* da tabela *Variáveis* lista os cabeçalhos da planilha que alimentam cada uma. Cabeçalhos que a fonte escreveu de forma diferente em edições distintas para o mesmo conceito alimentam uma só coluna. Remissões de nota no fim do cabeçalho (`*`, `¹`) já saem na leitura da planilha, e os marcadores de sem dado (`--`, `-`, `...`, `*`, `***`) viram nulo.
 
 ## Cuidados de uso
 
-- **Os nomes de coluna mudam entre edições.** Os títulos das planilhas e os níveis do cabeçalho variam; junte edições pelo nome e confira a coluna *Período*.
-- **Tipos mistos.** Uma coluna que aparece com mais de um tipo no esquema (número e texto) é número em umas edições e texto em outras, por exemplo por causa de marcadores de ausência ou sigilo da planilha; faça o cast ao empilhar.
-- **Colunas de identificação variam por recorte.** Os arquivos de Brasil, regiões e UFs, de municípios e de escolas têm colunas diferentes; as linhas de totais (Brasil, região) convivem com as de UF no mesmo arquivo.
-- **Descrições derivadas do cabeçalho.** A fonte não traz dicionário; consulte o título e as notas da planilha de origem e a nota técnica do Inep para a definição do indicador.
+- **Um conceito, um nome.** O contrato junta numa só coluna os cabeçalhos que a fonte escreveu de forma diferente em cada edição; confira a coluna *Período* para saber em que edições a coluna existe e a nota técnica do Inep quando a definição do indicador mudou.
+- **Tipos fixos.** Cada coluna tem um só tipo em todos os arquivos (contrato de colunas): percentuais e médias em `float64` (unidade na tabela *Variáveis*), contagens em inteiros, códigos e identificadores em texto. Ausência de dado vira nulo; valor que não converte, acima de 0,1% das linhas do arquivo, derruba a conversão.
+- **Um arquivo por indicador, mesmas colunas.** A pasta de trabalho de cada recorte tem uma aba por indicador (`TX_EVASAO`, `TX_CONCLUSAO`, `TX_RETENCAO` e `TX_PERMANENCIA`) e o conversor grava um Parquet por aba, com o sufixo `_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia` no nome do arquivo; as colunas `taxa_*` têm o mesmo nome nos quatro, e só o arquivo diz qual indicador é. A tabela de arquivos acima mostra o arquivo de evasão. Nos arquivos de regiões e de UFs `periodo_fluxo` só vem preenchido na primeira linha de cada bloco (células mescladas da planilha); nas demais fica vazio.
+- **Descrições escritas à mão.** A fonte não traz dicionário; as descrições foram escritas a partir do título e dos cabeçalhos da planilha. Consulte a nota técnica do Inep para a definição exata do indicador.
 
 ## Exemplos
 
-Primeiras linhas do arquivo `indic_brasil_2010_2024.parquet` da edição mais recente do lake (ano 2010):
+Primeiras linhas do arquivo `indic_brasil_2010_2024_tx_evasao.parquet` da edição mais recente do lake (ano 2010):
 
 ```python
 import duckdb
 
 duckdb.sql("""
-    SELECT "Ano Fluxo", "Total", "Sexo - Feminino"
-    FROM read_parquet('lake/inep/fluxo-educacao-superior/ano=2010/indicadores-fluxo-educacao-superior-indicadores-fluxo-brasil-2010-2024__indic_brasil_2010_2024.parquet')
+    SELECT periodo_fluxo, taxa_total, taxa_sexo_feminino
+    FROM read_parquet('lake/inep/fluxo-educacao-superior/ano=2010/indicadores-fluxo-educacao-superior-indicadores-fluxo-brasil-2010-2024__indic_brasil_2010_2024_tx_evasao.parquet')
     LIMIT 10
 """).show()
 ```

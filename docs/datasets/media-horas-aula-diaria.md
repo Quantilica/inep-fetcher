@@ -21,79 +21,79 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 81
+    colunas: 32
   unidades_de_medida:
-    Ano: ano ou código
-    Código da UF: ano ou código
-    Código do Município: ano ou código
-    Código da Escola: ano ou código
-    Hora-aula diária média - Educação Infantil - Creche: horas-aula por dia
-    Hora-aula diária média - Educação Infantil - Pré-Escola: horas-aula por dia
-    Hora-aula diária média - Educação Infantil - Total Ed. Infantil: horas-aula por dia
-    Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 1º Ano: horas-aula por dia
-    Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 1ª Série/ - 2º Ano: horas-aula por dia
-    Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 2ª Série/ - 3º Ano: horas-aula por dia
-    Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 3ª Série/ - 4º Ano: horas-aula por dia
-    Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 4ª Série/ - 5º Ano: horas-aula por dia
-    Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 5ª Série/ - 6º Ano: horas-aula por dia
-    Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 6ª Série/ - 7º Ano: horas-aula por dia
-    Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 7ª Série/ - 8º Ano: horas-aula por dia
-    Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 8ª Série/ - 9º Ano: horas-aula por dia
-    Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 1ª a 4ª Série - 1º ao 5º Ano: horas-aula por dia
-    Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 5ª a 8ª Série - 6º ao 9º Ano: horas-aula por dia
-    Hora-aula diária média - Ensino Fundamental 8 e 9 anos - TOTAL FUNDAMENTAL 8 E 9 ANOS: horas-aula por dia
-    Hora-aula diária média - Ensino Médio - 1ª Série Médio: horas-aula por dia
-    Hora-aula diária média - Ensino Médio - 2ª Série Médio: horas-aula por dia
-    Hora-aula diária média - Ensino Médio - 3ª Série Médio: horas-aula por dia
-    Hora-aula diária média - Ensino Médio - 4ª Série Médio: horas-aula por dia
-    Hora-aula diária média - Ensino Médio - Médio Não-Seriado: horas-aula por dia
-    Hora-aula diária média - Ensino Médio - Total Médio: horas-aula por dia
-    Hora-aula diária média - Educação Infantil - Total: horas-aula por dia
-    Hora-aula diária média - Ensino Fundamental 8 e 9 anos - Total: horas-aula por dia
-    Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 1º ao 5º Ano: horas-aula por dia
-    Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 6º ao 9º Ano: horas-aula por dia
-    Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 2º Ano: horas-aula por dia
-    Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 3º Ano: horas-aula por dia
-    Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 4º Ano: horas-aula por dia
-    Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 5º Ano: horas-aula por dia
-    Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 6º Ano: horas-aula por dia
-    Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 7º Ano: horas-aula por dia
-    Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 8º Ano: horas-aula por dia
-    Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 9º Ano: horas-aula por dia
-    Hora-aula diária média - Ensino Médio - Total: horas-aula por dia
-    Educação Infantil - Total: horas-aula por dia
-    Educação Infantil - Creche: horas-aula por dia
-    Educação Infantil - Pré-Escola: horas-aula por dia
-    Ensino Fundamental 8 e 9 anos - Total: horas-aula por dia
-    Ensino Fundamental 8 e 9 anos - Anos Iniciais: horas-aula por dia
-    Ensino Fundamental 8 e 9 anos - Anos Finais: horas-aula por dia
-    Ensino Fundamental 8 e 9 anos - 1º Ano: horas-aula por dia
-    Ensino Fundamental 8 e 9 anos - 2º Ano: horas-aula por dia
-    Ensino Fundamental 8 e 9 anos - 3º Ano: horas-aula por dia
-    Ensino Fundamental 8 e 9 anos - 4º Ano: horas-aula por dia
-    Ensino Fundamental 8 e 9 anos - 5º Ano: horas-aula por dia
-    Ensino Fundamental 8 e 9 anos - 6º Ano: horas-aula por dia
-    Ensino Fundamental 8 e 9 anos - 7º Ano: horas-aula por dia
-    Ensino Fundamental 8 e 9 anos - 8º Ano: horas-aula por dia
-    Ensino Fundamental 8 e 9 anos - 9º Ano: horas-aula por dia
-    Ensino Médio - Total: horas-aula por dia
-    Ensino Médio - 1ª Série: horas-aula por dia
-    Ensino Médio - 2ª Série: horas-aula por dia
-    Ensino Médio - 3ª Série: horas-aula por dia
-    Ensino Médio - 4ª Série: horas-aula por dia
-    Ensino Médio - Não-Seriado: horas-aula por dia
-    Ensino Fundamental - Total: horas-aula por dia
-    Ensino Fundamental - Anos Iniciais: horas-aula por dia
-    Ensino Fundamental - Anos Finais: horas-aula por dia
-    Ensino Fundamental - 1º Ano: horas-aula por dia
-    Ensino Fundamental - 2º Ano: horas-aula por dia
-    Ensino Fundamental - 3º Ano: horas-aula por dia
-    Ensino Fundamental - 4º Ano: horas-aula por dia
-    Ensino Fundamental - 5º Ano: horas-aula por dia
-    Ensino Fundamental - 6º Ano: horas-aula por dia
-    Ensino Fundamental - 7º Ano: horas-aula por dia
-    Ensino Fundamental - 8º Ano: horas-aula por dia
-    Ensino Fundamental - 9º Ano: horas-aula por dia
+    ano: ano ou código
+    codigo_uf: ano ou código
+    codigo_municipio_ibge: ano ou código
+    codigo_escola: ano ou código
+    media_horas_aula_diaria_infantil_creche: horas-aula por dia
+    media_horas_aula_diaria_infantil_pre_escola: horas-aula por dia
+    media_horas_aula_diaria_infantil_total: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_1: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_2: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_3: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_4: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_5: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_6: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_7: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_8: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_9: horas-aula por dia
+    media_horas_aula_diaria_fundamental_anos_iniciais: horas-aula por dia
+    media_horas_aula_diaria_fundamental_anos_finais: horas-aula por dia
+    media_horas_aula_diaria_fundamental_total: horas-aula por dia
+    media_horas_aula_diaria_medio_serie_1: horas-aula por dia
+    media_horas_aula_diaria_medio_serie_2: horas-aula por dia
+    media_horas_aula_diaria_medio_serie_3: horas-aula por dia
+    media_horas_aula_diaria_medio_serie_4: horas-aula por dia
+    media_horas_aula_diaria_medio_nao_seriado: horas-aula por dia
+    media_horas_aula_diaria_medio_total: horas-aula por dia
+    media_horas_aula_diaria_infantil_total: horas-aula por dia
+    media_horas_aula_diaria_fundamental_total: horas-aula por dia
+    media_horas_aula_diaria_fundamental_anos_iniciais: horas-aula por dia
+    media_horas_aula_diaria_fundamental_anos_finais: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_2: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_3: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_4: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_5: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_6: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_7: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_8: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_9: horas-aula por dia
+    media_horas_aula_diaria_medio_total: horas-aula por dia
+    media_horas_aula_diaria_infantil_total: horas-aula por dia
+    media_horas_aula_diaria_infantil_creche: horas-aula por dia
+    media_horas_aula_diaria_infantil_pre_escola: horas-aula por dia
+    media_horas_aula_diaria_fundamental_total: horas-aula por dia
+    media_horas_aula_diaria_fundamental_anos_iniciais: horas-aula por dia
+    media_horas_aula_diaria_fundamental_anos_finais: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_1: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_2: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_3: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_4: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_5: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_6: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_7: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_8: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_9: horas-aula por dia
+    media_horas_aula_diaria_medio_total: horas-aula por dia
+    media_horas_aula_diaria_medio_serie_1: horas-aula por dia
+    media_horas_aula_diaria_medio_serie_2: horas-aula por dia
+    media_horas_aula_diaria_medio_serie_3: horas-aula por dia
+    media_horas_aula_diaria_medio_serie_4: horas-aula por dia
+    media_horas_aula_diaria_medio_nao_seriado: horas-aula por dia
+    media_horas_aula_diaria_fundamental_total: horas-aula por dia
+    media_horas_aula_diaria_fundamental_anos_iniciais: horas-aula por dia
+    media_horas_aula_diaria_fundamental_anos_finais: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_1: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_2: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_3: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_4: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_5: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_6: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_7: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_8: horas-aula por dia
+    media_horas_aula_diaria_fundamental_ano_9: horas-aula por dia
   dados_pessoais: nenhum
   eras: []
   revisado_em: '2026-11-15'
@@ -124,8 +124,8 @@ Indicador do Inep com a média de horas-aula diária, calculada a partir do Cens
 | Estado no lake | convertido |
 | Partições | `ano` |
 | Chave | — |
-| Colunas | 81 |
-| Unidades de medida | `Ano`: ano ou código; `Código da UF`: ano ou código; `Código do Município`: ano ou código; `Código da Escola`: ano ou código; `Hora-aula diária média - Educação Infantil - Creche`: horas-aula por dia; `Hora-aula diária média - Educação Infantil - Pré-Escola`: horas-aula por dia; `Hora-aula diária média - Educação Infantil - Total Ed. Infantil`: horas-aula por dia; `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 1º Ano`: horas-aula por dia; `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 1ª Série/ - 2º Ano`: horas-aula por dia; `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 2ª Série/ - 3º Ano`: horas-aula por dia; `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 3ª Série/ - 4º Ano`: horas-aula por dia; `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 4ª Série/ - 5º Ano`: horas-aula por dia; `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 5ª Série/ - 6º Ano`: horas-aula por dia; `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 6ª Série/ - 7º Ano`: horas-aula por dia; `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 7ª Série/ - 8º Ano`: horas-aula por dia; `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 8ª Série/ - 9º Ano`: horas-aula por dia; `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 1ª a 4ª Série - 1º ao 5º Ano`: horas-aula por dia; `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 5ª a 8ª Série - 6º ao 9º Ano`: horas-aula por dia; `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - TOTAL FUNDAMENTAL 8 E 9 ANOS`: horas-aula por dia; `Hora-aula diária média - Ensino Médio - 1ª Série Médio`: horas-aula por dia; `Hora-aula diária média - Ensino Médio - 2ª Série Médio`: horas-aula por dia; `Hora-aula diária média - Ensino Médio - 3ª Série Médio`: horas-aula por dia; `Hora-aula diária média - Ensino Médio - 4ª Série Médio`: horas-aula por dia; `Hora-aula diária média - Ensino Médio - Médio Não-Seriado`: horas-aula por dia; `Hora-aula diária média - Ensino Médio - Total Médio`: horas-aula por dia; `Hora-aula diária média - Educação Infantil - Total`: horas-aula por dia; `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - Total`: horas-aula por dia; `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 1º ao 5º Ano`: horas-aula por dia; `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 6º ao 9º Ano`: horas-aula por dia; `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 2º Ano`: horas-aula por dia; `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 3º Ano`: horas-aula por dia; `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 4º Ano`: horas-aula por dia; `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 5º Ano`: horas-aula por dia; `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 6º Ano`: horas-aula por dia; `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 7º Ano`: horas-aula por dia; `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 8º Ano`: horas-aula por dia; `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 9º Ano`: horas-aula por dia; `Hora-aula diária média - Ensino Médio - Total`: horas-aula por dia; `Educação Infantil - Total`: horas-aula por dia; `Educação Infantil - Creche`: horas-aula por dia; `Educação Infantil - Pré-Escola`: horas-aula por dia; `Ensino Fundamental 8 e 9 anos - Total`: horas-aula por dia; `Ensino Fundamental 8 e 9 anos - Anos Iniciais`: horas-aula por dia; `Ensino Fundamental 8 e 9 anos - Anos Finais`: horas-aula por dia; `Ensino Fundamental 8 e 9 anos - 1º Ano`: horas-aula por dia; `Ensino Fundamental 8 e 9 anos - 2º Ano`: horas-aula por dia; `Ensino Fundamental 8 e 9 anos - 3º Ano`: horas-aula por dia; `Ensino Fundamental 8 e 9 anos - 4º Ano`: horas-aula por dia; `Ensino Fundamental 8 e 9 anos - 5º Ano`: horas-aula por dia; `Ensino Fundamental 8 e 9 anos - 6º Ano`: horas-aula por dia; `Ensino Fundamental 8 e 9 anos - 7º Ano`: horas-aula por dia; `Ensino Fundamental 8 e 9 anos - 8º Ano`: horas-aula por dia; `Ensino Fundamental 8 e 9 anos - 9º Ano`: horas-aula por dia; `Ensino Médio - Total`: horas-aula por dia; `Ensino Médio - 1ª Série`: horas-aula por dia; `Ensino Médio - 2ª Série`: horas-aula por dia; `Ensino Médio - 3ª Série`: horas-aula por dia; `Ensino Médio - 4ª Série`: horas-aula por dia; `Ensino Médio - Não-Seriado`: horas-aula por dia; `Ensino Fundamental - Total`: horas-aula por dia; `Ensino Fundamental - Anos Iniciais`: horas-aula por dia; `Ensino Fundamental - Anos Finais`: horas-aula por dia; `Ensino Fundamental - 1º Ano`: horas-aula por dia; `Ensino Fundamental - 2º Ano`: horas-aula por dia; `Ensino Fundamental - 3º Ano`: horas-aula por dia; `Ensino Fundamental - 4º Ano`: horas-aula por dia; `Ensino Fundamental - 5º Ano`: horas-aula por dia; `Ensino Fundamental - 6º Ano`: horas-aula por dia; `Ensino Fundamental - 7º Ano`: horas-aula por dia; `Ensino Fundamental - 8º Ano`: horas-aula por dia; `Ensino Fundamental - 9º Ano`: horas-aula por dia |
+| Colunas | 32 |
+| Unidades de medida | `ano`: ano ou código; `codigo_uf`: ano ou código; `codigo_municipio_ibge`: ano ou código; `codigo_escola`: ano ou código; `media_horas_aula_diaria_infantil_creche`: horas-aula por dia; `media_horas_aula_diaria_infantil_pre_escola`: horas-aula por dia; `media_horas_aula_diaria_infantil_total`: horas-aula por dia; `media_horas_aula_diaria_fundamental_ano_1`: horas-aula por dia; `media_horas_aula_diaria_fundamental_ano_2`: horas-aula por dia; `media_horas_aula_diaria_fundamental_ano_3`: horas-aula por dia; `media_horas_aula_diaria_fundamental_ano_4`: horas-aula por dia; `media_horas_aula_diaria_fundamental_ano_5`: horas-aula por dia; `media_horas_aula_diaria_fundamental_ano_6`: horas-aula por dia; `media_horas_aula_diaria_fundamental_ano_7`: horas-aula por dia; `media_horas_aula_diaria_fundamental_ano_8`: horas-aula por dia; `media_horas_aula_diaria_fundamental_ano_9`: horas-aula por dia; `media_horas_aula_diaria_fundamental_anos_iniciais`: horas-aula por dia; `media_horas_aula_diaria_fundamental_anos_finais`: horas-aula por dia; `media_horas_aula_diaria_fundamental_total`: horas-aula por dia; `media_horas_aula_diaria_medio_serie_1`: horas-aula por dia; `media_horas_aula_diaria_medio_serie_2`: horas-aula por dia; `media_horas_aula_diaria_medio_serie_3`: horas-aula por dia; `media_horas_aula_diaria_medio_serie_4`: horas-aula por dia; `media_horas_aula_diaria_medio_nao_seriado`: horas-aula por dia; `media_horas_aula_diaria_medio_total`: horas-aula por dia |
 | Dados pessoais | nenhum |
 | Eras | nenhuma |
 | Revisado em | 2026-11-15 |
@@ -146,125 +146,78 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 | Ano | Arquivos (colunas) |
 |---|---|
-| 2010 | `media_horas_aula_brasil` (25); `media_horas_aula_regies` (25); `media_horas_aula_ufs` (27) |
-| 2011 | `horas_aula_brasil` (25); `horas_aula_regioes` (25); `horas_aula_ufs` (27) |
-| 2012 | `horas_aula_brasil` (25); `horas_aula_regioes` (25); `horas_aula_ufs` (27) |
-| 2013 | `media_horas_aula_brasil` (25); `media_horas_aula_regies` (25); `media_horas_aula_ufs` (27) |
-| 2014 | `media_horas_aula_brasil` (25); `media_horas_aula_regies` (25); `media_horas_aula_ufs` (27) |
-| 2015 | `had_brasil` (25); `had_regioes` (25); `had_uf` (27) |
-| 2016 | `had_brasil` (25); `had_regioes` (25); `had_ufs` (26) |
-| 2017 | `had_brasil_regioes_ufs` (25) |
-| 2018 | `had_brasil_regioes_ufs` (25) |
-| 2019 | `had_brasil_regioes_ufs` (25) |
-| 2020 | `had_brasil_regioes_ufs` (25) |
-| 2021 | `had_brasil_regioes_ufs` (25) |
-| 2022 | `had_brasil_regioes_ufs` (25) |
-| 2023 | `had_brasil_regioes_ufs` (25) |
-| 2024 | `had_brasil_regioes_ufs` (25) |
-| 2025 | `had_brasil_regioes_ufs` (25); `had_escolas` (29); `had_municipios` (27) |
+| 2010 | `media_horas_aula_brasil` (24); `media_horas_aula_regies` (24); `media_horas_aula_ufs` (26) |
+| 2011 | `horas_aula_brasil` (24); `horas_aula_regioes` (24); `horas_aula_ufs` (26) |
+| 2012 | `horas_aula_brasil` (24); `horas_aula_regioes` (24); `horas_aula_ufs` (26) |
+| 2013 | `media_horas_aula_brasil` (24); `media_horas_aula_regies` (24); `media_horas_aula_ufs` (26) |
+| 2014 | `media_horas_aula_brasil` (24); `media_horas_aula_regies` (24); `media_horas_aula_ufs` (26) |
+| 2015 | `had_brasil` (24); `had_regioes` (24); `had_uf` (26) |
+| 2016 | `had_brasil` (24); `had_regioes` (24); `had_ufs` (25) |
+| 2017 | `had_brasil_regioes_ufs` (24) |
+| 2018 | `had_brasil_regioes_ufs` (24) |
+| 2019 | `had_brasil_regioes_ufs` (24) |
+| 2020 | `had_brasil_regioes_ufs` (24) |
+| 2021 | `had_brasil_regioes_ufs` (24) |
+| 2022 | `had_brasil_regioes_ufs` (24) |
+| 2023 | `had_brasil_regioes_ufs` (24) |
+| 2024 | `had_brasil_regioes_ufs` (24) |
+| 2025 | `had_brasil_regioes_ufs` (24); `had_escolas` (28); `had_municipios` (26) |
 
 ## Variáveis
 
-A fonte não publica dicionário de variáveis para estes indicadores: o significado de cada coluna está no título da planilha, nos cabeçalhos e nas notas de rodapé. A descrição de cada coluna abaixo é derivada do nome da coluna no lake, que reúne os níveis do cabeçalho da planilha separados por ` - `.
-A coluna *Arquivos* diz de que arquivo do lake vem a coluna (o nome do arquivo sem o ano); a coluna *Período* diz em que edições ela existe.
+A fonte não publica dicionário de variáveis para estes indicadores: o significado de cada coluna vem do título da planilha, dos cabeçalhos e das notas de rodapé, e as descrições abaixo foram escritas a partir deles. A coluna *Na fonte* traz o cabeçalho da planilha (todos os que a fonte usou nas edições, quando mudaram) e a coluna *Período* diz em que edições a coluna existe.
 
-| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período | Arquivos |
-|---|---|---|---|---|---|---|
-| `Ano` | `Ano` | inteiro | Ano de referência do arquivo: o ano do nome do arquivo de origem (nos arquivos que cobrem um período, o primeiro ano). | — | todo | `had_brasil`, `had_brasil_regioes_ufs`, `had_escolas` e mais 10 |
-| `Abrangência` | `Abrangência` | texto | Abrangência geográfica da linha: Brasil, grande região ou UF (nos arquivos de Brasil, regiões e UFs). | — | 2010 a 2016 | `had_brasil`, `horas_aula_brasil`, `media_horas_aula_brasil` |
-| `Localização` | `Localização` | texto | Localização da escola (urbana, rural ou total), conforme a planilha. | — | todo | `had_brasil`, `had_brasil_regioes_ufs`, `had_escolas` e mais 10 |
-| `Rede` | `Rede` | texto | Rede de ensino da escola (pública, privada ou total), conforme a planilha. | — | 2010 a 2015 | `had_brasil`, `had_regioes`, `had_uf` e mais 6 |
-| `Hora-aula diária média - Educação Infantil - Creche` | `Hora-aula diária média - Educação Infantil - Creche` | decimal | Valor de «Hora-aula diária média» no recorte «Educação Infantil › Creche»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2010 a 2014 | `horas_aula_brasil`, `horas_aula_regioes`, `horas_aula_ufs` e mais 3 |
-| `Hora-aula diária média - Educação Infantil - Pré-Escola` | `Hora-aula diária média - Educação Infantil - Pré-Escola` | decimal | Valor de «Hora-aula diária média» no recorte «Educação Infantil › Pré-Escola»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2010 a 2014 | `horas_aula_brasil`, `horas_aula_regioes`, `horas_aula_ufs` e mais 3 |
-| `Hora-aula diária média - Educação Infantil - Total Ed. Infantil` | `Hora-aula diária média - Educação Infantil - Total Ed. Infantil` | decimal | Valor de «Hora-aula diária média» no recorte «Educação Infantil › Total Ed. Infantil»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2010 | `media_horas_aula_brasil`, `media_horas_aula_regies`, `media_horas_aula_ufs` |
-| `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 1º Ano` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 1º Ano` | decimal | Valor de «Hora-aula diária média» no recorte «Ensino Fundamental 8 e 9 anos › 1º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2010 a 2014 | `horas_aula_brasil`, `horas_aula_regioes`, `horas_aula_ufs` e mais 3 |
-| `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 1ª Série/ - 2º Ano` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 1ª Série/ - 2º Ano` | decimal | Valor de «Hora-aula diária média» no recorte «Ensino Fundamental 8 e 9 anos › 1ª Série/ › 2º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2010 | `media_horas_aula_brasil`, `media_horas_aula_regies`, `media_horas_aula_ufs` |
-| `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 2ª Série/ - 3º Ano` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 2ª Série/ - 3º Ano` | decimal | Valor de «Hora-aula diária média» no recorte «Ensino Fundamental 8 e 9 anos › 2ª Série/ › 3º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2010 | `media_horas_aula_brasil`, `media_horas_aula_regies`, `media_horas_aula_ufs` |
-| `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 3ª Série/ - 4º Ano` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 3ª Série/ - 4º Ano` | decimal | Valor de «Hora-aula diária média» no recorte «Ensino Fundamental 8 e 9 anos › 3ª Série/ › 4º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2010 | `media_horas_aula_brasil`, `media_horas_aula_regies`, `media_horas_aula_ufs` |
-| `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 4ª Série/ - 5º Ano` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 4ª Série/ - 5º Ano` | decimal | Valor de «Hora-aula diária média» no recorte «Ensino Fundamental 8 e 9 anos › 4ª Série/ › 5º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2010 | `media_horas_aula_brasil`, `media_horas_aula_regies`, `media_horas_aula_ufs` |
-| `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 5ª Série/ - 6º Ano` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 5ª Série/ - 6º Ano` | decimal | Valor de «Hora-aula diária média» no recorte «Ensino Fundamental 8 e 9 anos › 5ª Série/ › 6º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2010 | `media_horas_aula_brasil`, `media_horas_aula_regies`, `media_horas_aula_ufs` |
-| `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 6ª Série/ - 7º Ano` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 6ª Série/ - 7º Ano` | decimal | Valor de «Hora-aula diária média» no recorte «Ensino Fundamental 8 e 9 anos › 6ª Série/ › 7º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2010 | `media_horas_aula_brasil`, `media_horas_aula_regies`, `media_horas_aula_ufs` |
-| `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 7ª Série/ - 8º Ano` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 7ª Série/ - 8º Ano` | decimal | Valor de «Hora-aula diária média» no recorte «Ensino Fundamental 8 e 9 anos › 7ª Série/ › 8º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2010 | `media_horas_aula_brasil`, `media_horas_aula_regies`, `media_horas_aula_ufs` |
-| `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 8ª Série/ - 9º Ano` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 8ª Série/ - 9º Ano` | decimal | Valor de «Hora-aula diária média» no recorte «Ensino Fundamental 8 e 9 anos › 8ª Série/ › 9º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2010 | `media_horas_aula_brasil`, `media_horas_aula_regies`, `media_horas_aula_ufs` |
-| `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 1ª a 4ª Série - 1º ao 5º Ano` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 1ª a 4ª Série - 1º ao 5º Ano` | decimal | Valor de «Hora-aula diária média» no recorte «Ensino Fundamental 8 e 9 anos › 1ª a 4ª Série › 1º ao 5º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2010 | `media_horas_aula_brasil`, `media_horas_aula_regies`, `media_horas_aula_ufs` |
-| `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 5ª a 8ª Série - 6º ao 9º Ano` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 5ª a 8ª Série - 6º ao 9º Ano` | decimal | Valor de «Hora-aula diária média» no recorte «Ensino Fundamental 8 e 9 anos › 5ª a 8ª Série › 6º ao 9º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2010 | `media_horas_aula_brasil`, `media_horas_aula_regies`, `media_horas_aula_ufs` |
-| `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - TOTAL FUNDAMENTAL 8 E 9 ANOS` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - TOTAL FUNDAMENTAL 8 E 9 ANOS` | decimal | Valor de «Hora-aula diária média» no recorte «Ensino Fundamental 8 e 9 anos › TOTAL FUNDAMENTAL 8 E 9 ANOS»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2010 | `media_horas_aula_brasil`, `media_horas_aula_regies`, `media_horas_aula_ufs` |
-| `Hora-aula diária média - Ensino Médio - 1ª Série Médio` | `Hora-aula diária média - Ensino Médio - 1ª Série Médio` | decimal | Valor de «Hora-aula diária média» no recorte «Ensino Médio › 1ª Série Médio»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2010 a 2014 | `horas_aula_brasil`, `horas_aula_regioes`, `horas_aula_ufs` e mais 3 |
-| `Hora-aula diária média - Ensino Médio - 2ª Série Médio` | `Hora-aula diária média - Ensino Médio - 2ª Série Médio` | decimal | Valor de «Hora-aula diária média» no recorte «Ensino Médio › 2ª Série Médio»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2010 a 2014 | `horas_aula_brasil`, `horas_aula_regioes`, `horas_aula_ufs` e mais 3 |
-| `Hora-aula diária média - Ensino Médio - 3ª Série Médio` | `Hora-aula diária média - Ensino Médio - 3ª Série Médio` | decimal | Valor de «Hora-aula diária média» no recorte «Ensino Médio › 3ª Série Médio»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2010 a 2014 | `horas_aula_brasil`, `horas_aula_regioes`, `horas_aula_ufs` e mais 3 |
-| `Hora-aula diária média - Ensino Médio - 4ª Série Médio` | `Hora-aula diária média - Ensino Médio - 4ª Série Médio` | decimal | Valor de «Hora-aula diária média» no recorte «Ensino Médio › 4ª Série Médio»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2010 a 2014 | `horas_aula_brasil`, `horas_aula_regioes`, `horas_aula_ufs` e mais 3 |
-| `Hora-aula diária média - Ensino Médio - Médio Não-Seriado` | `Hora-aula diária média - Ensino Médio - Médio Não-Seriado` | decimal | Valor de «Hora-aula diária média» no recorte «Ensino Médio › Médio Não-Seriado»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2010 a 2014 | `horas_aula_brasil`, `horas_aula_regioes`, `horas_aula_ufs` e mais 3 |
-| `Hora-aula diária média - Ensino Médio - Total Médio` | `Hora-aula diária média - Ensino Médio - Total Médio` | decimal | Valor de «Hora-aula diária média» no recorte «Ensino Médio › Total Médio»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2010 | `media_horas_aula_brasil`, `media_horas_aula_regies`, `media_horas_aula_ufs` |
-| `Região` | `Região` | texto | Brasil ou grande região da linha, conforme a planilha. | — | todo | `had_escolas`, `had_municipios`, `had_regioes` e mais 6 |
-| `UF` | `UF` | texto | Coluna «UF» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo | `had_escolas`, `had_uf`, `had_ufs` e mais 2 |
-| `Código da UF` | `Código da UF` | inteiro | Coluna «Código da UF» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2010 a 2015 | `had_uf`, `horas_aula_ufs`, `media_horas_aula_ufs` |
-| `Hora-aula diária média - Educação Infantil - Total` | `Hora-aula diária média - Educação Infantil - Total` | decimal | Valor de «Hora-aula diária média» no recorte «Educação Infantil › Total»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2011 a 2014 | `horas_aula_brasil`, `horas_aula_regioes`, `horas_aula_ufs` e mais 3 |
-| `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - Total` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - Total` | decimal | Valor de «Hora-aula diária média» no recorte «Ensino Fundamental 8 e 9 anos › Total»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2011 a 2014 | `horas_aula_brasil`, `horas_aula_regioes`, `horas_aula_ufs` e mais 3 |
-| `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 1º ao 5º Ano` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 1º ao 5º Ano` | decimal | Valor de «Hora-aula diária média» no recorte «Ensino Fundamental 8 e 9 anos › 1º ao 5º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2011 a 2014 | `horas_aula_brasil`, `horas_aula_regioes`, `horas_aula_ufs` e mais 3 |
-| `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 6º ao 9º Ano` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 6º ao 9º Ano` | decimal | Valor de «Hora-aula diária média» no recorte «Ensino Fundamental 8 e 9 anos › 6º ao 9º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2011 a 2014 | `horas_aula_brasil`, `horas_aula_regioes`, `horas_aula_ufs` e mais 3 |
-| `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 2º Ano` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 2º Ano` | decimal | Valor de «Hora-aula diária média» no recorte «Ensino Fundamental 8 e 9 anos › 2º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2011 a 2014 | `horas_aula_brasil`, `horas_aula_regioes`, `horas_aula_ufs` e mais 3 |
-| `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 3º Ano` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 3º Ano` | decimal | Valor de «Hora-aula diária média» no recorte «Ensino Fundamental 8 e 9 anos › 3º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2011 a 2014 | `horas_aula_brasil`, `horas_aula_regioes`, `horas_aula_ufs` e mais 3 |
-| `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 4º Ano` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 4º Ano` | decimal | Valor de «Hora-aula diária média» no recorte «Ensino Fundamental 8 e 9 anos › 4º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2011 a 2014 | `horas_aula_brasil`, `horas_aula_regioes`, `horas_aula_ufs` e mais 3 |
-| `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 5º Ano` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 5º Ano` | decimal | Valor de «Hora-aula diária média» no recorte «Ensino Fundamental 8 e 9 anos › 5º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2011 a 2014 | `horas_aula_brasil`, `horas_aula_regioes`, `horas_aula_ufs` e mais 3 |
-| `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 6º Ano` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 6º Ano` | decimal | Valor de «Hora-aula diária média» no recorte «Ensino Fundamental 8 e 9 anos › 6º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2011 a 2014 | `horas_aula_brasil`, `horas_aula_regioes`, `horas_aula_ufs` e mais 3 |
-| `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 7º Ano` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 7º Ano` | decimal | Valor de «Hora-aula diária média» no recorte «Ensino Fundamental 8 e 9 anos › 7º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2011 a 2014 | `horas_aula_brasil`, `horas_aula_regioes`, `horas_aula_ufs` e mais 3 |
-| `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 8º Ano` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 8º Ano` | decimal | Valor de «Hora-aula diária média» no recorte «Ensino Fundamental 8 e 9 anos › 8º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2011 a 2014 | `horas_aula_brasil`, `horas_aula_regioes`, `horas_aula_ufs` e mais 3 |
-| `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 9º Ano` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 9º Ano` | decimal | Valor de «Hora-aula diária média» no recorte «Ensino Fundamental 8 e 9 anos › 9º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2011 a 2014 | `horas_aula_brasil`, `horas_aula_regioes`, `horas_aula_ufs` e mais 3 |
-| `Hora-aula diária média - Ensino Médio - Total` | `Hora-aula diária média - Ensino Médio - Total` | decimal | Valor de «Hora-aula diária média» no recorte «Ensino Médio › Total»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2011 a 2014 | `horas_aula_brasil`, `horas_aula_regioes`, `horas_aula_ufs` e mais 3 |
-| `Educação Infantil - Total` | `Educação Infantil - Total` | decimal | Valor de «Educação Infantil» no recorte «Total»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2015 a 2025 | `had_brasil`, `had_brasil_regioes_ufs`, `had_escolas` e mais 4 |
-| `Educação Infantil - Creche` | `Educação Infantil - Creche` | decimal | Valor de «Educação Infantil» no recorte «Creche»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2015 a 2025 | `had_brasil`, `had_brasil_regioes_ufs`, `had_escolas` e mais 4 |
-| `Educação Infantil - Pré-Escola` | `Educação Infantil - Pré-Escola` | decimal | Valor de «Educação Infantil» no recorte «Pré-Escola»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2015 a 2025 | `had_brasil`, `had_brasil_regioes_ufs`, `had_escolas` e mais 4 |
-| `Ensino Fundamental 8 e 9 anos - Total` | `Ensino Fundamental 8 e 9 anos - Total` | decimal | Valor de «Ensino Fundamental 8 e 9 anos» no recorte «Total»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2015 a 2020 | `had_brasil`, `had_brasil_regioes_ufs`, `had_regioes` e mais 2 |
-| `Ensino Fundamental 8 e 9 anos - Anos Iniciais` | `Ensino Fundamental 8 e 9 anos - Anos Iniciais` | decimal | Valor de «Ensino Fundamental 8 e 9 anos» no recorte «Anos Iniciais»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2015 a 2020 | `had_brasil`, `had_brasil_regioes_ufs`, `had_regioes` e mais 2 |
-| `Ensino Fundamental 8 e 9 anos - Anos Finais` | `Ensino Fundamental 8 e 9 anos - Anos Finais` | decimal | Valor de «Ensino Fundamental 8 e 9 anos» no recorte «Anos Finais»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2015 a 2020 | `had_brasil`, `had_brasil_regioes_ufs`, `had_regioes` e mais 2 |
-| `Ensino Fundamental 8 e 9 anos - 1º Ano` | `Ensino Fundamental 8 e 9 anos - 1º Ano` | decimal | Valor de «Ensino Fundamental 8 e 9 anos» no recorte «1º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2015 a 2020 | `had_brasil`, `had_brasil_regioes_ufs`, `had_regioes` e mais 2 |
-| `Ensino Fundamental 8 e 9 anos - 2º Ano` | `Ensino Fundamental 8 e 9 anos - 2º Ano` | decimal | Valor de «Ensino Fundamental 8 e 9 anos» no recorte «2º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2015 a 2020 | `had_brasil`, `had_brasil_regioes_ufs`, `had_regioes` e mais 2 |
-| `Ensino Fundamental 8 e 9 anos - 3º Ano` | `Ensino Fundamental 8 e 9 anos - 3º Ano` | decimal | Valor de «Ensino Fundamental 8 e 9 anos» no recorte «3º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2015 a 2020 | `had_brasil`, `had_brasil_regioes_ufs`, `had_regioes` e mais 2 |
-| `Ensino Fundamental 8 e 9 anos - 4º Ano` | `Ensino Fundamental 8 e 9 anos - 4º Ano` | decimal | Valor de «Ensino Fundamental 8 e 9 anos» no recorte «4º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2015 a 2020 | `had_brasil`, `had_brasil_regioes_ufs`, `had_regioes` e mais 2 |
-| `Ensino Fundamental 8 e 9 anos - 5º Ano` | `Ensino Fundamental 8 e 9 anos - 5º Ano` | decimal | Valor de «Ensino Fundamental 8 e 9 anos» no recorte «5º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2015 a 2020 | `had_brasil`, `had_brasil_regioes_ufs`, `had_regioes` e mais 2 |
-| `Ensino Fundamental 8 e 9 anos - 6º Ano` | `Ensino Fundamental 8 e 9 anos - 6º Ano` | decimal | Valor de «Ensino Fundamental 8 e 9 anos» no recorte «6º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2015 a 2020 | `had_brasil`, `had_brasil_regioes_ufs`, `had_regioes` e mais 2 |
-| `Ensino Fundamental 8 e 9 anos - 7º Ano` | `Ensino Fundamental 8 e 9 anos - 7º Ano` | decimal | Valor de «Ensino Fundamental 8 e 9 anos» no recorte «7º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2015 a 2020 | `had_brasil`, `had_brasil_regioes_ufs`, `had_regioes` e mais 2 |
-| `Ensino Fundamental 8 e 9 anos - 8º Ano` | `Ensino Fundamental 8 e 9 anos - 8º Ano` | decimal | Valor de «Ensino Fundamental 8 e 9 anos» no recorte «8º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2015 a 2020 | `had_brasil`, `had_brasil_regioes_ufs`, `had_regioes` e mais 2 |
-| `Ensino Fundamental 8 e 9 anos - 9º Ano` | `Ensino Fundamental 8 e 9 anos - 9º Ano` | decimal | Valor de «Ensino Fundamental 8 e 9 anos» no recorte «9º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2015 a 2020 | `had_brasil`, `had_brasil_regioes_ufs`, `had_regioes` e mais 2 |
-| `Ensino Médio - Total` | `Ensino Médio - Total` | decimal | Valor de «Ensino Médio» no recorte «Total»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2015 a 2025 | `had_brasil`, `had_brasil_regioes_ufs`, `had_escolas` e mais 4 |
-| `Ensino Médio - 1ª Série` | `Ensino Médio - 1ª Série` | decimal | Valor de «Ensino Médio» no recorte «1ª Série»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2015 a 2025 | `had_brasil`, `had_brasil_regioes_ufs`, `had_escolas` e mais 4 |
-| `Ensino Médio - 2ª Série` | `Ensino Médio - 2ª Série` | decimal | Valor de «Ensino Médio» no recorte «2ª Série»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2015 a 2025 | `had_brasil`, `had_brasil_regioes_ufs`, `had_escolas` e mais 4 |
-| `Ensino Médio - 3ª Série` | `Ensino Médio - 3ª Série` | decimal | Valor de «Ensino Médio» no recorte «3ª Série»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2015 a 2025 | `had_brasil`, `had_brasil_regioes_ufs`, `had_escolas` e mais 4 |
-| `Ensino Médio - 4ª Série` | `Ensino Médio - 4ª Série` | decimal | Valor de «Ensino Médio» no recorte «4ª Série»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2015 a 2025 | `had_brasil`, `had_brasil_regioes_ufs`, `had_escolas` e mais 4 |
-| `Ensino Médio - Não-Seriado` | `Ensino Médio - Não-Seriado` | decimal | Valor de «Ensino Médio» no recorte «Não-Seriado»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2015 a 2025 | `had_brasil`, `had_brasil_regioes_ufs`, `had_regioes` e mais 2 |
-| `Dependência Administrativa` | `Dependência Administrativa` | texto | Dependência administrativa da escola (federal, estadual, municipal, privada ou total), conforme a planilha. | — | 2016 a 2025 | `had_brasil`, `had_brasil_regioes_ufs`, `had_escolas` e mais 3 |
-| `Unidade Geográfica` | `Unidade Geográfica` | texto | Unidade geográfica da linha: Brasil, grande região, UF ou município, conforme o arquivo. | — | 2017 a 2025 | `had_brasil_regioes_ufs` |
-| `Ensino Fundamental - Total` | `Ensino Fundamental - Total` | decimal | Valor de «Ensino Fundamental» no recorte «Total»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2021 a 2025 | `had_brasil_regioes_ufs`, `had_escolas`, `had_municipios` |
-| `Ensino Fundamental - Anos Iniciais` | `Ensino Fundamental - Anos Iniciais` | decimal | Valor de «Ensino Fundamental» no recorte «Anos Iniciais»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2021 a 2025 | `had_brasil_regioes_ufs`, `had_escolas`, `had_municipios` |
-| `Ensino Fundamental - Anos Finais` | `Ensino Fundamental - Anos Finais` | decimal | Valor de «Ensino Fundamental» no recorte «Anos Finais»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2021 a 2025 | `had_brasil_regioes_ufs`, `had_escolas`, `had_municipios` |
-| `Ensino Fundamental - 1º Ano` | `Ensino Fundamental - 1º Ano` | decimal | Valor de «Ensino Fundamental» no recorte «1º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2021 a 2025 | `had_brasil_regioes_ufs`, `had_escolas`, `had_municipios` |
-| `Ensino Fundamental - 2º Ano` | `Ensino Fundamental - 2º Ano` | decimal | Valor de «Ensino Fundamental» no recorte «2º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2021 a 2025 | `had_brasil_regioes_ufs`, `had_escolas`, `had_municipios` |
-| `Ensino Fundamental - 3º Ano` | `Ensino Fundamental - 3º Ano` | decimal | Valor de «Ensino Fundamental» no recorte «3º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2021 a 2025 | `had_brasil_regioes_ufs`, `had_escolas`, `had_municipios` |
-| `Ensino Fundamental - 4º Ano` | `Ensino Fundamental - 4º Ano` | decimal | Valor de «Ensino Fundamental» no recorte «4º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2021 a 2025 | `had_brasil_regioes_ufs`, `had_escolas`, `had_municipios` |
-| `Ensino Fundamental - 5º Ano` | `Ensino Fundamental - 5º Ano` | decimal | Valor de «Ensino Fundamental» no recorte «5º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2021 a 2025 | `had_brasil_regioes_ufs`, `had_escolas`, `had_municipios` |
-| `Ensino Fundamental - 6º Ano` | `Ensino Fundamental - 6º Ano` | decimal | Valor de «Ensino Fundamental» no recorte «6º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2021 a 2025 | `had_brasil_regioes_ufs`, `had_escolas`, `had_municipios` |
-| `Ensino Fundamental - 7º Ano` | `Ensino Fundamental - 7º Ano` | decimal | Valor de «Ensino Fundamental» no recorte «7º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2021 a 2025 | `had_brasil_regioes_ufs`, `had_escolas`, `had_municipios` |
-| `Ensino Fundamental - 8º Ano` | `Ensino Fundamental - 8º Ano` | decimal | Valor de «Ensino Fundamental» no recorte «8º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2021 a 2025 | `had_brasil_regioes_ufs`, `had_escolas`, `had_municipios` |
-| `Ensino Fundamental - 9º Ano` | `Ensino Fundamental - 9º Ano` | decimal | Valor de «Ensino Fundamental» no recorte «9º Ano»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2021 a 2025 | `had_brasil_regioes_ufs`, `had_escolas`, `had_municipios` |
-| `Código do Município` | `Código do Município` | inteiro | Coluna «Código do Município» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2025 | `had_escolas`, `had_municipios` |
-| `Nome do Município` | `Nome do Município` | texto | Coluna «Nome do Município» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2025 | `had_escolas`, `had_municipios` |
-| `Código da Escola` | `Código da Escola` | inteiro | Coluna «Código da Escola» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2025 | `had_escolas` |
-| `Nome da Escola` | `Nome da Escola` | texto | Coluna «Nome da Escola» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2025 | `had_escolas` |
-| `Sigla da UF` | `Sigla da UF` | texto | Coluna «Sigla da UF» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2025 | `had_municipios` |
+| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
+|---|---|---|---|---|---|
+| `ano` | `Ano` | inteiro | Ano de referência do indicador (ano do Censo da Educação Básica); é igual à partição `ano` do lake. | — | — |
+| `abrangencia` | `Abrangência` | texto | Abrangência geográfica da linha: Brasil ou grande região (arquivos de Brasil e de regiões até 2016). | — | 2010 a 2016 |
+| `localizacao` | `Localização` | texto | Localização das escolas do recorte: urbana, rural ou total. | — | 2010 a 2025 |
+| `dependencia_administrativa` | `Rede` / `Dependência Administrativa` | texto | Dependência administrativa (rede) das escolas do recorte: federal, estadual, municipal, privada, pública ou total, conforme a planilha (cabeçalho «Rede» nos arquivos de Brasil, regiões e UFs até 2015). | — | 2010 a 2025 |
+| `media_horas_aula_diaria_infantil_creche` | `Hora-aula diária média - Educação Infantil - Creche` / `Educação Infantil - Creche` | número | Média de horas-aula diárias na etapa «Educação Infantil», recorte «creche», no recorte geográfico da linha. | horas-aula por dia | 2010 a 2025 |
+| `media_horas_aula_diaria_infantil_pre_escola` | `Hora-aula diária média - Educação Infantil - Pré-Escola` / `Educação Infantil - Pré-Escola` | número | Média de horas-aula diárias na etapa «Educação Infantil», recorte «pré-escola», no recorte geográfico da linha. | horas-aula por dia | 2010 a 2025 |
+| `media_horas_aula_diaria_infantil_total` | `Hora-aula diária média - Educação Infantil - Total Ed. Infantil` / `Hora-aula diária média - Educação Infantil - Total` / `Educação Infantil - Total` | número | Média de horas-aula diárias na etapa «Educação Infantil», recorte «total da etapa», no recorte geográfico da linha. | horas-aula por dia | 2010 a 2025 |
+| `media_horas_aula_diaria_fundamental_ano_1` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 1º Ano` / `Hora-aula diária média - Ensino Fundamental de 8 e 9 anos - 1º Ano` / `Ensino Fundamental 8 e 9 anos - 1º Ano` / `Ensino Fundamental de 8 e 9 anos - 1º Ano` / `Ensino Fundamental - 1º Ano` | número | Média de horas-aula diárias na etapa «Ensino Fundamental», recorte «1º ano», no recorte geográfico da linha. | horas-aula por dia | 2010 a 2025 |
+| `media_horas_aula_diaria_fundamental_ano_2` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 1ª Série/ - 2º Ano` / `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 2º Ano` / `Hora-aula diária média - Ensino Fundamental de 8 e 9 anos - 2º Ano` / `Ensino Fundamental 8 e 9 anos - 2º Ano` / `Ensino Fundamental de 8 e 9 anos - 2º Ano` / `Ensino Fundamental - 2º Ano` | número | Média de horas-aula diárias na etapa «Ensino Fundamental», recorte «2º ano», no recorte geográfico da linha. Em 2010 a planilha rotula o mesmo ano como «1ª série/2º ano». | horas-aula por dia | 2010 a 2025 |
+| `media_horas_aula_diaria_fundamental_ano_3` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 2ª Série/ - 3º Ano` / `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 3º Ano` / `Hora-aula diária média - Ensino Fundamental de 8 e 9 anos - 3º Ano` / `Ensino Fundamental 8 e 9 anos - 3º Ano` / `Ensino Fundamental de 8 e 9 anos - 3º Ano` / `Ensino Fundamental - 3º Ano` | número | Média de horas-aula diárias na etapa «Ensino Fundamental», recorte «3º ano», no recorte geográfico da linha. Em 2010 a planilha rotula o mesmo ano como «2ª série/3º ano». | horas-aula por dia | 2010 a 2025 |
+| `media_horas_aula_diaria_fundamental_ano_4` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 3ª Série/ - 4º Ano` / `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 4º Ano` / `Hora-aula diária média - Ensino Fundamental de 8 e 9 anos - 4º Ano` / `Ensino Fundamental 8 e 9 anos - 4º Ano` / `Ensino Fundamental de 8 e 9 anos - 4º Ano` / `Ensino Fundamental - 4º Ano` | número | Média de horas-aula diárias na etapa «Ensino Fundamental», recorte «4º ano», no recorte geográfico da linha. Em 2010 a planilha rotula o mesmo ano como «3ª série/4º ano». | horas-aula por dia | 2010 a 2025 |
+| `media_horas_aula_diaria_fundamental_ano_5` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 4ª Série/ - 5º Ano` / `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 5º Ano` / `Hora-aula diária média - Ensino Fundamental de 8 e 9 anos - 5º Ano` / `Ensino Fundamental 8 e 9 anos - 5º Ano` / `Ensino Fundamental de 8 e 9 anos - 5º Ano` / `Ensino Fundamental - 5º Ano` | número | Média de horas-aula diárias na etapa «Ensino Fundamental», recorte «5º ano», no recorte geográfico da linha. Em 2010 a planilha rotula o mesmo ano como «4ª série/5º ano». | horas-aula por dia | 2010 a 2025 |
+| `media_horas_aula_diaria_fundamental_ano_6` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 5ª Série/ - 6º Ano` / `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 6º Ano` / `Hora-aula diária média - Ensino Fundamental de 8 e 9 anos - 6º Ano` / `Ensino Fundamental 8 e 9 anos - 6º Ano` / `Ensino Fundamental de 8 e 9 anos - 6º Ano` / `Ensino Fundamental - 6º Ano` | número | Média de horas-aula diárias na etapa «Ensino Fundamental», recorte «6º ano», no recorte geográfico da linha. Em 2010 a planilha rotula o mesmo ano como «5ª série/6º ano». | horas-aula por dia | 2010 a 2025 |
+| `media_horas_aula_diaria_fundamental_ano_7` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 6ª Série/ - 7º Ano` / `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 7º Ano` / `Hora-aula diária média - Ensino Fundamental de 8 e 9 anos - 7º Ano` / `Ensino Fundamental 8 e 9 anos - 7º Ano` / `Ensino Fundamental de 8 e 9 anos - 7º Ano` / `Ensino Fundamental - 7º Ano` | número | Média de horas-aula diárias na etapa «Ensino Fundamental», recorte «7º ano», no recorte geográfico da linha. Em 2010 a planilha rotula o mesmo ano como «6ª série/7º ano». | horas-aula por dia | 2010 a 2025 |
+| `media_horas_aula_diaria_fundamental_ano_8` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 7ª Série/ - 8º Ano` / `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 8º Ano` / `Hora-aula diária média - Ensino Fundamental de 8 e 9 anos - 8º Ano` / `Ensino Fundamental 8 e 9 anos - 8º Ano` / `Ensino Fundamental de 8 e 9 anos - 8º Ano` / `Ensino Fundamental - 8º Ano` | número | Média de horas-aula diárias na etapa «Ensino Fundamental», recorte «8º ano», no recorte geográfico da linha. Em 2010 a planilha rotula o mesmo ano como «7ª série/8º ano». | horas-aula por dia | 2010 a 2025 |
+| `media_horas_aula_diaria_fundamental_ano_9` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 8ª Série/ - 9º Ano` / `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 9º Ano` / `Hora-aula diária média - Ensino Fundamental de 8 e 9 anos - 9º Ano` / `Ensino Fundamental 8 e 9 anos - 9º Ano` / `Ensino Fundamental de 8 e 9 anos - 9º Ano` / `Ensino Fundamental - 9º Ano` | número | Média de horas-aula diárias na etapa «Ensino Fundamental», recorte «9º ano», no recorte geográfico da linha. Em 2010 a planilha rotula o mesmo ano como «8ª série/9º ano». | horas-aula por dia | 2010 a 2025 |
+| `media_horas_aula_diaria_fundamental_anos_iniciais` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 1ª a 4ª Série - 1º ao 5º Ano` / `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 1º ao 5º Ano` / `Hora-aula diária média - Ensino Fundamental de 8 e 9 anos - 1º ao 5º Ano` / `Ensino Fundamental 8 e 9 anos - Anos Iniciais` / `Ensino Fundamental de 8 e 9 anos - Anos Iniciais` / `Ensino Fundamental - Anos Iniciais` | número | Média de horas-aula diárias na etapa «Ensino Fundamental», recorte «anos iniciais (1º ao 5º ano)», no recorte geográfico da linha. | horas-aula por dia | 2010 a 2025 |
+| `media_horas_aula_diaria_fundamental_anos_finais` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 5ª a 8ª Série - 6º ao 9º Ano` / `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 6º ao 9º Ano` / `Hora-aula diária média - Ensino Fundamental de 8 e 9 anos - 6º ao 9º Ano` / `Ensino Fundamental 8 e 9 anos - Anos Finais` / `Ensino Fundamental de 8 e 9 anos - Anos Finais` / `Ensino Fundamental - Anos Finais` | número | Média de horas-aula diárias na etapa «Ensino Fundamental», recorte «anos finais (6º ao 9º ano)», no recorte geográfico da linha. | horas-aula por dia | 2010 a 2025 |
+| `media_horas_aula_diaria_fundamental_total` | `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - TOTAL FUNDAMENTAL 8 E 9 ANOS` / `Hora-aula diária média - Ensino Fundamental 8 e 9 anos - Total` / `Hora-aula diária média - Ensino Fundamental de 8 e 9 anos - Total` / `Ensino Fundamental 8 e 9 anos - Total` / `Ensino Fundamental de 8 e 9 anos - Total` / `Ensino Fundamental - Total` | número | Média de horas-aula diárias na etapa «Ensino Fundamental», recorte «total da etapa», no recorte geográfico da linha. | horas-aula por dia | 2010 a 2025 |
+| `media_horas_aula_diaria_medio_serie_1` | `Hora-aula diária média - Ensino Médio - 1ª Série Médio` / `Ensino Médio - 1ª Série` | número | Média de horas-aula diárias na etapa «Ensino Médio», recorte «1ª série», no recorte geográfico da linha. | horas-aula por dia | 2010 a 2025 |
+| `media_horas_aula_diaria_medio_serie_2` | `Hora-aula diária média - Ensino Médio - 2ª Série Médio` / `Ensino Médio - 2ª Série` | número | Média de horas-aula diárias na etapa «Ensino Médio», recorte «2ª série», no recorte geográfico da linha. | horas-aula por dia | 2010 a 2025 |
+| `media_horas_aula_diaria_medio_serie_3` | `Hora-aula diária média - Ensino Médio - 3ª Série Médio` / `Ensino Médio - 3ª Série` | número | Média de horas-aula diárias na etapa «Ensino Médio», recorte «3ª série», no recorte geográfico da linha. | horas-aula por dia | 2010 a 2025 |
+| `media_horas_aula_diaria_medio_serie_4` | `Hora-aula diária média - Ensino Médio - 4ª Série Médio` / `Ensino Médio - 4ª Série` | número | Média de horas-aula diárias na etapa «Ensino Médio», recorte «4ª série», no recorte geográfico da linha. | horas-aula por dia | 2010 a 2025 |
+| `media_horas_aula_diaria_medio_nao_seriado` | `Hora-aula diária média - Ensino Médio - Médio Não-Seriado` / `Ensino Médio - Não-Seriado` | número | Média de horas-aula diárias na etapa «Ensino Médio», recorte «não seriado», no recorte geográfico da linha. | horas-aula por dia | 2010 a 2025 |
+| `media_horas_aula_diaria_medio_total` | `Hora-aula diária média - Ensino Médio - Total Médio` / `Hora-aula diária média - Ensino Médio - Total` / `Ensino Médio - Total` | número | Média de horas-aula diárias na etapa «Ensino Médio», recorte «total da etapa», no recorte geográfico da linha. | horas-aula por dia | 2010 a 2025 |
+| `nome_regiao` | `Região` | texto | Nome da grande região (Norte, Nordeste, Sudeste, Sul, Centro-Oeste) da escola, do município ou da UF da linha, como a planilha publica (a grafia pode variar entre edições). | — | 2010 a 2025 |
+| `sigla_uf` | `UF` / `Sigla da UF` | texto | Sigla da unidade da federação. | — | 2010 a 2025 |
+| `codigo_uf` | `Código da UF` | texto | Código IBGE (2 dígitos) da unidade da federação. | — | 2010 a 2015 |
+| `nome_municipio` | `Município` / `Nome do Município` | texto | Nome do município, como a planilha publica (cabeçalho «Município», em maiúsculas sem acento em parte das edições, até 2015). | — | 2010 a 2025 |
+| `codigo_municipio_ibge` | `Código do Município` | texto | Código IBGE (7 dígitos) do município. | — | 2010 a 2025 |
+| `codigo_escola` | `Código da Escola` | texto | Código INEP da escola (8 dígitos). | — | 2010 a 2025 |
+| `nome_escola` | `Nome da Escola` | texto | Nome da escola, como a planilha publica. | — | 2010 a 2025 |
+| `unidade_geografica` | `Unidade Geográfica` | texto | Unidade geográfica da linha: Brasil, grande região ou UF, pelo nome (arquivos de Brasil, regiões e UFs a partir de 2017). | — | 2017 a 2025 |
 
 ## No lake
 
+- **Parquet tipado, com nomes descritivos.** O conversor grava cada coluna com o tipo do contrato de colunas do dataset (`quantilica.schema_version` 2; texto, inteiros, decimais, datas e lógicos, sem coluna nula) e com o nome descritivo da primeira coluna da tabela *Variáveis*; a coluna *Na fonte* lista os nomes que a fonte usa (e o lake anterior, em texto, gravava em minúsculas). Códigos e identificadores seguem como texto, com os zeros à esquerda.
 - Dataset `inep/media-horas-aula-diaria`, particionado por `ano` (tirado do nome do arquivo de origem)
 - Um Parquet por planilha. O conversor acha o cabeçalho real, junta os níveis num nome só (` - `), tira título, notas e rodapé e tipa as colunas (número ou texto).
 - Nesta documentação, o esquema de referência vem de conversão local de amostra: todas as edições do catálogo para Brasil, regiões e UFs e, nos arquivos de municípios e de escolas, só a edição mais recente (as colunas de identificação desses arquivos podem variar nas edições não amostradas).
-- Nomes de coluna saem como estão na planilha (com maiúsculas, acentos e espaços). Nesta página, espaços nas pontas foram removidos e `|` virou `/`, porque a verificação da documentação não os aceita.
+- Os nomes das colunas são os do contrato de colunas do dataset (descritivos, em minúsculas, sem acento); a coluna *Na fonte* da tabela *Variáveis* lista os cabeçalhos da planilha que alimentam cada uma. Cabeçalhos que a fonte escreveu de forma diferente em edições distintas para o mesmo conceito alimentam uma só coluna. Remissões de nota no fim do cabeçalho (`*`, `¹`) já saem na leitura da planilha, e os marcadores de sem dado (`--`, `-`, `...`, `*`, `***`) viram nulo.
 
 ## Cuidados de uso
 
-- **Os nomes de coluna mudam entre edições.** Os títulos das planilhas e os níveis do cabeçalho variam; junte edições pelo nome e confira a coluna *Período*.
-- **Tipos mistos.** Uma coluna que aparece com mais de um tipo no esquema (número e texto) é número em umas edições e texto em outras, por exemplo por causa de marcadores de ausência ou sigilo da planilha; faça o cast ao empilhar.
+- **Rótulos de etapa e série que mudam.** Em 2010 a planilha rotula os anos do ensino fundamental como «1ª série/2º ano» etc. e os blocos «1ª a 4ª série/1º ao 5º ano» e «5ª a 8ª série/6º ao 9º ano»; o contrato junta esses cabeçalhos com o ano correspondente e com os anos iniciais e finais (`media_horas_aula_diaria_fundamental_ano_2`, `..._anos_iniciais`, `..._anos_finais`). Os rótulos «Ensino Fundamental 8 e 9 anos», «de 8 e 9 anos» e «Ensino Fundamental» (a partir de 2021) viram as mesmas colunas.
+- **Um conceito, um nome.** O contrato junta numa só coluna os cabeçalhos que a fonte escreveu de forma diferente em cada edição; confira a coluna *Período* para saber em que edições a coluna existe e a nota técnica do Inep quando a definição do indicador mudou.
+- **Tipos fixos.** Cada coluna tem um só tipo em todos os arquivos (contrato de colunas): percentuais e médias em `float64` (unidade na tabela *Variáveis*), contagens em inteiros, códigos e identificadores em texto. Ausência de dado vira nulo; valor que não converte, acima de 0,1% das linhas do arquivo, derruba a conversão.
 - **Colunas de identificação variam por recorte.** Os arquivos de Brasil, regiões e UFs, de municípios e de escolas têm colunas diferentes; as linhas de totais (Brasil, região) convivem com as de UF no mesmo arquivo.
-- **Descrições derivadas do cabeçalho.** A fonte não traz dicionário; consulte o título e as notas da planilha de origem e a nota técnica do Inep para a definição do indicador.
+- **Descrições escritas à mão.** A fonte não traz dicionário; as descrições foram escritas a partir do título e dos cabeçalhos da planilha. Consulte a nota técnica do Inep para a definição exata do indicador.
 
 ## Exemplos
 
@@ -274,7 +227,7 @@ Primeiras linhas do arquivo `had_brasil_regioes_ufs_2025.parquet` da edição ma
 import duckdb
 
 duckdb.sql("""
-    SELECT "Ano", "Unidade Geográfica", "Localização", "Educação Infantil - Total"
+    SELECT unidade_geografica, localizacao, media_horas_aula_diaria_infantil_total
     FROM read_parquet('lake/inep/media-horas-aula-diaria/ano=2025/media-horas-aula-diaria-had-2025-brasil-regioes-ufs__had_brasil_regioes_ufs_2025.parquet')
     LIMIT 10
 """).show()

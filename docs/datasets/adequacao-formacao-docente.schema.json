@@ -1,45 +1,37 @@
 {
   "fonte": "inep",
   "dataset": "adequacao-formacao-docente",
-  "gerado_em": "2026-11-16T03:33:43+00:00",
+  "gerado_em": "2026-12-17T20:43:16+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "Ano",
+      "nome": "abrangencia",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Abrangência",
-      "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2013",
       "periodo_fim": "2016"
     },
     {
-      "nome": "Localização",
+      "nome": "localizacao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2013",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Dependência Administrativa",
+      "nome": "dependencia_administrativa",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2013",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Educação Infantil - Grupo 1",
+      "nome": "percentual_docentes_grupo_1_educacao_infantil",
       "tipos": [
         "double"
       ],
@@ -47,7 +39,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "Educação Infantil - Grupo 2",
+      "nome": "percentual_docentes_grupo_2_educacao_infantil",
       "tipos": [
         "double"
       ],
@@ -55,7 +47,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "Educação Infantil - Grupo 3",
+      "nome": "percentual_docentes_grupo_3_educacao_infantil",
       "tipos": [
         "double"
       ],
@@ -63,7 +55,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "Educação Infantil - Grupo 4",
+      "nome": "percentual_docentes_grupo_4_educacao_infantil",
       "tipos": [
         "double"
       ],
@@ -71,7 +63,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "Educação Infantil - Grupo 5",
+      "nome": "percentual_docentes_grupo_5_educacao_infantil",
       "tipos": [
         "double"
       ],
@@ -79,7 +71,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "Ensino Fundamental - Total - Grupo 1",
+      "nome": "percentual_docentes_grupo_1_ensino_fundamental_total",
       "tipos": [
         "double"
       ],
@@ -87,7 +79,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "Ensino Fundamental - Total - Grupo 2",
+      "nome": "percentual_docentes_grupo_2_ensino_fundamental_total",
       "tipos": [
         "double"
       ],
@@ -95,7 +87,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "Ensino Fundamental - Total - Grupo 3",
+      "nome": "percentual_docentes_grupo_3_ensino_fundamental_total",
       "tipos": [
         "double"
       ],
@@ -103,7 +95,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "Ensino Fundamental - Total - Grupo 4",
+      "nome": "percentual_docentes_grupo_4_ensino_fundamental_total",
       "tipos": [
         "double"
       ],
@@ -111,7 +103,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "Ensino Fundamental - Total - Grupo 5",
+      "nome": "percentual_docentes_grupo_5_ensino_fundamental_total",
       "tipos": [
         "double"
       ],
@@ -119,7 +111,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "Ensino Fundamental - Anos Iniciais - Grupo 1",
+      "nome": "percentual_docentes_grupo_1_ensino_fundamental_anos_iniciais",
       "tipos": [
         "double"
       ],
@@ -127,7 +119,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "Ensino Fundamental - Anos Iniciais - Grupo 2",
+      "nome": "percentual_docentes_grupo_2_ensino_fundamental_anos_iniciais",
       "tipos": [
         "double"
       ],
@@ -135,7 +127,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "Ensino Fundamental - Anos Iniciais - Grupo 3",
+      "nome": "percentual_docentes_grupo_3_ensino_fundamental_anos_iniciais",
       "tipos": [
         "double"
       ],
@@ -143,7 +135,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "Ensino Fundamental - Anos Iniciais - Grupo 4",
+      "nome": "percentual_docentes_grupo_4_ensino_fundamental_anos_iniciais",
       "tipos": [
         "double"
       ],
@@ -151,7 +143,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "Ensino Fundamental - Anos Iniciais - Grupo 5",
+      "nome": "percentual_docentes_grupo_5_ensino_fundamental_anos_iniciais",
       "tipos": [
         "double"
       ],
@@ -159,7 +151,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "Ensino Fundamental - Anos Finais - Grupo 1",
+      "nome": "percentual_docentes_grupo_1_ensino_fundamental_anos_finais",
       "tipos": [
         "double"
       ],
@@ -167,7 +159,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "Ensino Fundamental - Anos Finais - Grupo 2",
+      "nome": "percentual_docentes_grupo_2_ensino_fundamental_anos_finais",
       "tipos": [
         "double"
       ],
@@ -175,7 +167,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "Ensino Fundamental - Anos Finais - Grupo 3",
+      "nome": "percentual_docentes_grupo_3_ensino_fundamental_anos_finais",
       "tipos": [
         "double"
       ],
@@ -183,7 +175,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "Ensino Fundamental - Anos Finais - Grupo 4",
+      "nome": "percentual_docentes_grupo_4_ensino_fundamental_anos_finais",
       "tipos": [
         "double"
       ],
@@ -191,7 +183,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "Ensino Fundamental - Anos Finais - Grupo 5",
+      "nome": "percentual_docentes_grupo_5_ensino_fundamental_anos_finais",
       "tipos": [
         "double"
       ],
@@ -199,7 +191,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "Ensino Médio - Grupo 1",
+      "nome": "percentual_docentes_grupo_1_ensino_medio",
       "tipos": [
         "double"
       ],
@@ -207,7 +199,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "Ensino Médio - Grupo 2",
+      "nome": "percentual_docentes_grupo_2_ensino_medio",
       "tipos": [
         "double"
       ],
@@ -215,7 +207,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "Ensino Médio - Grupo 3",
+      "nome": "percentual_docentes_grupo_3_ensino_medio",
       "tipos": [
         "double"
       ],
@@ -223,7 +215,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "Ensino Médio - Grupo 4",
+      "nome": "percentual_docentes_grupo_4_ensino_medio",
       "tipos": [
         "double"
       ],
@@ -231,7 +223,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "Ensino Médio - Grupo 5",
+      "nome": "percentual_docentes_grupo_5_ensino_medio",
       "tipos": [
         "double"
       ],
@@ -239,7 +231,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "EJA - Fundamental - Grupo 1",
+      "nome": "percentual_docentes_grupo_1_eja_fundamental",
       "tipos": [
         "double"
       ],
@@ -247,16 +239,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "EJA - Fundamental - Grupo 2",
-      "tipos": [
-        "double",
-        "int64"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "EJA - Fundamental - Grupo 3",
+      "nome": "percentual_docentes_grupo_2_eja_fundamental",
       "tipos": [
         "double"
       ],
@@ -264,7 +247,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "EJA - Fundamental - Grupo 4",
+      "nome": "percentual_docentes_grupo_3_eja_fundamental",
       "tipos": [
         "double"
       ],
@@ -272,16 +255,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "EJA - Fundamental - Grupo 5",
-      "tipos": [
-        "double",
-        "int64"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "EJA - Médio - Grupo 1",
+      "nome": "percentual_docentes_grupo_4_eja_fundamental",
       "tipos": [
         "double"
       ],
@@ -289,7 +263,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "EJA - Médio - Grupo 2",
+      "nome": "percentual_docentes_grupo_5_eja_fundamental",
       "tipos": [
         "double"
       ],
@@ -297,7 +271,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "EJA - Médio - Grupo 3",
+      "nome": "percentual_docentes_grupo_1_eja_medio",
       "tipos": [
         "double"
       ],
@@ -305,7 +279,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "EJA - Médio - Grupo 4",
+      "nome": "percentual_docentes_grupo_2_eja_medio",
       "tipos": [
         "double"
       ],
@@ -313,7 +287,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "EJA - Médio - Grupo 5",
+      "nome": "percentual_docentes_grupo_3_eja_medio",
       "tipos": [
         "double"
       ],
@@ -321,75 +295,83 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "Região",
+      "nome": "percentual_docentes_grupo_4_eja_medio",
       "tipos": [
-        "large_string"
+        "double"
       ],
       "periodo_inicio": "2013",
       "periodo_fim": "2025"
     },
     {
-      "nome": "Unidade da Federação",
+      "nome": "percentual_docentes_grupo_5_eja_medio",
       "tipos": [
-        "large_string"
+        "double"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "nome_regiao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "nome_uf",
+      "tipos": [
+        "string"
       ],
       "periodo_inicio": "2013",
       "periodo_fim": "2016"
     },
     {
-      "nome": "Unidade Geográfica",
+      "nome": "sigla_uf",
       "tipos": [
-        "large_string"
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "codigo_municipio_ibge",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "nome_municipio",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "codigo_escola",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "nome_escola",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "unidade_geografica",
+      "tipos": [
+        "string"
       ],
       "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "UF",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2025",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Código do Município",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2025",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Nome do Município",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2025",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Código da Escola",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2025",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Nome da Escola",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2025",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "Sigla",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2025",
       "periodo_fim": "2025"
     }
   ],

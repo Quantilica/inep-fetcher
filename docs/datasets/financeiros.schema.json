@@ -1,425 +1,383 @@
 {
   "fonte": "inep",
   "dataset": "financeiros",
-  "gerado_em": "2026-11-16T03:34:44+00:00",
+  "gerado_em": "2026-12-17T21:05:44+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "Ano",
+      "nome": "ano",
       "tipos": [
-        "int64"
+        "int32"
       ]
     },
     {
-      "nome": "Duração Teórica do Ensino (anos) - Todos os Níveis de Ensino",
+      "nome": "duracao_teorica_anos_todos_niveis",
       "tipos": [
-        "int64"
+        "int32"
       ]
     },
     {
-      "nome": "Duração Teórica do Ensino (anos) - Níveis de Ensino - Educação Básica",
+      "nome": "duracao_teorica_anos_educacao_basica",
       "tipos": [
-        "int64"
+        "int32"
       ]
     },
     {
-      "nome": "Duração Teórica do Ensino (anos) - Níveis de Ensino - Educação Infantil",
+      "nome": "duracao_teorica_anos_educacao_infantil",
       "tipos": [
-        "int64"
+        "int32"
       ]
     },
     {
-      "nome": "Duração Teórica do Ensino (anos) - Níveis de Ensino - Ensino Fundamental - De 1ª a 4ª Séries ou Anos Iniciais",
+      "nome": "duracao_teorica_anos_fundamental_anos_iniciais",
       "tipos": [
-        "int64"
+        "int32"
       ]
     },
     {
-      "nome": "Duração Teórica do Ensino (anos) - Níveis de Ensino - Ensino Fundamental - De 5ª a 8ª Séries ou Anos Finais",
+      "nome": "duracao_teorica_anos_fundamental_anos_finais",
       "tipos": [
-        "int64"
+        "int32"
       ]
     },
     {
-      "nome": "Duração Teórica do Ensino (anos) - Níveis de Ensino - Ensino Médio",
+      "nome": "duracao_teorica_anos_ensino_medio",
       "tipos": [
-        "int64"
+        "int32"
       ]
     },
     {
-      "nome": "Duração Teórica do Ensino (anos) - Níveis de Ensino - Educação Superior",
+      "nome": "duracao_teorica_anos_educacao_superior",
       "tipos": [
-        "int64"
+        "int32"
       ]
     },
     {
-      "nome": "Investimento Público Direto Cumulativo por Estudante R$1,00 - Todos os Níveis de Ensino",
-      "tipos": [
-        "double"
-      ]
-    },
-    {
-      "nome": "Investimento Público Direto Cumulativo por Estudante R$1,00 - Níveis de Ensino - Educação Básica",
+      "nome": "investimento_cumulativo_estudante_todos_niveis",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Investimento Público Direto Cumulativo por Estudante R$1,00 - Níveis de Ensino - Educação Infantil",
+      "nome": "investimento_cumulativo_estudante_educacao_basica",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Níveis de Ensino - Ensino Fundamental - De 1ª a 4ª Séries ou Anos Iniciais",
+      "nome": "investimento_cumulativo_estudante_educacao_infantil",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Níveis de Ensino - Ensino Fundamental - De 5ª a 8ª Séries ou Anos Finais",
+      "nome": "indicador_fundamental_anos_iniciais",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Investimento Público Direto Cumulativo por Estudante R$1,00 - Níveis de Ensino - Ensino Médio",
+      "nome": "indicador_fundamental_anos_finais",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Investimento Público Direto Cumulativo por Estudante R$1,00 - Níveis de Ensino - Educação Superior",
+      "nome": "investimento_cumulativo_estudante_ensino_medio",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Investimento Público Direto por Estudante (R$1,00) - Todos os Níveis de Ensino",
+      "nome": "investimento_cumulativo_estudante_educacao_superior",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Investimento Público Direto por Estudante (R$1,00) - Níveis de Ensino - Educação Básica",
+      "nome": "investimento_direto_estudante_todos_niveis",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Investimento Público Direto por Estudante (R$1,00) - Níveis de Ensino - Educação Infantil",
+      "nome": "investimento_direto_estudante_educacao_basica",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Investimento Público Direto por Estudante (R$1,00) - Níveis de Ensino - Ensino Fundamental - De 1ª a 4ª Séries ou Anos Iniciais",
+      "nome": "investimento_direto_estudante_educacao_infantil",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Investimento Público Direto por Estudante (R$1,00) - Níveis de Ensino - Ensino Fundamental - De 5ª a 8ª Séries ou Anos Finais",
+      "nome": "investimento_direto_estudante_fundamental_anos_iniciais",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Investimento Público Direto por Estudante (R$1,00) - Níveis de Ensino - Ensino Médio",
+      "nome": "investimento_direto_estudante_fundamental_anos_finais",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Investimento Público Direto por Estudante (R$1,00) - Níveis de Ensino - Educação Superior",
+      "nome": "investimento_direto_estudante_ensino_medio",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Investimento Público Direto por Estudante R$1,00 - Todos os Níveis de Ensino",
+      "nome": "investimento_direto_estudante_educacao_superior",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Investimento Público Direto por Estudante R$1,00 - Níveis de Ensino - Educação Básica",
+      "nome": "indicador_todos_niveis",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Investimento Público Direto por Estudante R$1,00 - Níveis de Ensino - Educação Infantil",
+      "nome": "indicador_educacao_basica",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Investimento Público Direto por Estudante R$1,00 - Níveis de Ensino - Ensino Fundamental - Anos Iniciais",
+      "nome": "indicador_educacao_infantil",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Investimento Público Direto por Estudante R$1,00 - Níveis de Ensino - Ensino Fundamental - Anos Finais",
+      "nome": "indicador_ensino_medio",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Investimento Público Direto por Estudante R$1,00 - Níveis de Ensino - Ensino Médio",
+      "nome": "indicador_educacao_superior",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Investimento Público Direto por Estudante R$1,00 - Níveis de Ensino - Educação Superior",
+      "nome": "percentual_despesa_todos_niveis_total",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Todos os Níveis de Ensino",
+      "nome": "percentual_despesa_todos_niveis_correntes_total",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Níveis de Ensino - Educação Básica",
+      "nome": "percentual_despesa_todos_niveis_correntes_pessoal_encargos",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Níveis de Ensino - Educação Infantil",
+      "nome": "percentual_despesa_todos_niveis_correntes_outras",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Níveis de Ensino - Ensino Médio",
+      "nome": "percentual_despesa_todos_niveis_capital",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Níveis de Ensino - Educação Superior",
+      "nome": "percentual_despesa_educacao_basica_total",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Todos os Níveis de Ensino - Total",
-      "tipos": [
-        "int64"
-      ]
-    },
-    {
-      "nome": "Todos os Níveis de Ensino - Despesas Correntes - Total",
+      "nome": "percentual_despesa_educacao_basica_correntes_total",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Todos os Níveis de Ensino - Despesas Correntes - Pessoal Ativo e Encargos Sociais",
+      "nome": "percentual_despesa_educacao_basica_correntes_pessoal_encargos",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Todos os Níveis de Ensino - Despesas Correntes - Outras Despesas Correntes",
+      "nome": "percentual_despesa_educacao_basica_correntes_outras",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Todos os Níveis de Ensino - Despesas de Capital",
+      "nome": "percentual_despesa_educacao_basica_capital",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Educação Básica - Total",
-      "tipos": [
-        "int64"
-      ]
-    },
-    {
-      "nome": "Educação Básica - Despesas Correntes - Total",
+      "nome": "percentual_despesa_educacao_superior_total",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Educação Básica - Despesas Correntes - Pessoal Ativo e Encargos Sociais",
+      "nome": "percentual_despesa_educacao_superior_correntes_total",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Educação Básica - Despesas Correntes - Outras Despesas Correntes",
+      "nome": "percentual_despesa_educacao_superior_correntes_pessoal_encargos",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Educação Básica - Despesas de Capital",
+      "nome": "percentual_despesa_educacao_superior_correntes_outras",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Educação Superior - Total",
-      "tipos": [
-        "int64"
-      ]
-    },
-    {
-      "nome": "Educação Superior - Despesas Correntes - Total",
+      "nome": "percentual_despesa_educacao_superior_capital",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Educação Superior - Despesas Correntes - Pessoal Ativo e Encargos Sociais",
+      "nome": "percentual_investimento_total_todos_niveis",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Educação Superior - Despesas Correntes - Outras Despesas Correntes",
+      "nome": "percentual_investimento_total_educacao_basica",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Educação Superior - Despesas de Capital",
+      "nome": "percentual_investimento_total_educacao_infantil",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Proporção do Investimento Público Total (%) - Todos os Níveis de Ensino",
-      "tipos": [
-        "int64"
-      ]
-    },
-    {
-      "nome": "Proporção do Investimento Público Total (%) - Níveis de Ensino - Educação Básica",
+      "nome": "percentual_investimento_total_fundamental_anos_iniciais",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Proporção do Investimento Público Total (%) - Níveis de Ensino - Educação Infantil",
+      "nome": "percentual_investimento_total_fundamental_anos_finais",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Proporção do Investimento Público Total (%) - Níveis de Ensino - Ensino Fundamental - De 1ª a 4ª Séries ou Anos Iniciais",
+      "nome": "percentual_investimento_total_ensino_medio",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Proporção do Investimento Público Total (%) - Níveis de Ensino - Ensino Fundamental - De 5ª a 8ª Séries ou Anos Finais",
+      "nome": "percentual_investimento_total_educacao_superior",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Proporção do Investimento Público Total (%) - Níveis de Ensino - Ensino Médio",
+      "nome": "variacao_investimento_direto_todos_niveis",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Proporção do Investimento Público Total (%) - Níveis de Ensino - Educação Superior",
+      "nome": "variacao_investimento_estudante_todos_niveis",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Todos os Níveis de Ensino - ∆% Investimento Direto",
+      "nome": "variacao_investimento_direto_educacao_basica",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Todos os Níveis de Ensino - ∆% Investimento por Estudante",
+      "nome": "variacao_investimento_estudante_educacao_basica",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Educação Básica - ∆% Investimento Direto",
+      "nome": "variacao_investimento_direto_educacao_infantil",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Educação Básica - ∆% Investimento por Estudante",
+      "nome": "variacao_investimento_estudante_educacao_infantil",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Educação Infantil - ∆% Investimento Direto",
+      "nome": "variacao_investimento_direto_fundamental_anos_iniciais",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Educação Infantil - ∆% Investimento por Estudante",
+      "nome": "variacao_investimento_estudante_fundamental_anos_iniciais",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Ensino Fundamental - De 1ª a 4ª séries ou anos iniciais - ∆% Investimento Direto",
+      "nome": "variacao_investimento_direto_fundamental_anos_finais",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Ensino Fundamental - De 1ª a 4ª séries ou anos iniciais - ∆% Investimento por Estudante",
+      "nome": "variacao_investimento_estudante_fundamental_anos_finais",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Ensino Fundamental - De 5ª a 8ª séries ou anos iniciais - ∆% Investimento Direto",
+      "nome": "variacao_investimento_direto_ensino_medio",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Ensino Fundamental - De 5ª a 8ª séries ou anos iniciais - ∆% Investimento por Estudante",
+      "nome": "variacao_investimento_estudante_ensino_medio",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Ensino Médio - ∆% Investimento Direto",
+      "nome": "variacao_investimento_direto_educacao_superior",
       "tipos": [
         "double"
       ]
     },
     {
-      "nome": "Ensino Médio - ∆% Investimento por Estudante",
-      "tipos": [
-        "double"
-      ]
-    },
-    {
-      "nome": "Educação Superior - ∆% Investimento Direto",
-      "tipos": [
-        "double"
-      ]
-    },
-    {
-      "nome": "Educação Superior - ∆% Investimento por Estudante",
+      "nome": "variacao_investimento_estudante_educacao_superior",
       "tipos": [
         "double"
       ]

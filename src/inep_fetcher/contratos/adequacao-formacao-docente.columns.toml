@@ -1,0 +1,363 @@
+# Contrato de colunas do dataset inep/adequacao-formacao-docente.
+# Lido por inep_fetcher.lake.contrato(); descreve o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "adequacao-formacao-docente"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["Ano"]
+tipo = "int32"
+chave_cruzamento = true
+descricao = "Ano de referência do indicador (ano do Censo da Educação Básica); é igual à partição `ano` do lake."
+
+[[coluna]]
+nome = "abrangencia"
+nome_na_fonte = ["Abrangência"]
+tipo = "string"
+descricao = "Abrangência geográfica da linha: Brasil ou grande região (arquivos de Brasil e de regiões até 2016)."
+
+[[coluna]]
+nome = "localizacao"
+nome_na_fonte = ["Localização"]
+tipo = "string"
+descricao = "Localização das escolas do recorte: urbana, rural ou total."
+
+[[coluna]]
+nome = "dependencia_administrativa"
+nome_na_fonte = ["Dependência Administrativa"]
+tipo = "string"
+descricao = "Dependência administrativa das escolas do recorte: federal, estadual, municipal, privada, pública ou total, conforme a planilha."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_1_educacao_infantil"
+nome_na_fonte = ["Educação Infantil - Grupo 1"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 1 do indicador de adequação da formação docente, na etapa «Educação Infantil»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_2_educacao_infantil"
+nome_na_fonte = ["Educação Infantil - Grupo 2"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 2 do indicador de adequação da formação docente, na etapa «Educação Infantil»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_3_educacao_infantil"
+nome_na_fonte = ["Educação Infantil - Grupo 3"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 3 do indicador de adequação da formação docente, na etapa «Educação Infantil»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_4_educacao_infantil"
+nome_na_fonte = ["Educação Infantil - Grupo 4"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 4 do indicador de adequação da formação docente, na etapa «Educação Infantil»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_5_educacao_infantil"
+nome_na_fonte = ["Educação Infantil - Grupo 5"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 5 do indicador de adequação da formação docente, na etapa «Educação Infantil»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_1_ensino_fundamental_total"
+nome_na_fonte = ["Ensino Fundamental - Total - Grupo 1"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 1 do indicador de adequação da formação docente, na etapa «Ensino Fundamental - Total»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_2_ensino_fundamental_total"
+nome_na_fonte = ["Ensino Fundamental - Total - Grupo 2"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 2 do indicador de adequação da formação docente, na etapa «Ensino Fundamental - Total»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_3_ensino_fundamental_total"
+nome_na_fonte = ["Ensino Fundamental - Total - Grupo 3"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 3 do indicador de adequação da formação docente, na etapa «Ensino Fundamental - Total»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_4_ensino_fundamental_total"
+nome_na_fonte = ["Ensino Fundamental - Total - Grupo 4"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 4 do indicador de adequação da formação docente, na etapa «Ensino Fundamental - Total»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_5_ensino_fundamental_total"
+nome_na_fonte = ["Ensino Fundamental - Total - Grupo 5"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 5 do indicador de adequação da formação docente, na etapa «Ensino Fundamental - Total»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_1_ensino_fundamental_anos_iniciais"
+nome_na_fonte = ["Ensino Fundamental - Anos Iniciais - Grupo 1"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 1 do indicador de adequação da formação docente, na etapa «Ensino Fundamental - Anos Iniciais»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_2_ensino_fundamental_anos_iniciais"
+nome_na_fonte = ["Ensino Fundamental - Anos Iniciais - Grupo 2"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 2 do indicador de adequação da formação docente, na etapa «Ensino Fundamental - Anos Iniciais»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_3_ensino_fundamental_anos_iniciais"
+nome_na_fonte = ["Ensino Fundamental - Anos Iniciais - Grupo 3"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 3 do indicador de adequação da formação docente, na etapa «Ensino Fundamental - Anos Iniciais»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_4_ensino_fundamental_anos_iniciais"
+nome_na_fonte = ["Ensino Fundamental - Anos Iniciais - Grupo 4"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 4 do indicador de adequação da formação docente, na etapa «Ensino Fundamental - Anos Iniciais»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_5_ensino_fundamental_anos_iniciais"
+nome_na_fonte = ["Ensino Fundamental - Anos Iniciais - Grupo 5"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 5 do indicador de adequação da formação docente, na etapa «Ensino Fundamental - Anos Iniciais»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_1_ensino_fundamental_anos_finais"
+nome_na_fonte = ["Ensino Fundamental - Anos Finais - Grupo 1"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 1 do indicador de adequação da formação docente, na etapa «Ensino Fundamental - Anos Finais»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_2_ensino_fundamental_anos_finais"
+nome_na_fonte = ["Ensino Fundamental - Anos Finais - Grupo 2"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 2 do indicador de adequação da formação docente, na etapa «Ensino Fundamental - Anos Finais»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_3_ensino_fundamental_anos_finais"
+nome_na_fonte = ["Ensino Fundamental - Anos Finais - Grupo 3"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 3 do indicador de adequação da formação docente, na etapa «Ensino Fundamental - Anos Finais»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_4_ensino_fundamental_anos_finais"
+nome_na_fonte = ["Ensino Fundamental - Anos Finais - Grupo 4"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 4 do indicador de adequação da formação docente, na etapa «Ensino Fundamental - Anos Finais»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_5_ensino_fundamental_anos_finais"
+nome_na_fonte = ["Ensino Fundamental - Anos Finais - Grupo 5"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 5 do indicador de adequação da formação docente, na etapa «Ensino Fundamental - Anos Finais»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_1_ensino_medio"
+nome_na_fonte = ["Ensino Médio - Grupo 1"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 1 do indicador de adequação da formação docente, na etapa «Ensino Médio»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_2_ensino_medio"
+nome_na_fonte = ["Ensino Médio - Grupo 2"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 2 do indicador de adequação da formação docente, na etapa «Ensino Médio»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_3_ensino_medio"
+nome_na_fonte = ["Ensino Médio - Grupo 3"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 3 do indicador de adequação da formação docente, na etapa «Ensino Médio»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_4_ensino_medio"
+nome_na_fonte = ["Ensino Médio - Grupo 4"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 4 do indicador de adequação da formação docente, na etapa «Ensino Médio»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_5_ensino_medio"
+nome_na_fonte = ["Ensino Médio - Grupo 5"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 5 do indicador de adequação da formação docente, na etapa «Ensino Médio»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_1_eja_fundamental"
+nome_na_fonte = ["EJA - Fundamental - Grupo 1"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 1 do indicador de adequação da formação docente, na etapa «EJA - Fundamental»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_2_eja_fundamental"
+nome_na_fonte = ["EJA - Fundamental - Grupo 2"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 2 do indicador de adequação da formação docente, na etapa «EJA - Fundamental»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_3_eja_fundamental"
+nome_na_fonte = ["EJA - Fundamental - Grupo 3"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 3 do indicador de adequação da formação docente, na etapa «EJA - Fundamental»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_4_eja_fundamental"
+nome_na_fonte = ["EJA - Fundamental - Grupo 4"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 4 do indicador de adequação da formação docente, na etapa «EJA - Fundamental»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_5_eja_fundamental"
+nome_na_fonte = ["EJA - Fundamental - Grupo 5"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 5 do indicador de adequação da formação docente, na etapa «EJA - Fundamental»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_1_eja_medio"
+nome_na_fonte = ["EJA - Médio - Grupo 1"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 1 do indicador de adequação da formação docente, na etapa «EJA - Médio»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_2_eja_medio"
+nome_na_fonte = ["EJA - Médio - Grupo 2"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 2 do indicador de adequação da formação docente, na etapa «EJA - Médio»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_3_eja_medio"
+nome_na_fonte = ["EJA - Médio - Grupo 3"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 3 do indicador de adequação da formação docente, na etapa «EJA - Médio»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_4_eja_medio"
+nome_na_fonte = ["EJA - Médio - Grupo 4"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 4 do indicador de adequação da formação docente, na etapa «EJA - Médio»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "percentual_docentes_grupo_5_eja_medio"
+nome_na_fonte = ["EJA - Médio - Grupo 5"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de docentes do recorte no grupo 5 do indicador de adequação da formação docente, na etapa «EJA - Médio»; o grupo 1 reúne a formação mais adequada à disciplina que o docente leciona e o grupo 5 a menos adequada (definição dos grupos na nota técnica do Inep)."
+
+[[coluna]]
+nome = "nome_regiao"
+nome_na_fonte = ["Região"]
+tipo = "string"
+descricao = "Nome da grande região (Norte, Nordeste, Sudeste, Sul, Centro-Oeste) da escola, do município ou da UF da linha, como a planilha publica (a grafia pode variar entre edições)."
+
+[[coluna]]
+nome = "nome_uf"
+nome_na_fonte = ["Unidade da Federação"]
+tipo = "string"
+descricao = "Nome da unidade da federação da linha."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["UF", "Sigla"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Sigla da unidade da federação."
+
+[[coluna]]
+nome = "codigo_municipio_ibge"
+nome_na_fonte = ["Código do Município"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE (7 dígitos) do município."
+
+[[coluna]]
+nome = "nome_municipio"
+nome_na_fonte = ["Nome do Município"]
+tipo = "string"
+descricao = "Nome do município, como a planilha publica."
+
+[[coluna]]
+nome = "codigo_escola"
+nome_na_fonte = ["Código da Escola"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código INEP da escola (8 dígitos)."
+
+[[coluna]]
+nome = "nome_escola"
+nome_na_fonte = ["Nome da Escola"]
+tipo = "string"
+descricao = "Nome da escola, como a planilha publica."
+
+[[coluna]]
+nome = "unidade_geografica"
+nome_na_fonte = ["Unidade Geográfica"]
+tipo = "string"
+descricao = "Unidade geográfica da linha: Brasil, grande região ou UF, pelo nome (arquivos de Brasil, regiões e UFs a partir de 2017)."

@@ -21,35 +21,35 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 37
+    colunas: 35
   unidades_de_medida:
-    Ano: ano ou código
-    Código do Município: ano ou código
-    Código da Escola: ano ou código
-    Ensino Fundamental - Total - Nível 1: '%'
-    Ensino Fundamental - Total - Nível 2: '%'
-    Ensino Fundamental - Total - Nível 3: '%'
-    Ensino Fundamental - Total - Nível 4: '%'
-    Ensino Fundamental - Total - Nível 5: '%'
-    Ensino Fundamental - Total - Nível 6: '%'
-    Ensino Fundamental - Anos Iniciais - Nível 1: '%'
-    Ensino Fundamental - Anos Iniciais - Nível 2: '%'
-    Ensino Fundamental - Anos Iniciais - Nível 3: '%'
-    Ensino Fundamental - Anos Iniciais - Nível 4: '%'
-    Ensino Fundamental - Anos Iniciais - Nível 5: '%'
-    Ensino Fundamental - Anos Iniciais - Nível 6: '%'
-    Ensino Fundamental - Anos Finais - Nível 1: '%'
-    Ensino Fundamental - Anos Finais - Nível 2: '%'
-    Ensino Fundamental - Anos Finais - Nível 3: '%'
-    Ensino Fundamental - Anos Finais - Nível 4: '%'
-    Ensino Fundamental - Anos Finais - Nível 5: '%'
-    Ensino Fundamental - Anos Finais - Nível 6: '%'
-    Ensino Médio - Nível 1: '%'
-    Ensino Médio - Nível 2: '%'
-    Ensino Médio - Nível 3: '%'
-    Ensino Médio - Nível 4: '%'
-    Ensino Médio - Nível 5: '%'
-    Ensino Médio - Nível 6: '%'
+    ano: ano ou código
+    codigo_municipio_ibge: ano ou código
+    codigo_escola: ano ou código
+    percentual_docentes_nivel_1_ensino_fundamental_total: '%'
+    percentual_docentes_nivel_2_ensino_fundamental_total: '%'
+    percentual_docentes_nivel_3_ensino_fundamental_total: '%'
+    percentual_docentes_nivel_4_ensino_fundamental_total: '%'
+    percentual_docentes_nivel_5_ensino_fundamental_total: '%'
+    percentual_docentes_nivel_6_ensino_fundamental_total: '%'
+    percentual_docentes_nivel_1_ensino_fundamental_anos_iniciais: '%'
+    percentual_docentes_nivel_2_ensino_fundamental_anos_iniciais: '%'
+    percentual_docentes_nivel_3_ensino_fundamental_anos_iniciais: '%'
+    percentual_docentes_nivel_4_ensino_fundamental_anos_iniciais: '%'
+    percentual_docentes_nivel_5_ensino_fundamental_anos_iniciais: '%'
+    percentual_docentes_nivel_6_ensino_fundamental_anos_iniciais: '%'
+    percentual_docentes_nivel_1_ensino_fundamental_anos_finais: '%'
+    percentual_docentes_nivel_2_ensino_fundamental_anos_finais: '%'
+    percentual_docentes_nivel_3_ensino_fundamental_anos_finais: '%'
+    percentual_docentes_nivel_4_ensino_fundamental_anos_finais: '%'
+    percentual_docentes_nivel_5_ensino_fundamental_anos_finais: '%'
+    percentual_docentes_nivel_6_ensino_fundamental_anos_finais: '%'
+    percentual_docentes_nivel_1_ensino_medio: '%'
+    percentual_docentes_nivel_2_ensino_medio: '%'
+    percentual_docentes_nivel_3_ensino_medio: '%'
+    percentual_docentes_nivel_4_ensino_medio: '%'
+    percentual_docentes_nivel_5_ensino_medio: '%'
+    percentual_docentes_nivel_6_ensino_medio: '%'
   dados_pessoais: nenhum
   eras: []
   revisado_em: '2026-11-15'
@@ -80,8 +80,8 @@ O Indicador de Esforço Docente (IED) do Inep classifica os docentes em níveis 
 | Estado no lake | convertido |
 | Partições | `ano` |
 | Chave | — |
-| Colunas | 37 |
-| Unidades de medida | `Ano`: ano ou código; `Código do Município`: ano ou código; `Código da Escola`: ano ou código; `Ensino Fundamental - Total - Nível 1`: %; `Ensino Fundamental - Total - Nível 2`: %; `Ensino Fundamental - Total - Nível 3`: %; `Ensino Fundamental - Total - Nível 4`: %; `Ensino Fundamental - Total - Nível 5`: %; `Ensino Fundamental - Total - Nível 6`: %; `Ensino Fundamental - Anos Iniciais - Nível 1`: %; `Ensino Fundamental - Anos Iniciais - Nível 2`: %; `Ensino Fundamental - Anos Iniciais - Nível 3`: %; `Ensino Fundamental - Anos Iniciais - Nível 4`: %; `Ensino Fundamental - Anos Iniciais - Nível 5`: %; `Ensino Fundamental - Anos Iniciais - Nível 6`: %; `Ensino Fundamental - Anos Finais - Nível 1`: %; `Ensino Fundamental - Anos Finais - Nível 2`: %; `Ensino Fundamental - Anos Finais - Nível 3`: %; `Ensino Fundamental - Anos Finais - Nível 4`: %; `Ensino Fundamental - Anos Finais - Nível 5`: %; `Ensino Fundamental - Anos Finais - Nível 6`: %; `Ensino Médio - Nível 1`: %; `Ensino Médio - Nível 2`: %; `Ensino Médio - Nível 3`: %; `Ensino Médio - Nível 4`: %; `Ensino Médio - Nível 5`: %; `Ensino Médio - Nível 6`: % |
+| Colunas | 35 |
+| Unidades de medida | `ano`: ano ou código; `codigo_municipio_ibge`: ano ou código; `codigo_escola`: ano ou código; `percentual_docentes_nivel_1_ensino_fundamental_total`: %; `percentual_docentes_nivel_2_ensino_fundamental_total`: %; `percentual_docentes_nivel_3_ensino_fundamental_total`: %; `percentual_docentes_nivel_4_ensino_fundamental_total`: %; `percentual_docentes_nivel_5_ensino_fundamental_total`: %; `percentual_docentes_nivel_6_ensino_fundamental_total`: %; `percentual_docentes_nivel_1_ensino_fundamental_anos_iniciais`: %; `percentual_docentes_nivel_2_ensino_fundamental_anos_iniciais`: %; `percentual_docentes_nivel_3_ensino_fundamental_anos_iniciais`: %; `percentual_docentes_nivel_4_ensino_fundamental_anos_iniciais`: %; `percentual_docentes_nivel_5_ensino_fundamental_anos_iniciais`: %; `percentual_docentes_nivel_6_ensino_fundamental_anos_iniciais`: %; `percentual_docentes_nivel_1_ensino_fundamental_anos_finais`: %; `percentual_docentes_nivel_2_ensino_fundamental_anos_finais`: %; `percentual_docentes_nivel_3_ensino_fundamental_anos_finais`: %; `percentual_docentes_nivel_4_ensino_fundamental_anos_finais`: %; `percentual_docentes_nivel_5_ensino_fundamental_anos_finais`: %; `percentual_docentes_nivel_6_ensino_fundamental_anos_finais`: %; `percentual_docentes_nivel_1_ensino_medio`: %; `percentual_docentes_nivel_2_ensino_medio`: %; `percentual_docentes_nivel_3_ensino_medio`: %; `percentual_docentes_nivel_4_ensino_medio`: %; `percentual_docentes_nivel_5_ensino_medio`: %; `percentual_docentes_nivel_6_ensino_medio`: % |
 | Dados pessoais | nenhum |
 | Eras | nenhuma |
 | Revisado em | 2026-11-15 |
@@ -102,78 +102,77 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 | Ano | Arquivos (colunas) |
 |---|---|
-| 2013 | `ied_brasil` (28); `ied_regioes` (28); `ied_ufs` (29) |
-| 2014 | `ied_brasil` (28); `ied_regioes` (28); `ied_ufs` (29) |
-| 2015 | `ied_brasil` (28); `ied_regioes` (28); `ied_ufs` (29) |
-| 2016 | `ied_brasil` (28); `ied_regioes` (28); `ied_ufs` (29) |
-| 2017 | `ied_brasil_regioes_ufs` (28) |
-| 2018 | `ied_brasil_regioes_ufs` (28) |
-| 2019 | `ied_brasil_regioes_ufs` (28) |
-| 2020 | `ied_brasil_regioes_ufs` (28) |
-| 2021 | `ied_brasil_regioes_ufs` (28) |
-| 2022 | `ied_brasil_regioes_ufs` (28) |
-| 2023 | `ied_brasil_regioes_ufs` (28) |
-| 2024 | `ied_brasil_regioes_ufs` (28) |
-| 2025 | `ied_brasil_regioes_ufs` (28); `ied_escolas` (33); `ied_municipios` (31) |
+| 2013 | `ied_brasil` (27); `ied_regioes` (27); `ied_ufs` (28) |
+| 2014 | `ied_brasil` (27); `ied_regioes` (27); `ied_ufs` (28) |
+| 2015 | `ied_brasil` (27); `ied_regioes` (27); `ied_ufs` (28) |
+| 2016 | `ied_brasil` (27); `ied_regioes` (27); `ied_ufs` (28) |
+| 2017 | `ied_brasil_regioes_ufs` (27) |
+| 2018 | `ied_brasil_regioes_ufs` (27) |
+| 2019 | `ied_brasil_regioes_ufs` (27) |
+| 2020 | `ied_brasil_regioes_ufs` (27) |
+| 2021 | `ied_brasil_regioes_ufs` (27) |
+| 2022 | `ied_brasil_regioes_ufs` (27) |
+| 2023 | `ied_brasil_regioes_ufs` (27) |
+| 2024 | `ied_brasil_regioes_ufs` (27) |
+| 2025 | `ied_brasil_regioes_ufs` (27); `ied_escolas` (32); `ied_municipios` (30) |
 
 ## Variáveis
 
-A fonte não publica dicionário de variáveis para estes indicadores: o significado de cada coluna está no título da planilha, nos cabeçalhos e nas notas de rodapé. A descrição de cada coluna abaixo é derivada do nome da coluna no lake, que reúne os níveis do cabeçalho da planilha separados por ` - `.
-A coluna *Arquivos* diz de que arquivo do lake vem a coluna (o nome do arquivo sem o ano); a coluna *Período* diz em que edições ela existe.
+A fonte não publica dicionário de variáveis para estes indicadores: o significado de cada coluna vem do título da planilha, dos cabeçalhos e das notas de rodapé, e as descrições abaixo foram escritas a partir deles. A coluna *Na fonte* traz o cabeçalho da planilha (todos os que a fonte usou nas edições, quando mudaram) e a coluna *Período* diz em que edições a coluna existe.
 
-| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período | Arquivos |
-|---|---|---|---|---|---|---|
-| `Ano` | `Ano` | inteiro | Ano de referência do arquivo: o ano do nome do arquivo de origem (nos arquivos que cobrem um período, o primeiro ano). | — | todo | `ied_brasil`, `ied_brasil_regioes_ufs`, `ied_escolas` e mais 3 |
-| `Abrangência` | `Abrangência` | texto | Abrangência geográfica da linha: Brasil, grande região ou UF (nos arquivos de Brasil, regiões e UFs). | — | 2013 a 2016 | `ied_brasil`, `ied_regioes` |
-| `Localização` | `Localização` | texto | Localização da escola (urbana, rural ou total), conforme a planilha. | — | todo | `ied_brasil`, `ied_brasil_regioes_ufs`, `ied_escolas` e mais 3 |
-| `Dependência Administrativa` | `Dependência Administrativa` | texto | Dependência administrativa da escola (federal, estadual, municipal, privada ou total), conforme a planilha. | — | todo | `ied_brasil`, `ied_brasil_regioes_ufs`, `ied_escolas` e mais 3 |
-| `Ensino Fundamental - Total - Nível 1` | `Ensino Fundamental - Total - Nível 1` | decimal | Valor de «Ensino Fundamental» no recorte «Total › Nível 1»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `ied_brasil`, `ied_brasil_regioes_ufs`, `ied_escolas` e mais 3 |
-| `Ensino Fundamental - Total - Nível 2` | `Ensino Fundamental - Total - Nível 2` | decimal | Valor de «Ensino Fundamental» no recorte «Total › Nível 2»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `ied_brasil`, `ied_brasil_regioes_ufs`, `ied_escolas` e mais 3 |
-| `Ensino Fundamental - Total - Nível 3` | `Ensino Fundamental - Total - Nível 3` | decimal | Valor de «Ensino Fundamental» no recorte «Total › Nível 3»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `ied_brasil`, `ied_brasil_regioes_ufs`, `ied_escolas` e mais 3 |
-| `Ensino Fundamental - Total - Nível 4` | `Ensino Fundamental - Total - Nível 4` | decimal | Valor de «Ensino Fundamental» no recorte «Total › Nível 4»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `ied_brasil`, `ied_brasil_regioes_ufs`, `ied_escolas` e mais 3 |
-| `Ensino Fundamental - Total - Nível 5` | `Ensino Fundamental - Total - Nível 5` | decimal | Valor de «Ensino Fundamental» no recorte «Total › Nível 5»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `ied_brasil`, `ied_brasil_regioes_ufs`, `ied_escolas` e mais 3 |
-| `Ensino Fundamental - Total - Nível 6` | `Ensino Fundamental - Total - Nível 6` | decimal | Valor de «Ensino Fundamental» no recorte «Total › Nível 6»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `ied_brasil`, `ied_brasil_regioes_ufs`, `ied_escolas` e mais 3 |
-| `Ensino Fundamental - Anos Iniciais - Nível 1` | `Ensino Fundamental - Anos Iniciais - Nível 1` | decimal | Valor de «Ensino Fundamental» no recorte «Anos Iniciais › Nível 1»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `ied_brasil`, `ied_brasil_regioes_ufs`, `ied_escolas` e mais 3 |
-| `Ensino Fundamental - Anos Iniciais - Nível 2` | `Ensino Fundamental - Anos Iniciais - Nível 2` | decimal | Valor de «Ensino Fundamental» no recorte «Anos Iniciais › Nível 2»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `ied_brasil`, `ied_brasil_regioes_ufs`, `ied_escolas` e mais 3 |
-| `Ensino Fundamental - Anos Iniciais - Nível 3` | `Ensino Fundamental - Anos Iniciais - Nível 3` | decimal | Valor de «Ensino Fundamental» no recorte «Anos Iniciais › Nível 3»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `ied_brasil`, `ied_brasil_regioes_ufs`, `ied_escolas` e mais 3 |
-| `Ensino Fundamental - Anos Iniciais - Nível 4` | `Ensino Fundamental - Anos Iniciais - Nível 4` | decimal | Valor de «Ensino Fundamental» no recorte «Anos Iniciais › Nível 4»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `ied_brasil`, `ied_brasil_regioes_ufs`, `ied_escolas` e mais 3 |
-| `Ensino Fundamental - Anos Iniciais - Nível 5` | `Ensino Fundamental - Anos Iniciais - Nível 5` | decimal | Valor de «Ensino Fundamental» no recorte «Anos Iniciais › Nível 5»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `ied_brasil`, `ied_brasil_regioes_ufs`, `ied_escolas` e mais 3 |
-| `Ensino Fundamental - Anos Iniciais - Nível 6` | `Ensino Fundamental - Anos Iniciais - Nível 6` | decimal | Valor de «Ensino Fundamental» no recorte «Anos Iniciais › Nível 6»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `ied_brasil`, `ied_brasil_regioes_ufs`, `ied_escolas` e mais 3 |
-| `Ensino Fundamental - Anos Finais - Nível 1` | `Ensino Fundamental - Anos Finais - Nível 1` | decimal | Valor de «Ensino Fundamental» no recorte «Anos Finais › Nível 1»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `ied_brasil`, `ied_brasil_regioes_ufs`, `ied_escolas` e mais 3 |
-| `Ensino Fundamental - Anos Finais - Nível 2` | `Ensino Fundamental - Anos Finais - Nível 2` | decimal | Valor de «Ensino Fundamental» no recorte «Anos Finais › Nível 2»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `ied_brasil`, `ied_brasil_regioes_ufs`, `ied_escolas` e mais 3 |
-| `Ensino Fundamental - Anos Finais - Nível 3` | `Ensino Fundamental - Anos Finais - Nível 3` | decimal | Valor de «Ensino Fundamental» no recorte «Anos Finais › Nível 3»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `ied_brasil`, `ied_brasil_regioes_ufs`, `ied_escolas` e mais 3 |
-| `Ensino Fundamental - Anos Finais - Nível 4` | `Ensino Fundamental - Anos Finais - Nível 4` | decimal | Valor de «Ensino Fundamental» no recorte «Anos Finais › Nível 4»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `ied_brasil`, `ied_brasil_regioes_ufs`, `ied_escolas` e mais 3 |
-| `Ensino Fundamental - Anos Finais - Nível 5` | `Ensino Fundamental - Anos Finais - Nível 5` | decimal | Valor de «Ensino Fundamental» no recorte «Anos Finais › Nível 5»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `ied_brasil`, `ied_brasil_regioes_ufs`, `ied_escolas` e mais 3 |
-| `Ensino Fundamental - Anos Finais - Nível 6` | `Ensino Fundamental - Anos Finais - Nível 6` | decimal | Valor de «Ensino Fundamental» no recorte «Anos Finais › Nível 6»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `ied_brasil`, `ied_brasil_regioes_ufs`, `ied_escolas` e mais 3 |
-| `Ensino Médio - Nível 1` | `Ensino Médio - Nível 1` | decimal | Valor de «Ensino Médio» no recorte «Nível 1»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `ied_brasil`, `ied_brasil_regioes_ufs`, `ied_escolas` e mais 3 |
-| `Ensino Médio - Nível 2` | `Ensino Médio - Nível 2` | decimal | Valor de «Ensino Médio» no recorte «Nível 2»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `ied_brasil`, `ied_brasil_regioes_ufs`, `ied_escolas` e mais 3 |
-| `Ensino Médio - Nível 3` | `Ensino Médio - Nível 3` | decimal | Valor de «Ensino Médio» no recorte «Nível 3»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `ied_brasil`, `ied_brasil_regioes_ufs`, `ied_escolas` e mais 3 |
-| `Ensino Médio - Nível 4` | `Ensino Médio - Nível 4` | decimal | Valor de «Ensino Médio» no recorte «Nível 4»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `ied_brasil`, `ied_brasil_regioes_ufs`, `ied_escolas` e mais 3 |
-| `Ensino Médio - Nível 5` | `Ensino Médio - Nível 5` | decimal | Valor de «Ensino Médio» no recorte «Nível 5»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `ied_brasil`, `ied_brasil_regioes_ufs`, `ied_escolas` e mais 3 |
-| `Ensino Médio - Nível 6` | `Ensino Médio - Nível 6` | decimal | Valor de «Ensino Médio» no recorte «Nível 6»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `ied_brasil`, `ied_brasil_regioes_ufs`, `ied_escolas` e mais 3 |
-| `Região` | `Região` | texto | Brasil ou grande região da linha, conforme a planilha. | — | todo | `ied_escolas`, `ied_municipios`, `ied_ufs` |
-| `Unidade da Federação` | `Unidade da Federação` | texto | Coluna «Unidade da Federação» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2013 a 2016 | `ied_ufs` |
-| `Unidade Geográfica` | `Unidade Geográfica` | texto | Unidade geográfica da linha: Brasil, grande região, UF ou município, conforme o arquivo. | — | 2017 a 2025 | `ied_brasil_regioes_ufs` |
-| `UF` | `UF` | texto | Coluna «UF» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2025 | `ied_escolas` |
-| `Código do Município` | `Código do Município` | inteiro | Coluna «Código do Município» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2025 | `ied_escolas`, `ied_municipios` |
-| `Nome do Município` | `Nome do Município` | texto | Coluna «Nome do Município» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2025 | `ied_escolas`, `ied_municipios` |
-| `Código da Escola` | `Código da Escola` | inteiro | Coluna «Código da Escola» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2025 | `ied_escolas` |
-| `Nome da Escola` | `Nome da Escola` | texto | Coluna «Nome da Escola» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2025 | `ied_escolas` |
-| `Sigla` | `Sigla` | texto | Coluna «Sigla» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2025 | `ied_municipios` |
+| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
+|---|---|---|---|---|---|
+| `ano` | `Ano` | inteiro | Ano de referência do indicador (ano do Censo da Educação Básica); é igual à partição `ano` do lake. | — | — |
+| `abrangencia` | `Abrangência` | texto | Abrangência geográfica da linha: Brasil ou grande região (arquivos de Brasil e de regiões até 2016). | — | 2013 a 2016 |
+| `localizacao` | `Localização` | texto | Localização das escolas do recorte: urbana, rural ou total. | — | 2013 a 2025 |
+| `dependencia_administrativa` | `Dependência Administrativa` | texto | Dependência administrativa das escolas do recorte: federal, estadual, municipal, privada, pública ou total, conforme a planilha. | — | 2013 a 2025 |
+| `percentual_docentes_nivel_1_ensino_fundamental_total` | `Ensino Fundamental - Total - Nível 1` | número | Percentual de docentes do recorte no nível 1 do indicador de esforço docente, na etapa «Ensino Fundamental - Total»; os níveis vão de 1 (menor esforço: poucos alunos, uma escola, um turno e uma etapa) a 6 (maior esforço), conforme a nota técnica do Inep. | % | 2013 a 2025 |
+| `percentual_docentes_nivel_2_ensino_fundamental_total` | `Ensino Fundamental - Total - Nível 2` | número | Percentual de docentes do recorte no nível 2 do indicador de esforço docente, na etapa «Ensino Fundamental - Total»; os níveis vão de 1 (menor esforço: poucos alunos, uma escola, um turno e uma etapa) a 6 (maior esforço), conforme a nota técnica do Inep. | % | 2013 a 2025 |
+| `percentual_docentes_nivel_3_ensino_fundamental_total` | `Ensino Fundamental - Total - Nível 3` | número | Percentual de docentes do recorte no nível 3 do indicador de esforço docente, na etapa «Ensino Fundamental - Total»; os níveis vão de 1 (menor esforço: poucos alunos, uma escola, um turno e uma etapa) a 6 (maior esforço), conforme a nota técnica do Inep. | % | 2013 a 2025 |
+| `percentual_docentes_nivel_4_ensino_fundamental_total` | `Ensino Fundamental - Total - Nível 4` | número | Percentual de docentes do recorte no nível 4 do indicador de esforço docente, na etapa «Ensino Fundamental - Total»; os níveis vão de 1 (menor esforço: poucos alunos, uma escola, um turno e uma etapa) a 6 (maior esforço), conforme a nota técnica do Inep. | % | 2013 a 2025 |
+| `percentual_docentes_nivel_5_ensino_fundamental_total` | `Ensino Fundamental - Total - Nível 5` | número | Percentual de docentes do recorte no nível 5 do indicador de esforço docente, na etapa «Ensino Fundamental - Total»; os níveis vão de 1 (menor esforço: poucos alunos, uma escola, um turno e uma etapa) a 6 (maior esforço), conforme a nota técnica do Inep. | % | 2013 a 2025 |
+| `percentual_docentes_nivel_6_ensino_fundamental_total` | `Ensino Fundamental - Total - Nível 6` | número | Percentual de docentes do recorte no nível 6 do indicador de esforço docente, na etapa «Ensino Fundamental - Total»; os níveis vão de 1 (menor esforço: poucos alunos, uma escola, um turno e uma etapa) a 6 (maior esforço), conforme a nota técnica do Inep. | % | 2013 a 2025 |
+| `percentual_docentes_nivel_1_ensino_fundamental_anos_iniciais` | `Ensino Fundamental - Anos Iniciais - Nível 1` | número | Percentual de docentes do recorte no nível 1 do indicador de esforço docente, na etapa «Ensino Fundamental - Anos Iniciais»; os níveis vão de 1 (menor esforço: poucos alunos, uma escola, um turno e uma etapa) a 6 (maior esforço), conforme a nota técnica do Inep. | % | 2013 a 2025 |
+| `percentual_docentes_nivel_2_ensino_fundamental_anos_iniciais` | `Ensino Fundamental - Anos Iniciais - Nível 2` | número | Percentual de docentes do recorte no nível 2 do indicador de esforço docente, na etapa «Ensino Fundamental - Anos Iniciais»; os níveis vão de 1 (menor esforço: poucos alunos, uma escola, um turno e uma etapa) a 6 (maior esforço), conforme a nota técnica do Inep. | % | 2013 a 2025 |
+| `percentual_docentes_nivel_3_ensino_fundamental_anos_iniciais` | `Ensino Fundamental - Anos Iniciais - Nível 3` | número | Percentual de docentes do recorte no nível 3 do indicador de esforço docente, na etapa «Ensino Fundamental - Anos Iniciais»; os níveis vão de 1 (menor esforço: poucos alunos, uma escola, um turno e uma etapa) a 6 (maior esforço), conforme a nota técnica do Inep. | % | 2013 a 2025 |
+| `percentual_docentes_nivel_4_ensino_fundamental_anos_iniciais` | `Ensino Fundamental - Anos Iniciais - Nível 4` | número | Percentual de docentes do recorte no nível 4 do indicador de esforço docente, na etapa «Ensino Fundamental - Anos Iniciais»; os níveis vão de 1 (menor esforço: poucos alunos, uma escola, um turno e uma etapa) a 6 (maior esforço), conforme a nota técnica do Inep. | % | 2013 a 2025 |
+| `percentual_docentes_nivel_5_ensino_fundamental_anos_iniciais` | `Ensino Fundamental - Anos Iniciais - Nível 5` | número | Percentual de docentes do recorte no nível 5 do indicador de esforço docente, na etapa «Ensino Fundamental - Anos Iniciais»; os níveis vão de 1 (menor esforço: poucos alunos, uma escola, um turno e uma etapa) a 6 (maior esforço), conforme a nota técnica do Inep. | % | 2013 a 2025 |
+| `percentual_docentes_nivel_6_ensino_fundamental_anos_iniciais` | `Ensino Fundamental - Anos Iniciais - Nível 6` | número | Percentual de docentes do recorte no nível 6 do indicador de esforço docente, na etapa «Ensino Fundamental - Anos Iniciais»; os níveis vão de 1 (menor esforço: poucos alunos, uma escola, um turno e uma etapa) a 6 (maior esforço), conforme a nota técnica do Inep. | % | 2013 a 2025 |
+| `percentual_docentes_nivel_1_ensino_fundamental_anos_finais` | `Ensino Fundamental - Anos Finais - Nível 1` | número | Percentual de docentes do recorte no nível 1 do indicador de esforço docente, na etapa «Ensino Fundamental - Anos Finais»; os níveis vão de 1 (menor esforço: poucos alunos, uma escola, um turno e uma etapa) a 6 (maior esforço), conforme a nota técnica do Inep. | % | 2013 a 2025 |
+| `percentual_docentes_nivel_2_ensino_fundamental_anos_finais` | `Ensino Fundamental - Anos Finais - Nível 2` | número | Percentual de docentes do recorte no nível 2 do indicador de esforço docente, na etapa «Ensino Fundamental - Anos Finais»; os níveis vão de 1 (menor esforço: poucos alunos, uma escola, um turno e uma etapa) a 6 (maior esforço), conforme a nota técnica do Inep. | % | 2013 a 2025 |
+| `percentual_docentes_nivel_3_ensino_fundamental_anos_finais` | `Ensino Fundamental - Anos Finais - Nível 3` | número | Percentual de docentes do recorte no nível 3 do indicador de esforço docente, na etapa «Ensino Fundamental - Anos Finais»; os níveis vão de 1 (menor esforço: poucos alunos, uma escola, um turno e uma etapa) a 6 (maior esforço), conforme a nota técnica do Inep. | % | 2013 a 2025 |
+| `percentual_docentes_nivel_4_ensino_fundamental_anos_finais` | `Ensino Fundamental - Anos Finais - Nível 4` | número | Percentual de docentes do recorte no nível 4 do indicador de esforço docente, na etapa «Ensino Fundamental - Anos Finais»; os níveis vão de 1 (menor esforço: poucos alunos, uma escola, um turno e uma etapa) a 6 (maior esforço), conforme a nota técnica do Inep. | % | 2013 a 2025 |
+| `percentual_docentes_nivel_5_ensino_fundamental_anos_finais` | `Ensino Fundamental - Anos Finais - Nível 5` | número | Percentual de docentes do recorte no nível 5 do indicador de esforço docente, na etapa «Ensino Fundamental - Anos Finais»; os níveis vão de 1 (menor esforço: poucos alunos, uma escola, um turno e uma etapa) a 6 (maior esforço), conforme a nota técnica do Inep. | % | 2013 a 2025 |
+| `percentual_docentes_nivel_6_ensino_fundamental_anos_finais` | `Ensino Fundamental - Anos Finais - Nível 6` | número | Percentual de docentes do recorte no nível 6 do indicador de esforço docente, na etapa «Ensino Fundamental - Anos Finais»; os níveis vão de 1 (menor esforço: poucos alunos, uma escola, um turno e uma etapa) a 6 (maior esforço), conforme a nota técnica do Inep. | % | 2013 a 2025 |
+| `percentual_docentes_nivel_1_ensino_medio` | `Ensino Médio - Nível 1` | número | Percentual de docentes do recorte no nível 1 do indicador de esforço docente, na etapa «Ensino Médio»; os níveis vão de 1 (menor esforço: poucos alunos, uma escola, um turno e uma etapa) a 6 (maior esforço), conforme a nota técnica do Inep. | % | 2013 a 2025 |
+| `percentual_docentes_nivel_2_ensino_medio` | `Ensino Médio - Nível 2` | número | Percentual de docentes do recorte no nível 2 do indicador de esforço docente, na etapa «Ensino Médio»; os níveis vão de 1 (menor esforço: poucos alunos, uma escola, um turno e uma etapa) a 6 (maior esforço), conforme a nota técnica do Inep. | % | 2013 a 2025 |
+| `percentual_docentes_nivel_3_ensino_medio` | `Ensino Médio - Nível 3` | número | Percentual de docentes do recorte no nível 3 do indicador de esforço docente, na etapa «Ensino Médio»; os níveis vão de 1 (menor esforço: poucos alunos, uma escola, um turno e uma etapa) a 6 (maior esforço), conforme a nota técnica do Inep. | % | 2013 a 2025 |
+| `percentual_docentes_nivel_4_ensino_medio` | `Ensino Médio - Nível 4` | número | Percentual de docentes do recorte no nível 4 do indicador de esforço docente, na etapa «Ensino Médio»; os níveis vão de 1 (menor esforço: poucos alunos, uma escola, um turno e uma etapa) a 6 (maior esforço), conforme a nota técnica do Inep. | % | 2013 a 2025 |
+| `percentual_docentes_nivel_5_ensino_medio` | `Ensino Médio - Nível 5` | número | Percentual de docentes do recorte no nível 5 do indicador de esforço docente, na etapa «Ensino Médio»; os níveis vão de 1 (menor esforço: poucos alunos, uma escola, um turno e uma etapa) a 6 (maior esforço), conforme a nota técnica do Inep. | % | 2013 a 2025 |
+| `percentual_docentes_nivel_6_ensino_medio` | `Ensino Médio - Nível 6` | número | Percentual de docentes do recorte no nível 6 do indicador de esforço docente, na etapa «Ensino Médio»; os níveis vão de 1 (menor esforço: poucos alunos, uma escola, um turno e uma etapa) a 6 (maior esforço), conforme a nota técnica do Inep. | % | 2013 a 2025 |
+| `nome_regiao` | `Região` | texto | Nome da grande região (Norte, Nordeste, Sudeste, Sul, Centro-Oeste) da escola, do município ou da UF da linha, como a planilha publica (a grafia pode variar entre edições). | — | 2013 a 2025 |
+| `nome_uf` | `Unidade da Federação` | texto | Nome da unidade da federação da linha. | — | 2013 a 2016 |
+| `sigla_uf` | `UF` / `Sigla` | texto | Sigla da unidade da federação. | — | 2013 a 2025 |
+| `codigo_municipio_ibge` | `Código do Município` | texto | Código IBGE (7 dígitos) do município. | — | 2013 a 2025 |
+| `nome_municipio` | `Nome do Município` | texto | Nome do município, como a planilha publica. | — | 2013 a 2025 |
+| `codigo_escola` | `Código da Escola` | texto | Código INEP da escola (8 dígitos). | — | 2013 a 2025 |
+| `nome_escola` | `Nome da Escola` | texto | Nome da escola, como a planilha publica. | — | 2013 a 2025 |
+| `unidade_geografica` | `Unidade Geográfica` | texto | Unidade geográfica da linha: Brasil, grande região ou UF, pelo nome (arquivos de Brasil, regiões e UFs a partir de 2017). | — | 2017 a 2025 |
 
 ## No lake
 
+- **Parquet tipado, com nomes descritivos.** O conversor grava cada coluna com o tipo do contrato de colunas do dataset (`quantilica.schema_version` 2; texto, inteiros, decimais, datas e lógicos, sem coluna nula) e com o nome descritivo da primeira coluna da tabela *Variáveis*; a coluna *Na fonte* lista os nomes que a fonte usa (e o lake anterior, em texto, gravava em minúsculas). Códigos e identificadores seguem como texto, com os zeros à esquerda.
 - Dataset `inep/esforco-docente`, particionado por `ano` (tirado do nome do arquivo de origem)
 - Um Parquet por planilha. O conversor acha o cabeçalho real, junta os níveis num nome só (` - `), tira título, notas e rodapé e tipa as colunas (número ou texto).
 - Nesta documentação, o esquema de referência vem de conversão local de amostra: todas as edições do catálogo para Brasil, regiões e UFs e, nos arquivos de municípios e de escolas, só a edição mais recente (as colunas de identificação desses arquivos podem variar nas edições não amostradas).
-- Nomes de coluna saem como estão na planilha (com maiúsculas, acentos e espaços). Nesta página, espaços nas pontas foram removidos e `|` virou `/`, porque a verificação da documentação não os aceita.
+- Os nomes das colunas são os do contrato de colunas do dataset (descritivos, em minúsculas, sem acento); a coluna *Na fonte* da tabela *Variáveis* lista os cabeçalhos da planilha que alimentam cada uma. Cabeçalhos que a fonte escreveu de forma diferente em edições distintas para o mesmo conceito alimentam uma só coluna. Remissões de nota no fim do cabeçalho (`*`, `¹`) já saem na leitura da planilha, e os marcadores de sem dado (`--`, `-`, `...`, `*`, `***`) viram nulo.
 
 ## Cuidados de uso
 
-- **Os nomes de coluna mudam entre edições.** Os títulos das planilhas e os níveis do cabeçalho variam; junte edições pelo nome e confira a coluna *Período*.
-- **Tipos mistos.** Uma coluna que aparece com mais de um tipo no esquema (número e texto) é número em umas edições e texto em outras, por exemplo por causa de marcadores de ausência ou sigilo da planilha; faça o cast ao empilhar.
+- **Um conceito, um nome.** O contrato junta numa só coluna os cabeçalhos que a fonte escreveu de forma diferente em cada edição; confira a coluna *Período* para saber em que edições a coluna existe e a nota técnica do Inep quando a definição do indicador mudou.
+- **Tipos fixos.** Cada coluna tem um só tipo em todos os arquivos (contrato de colunas): percentuais e médias em `float64` (unidade na tabela *Variáveis*), contagens em inteiros, códigos e identificadores em texto. Ausência de dado vira nulo; valor que não converte, acima de 0,1% das linhas do arquivo, derruba a conversão.
 - **Colunas de identificação variam por recorte.** Os arquivos de Brasil, regiões e UFs, de municípios e de escolas têm colunas diferentes; as linhas de totais (Brasil, região) convivem com as de UF no mesmo arquivo.
-- **Descrições derivadas do cabeçalho.** A fonte não traz dicionário; consulte o título e as notas da planilha de origem e a nota técnica do Inep para a definição do indicador.
+- **Descrições escritas à mão.** A fonte não traz dicionário; as descrições foram escritas a partir do título e dos cabeçalhos da planilha. Consulte a nota técnica do Inep para a definição exata do indicador.
 
 ## Exemplos
 
@@ -183,7 +182,7 @@ Primeiras linhas do arquivo `ied_brasil_regioes_ufs_2025.parquet` da edição ma
 import duckdb
 
 duckdb.sql("""
-    SELECT "Ano", "Unidade Geográfica", "Localização", "Ensino Fundamental - Total - Nível 1"
+    SELECT unidade_geografica, localizacao, percentual_docentes_nivel_1_ensino_fundamental_total
     FROM read_parquet('lake/inep/esforco-docente/ano=2025/esforco-docente-ied-2025-brasil-regioes-ufs__ied_brasil_regioes_ufs_2025.parquet')
     LIMIT 10
 """).show()

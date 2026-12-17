@@ -1,0 +1,251 @@
+# Contrato de colunas do dataset inep/media-horas-aula-diaria.
+# Lido por inep_fetcher.lake.contrato(); descreve o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "media-horas-aula-diaria"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["Ano"]
+tipo = "int32"
+chave_cruzamento = true
+descricao = "Ano de referência do indicador (ano do Censo da Educação Básica); é igual à partição `ano` do lake."
+
+[[coluna]]
+nome = "abrangencia"
+nome_na_fonte = ["Abrangência"]
+tipo = "string"
+descricao = "Abrangência geográfica da linha: Brasil ou grande região (arquivos de Brasil e de regiões até 2016)."
+
+[[coluna]]
+nome = "localizacao"
+nome_na_fonte = ["Localização"]
+tipo = "string"
+descricao = "Localização das escolas do recorte: urbana, rural ou total."
+
+[[coluna]]
+nome = "dependencia_administrativa"
+nome_na_fonte = ["Rede", "Dependência Administrativa"]
+tipo = "string"
+descricao = "Dependência administrativa (rede) das escolas do recorte: federal, estadual, municipal, privada, pública ou total, conforme a planilha (cabeçalho «Rede» nos arquivos de Brasil, regiões e UFs até 2015)."
+
+[[coluna]]
+nome = "media_horas_aula_diaria_infantil_creche"
+nome_na_fonte = ["Hora-aula diária média - Educação Infantil - Creche", "Educação Infantil - Creche"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "horas-aula por dia"
+descricao = "Média de horas-aula diárias na etapa «Educação Infantil», recorte «creche», no recorte geográfico da linha."
+
+[[coluna]]
+nome = "media_horas_aula_diaria_infantil_pre_escola"
+nome_na_fonte = ["Hora-aula diária média - Educação Infantil - Pré-Escola", "Educação Infantil - Pré-Escola"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "horas-aula por dia"
+descricao = "Média de horas-aula diárias na etapa «Educação Infantil», recorte «pré-escola», no recorte geográfico da linha."
+
+[[coluna]]
+nome = "media_horas_aula_diaria_infantil_total"
+nome_na_fonte = ["Hora-aula diária média - Educação Infantil - Total Ed. Infantil", "Hora-aula diária média - Educação Infantil - Total", "Educação Infantil - Total"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "horas-aula por dia"
+descricao = "Média de horas-aula diárias na etapa «Educação Infantil», recorte «total da etapa», no recorte geográfico da linha."
+
+[[coluna]]
+nome = "media_horas_aula_diaria_fundamental_ano_1"
+nome_na_fonte = ["Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 1º Ano", "Hora-aula diária média - Ensino Fundamental de 8 e 9 anos - 1º Ano", "Ensino Fundamental 8 e 9 anos - 1º Ano", "Ensino Fundamental de 8 e 9 anos - 1º Ano", "Ensino Fundamental - 1º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "horas-aula por dia"
+descricao = "Média de horas-aula diárias na etapa «Ensino Fundamental», recorte «1º ano», no recorte geográfico da linha."
+
+[[coluna]]
+nome = "media_horas_aula_diaria_fundamental_ano_2"
+nome_na_fonte = ["Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 1ª Série/ - 2º Ano", "Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 2º Ano", "Hora-aula diária média - Ensino Fundamental de 8 e 9 anos - 2º Ano", "Ensino Fundamental 8 e 9 anos - 2º Ano", "Ensino Fundamental de 8 e 9 anos - 2º Ano", "Ensino Fundamental - 2º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "horas-aula por dia"
+descricao = "Média de horas-aula diárias na etapa «Ensino Fundamental», recorte «2º ano», no recorte geográfico da linha. Em 2010 a planilha rotula o mesmo ano como «1ª série/2º ano»."
+
+[[coluna]]
+nome = "media_horas_aula_diaria_fundamental_ano_3"
+nome_na_fonte = ["Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 2ª Série/ - 3º Ano", "Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 3º Ano", "Hora-aula diária média - Ensino Fundamental de 8 e 9 anos - 3º Ano", "Ensino Fundamental 8 e 9 anos - 3º Ano", "Ensino Fundamental de 8 e 9 anos - 3º Ano", "Ensino Fundamental - 3º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "horas-aula por dia"
+descricao = "Média de horas-aula diárias na etapa «Ensino Fundamental», recorte «3º ano», no recorte geográfico da linha. Em 2010 a planilha rotula o mesmo ano como «2ª série/3º ano»."
+
+[[coluna]]
+nome = "media_horas_aula_diaria_fundamental_ano_4"
+nome_na_fonte = ["Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 3ª Série/ - 4º Ano", "Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 4º Ano", "Hora-aula diária média - Ensino Fundamental de 8 e 9 anos - 4º Ano", "Ensino Fundamental 8 e 9 anos - 4º Ano", "Ensino Fundamental de 8 e 9 anos - 4º Ano", "Ensino Fundamental - 4º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "horas-aula por dia"
+descricao = "Média de horas-aula diárias na etapa «Ensino Fundamental», recorte «4º ano», no recorte geográfico da linha. Em 2010 a planilha rotula o mesmo ano como «3ª série/4º ano»."
+
+[[coluna]]
+nome = "media_horas_aula_diaria_fundamental_ano_5"
+nome_na_fonte = ["Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 4ª Série/ - 5º Ano", "Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 5º Ano", "Hora-aula diária média - Ensino Fundamental de 8 e 9 anos - 5º Ano", "Ensino Fundamental 8 e 9 anos - 5º Ano", "Ensino Fundamental de 8 e 9 anos - 5º Ano", "Ensino Fundamental - 5º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "horas-aula por dia"
+descricao = "Média de horas-aula diárias na etapa «Ensino Fundamental», recorte «5º ano», no recorte geográfico da linha. Em 2010 a planilha rotula o mesmo ano como «4ª série/5º ano»."
+
+[[coluna]]
+nome = "media_horas_aula_diaria_fundamental_ano_6"
+nome_na_fonte = ["Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 5ª Série/ - 6º Ano", "Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 6º Ano", "Hora-aula diária média - Ensino Fundamental de 8 e 9 anos - 6º Ano", "Ensino Fundamental 8 e 9 anos - 6º Ano", "Ensino Fundamental de 8 e 9 anos - 6º Ano", "Ensino Fundamental - 6º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "horas-aula por dia"
+descricao = "Média de horas-aula diárias na etapa «Ensino Fundamental», recorte «6º ano», no recorte geográfico da linha. Em 2010 a planilha rotula o mesmo ano como «5ª série/6º ano»."
+
+[[coluna]]
+nome = "media_horas_aula_diaria_fundamental_ano_7"
+nome_na_fonte = ["Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 6ª Série/ - 7º Ano", "Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 7º Ano", "Hora-aula diária média - Ensino Fundamental de 8 e 9 anos - 7º Ano", "Ensino Fundamental 8 e 9 anos - 7º Ano", "Ensino Fundamental de 8 e 9 anos - 7º Ano", "Ensino Fundamental - 7º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "horas-aula por dia"
+descricao = "Média de horas-aula diárias na etapa «Ensino Fundamental», recorte «7º ano», no recorte geográfico da linha. Em 2010 a planilha rotula o mesmo ano como «6ª série/7º ano»."
+
+[[coluna]]
+nome = "media_horas_aula_diaria_fundamental_ano_8"
+nome_na_fonte = ["Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 7ª Série/ - 8º Ano", "Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 8º Ano", "Hora-aula diária média - Ensino Fundamental de 8 e 9 anos - 8º Ano", "Ensino Fundamental 8 e 9 anos - 8º Ano", "Ensino Fundamental de 8 e 9 anos - 8º Ano", "Ensino Fundamental - 8º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "horas-aula por dia"
+descricao = "Média de horas-aula diárias na etapa «Ensino Fundamental», recorte «8º ano», no recorte geográfico da linha. Em 2010 a planilha rotula o mesmo ano como «7ª série/8º ano»."
+
+[[coluna]]
+nome = "media_horas_aula_diaria_fundamental_ano_9"
+nome_na_fonte = ["Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 8ª Série/ - 9º Ano", "Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 9º Ano", "Hora-aula diária média - Ensino Fundamental de 8 e 9 anos - 9º Ano", "Ensino Fundamental 8 e 9 anos - 9º Ano", "Ensino Fundamental de 8 e 9 anos - 9º Ano", "Ensino Fundamental - 9º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "horas-aula por dia"
+descricao = "Média de horas-aula diárias na etapa «Ensino Fundamental», recorte «9º ano», no recorte geográfico da linha. Em 2010 a planilha rotula o mesmo ano como «8ª série/9º ano»."
+
+[[coluna]]
+nome = "media_horas_aula_diaria_fundamental_anos_iniciais"
+nome_na_fonte = ["Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 1ª a 4ª Série - 1º ao 5º Ano", "Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 1º ao 5º Ano", "Hora-aula diária média - Ensino Fundamental de 8 e 9 anos - 1º ao 5º Ano", "Ensino Fundamental 8 e 9 anos - Anos Iniciais", "Ensino Fundamental de 8 e 9 anos - Anos Iniciais", "Ensino Fundamental - Anos Iniciais"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "horas-aula por dia"
+descricao = "Média de horas-aula diárias na etapa «Ensino Fundamental», recorte «anos iniciais (1º ao 5º ano)», no recorte geográfico da linha."
+
+[[coluna]]
+nome = "media_horas_aula_diaria_fundamental_anos_finais"
+nome_na_fonte = ["Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 5ª a 8ª Série - 6º ao 9º Ano", "Hora-aula diária média - Ensino Fundamental 8 e 9 anos - 6º ao 9º Ano", "Hora-aula diária média - Ensino Fundamental de 8 e 9 anos - 6º ao 9º Ano", "Ensino Fundamental 8 e 9 anos - Anos Finais", "Ensino Fundamental de 8 e 9 anos - Anos Finais", "Ensino Fundamental - Anos Finais"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "horas-aula por dia"
+descricao = "Média de horas-aula diárias na etapa «Ensino Fundamental», recorte «anos finais (6º ao 9º ano)», no recorte geográfico da linha."
+
+[[coluna]]
+nome = "media_horas_aula_diaria_fundamental_total"
+nome_na_fonte = ["Hora-aula diária média - Ensino Fundamental 8 e 9 anos - TOTAL FUNDAMENTAL 8 E 9 ANOS", "Hora-aula diária média - Ensino Fundamental 8 e 9 anos - Total", "Hora-aula diária média - Ensino Fundamental de 8 e 9 anos - Total", "Ensino Fundamental 8 e 9 anos - Total", "Ensino Fundamental de 8 e 9 anos - Total", "Ensino Fundamental - Total"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "horas-aula por dia"
+descricao = "Média de horas-aula diárias na etapa «Ensino Fundamental», recorte «total da etapa», no recorte geográfico da linha."
+
+[[coluna]]
+nome = "media_horas_aula_diaria_medio_serie_1"
+nome_na_fonte = ["Hora-aula diária média - Ensino Médio - 1ª Série Médio", "Ensino Médio - 1ª Série"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "horas-aula por dia"
+descricao = "Média de horas-aula diárias na etapa «Ensino Médio», recorte «1ª série», no recorte geográfico da linha."
+
+[[coluna]]
+nome = "media_horas_aula_diaria_medio_serie_2"
+nome_na_fonte = ["Hora-aula diária média - Ensino Médio - 2ª Série Médio", "Ensino Médio - 2ª Série"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "horas-aula por dia"
+descricao = "Média de horas-aula diárias na etapa «Ensino Médio», recorte «2ª série», no recorte geográfico da linha."
+
+[[coluna]]
+nome = "media_horas_aula_diaria_medio_serie_3"
+nome_na_fonte = ["Hora-aula diária média - Ensino Médio - 3ª Série Médio", "Ensino Médio - 3ª Série"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "horas-aula por dia"
+descricao = "Média de horas-aula diárias na etapa «Ensino Médio», recorte «3ª série», no recorte geográfico da linha."
+
+[[coluna]]
+nome = "media_horas_aula_diaria_medio_serie_4"
+nome_na_fonte = ["Hora-aula diária média - Ensino Médio - 4ª Série Médio", "Ensino Médio - 4ª Série"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "horas-aula por dia"
+descricao = "Média de horas-aula diárias na etapa «Ensino Médio», recorte «4ª série», no recorte geográfico da linha."
+
+[[coluna]]
+nome = "media_horas_aula_diaria_medio_nao_seriado"
+nome_na_fonte = ["Hora-aula diária média - Ensino Médio - Médio Não-Seriado", "Ensino Médio - Não-Seriado"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "horas-aula por dia"
+descricao = "Média de horas-aula diárias na etapa «Ensino Médio», recorte «não seriado», no recorte geográfico da linha."
+
+[[coluna]]
+nome = "media_horas_aula_diaria_medio_total"
+nome_na_fonte = ["Hora-aula diária média - Ensino Médio - Total Médio", "Hora-aula diária média - Ensino Médio - Total", "Ensino Médio - Total"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "horas-aula por dia"
+descricao = "Média de horas-aula diárias na etapa «Ensino Médio», recorte «total da etapa», no recorte geográfico da linha."
+
+[[coluna]]
+nome = "nome_regiao"
+nome_na_fonte = ["Região"]
+tipo = "string"
+descricao = "Nome da grande região (Norte, Nordeste, Sudeste, Sul, Centro-Oeste) da escola, do município ou da UF da linha, como a planilha publica (a grafia pode variar entre edições)."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["UF", "Sigla da UF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Sigla da unidade da federação."
+
+[[coluna]]
+nome = "codigo_uf"
+nome_na_fonte = ["Código da UF"]
+tipo = "string"
+descricao = "Código IBGE (2 dígitos) da unidade da federação."
+
+[[coluna]]
+nome = "nome_municipio"
+nome_na_fonte = ["Município", "Nome do Município"]
+tipo = "string"
+descricao = "Nome do município, como a planilha publica (cabeçalho «Município», em maiúsculas sem acento em parte das edições, até 2015)."
+
+[[coluna]]
+nome = "codigo_municipio_ibge"
+nome_na_fonte = ["Código do Município"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE (7 dígitos) do município."
+
+[[coluna]]
+nome = "codigo_escola"
+nome_na_fonte = ["Código da Escola"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código INEP da escola (8 dígitos)."
+
+[[coluna]]
+nome = "nome_escola"
+nome_na_fonte = ["Nome da Escola"]
+tipo = "string"
+descricao = "Nome da escola, como a planilha publica."
+
+[[coluna]]
+nome = "unidade_geografica"
+nome_na_fonte = ["Unidade Geográfica"]
+tipo = "string"
+descricao = "Unidade geográfica da linha: Brasil, grande região ou UF, pelo nome (arquivos de Brasil, regiões e UFs a partir de 2017)."

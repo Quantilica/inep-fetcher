@@ -21,19 +21,19 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 17
+    colunas: 16
   unidades_de_medida:
-    Ano: ano ou código
-    Código do município: ano ou código
-    Dados gerais - Número de docentes Censo Escolar: docentes
-    Dados gerais - % de docentes localizados na RAIS: '%'
-    Dados de remuneração dos docentes localizados na RAIS - Carga horária média semanal: horas por semana
-    Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - 1º quartil: R$ ou %, conforme a coluna
-    Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - Mediana: R$ ou %, conforme a coluna
-    Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - Média: R$ ou %, conforme a coluna
-    Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - 3º quartil: R$ ou %, conforme a coluna
-    Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - Desvio padrão: R$ ou %, conforme a coluna
-    Dados de remuneração dos docentes localizados na RAIS - Remuneração média padronizada para 40h semanais em R$: R$ ou %, conforme a coluna
+    ano: ano ou código
+    codigo_municipio_ibge: ano ou código
+    quantidade_docentes_censo_escolar: docentes
+    percentual_docentes_localizados_rais: '%'
+    carga_horaria_media_semanal: horas por semana
+    remuneracao_bruta_primeiro_quartil: R$ ou %, conforme a coluna
+    remuneracao_bruta_mediana: R$ ou %, conforme a coluna
+    remuneracao_bruta_media: R$ ou %, conforme a coluna
+    remuneracao_bruta_terceiro_quartil: R$ ou %, conforme a coluna
+    remuneracao_bruta_desvio_padrao: R$ ou %, conforme a coluna
+    remuneracao_media_padronizada_40h: R$ ou %, conforme a coluna
   dados_pessoais: nenhum
   eras: []
   revisado_em: '2026-11-15'
@@ -64,8 +64,8 @@ Indicador do Inep com a remuneração dos docentes em exercício na educação b
 | Estado no lake | convertido |
 | Partições | `ano` |
 | Chave | — |
-| Colunas | 17 |
-| Unidades de medida | `Ano`: ano ou código; `Código do município`: ano ou código; `Dados gerais - Número de docentes Censo Escolar`: docentes; `Dados gerais - % de docentes localizados na RAIS`: %; `Dados de remuneração dos docentes localizados na RAIS - Carga horária média semanal`: horas por semana; `Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - 1º quartil`: R$ ou %, conforme a coluna; `Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - Mediana`: R$ ou %, conforme a coluna; `Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - Média`: R$ ou %, conforme a coluna; `Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - 3º quartil`: R$ ou %, conforme a coluna; `Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - Desvio padrão`: R$ ou %, conforme a coluna; `Dados de remuneração dos docentes localizados na RAIS - Remuneração média padronizada para 40h semanais em R$`: R$ ou %, conforme a coluna |
+| Colunas | 16 |
+| Unidades de medida | `ano`: ano ou código; `codigo_municipio_ibge`: ano ou código; `quantidade_docentes_censo_escolar`: docentes; `percentual_docentes_localizados_rais`: %; `carga_horaria_media_semanal`: horas por semana; `remuneracao_bruta_primeiro_quartil`: R$ ou %, conforme a coluna; `remuneracao_bruta_mediana`: R$ ou %, conforme a coluna; `remuneracao_bruta_media`: R$ ou %, conforme a coluna; `remuneracao_bruta_terceiro_quartil`: R$ ou %, conforme a coluna; `remuneracao_bruta_desvio_padrao`: R$ ou %, conforme a coluna; `remuneracao_media_padronizada_40h`: R$ ou %, conforme a coluna |
 | Dados pessoais | nenhum |
 | Eras | nenhuma |
 | Revisado em | 2026-11-15 |
@@ -86,53 +86,54 @@ Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 
 
 | Ano | Arquivos (colunas) |
 |---|---|
-| 2014 | `remuneracao_docentes_brasil` (13); `remuneracao_docentes_uf` (14) |
-| 2015 | `remuneracao_docentes_brasil` (13); `remuneracao_docentes_uf` (14) |
-| 2016 | `remuneracao_docentes_brasil` (13); `remuneracao_docentes_uf` (14) |
-| 2017 | `remuneracao_docentes_brasil` (13); `remuneracao_docentes_uf` (14) |
-| 2018 | `remuneracao_docentes_brasil` (13); `remuneracao_docentes_uf` (14) |
-| 2019 | `remuneracao_docentes_brasil` (13); `remuneracao_docentes_uf` (14) |
-| 2020 | `remuneracao_docentes_brasil` (13); `remuneracao_docentes_uf` (14) |
-| 2021 | `remuneracao_docentes_brasil` (13); `remuneracao_docentes_uf` (14); `remuneracao_docentes_municipios` (16) |
+| 2014 | `remuneracao_docentes_brasil` (12); `remuneracao_docentes_uf` (13) |
+| 2015 | `remuneracao_docentes_brasil` (12); `remuneracao_docentes_uf` (13) |
+| 2016 | `remuneracao_docentes_brasil` (12); `remuneracao_docentes_uf` (13) |
+| 2017 | `remuneracao_docentes_brasil` (12); `remuneracao_docentes_uf` (13) |
+| 2018 | `remuneracao_docentes_brasil` (12); `remuneracao_docentes_uf` (13) |
+| 2019 | `remuneracao_docentes_brasil` (12); `remuneracao_docentes_uf` (13) |
+| 2020 | `remuneracao_docentes_brasil` (12); `remuneracao_docentes_uf` (13) |
+| 2021 | `remuneracao_docentes_brasil` (12); `remuneracao_docentes_uf` (13); `remuneracao_docentes_municipios` (15) |
 
 ## Variáveis
 
-A fonte não publica dicionário de variáveis para estes indicadores: o significado de cada coluna está no título da planilha, nos cabeçalhos e nas notas de rodapé. A descrição de cada coluna abaixo é derivada do nome da coluna no lake, que reúne os níveis do cabeçalho da planilha separados por ` - `.
-A coluna *Arquivos* diz de que arquivo do lake vem a coluna (o nome do arquivo sem o ano); a coluna *Período* diz em que edições ela existe.
+A fonte não publica dicionário de variáveis para estes indicadores: o significado de cada coluna vem do título da planilha, dos cabeçalhos e das notas de rodapé, e as descrições abaixo foram escritas a partir deles. A coluna *Na fonte* traz o cabeçalho da planilha (todos os que a fonte usou nas edições, quando mudaram) e a coluna *Período* diz em que edições a coluna existe.
 
-| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período | Arquivos |
-|---|---|---|---|---|---|---|
-| `Ano` | `Ano` | inteiro | Ano de referência do arquivo: o ano do nome do arquivo de origem (nos arquivos que cobrem um período, o primeiro ano). | — | todo | `remuneracao_docentes_brasil`, `remuneracao_docentes_municipios`, `remuneracao_docentes_uf` |
-| `Abrangência` | `Abrangência` | texto | Abrangência geográfica da linha: Brasil, grande região ou UF (nos arquivos de Brasil, regiões e UFs). | — | todo | `remuneracao_docentes_brasil` |
-| `Dependência administrativa` | `Dependência administrativa` | texto | Dependência administrativa da escola (federal, estadual, municipal, privada ou total), conforme a planilha. | — | todo | `remuneracao_docentes_brasil`, `remuneracao_docentes_municipios`, `remuneracao_docentes_uf` |
-| `Escolaridade do docente` | `Escolaridade do docente` | texto | Coluna «Escolaridade do docente» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo | `remuneracao_docentes_brasil`, `remuneracao_docentes_municipios`, `remuneracao_docentes_uf` |
-| `Dados gerais - Número de docentes Censo Escolar` | `Dados gerais - Número de docentes Censo Escolar` | inteiro | Valor de «Dados gerais» no recorte «Número de docentes Censo Escolar»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `remuneracao_docentes_brasil`, `remuneracao_docentes_municipios`, `remuneracao_docentes_uf` |
-| `Dados gerais - % de docentes localizados na RAIS` | `Dados gerais - % de docentes localizados na RAIS` | decimal/texto | Valor de «Dados gerais» no recorte «% de docentes localizados na RAIS»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `remuneracao_docentes_brasil`, `remuneracao_docentes_municipios`, `remuneracao_docentes_uf` |
-| `Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - 1º quartil` | `Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - 1º quartil` | decimal/texto | Valor de «Dados de remuneração dos docentes localizados na RAIS» no recorte «Remuneração Bruta em R$ › 1º quartil»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `remuneracao_docentes_brasil`, `remuneracao_docentes_municipios`, `remuneracao_docentes_uf` |
-| `Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - Mediana` | `Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - Mediana` | decimal/texto | Valor de «Dados de remuneração dos docentes localizados na RAIS» no recorte «Remuneração Bruta em R$ › Mediana»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `remuneracao_docentes_brasil`, `remuneracao_docentes_municipios`, `remuneracao_docentes_uf` |
-| `Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - Média` | `Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - Média` | decimal/texto | Valor de «Dados de remuneração dos docentes localizados na RAIS» no recorte «Remuneração Bruta em R$ › Média»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `remuneracao_docentes_brasil`, `remuneracao_docentes_municipios`, `remuneracao_docentes_uf` |
-| `Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - 3º quartil` | `Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - 3º quartil` | decimal/texto | Valor de «Dados de remuneração dos docentes localizados na RAIS» no recorte «Remuneração Bruta em R$ › 3º quartil»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `remuneracao_docentes_brasil`, `remuneracao_docentes_municipios`, `remuneracao_docentes_uf` |
-| `Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - Desvio padrão` | `Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - Desvio padrão` | decimal/texto | Valor de «Dados de remuneração dos docentes localizados na RAIS» no recorte «Remuneração Bruta em R$ › Desvio padrão»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `remuneracao_docentes_brasil`, `remuneracao_docentes_municipios`, `remuneracao_docentes_uf` |
-| `Dados de remuneração dos docentes localizados na RAIS - Carga horária média semanal` | `Dados de remuneração dos docentes localizados na RAIS - Carga horária média semanal` | decimal/texto | Valor de «Dados de remuneração dos docentes localizados na RAIS» no recorte «Carga horária média semanal»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `remuneracao_docentes_brasil`, `remuneracao_docentes_municipios`, `remuneracao_docentes_uf` |
-| `Dados de remuneração dos docentes localizados na RAIS - Remuneração média padronizada para 40h semanais em R$` | `Dados de remuneração dos docentes localizados na RAIS - Remuneração média padronizada para 40h semanais em R$` | decimal/texto | Valor de «Dados de remuneração dos docentes localizados na RAIS» no recorte «Remuneração média padronizada para 40h semanais em R$»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo | `remuneracao_docentes_brasil`, `remuneracao_docentes_municipios`, `remuneracao_docentes_uf` |
-| `Região` | `Região` | texto | Brasil ou grande região da linha, conforme a planilha. | — | todo | `remuneracao_docentes_municipios`, `remuneracao_docentes_uf` |
-| `UF` | `UF` | texto | Coluna «UF» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo | `remuneracao_docentes_municipios`, `remuneracao_docentes_uf` |
-| `Código do município` | `Código do município` | inteiro | Coluna «Código do município» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2021 | `remuneracao_docentes_municipios` |
-| `Nome do município` | `Nome do município` | texto | Coluna «Nome do município» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | 2021 | `remuneracao_docentes_municipios` |
+| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
+|---|---|---|---|---|---|
+| `ano` | `Ano` | inteiro | Ano de referência do indicador (ano do Censo da Educação Básica e ano base da RAIS); é igual à partição `ano` do lake. | — | — |
+| `abrangencia` | `Abrangência` | texto | Abrangência geográfica da linha nos arquivos nacionais: Brasil. | — | 2014 a 2021 |
+| `dependencia_administrativa` | `Dependência administrativa` | texto | Dependência administrativa das escolas dos docentes do recorte: federal, estadual, municipal, privada ou pública (federal, estadual e municipal juntas), conforme a planilha. | — | 2014 a 2021 |
+| `escolaridade_docente` | `Escolaridade do docente` | texto | Escolaridade do docente no recorte da linha: total, com superior ou sem superior, conforme a planilha. | — | 2014 a 2021 |
+| `quantidade_docentes_censo_escolar` | `Dados gerais - Número de docentes Censo Escolar` | inteiro | Número de docentes em exercício na educação básica registrados no Censo Escolar no recorte da linha. | docentes | 2014 a 2021 |
+| `percentual_docentes_localizados_rais` | `Dados gerais - % de docentes localizados na RAIS` | número | Percentual dos docentes do Censo Escolar localizados na RAIS em algum vínculo do recorte (de 0 a 100). Os marcadores da planilha viram nulo: «a» (menos de 4 docentes registrados no Censo Escolar), «c» (valor omitido para não identificar o docente) e «d» (remuneração localizada na RAIS para menos de 40% ou 60% dos docentes do Censo, conforme a planilha); a coluna não distingue qual dos três motivos deixou o valor vazio. | % | 2014 a 2021 |
+| `remuneracao_bruta_primeiro_quartil` | `Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - 1º quartil` | número | Primeiro quartil da remuneração bruta mensal dos docentes localizados na RAIS, em reais. Os marcadores da planilha viram nulo: «a» (menos de 4 docentes registrados no Censo Escolar), «c» (valor omitido para não identificar o docente) e «d» (remuneração localizada na RAIS para menos de 40% ou 60% dos docentes do Censo, conforme a planilha); a coluna não distingue qual dos três motivos deixou o valor vazio. | R$ por mês | 2014 a 2021 |
+| `remuneracao_bruta_mediana` | `Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - Mediana` | número | Mediana da remuneração bruta mensal dos docentes localizados na RAIS, em reais. Os marcadores da planilha viram nulo: «a» (menos de 4 docentes registrados no Censo Escolar), «c» (valor omitido para não identificar o docente) e «d» (remuneração localizada na RAIS para menos de 40% ou 60% dos docentes do Censo, conforme a planilha); a coluna não distingue qual dos três motivos deixou o valor vazio. | R$ por mês | 2014 a 2021 |
+| `remuneracao_bruta_media` | `Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - Média` | número | Média da remuneração bruta mensal dos docentes localizados na RAIS, em reais. Os marcadores da planilha viram nulo: «a» (menos de 4 docentes registrados no Censo Escolar), «c» (valor omitido para não identificar o docente) e «d» (remuneração localizada na RAIS para menos de 40% ou 60% dos docentes do Censo, conforme a planilha); a coluna não distingue qual dos três motivos deixou o valor vazio. | R$ por mês | 2014 a 2021 |
+| `remuneracao_bruta_terceiro_quartil` | `Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - 3º quartil` | número | Terceiro quartil da remuneração bruta mensal dos docentes localizados na RAIS, em reais. Os marcadores da planilha viram nulo: «a» (menos de 4 docentes registrados no Censo Escolar), «c» (valor omitido para não identificar o docente) e «d» (remuneração localizada na RAIS para menos de 40% ou 60% dos docentes do Censo, conforme a planilha); a coluna não distingue qual dos três motivos deixou o valor vazio. | R$ por mês | 2014 a 2021 |
+| `remuneracao_bruta_desvio_padrao` | `Dados de remuneração dos docentes localizados na RAIS - Remuneração Bruta em R$ - Desvio padrão` | número | Desvio padrão da remuneração bruta mensal dos docentes localizados na RAIS, em reais. Os marcadores da planilha viram nulo: «a» (menos de 4 docentes registrados no Censo Escolar), «c» (valor omitido para não identificar o docente) e «d» (remuneração localizada na RAIS para menos de 40% ou 60% dos docentes do Censo, conforme a planilha); a coluna não distingue qual dos três motivos deixou o valor vazio. | R$ por mês | 2014 a 2021 |
+| `carga_horaria_media_semanal` | `Dados de remuneração dos docentes localizados na RAIS - Carga horária média semanal` | número | Carga horária média semanal contratual dos docentes localizados na RAIS, em horas. Os marcadores da planilha viram nulo: «a» (menos de 4 docentes registrados no Censo Escolar), «c» (valor omitido para não identificar o docente) e «d» (remuneração localizada na RAIS para menos de 40% ou 60% dos docentes do Censo, conforme a planilha); a coluna não distingue qual dos três motivos deixou o valor vazio. | horas por semana | 2014 a 2021 |
+| `remuneracao_media_padronizada_40h` | `Dados de remuneração dos docentes localizados na RAIS - Remuneração média padronizada para 40h semanais em R$` | número | Remuneração média padronizada para 40 horas semanais, em reais: 40 vezes a média da remuneração bruta dividida pela carga horária média semanal. Os marcadores da planilha viram nulo: «a» (menos de 4 docentes registrados no Censo Escolar), «c» (valor omitido para não identificar o docente) e «d» (remuneração localizada na RAIS para menos de 40% ou 60% dos docentes do Censo, conforme a planilha); a coluna não distingue qual dos três motivos deixou o valor vazio. | R$ por mês | 2014 a 2021 |
+| `nome_regiao` | `Região` | texto | Nome da grande região (Norte, Nordeste, Sudeste, Sul, Centro-Oeste) da linha, como a planilha publica. | — | 2014 a 2021 |
+| `sigla_uf` | `UF` | texto | Sigla da unidade da federação da linha. | — | 2014 a 2021 |
+| `codigo_municipio_ibge` | `Código do município` | texto | Código IBGE (7 dígitos) do município. | — | 2014 a 2021 |
+| `nome_municipio` | `Nome do município` | texto | Nome do município, como a planilha publica. | — | 2014 a 2021 |
 
 ## No lake
 
+- **Parquet tipado, com nomes descritivos.** O conversor grava cada coluna com o tipo do contrato de colunas do dataset (`quantilica.schema_version` 2; texto, inteiros, decimais, datas e lógicos, sem coluna nula) e com o nome descritivo da primeira coluna da tabela *Variáveis*; a coluna *Na fonte* lista os nomes que a fonte usa (e o lake anterior, em texto, gravava em minúsculas). Códigos e identificadores seguem como texto, com os zeros à esquerda.
 - Dataset `inep/remuneracao-docentes`, particionado por `ano` (tirado do nome do arquivo de origem)
 - Um Parquet por planilha. O conversor acha o cabeçalho real, junta os níveis num nome só (` - `), tira título, notas e rodapé e tipa as colunas (número ou texto).
 - Nesta documentação, o esquema de referência vem de conversão local, com o conversor atual, dos arquivos do catálogo.
-- Nomes de coluna saem como estão na planilha (com maiúsculas, acentos e espaços). Nesta página, espaços nas pontas foram removidos e `|` virou `/`, porque a verificação da documentação não os aceita.
+- Os nomes das colunas são os do contrato de colunas do dataset (descritivos, em minúsculas, sem acento); a coluna *Na fonte* da tabela *Variáveis* lista os cabeçalhos da planilha que alimentam cada uma. Cabeçalhos que a fonte escreveu de forma diferente em edições distintas para o mesmo conceito alimentam uma só coluna. Remissões de nota no fim do cabeçalho (`*`, `¹`) já saem na leitura da planilha, e os marcadores de sem dado (`--`, `-`, `...`, `*`, `***`) viram nulo.
 
 ## Cuidados de uso
 
-- **Os nomes de coluna mudam entre edições.** Os títulos das planilhas e os níveis do cabeçalho variam; junte edições pelo nome e confira a coluna *Período*.
-- **Tipos mistos.** Uma coluna que aparece com mais de um tipo no esquema (número e texto) é número em umas edições e texto em outras, por exemplo por causa de marcadores de ausência ou sigilo da planilha; faça o cast ao empilhar.
+- **Valores omitidos viram nulo.** Nas colunas de percentual de docentes localizados na RAIS, remuneração e carga horária, a planilha usa os marcadores «a» (menos de 4 docentes registrados no Censo Escolar), «c» (valor omitido para não identificar o docente) e «d» (remuneração localizada na RAIS para menos de 40% dos docentes nos arquivos de UF e menos de 60% nos de municípios). No lake os três viram nulo e a coluna não distingue o motivo: «a» se reconhece pelo número de docentes (`quantidade_docentes_censo_escolar` abaixo de 4) e «d» pelo `percentual_docentes_localizados_rais` abaixo do limite; o que sobra é «c».
+- **Um conceito, um nome.** O contrato junta numa só coluna os cabeçalhos que a fonte escreveu de forma diferente em cada edição; confira a coluna *Período* para saber em que edições a coluna existe e a nota técnica do Inep quando a definição do indicador mudou.
+- **Tipos fixos.** Cada coluna tem um só tipo em todos os arquivos (contrato de colunas): percentuais e médias em `float64` (unidade na tabela *Variáveis*), contagens em inteiros, códigos e identificadores em texto. Ausência de dado vira nulo; valor que não converte, acima de 0,1% das linhas do arquivo, derruba a conversão.
 - **Colunas de identificação variam por recorte.** Os arquivos de Brasil, regiões e UFs, de municípios e de escolas têm colunas diferentes; as linhas de totais (Brasil, região) convivem com as de UF no mesmo arquivo.
-- **Descrições derivadas do cabeçalho.** A fonte não traz dicionário; consulte o título e as notas da planilha de origem e a nota técnica do Inep para a definição do indicador.
+- **Descrições escritas à mão.** A fonte não traz dicionário; as descrições foram escritas a partir do título e dos cabeçalhos da planilha. Consulte a nota técnica do Inep para a definição exata do indicador.
 
 ## Exemplos
 
@@ -142,7 +143,7 @@ Primeiras linhas do arquivo `remuneracao_docentes_brasil_2021.parquet` da ediç�
 import duckdb
 
 duckdb.sql("""
-    SELECT "Ano", "Abrangência", "Dependência administrativa", "Dados gerais - Número de docentes Censo Escolar"
+    SELECT abrangencia, dependencia_administrativa, quantidade_docentes_censo_escolar
     FROM read_parquet('lake/inep/remuneracao-docentes/ano=2021/remuneracao-docentes-remuneracao-docentes-brasil-regioes-ufs-2021__remuneracao_docentes_brasil_2021.parquet')
     LIMIT 10
 """).show()
