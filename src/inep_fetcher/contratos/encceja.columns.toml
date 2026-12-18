@@ -1,0 +1,2779 @@
+# Contrato de colunas do dataset inep/encceja.
+# Lido por inep_fetcher.lake.contrato(); descreve o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "encceja"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "ano_realizacao"
+nome_na_fonte = ["NU_ANO"]
+tipo = "int32"
+chave_cruzamento = true
+descricao = "Ano da edição do Encceja, como gravado em cada arquivo de dados (a tabela de itens da prova de algumas edições não traz a coluna); a partição `ano` do lake traz o ano em todos os arquivos."
+
+[[coluna]]
+nome = "codigo_inscricao"
+nome_na_fonte = ["NU_INSCRICAO"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Número de inscrição do participante, com máscara (identificador, não um número para cálculo)."
+
+[[coluna]]
+nome = "codigo_tipo_certificacao"
+nome_na_fonte = ["TP_CERTIFICACAO"]
+tipo = "string"
+descricao = "Indicador do tipo de certificação pedida pelo participante (1 = Ensino Fundamental; 2 = Ensino Médio)."
+
+[[coluna]]
+nome = "sexo"
+nome_na_fonte = ["TP_SEXO"]
+tipo = "string"
+descricao = "Sexo do participante: M = masculino; F = feminino; 9 = indefinido."
+
+[[coluna]]
+nome = "codigo_faixa_etaria"
+nome_na_fonte = ["TP_FAIXA_ETARIA"]
+tipo = "string"
+descricao = "Faixa etária do participante (conforme idade em 31 de dezembro do ano de realização do exame) (lista de códigos no dicionário da fonte)."
+
+[[coluna]]
+nome = "codigo_uf_prova"
+nome_na_fonte = ["CO_UF_PROVA"]
+tipo = "string"
+descricao = "Código IBGE (2 dígitos) da unidade da federação de aplicação da prova."
+
+[[coluna]]
+nome = "sigla_uf_prova"
+nome_na_fonte = ["SG_UF_PROVA"]
+tipo = "string"
+descricao = "Sigla da unidade da federação de aplicação da prova."
+
+[[coluna]]
+nome = "nome_entidade_certificadora"
+nome_na_fonte = ["NO_ENTIDADE_CERTIFICACAO", "NO_ENTIDADE_CERTIFICADORA"]
+tipo = "string"
+descricao = "Nome da Unidade Participante responsável pela certificação do exame."
+
+[[coluna]]
+nome = "solicitou_prova_ciencias_humanas"
+nome_na_fonte = ["IN_PROVA_CH"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indica solicitação de inscrição do participante na prova de: História e Geografia para os que solicitaram certificação de Ensino Fundamental; ou Ciências Humanas e suas Tecnologias para os solicitaram certificação do Ensino Médio. (0 = Não; 1 = Sim)."
+
+[[coluna]]
+nome = "solicitou_prova_ciencias_natureza"
+nome_na_fonte = ["IN_PROVA_CN"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indica solicitação de inscrição do participante na prova de: Ciências Naturais para os que solicitaram certificação do Ensino Fundamental; ou Ciências da Natureza e suas Tecnologias para os que solicitaram certificação do Ensino Médio. (0 = Não; 1 = Sim)."
+
+[[coluna]]
+nome = "solicitou_prova_linguagens_codigos"
+nome_na_fonte = ["IN_PROVA_LC"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indica solicitação de inscrição do participante na prova de: Língua Portuguesa, Língua Estrangeira Moderna, Artes, Educação Física e Redação para os que solicitaram certificação do Ensino Fundamental; ou Linguagens e Códigos e suas Tecnologias e Redação para os que solicitaram certificação do Ensino Médio. (0 = Não; 1 = Sim)."
+
+[[coluna]]
+nome = "solicitou_prova_matematica"
+nome_na_fonte = ["IN_PROVA_MT"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indica solicitação de inscrição do participante na prova de: Matemática para os que solicitaram certificação do Ensino Fundamental; ou Matemática e suas Tecnologias para os que solicitaram certificação do Ensino Médio. (0 = Não; 1 = Sim)."
+
+[[coluna]]
+nome = "solicitou_prova_redacao"
+nome_na_fonte = ["IN_PROVA_REDACAO"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indica solicitação de inscrição do participante na prova de redação."
+
+[[coluna]]
+nome = "codigo_tipo_presenca_ciencias_humanas"
+nome_na_fonte = ["TP_PRESENCA_CH"]
+tipo = "string"
+descricao = "Indica a presença do participante na prova de: História e Geografia para os que solicitaram certificação de Ensino Fundamental; ou Ciências Humanas e suas Tecnologias para os solicitaram certificação do Ensino Médio. (0 = Faltou à prova; 1 = Presente à prova; 2 = Eliminado na prova) Códigos da edição 2025; podem mudar em edições anteriores."
+
+[[coluna]]
+nome = "codigo_tipo_presenca_ciencias_natureza"
+nome_na_fonte = ["TP_PRESENCA_CN"]
+tipo = "string"
+descricao = "Indica a presença do participante na prova de: Ciências Naturais para os que solicitaram certificação do Ensino Fundamental; ou Ciências da Natureza e suas Tecnologias para os que solicitaram certificação do Ensino Médio. (0 = Faltou à prova; 1 = Presente à prova; 2 = Eliminado na prova) Códigos da edição 2025; podem mudar em edições anteriores."
+
+[[coluna]]
+nome = "codigo_tipo_presenca_linguagens_codigos"
+nome_na_fonte = ["TP_PRESENCA_LC"]
+tipo = "string"
+descricao = "Indica a presença do participante na prova de: Língua Portuguesa, Língua Estrangeira Moderna, Artes, Educação Física e Redação para os que solicitaram certificação do Ensino Fundamental; ou Linguagens e Códigos e suas Tecnologias e Redação para os que solicitaram certificação do Ensino Médio. (0 = Faltou à prova; 1 = Presente à prova; 2 = Eliminado na prova) Códigos da edição 2025; podem mudar em edições anteriores."
+
+[[coluna]]
+nome = "codigo_tipo_presenca_matematica"
+nome_na_fonte = ["TP_PRESENCA_MT"]
+tipo = "string"
+descricao = "Indica a presença do participante na prova de: Matemática para os que solicitaram certificação do Ensino Fundamental; ou Matemática e suas Tecnologias para os que solicitaram certificação do Ensino Médio. (0 = Faltou à prova; 1 = Presente à prova; 2 = Eliminado na prova) Códigos da edição 2025; podem mudar em edições anteriores."
+
+[[coluna]]
+nome = "codigo_tipo_situacao_prova_ciencias_humanas"
+nome_na_fonte = ["TP_SIT_PROVA_CH"]
+tipo = "string"
+descricao = "Indica a situação do participante na prova de ciências humanas."
+
+[[coluna]]
+nome = "codigo_tipo_situacao_prova_ciencias_natureza"
+nome_na_fonte = ["TP_SIT_PROVA_CN"]
+tipo = "string"
+descricao = "Indica a situação do participante na prova de ciências naturais."
+
+[[coluna]]
+nome = "codigo_tipo_situacao_prova_linguagens_codigos"
+nome_na_fonte = ["TP_SIT_PROVA_LC"]
+tipo = "string"
+descricao = "Indica a situação do participante na prova de língua portuguesa."
+
+[[coluna]]
+nome = "codigo_tipo_situacao_prova_matematica"
+nome_na_fonte = ["TP_SIT_PROVA_MT"]
+tipo = "string"
+descricao = "Indica a situação do participante na prova de matemática."
+
+[[coluna]]
+nome = "codigo_tipo_situacao_prova_redacao"
+nome_na_fonte = ["TP_SIT_PROVA_REDACAO"]
+tipo = "string"
+descricao = "Indica a situação da prova de Redação."
+
+[[coluna]]
+nome = "codigo_prova_ciencias_humanas"
+nome_na_fonte = ["CO_PROVA_CH"]
+tipo = "string"
+descricao = "Código da prova de: História e Geografia para os que solicitaram certificação de Ensino Fundamental; ou Ciências Humanas e suas Tecnologias para os solicitaram certificação do Ensino Médio. (202505 = Azul (Ensino Fundamental); 202511 = Azul (Ensino Médio); 202565 = Azul - Ledor (Ensino Fundamental); 202571 = Azul - Ledor (Ensino Médio)) Códigos da edição 2025; podem mudar em edições anteriores."
+
+[[coluna]]
+nome = "codigo_prova_ciencias_natureza"
+nome_na_fonte = ["CO_PROVA_CN"]
+tipo = "string"
+descricao = "Código da prova de: Ciências Naturais para os que solicitaram certificação do Ensino Fundamental; ou Ciências da Natureza e suas Tecnologias para os que solicitaram certificação do Ensino Médio (202501 = Rosa (Ensino Fundamental); 202507 = Rosa (Ensino Médio); 202561 = Rosa - Ledor (Ensino Fundamental); 202567 = Rosa - Ledor (Ensino Médio)) Códigos da edição 2025; podem mudar em edições anteriores."
+
+[[coluna]]
+nome = "codigo_prova_linguagens_codigos"
+nome_na_fonte = ["CO_PROVA_LC"]
+tipo = "string"
+descricao = "Código da prova de: Língua Portuguesa, Língua Estrangeira Moderna, Artes, Educação Física e Redação para os que solicitaram certificação do Ensino Fundamental; ou Linguagens e Códigos e suas Tecnologias e Redação para os que solicitaram certificação do Ensino Médio. (202504 = Cinza (Ensino Fundamental); 202510 = Branca (Ensino Médio); 202564 = Cinza - Ledor (Ensino Fundamental); 202570 = Branca - Ledor (Ensino Médio)) Códigos da edição 2025; podem mudar em edições anteriores."
+
+[[coluna]]
+nome = "codigo_prova_matematica"
+nome_na_fonte = ["CO_PROVA_MT"]
+tipo = "string"
+descricao = "Código da prova de: Matemática para os que solicitaram certificação do Ensino Fundamental; ou Matemática e suas Tecnologias para os que solicitaram certificação do Ensino Médio. (202502 = Amarela (Ensino Fundamental); 202508 = Amarela (Ensino Médio); 202562 = Amarela - Ledor (Ensino Fundamental); 202568 = Amarela - Ledor (Ensino Médio)) Códigos da edição 2025; podem mudar em edições anteriores."
+
+[[coluna]]
+nome = "vetor_gabarito_prova_ciencias_humanas"
+nome_na_fonte = ["TX_GABARITO_CH"]
+tipo = "string"
+descricao = "Vetor com o gabarito da parte objetiva da prova de: História e Geografia para os que solicitaram certificação de Ensino Fundamental; ou Ciências Humanas e suas Tecnologias para os solicitaram certificação do Ensino Médio."
+
+[[coluna]]
+nome = "vetor_gabarito_prova_ciencias_natureza"
+nome_na_fonte = ["TX_GABARITO_CN"]
+tipo = "string"
+descricao = "Vetor com o gabarito da parte objetiva da prova de: Ciências Naturais para os que solicitaram certificação do Ensino Fundamental; ou Ciências da Natureza e suas Tecnologias para os que solicitaram certificação do Ensino Médio."
+
+[[coluna]]
+nome = "vetor_gabarito_prova_linguagens_codigos"
+nome_na_fonte = ["TX_GABARITO_LC"]
+tipo = "string"
+descricao = "Vetor com o gabarito da parte objetiva da prova de: Língua Portuguesa, Língua Estrangeira Moderna, Artes, Educação Física e Redação para os que solicitaram certificação do Ensino Fundamental; ou Linguagens e Códigos e suas Tecnologias e Redação para os que solicitaram certificação do Ensino Médio."
+
+[[coluna]]
+nome = "vetor_gabarito_prova_matematica"
+nome_na_fonte = ["TX_GABARITO_MT"]
+tipo = "string"
+descricao = "Vetor com o gabarito da parte objetiva da prova de: Matemática para os que solicitaram certificação do Ensino Fundamental; ou Matemática e suas Tecnologias para os que solicitaram certificação do Ensino Médio."
+
+[[coluna]]
+nome = "vetor_respostas_prova_ciencias_humanas"
+nome_na_fonte = ["TX_RESPOSTA_CH", "TX_RESPOSTAS_CH"]
+tipo = "string"
+descricao = "Vetor com as respostas da parte objetiva da prova de: História e Geografia para os que solicitaram certificação de Ensino Fundamental; ou Ciências Humanas e suas Tecnologias para os solicitaram certificação do Ensino Médio."
+
+[[coluna]]
+nome = "vetor_respostas_prova_ciencias_natureza"
+nome_na_fonte = ["TX_RESPOSTA_CN", "TX_RESPOSTAS_CN"]
+tipo = "string"
+descricao = "Vetor com as respostas da parte objetiva da prova de: Ciências Naturais para os que solicitaram certificação do Ensino Fundamental; ou Ciências da Natureza e suas Tecnologias para os que solicitaram certificação do Ensino Médio."
+
+[[coluna]]
+nome = "vetor_respostas_prova_linguagens_codigos"
+nome_na_fonte = ["TX_RESPOSTA_LC", "TX_RESPOSTAS_LC"]
+tipo = "string"
+descricao = "Vetor com as respostas da parte objetiva da prova de: Língua Portuguesa, Língua Estrangeira Moderna, Artes, Educação Física e Redação para os que solicitaram certificação do Ensino Fundamental; ou Linguagens e Códigos e suas Tecnologias e Redação para os que solicitaram certificação do Ensino Médio."
+
+[[coluna]]
+nome = "vetor_respostas_prova_matematica"
+nome_na_fonte = ["TX_RESPOSTA_MT", "TX_RESPOSTAS_MT"]
+tipo = "string"
+descricao = "Vetor com as respostas da parte objetiva da prova de: Matemática para os que solicitaram certificação do Ensino Fundamental; ou Matemática e suas Tecnologias para os que solicitaram certificação do Ensino Médio."
+
+[[coluna]]
+nome = "nota_ciencias_humanas"
+nome_na_fonte = ["NU_NOTA_CH"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos"
+descricao = "Nota da prova de: História e Geografia para os que solicitaram certificação de Ensino Fundamental; ou Ciências Humanas e suas Tecnologias para os solicitaram certificação do Ensino Médio."
+
+[[coluna]]
+nome = "nota_ciencias_natureza"
+nome_na_fonte = ["NU_NOTA_CN"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos"
+descricao = "Nota da prova de: Ciências Naturais para os que solicitaram certificação do Ensino Fundamental; ou Ciências da Natureza e suas Tecnologias para os que solicitaram certificação do Ensino Médio."
+
+[[coluna]]
+nome = "nota_competencia_1"
+nome_na_fonte = ["NU_NOTA_COMP1"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos"
+descricao = "Nota da competência 1 - Demonstrar domínio da modalidade escrita formal da Língua Portuguesa."
+
+[[coluna]]
+nome = "nota_competencia_2"
+nome_na_fonte = ["NU_NOTA_COMP2"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos"
+descricao = "Nota da competência 2 - Compreender a proposta de redação e aplicar conceitos das várias áreas de conhecimento para desenvolver o tema, dentro dos limites estruturais do texto dissertativo-argumentativo em prosa."
+
+[[coluna]]
+nome = "nota_competencia_3"
+nome_na_fonte = ["NU_NOTA_COMP3"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos"
+descricao = "Nota da competência 3 - Selecionar, relacionar, organizar e interpretar informações, fatos, opiniões e argumentos em defesa de um ponto de vista."
+
+[[coluna]]
+nome = "nota_competencia_4"
+nome_na_fonte = ["NU_NOTA_COMP4"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos"
+descricao = "Nota da competência 4 - Demonstrar conhecimento dos mecanismos linguísticos necessários para a construção da argumentação."
+
+[[coluna]]
+nome = "nota_competencia_5"
+nome_na_fonte = ["NU_NOTA_COMP5"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos"
+descricao = "Nota da competência 5 - Elaborar proposta de intervenção para o problema abordado, respeitando os direitos humanos. Essa nota será atribuída apenas para os participantes que solicitaram certificação de Ensino Médio."
+
+[[coluna]]
+nome = "nota_linguagens_codigos"
+nome_na_fonte = ["NU_NOTA_LC"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos"
+descricao = "Nota da prova de: Língua Portuguesa, Língua Estrangeira Moderna, Artes, Educação Física e Redação para os que solicitaram certificação do Ensino Fundamental; ou Linguagens e Códigos e suas Tecnologias e Redação para os que solicitaram certificação do Ensino Médio."
+
+[[coluna]]
+nome = "nota_matematica"
+nome_na_fonte = ["NU_NOTA_MT"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos"
+descricao = "Nota da prova de: Matemática para os que solicitaram certificação do Ensino Fundamental; ou Matemática e suas Tecnologias para os que solicitaram certificação do Ensino Médio."
+
+[[coluna]]
+nome = "nota_media_criterio_redacao_1"
+nome_na_fonte = ["NU_MEDIA_ELEM1"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Média do primeiro critério de correção da prova de redação."
+
+[[coluna]]
+nome = "nota_media_criterio_redacao_2"
+nome_na_fonte = ["NU_MEDIA_ELEM2"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Média do segundo critério de correção da prova de redação."
+
+[[coluna]]
+nome = "nota_media_criterio_redacao_3"
+nome_na_fonte = ["NU_MEDIA_ELEM3"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Média do terceiro critério de correção da prova de redação."
+
+[[coluna]]
+nome = "nota_media_criterio_redacao_4"
+nome_na_fonte = ["NU_MEDIA_ELEM4"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Média do quarto critério de correção da prova de redação."
+
+[[coluna]]
+nome = "nota_redacao"
+nome_na_fonte = ["NU_NOTA_REDACAO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos"
+descricao = "Nota da prova de redação."
+
+[[coluna]]
+nome = "foi_aprovado_ciencias_humanas"
+nome_na_fonte = ["IN_APROVADO_CH"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indica se o participante foi aprovado na prova de: História e Geografia para os que solicitaram certificação de Ensino Fundamental; ou Ciências Humanas e suas Tecnologias para os solicitaram certificação do Ensino Médio. (0 = Não; 1 = Sim)."
+
+[[coluna]]
+nome = "foi_aprovado_ciencias_natureza"
+nome_na_fonte = ["IN_APROVADO_CN"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indica se o participante foi aprovado na prova de: Ciências Naturais para os que solicitaram certificação do Ensino Fundamental; ou Ciências da Natureza e suas Tecnologias para os que solicitaram certificação do Ensino Médio. (0 = Não; 1 = Sim)."
+
+[[coluna]]
+nome = "foi_aprovado_linguagens_codigos"
+nome_na_fonte = ["IN_APROVADO_LC"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indica se o participante foi aprovado na prova de: Língua Portuguesa, Língua Estrangeira Moderna, Artes, Educação Física e Redação para os que solicitaram certificação do Ensino Fundamental; ou Linguagens e Códigos e suas Tecnologias e Redação para os que solicitaram certificação do Ensino Médio. (0 = Não; 1 = Sim)."
+
+[[coluna]]
+nome = "foi_aprovado_matematica"
+nome_na_fonte = ["IN_APROVADO_MT"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indica se o participante foi aprovado na prova de: Matemática para os que solicitaram certificação do Ensino Fundamental; ou Matemática e suas Tecnologias para os que solicitaram certificação do Ensino Médio. (0 = Não; 1 = Sim)."
+
+[[coluna]]
+nome = "codigo_tipo_status_redacao"
+nome_na_fonte = ["TP_STATUS_REDACAO"]
+tipo = "string"
+descricao = "Situação da redação do participante (1 = Sem problemas; 2 = Anulada; 3 = Cópia Texto Motivador; 4 = Em Branco; 6 = Fuga ao tema; 7 = Não atendimento ao tipo textual; 8 = Texto insuficiente; 9 = Parte desconectada) Códigos da edição 2025; podem mudar em edições anteriores."
+
+[[coluna]]
+nome = "codigo_lingua_estrangeira"
+nome_na_fonte = ["TP_LINGUA"]
+tipo = "string"
+descricao = "Língua Estrangeira (0 = Inglês; 1 = Espanhol)."
+
+[[coluna]]
+nome = "codigo_questionario"
+nome_na_fonte = ["ID_QUEST"]
+tipo = "string"
+descricao = "Número identificador do questionário do participante."
+
+[[coluna]]
+nome = "resposta_questao_01"
+nome_na_fonte = ["Q01"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Você tem filho(s)? Em 2013 (regular): Quantas pessoas moram com você? (incluindo filhos, irmãos, parentes e amigos)."
+
+[[coluna]]
+nome = "resposta_questao_001"
+nome_na_fonte = ["Q001"]
+tipo = "string"
+descricao = "Item do questionário; as alternativas de resposta mudam entre as edições (aqui, 2022): Você está inserido em que tipo de Unidade? (A = Prisional (maiores de 18 anos de idade); B = Socioeducativa (menores de 18 anos de idade))."
+
+[[coluna]]
+nome = "resposta_questao_02"
+nome_na_fonte = ["Q02"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Quanto(s) filho(s) você tem? Em 2013 (regular): A casa onde você mora é? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_002"
+nome_na_fonte = ["Q002"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022 (QSE PPL): Qual o seu sexo? Em 2014 (QSE PPL): Como você se considera? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_03"
+nome_na_fonte = ["Q03"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Em sua vida, há pessoas que dependem diretamente dos seus cuidados ou do seu dinheiro? Filho(a) menor de idade Em 2013 (regular): Sua casa está localizada em? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_003"
+nome_na_fonte = ["Q003"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022 (QSE PPL): Quantos anos de idade você possui? Em 2014 (QSE PPL): Qual o seu estado civil? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_04"
+nome_na_fonte = ["Q04"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Em sua vida, há pessoas que dependem diretamente dos seus cuidados ou do seu dinheiro? Filho(a) maior de idade Em 2013 (regular): Qual é o nível de escolaridade do seu pai? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_004"
+nome_na_fonte = ["Q004"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022 (QSE PPL): Como você se considera? Em 2014 (QSE PPL): Onde você morava antes de ser privado de sua liberdade? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_05"
+nome_na_fonte = ["Q05"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Em sua vida, há pessoas que dependem diretamente dos seus cuidados ou do seu dinheiro? Enteado(a) Em 2013 (regular): Qual é o nível de escolaridade da sua mãe? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_005"
+nome_na_fonte = ["Q005"]
+tipo = "string"
+descricao = "Item do questionário; as alternativas de resposta mudam entre as edições (aqui, 2020): Como era a sua moradia? (Marque apenas uma resposta) (A = Própria; B = Alugada; C = Cedida; D = Eu morava na rua)."
+
+[[coluna]]
+nome = "resposta_questao_005a"
+nome_na_fonte = ["Q005A"]
+tipo = "string"
+descricao = "Qual(is) documento(s) abaixo você possui? Certidão de nascimento. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_05a"
+nome_na_fonte = ["Q05A"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Qual(is) documento(s) abaixo você possui? (Marque mais de uma resposta, se for o caso.) - Certidão de nascimento. Em 2023 (QSE PPL): Qual(is) documento(s) abaixo você possui? Certidão de nascimento."
+
+[[coluna]]
+nome = "resposta_questao_005b"
+nome_na_fonte = ["Q005B"]
+tipo = "string"
+descricao = "Qual(is) documento(s) abaixo você possui? Carteira de Identidade. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_05b"
+nome_na_fonte = ["Q05B"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Qual(is) documento(s) abaixo você possui? (Marque mais de uma resposta, se for o caso.) - Carteira de Identidade. Em 2023 (QSE PPL): Qual(is) documento(s) abaixo você possui? Carteira de Identidade."
+
+[[coluna]]
+nome = "resposta_questao_005c"
+nome_na_fonte = ["Q005C"]
+tipo = "string"
+descricao = "Qual(is) documento(s) abaixo você possui? CPF. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_05c"
+nome_na_fonte = ["Q05C"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Qual(is) documento(s) abaixo você possui? (Marque mais de uma resposta, se for o caso.) - CPF. Em 2023 (QSE PPL): Qual(is) documento(s) abaixo você possui? CPF."
+
+[[coluna]]
+nome = "resposta_questao_005d"
+nome_na_fonte = ["Q005D"]
+tipo = "string"
+descricao = "Qual(is) documento(s) abaixo você possui? Carteira de Trabalho. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_05d"
+nome_na_fonte = ["Q05D"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Qual(is) documento(s) abaixo você possui? (Marque mais de uma resposta, se for o caso.) - Carteira de Trabalho. Em 2023 (QSE PPL): Qual(is) documento(s) abaixo você possui? Carteira de Trabalho."
+
+[[coluna]]
+nome = "resposta_questao_005e"
+nome_na_fonte = ["Q005E"]
+tipo = "string"
+descricao = "Qual(is) documento(s) abaixo você possui? Carteira de Motorista. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_05e"
+nome_na_fonte = ["Q05E"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Qual(is) documento(s) abaixo você possui? (Marque mais de uma resposta, se for o caso.) - Carteira de Motorista. Em 2023 (QSE PPL): Qual(is) documento(s) abaixo você possui? Carteira de Motorista."
+
+[[coluna]]
+nome = "resposta_questao_005f"
+nome_na_fonte = ["Q005F"]
+tipo = "string"
+descricao = "Qual(is) documento(s) abaixo você possui? Título de Eleitor. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_05f"
+nome_na_fonte = ["Q05F"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Qual(is) documento(s) abaixo você possui? (Marque mais de uma resposta, se for o caso.) - Título de Eleitor. Em 2023 (QSE PPL): Qual(is) documento(s) abaixo você possui? Título de Eleitor."
+
+[[coluna]]
+nome = "resposta_questao_005g"
+nome_na_fonte = ["Q005G"]
+tipo = "string"
+descricao = "Qual(is) documento(s) abaixo você possui? Não tenho nenhum dos documentos acima mencionados. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_05g"
+nome_na_fonte = ["Q05G"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Qual(is) documento(s) abaixo você possui? (Marque mais de uma resposta, se for o caso.) - Não tenho nenhum dos documentos acima mencionados Em 2023 (QSE PPL): Qual(is) documento(s) abaixo você possui? Não tenho nenhum dos documentos acima mencionados."
+
+[[coluna]]
+nome = "resposta_questao_06"
+nome_na_fonte = ["Q06"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Em sua vida, há pessoas que dependem diretamente dos seus cuidados ou do seu dinheiro? Cônjuge/Companheiro(a) Em 2013 (regular): Somando a sua renda com a renda das pessoas que moram com você, quanto é, aproximadamente, a renda familiar mensal? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_006"
+nome_na_fonte = ["Q006"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022 (QSE PPL): Qual o seu estado civil? (Marque apenas uma resposta) Em 2014 (QSE PPL): A sua moradia estava localizada em: (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_07"
+nome_na_fonte = ["Q07"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Em sua vida, há pessoas que dependem diretamente dos seus cuidados ou do seu dinheiro? Outro(s) parente(s) Em 2013 (regular): Qual a sua renda mensal, aproximadamente? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_007"
+nome_na_fonte = ["Q007"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022 (QSE PPL): Como era a sua moradia antes de ser privado(a) de liberdade? Em 2014 (QSE PPL): Quem morava com você? (Marque mais de uma resposta, se for o caso). Morava sozinho(a)."
+
+[[coluna]]
+nome = "resposta_questao_007_2"
+nome_na_fonte = ["Q007_2"]
+tipo = "string"
+descricao = "Quem morava com você? (Marque mais de uma resposta, se for o caso). Pai."
+
+[[coluna]]
+nome = "resposta_questao_007_3"
+nome_na_fonte = ["Q007_3"]
+tipo = "string"
+descricao = "Quem morava com você? (Marque mais de uma resposta, se for o caso). Mãe."
+
+[[coluna]]
+nome = "resposta_questao_007_4"
+nome_na_fonte = ["Q007_4"]
+tipo = "string"
+descricao = "Quem morava com você? (Marque mais de uma resposta, se for o caso). Esposo(a) / companheiro(a)."
+
+[[coluna]]
+nome = "resposta_questao_007_5"
+nome_na_fonte = ["Q007_5"]
+tipo = "string"
+descricao = "Quem morava com você? (Marque mais de uma resposta, se for o caso). Filhos(as)."
+
+[[coluna]]
+nome = "resposta_questao_007_6"
+nome_na_fonte = ["Q007_6"]
+tipo = "string"
+descricao = "Quem morava com você? (Marque mais de uma resposta, se for o caso). Irmãos(ãs)."
+
+[[coluna]]
+nome = "resposta_questao_007_7"
+nome_na_fonte = ["Q007_7"]
+tipo = "string"
+descricao = "Quem morava com você? (Marque mais de uma resposta, se for o caso). Outros parentes, amigos(as) ou colegas."
+
+[[coluna]]
+nome = "resposta_questao_007a"
+nome_na_fonte = ["Q007A"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Quem morava com você? Morava sozinho(a) Em 2017 (QSE PPL): Quem morava com você? (Marque mais de uma resposta, se for o caso) - Morava sozinho(a)."
+
+[[coluna]]
+nome = "resposta_questao_007b"
+nome_na_fonte = ["Q007B"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Quem morava com você? Pai Em 2017 (QSE PPL): Quem morava com você? (Marque mais de uma resposta, se for o caso) - Pai."
+
+[[coluna]]
+nome = "resposta_questao_007c"
+nome_na_fonte = ["Q007C"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Quem morava com você? Mãe Em 2017 (QSE PPL): Quem morava com você? (Marque mais de uma resposta, se for o caso) - Mãe."
+
+[[coluna]]
+nome = "resposta_questao_007d"
+nome_na_fonte = ["Q007D"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Quem morava com você? Esposo(a)/ companheiro(a) Em 2017 (QSE PPL): Quem morava com você? (Marque mais de uma resposta, se for o caso) - Esposo(a) / companheiro(a)."
+
+[[coluna]]
+nome = "resposta_questao_007e"
+nome_na_fonte = ["Q007E"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Quem morava com você? Filhos(as). Em 2017 (QSE PPL): Quem morava com você? (Marque mais de uma resposta, se for o caso) - Filhos(as)."
+
+[[coluna]]
+nome = "resposta_questao_007f"
+nome_na_fonte = ["Q007F"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Quem morava com você? Irmãos(ãs). Em 2017 (QSE PPL): Quem morava com você? (Marque mais de uma resposta, se for o caso) - Irmãos(ãs)."
+
+[[coluna]]
+nome = "resposta_questao_007g"
+nome_na_fonte = ["Q007G"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Quem morava com você? Outros parentes, amigos(as) ou colegas. Em 2017 (QSE PPL): Quem morava com você? (Marque mais de uma resposta, se for o caso) - Outros parentes, amigos(as) ou colegas."
+
+[[coluna]]
+nome = "resposta_questao_08"
+nome_na_fonte = ["Q08"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Em sua vida, há pessoas que dependem diretamente dos seus cuidados ou do seu dinheiro? Amigo(a)/colega/agregado(a) Em 2013 (regular): Você trabalha ou já trabalhou?"
+
+[[coluna]]
+nome = "resposta_questao_008"
+nome_na_fonte = ["Q008"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022 (QSE PPL): Onde se situava o local onde você morava antes de ser privado(a) de liberdade? Em 2014 (QSE PPL): Quantas pessoas moravam com você? (incluindo filhos, irmãos, parentes e amigos - Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_09"
+nome_na_fonte = ["Q09"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Você já frequentou algum curso? (Você pode marcar até duas respostas) Em 2013 (regular): Em que você trabalha atualmente? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_009"
+nome_na_fonte = ["Q009"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022 (QSE PPL): O local onde você morava antes de ser privado(a) de liberdade fazia parte de alguma comunidade étnicoracial? Em 2014 (QSE PPL): Quantos(as) filhos(as) você tem? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_09a"
+nome_na_fonte = ["Q09A"]
+tipo = "string"
+descricao = "Você já frequentou algum curso? (curso de informática) (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_09b"
+nome_na_fonte = ["Q09B"]
+tipo = "string"
+descricao = "Você já frequentou algum curso? (alfabetização fora da escola) (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_09c"
+nome_na_fonte = ["Q09C"]
+tipo = "string"
+descricao = "Você já frequentou algum curso? (curso(s) profissionalizante(s)) (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_09d"
+nome_na_fonte = ["Q09D"]
+tipo = "string"
+descricao = "Você já frequentou algum curso? (curso(s) supletivo(s)) (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_09e"
+nome_na_fonte = ["Q09E"]
+tipo = "string"
+descricao = "Você já frequentou algum curso? (curso(s) de idiomas/línguas (inglês, espanhol ou outro)) (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_09f"
+nome_na_fonte = ["Q09F"]
+tipo = "string"
+descricao = "Você já frequentou algum curso? (curso preparatório para o Encceja) (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_09g"
+nome_na_fonte = ["Q09G"]
+tipo = "string"
+descricao = "Você já frequentou algum curso? (outros cursos) (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_09h"
+nome_na_fonte = ["Q09H"]
+tipo = "string"
+descricao = "Você já frequentou algum curso? (Não frequentei nenhum curso) (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_010"
+nome_na_fonte = ["Q010"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022 (QSE PPL): Você morava sozinho(a) antes de ser privado(a) de liberdade? Em 2014 (QSE PPL): Com quem estão seus filhos? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_10"
+nome_na_fonte = ["Q10"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Você já frequentou a escola? Em 2017 (regular): Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar: Ajudar nas despesas com a casa."
+
+[[coluna]]
+nome = "resposta_questao_010_2"
+nome_na_fonte = ["Q010_2"]
+tipo = "string"
+descricao = "Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar: (Atenção: 0 indica o motivo de menor importância e 5 o motivo de maior importância) Sustentar minha família (esposo/a, filhos/as etc)."
+
+[[coluna]]
+nome = "resposta_questao_010_3"
+nome_na_fonte = ["Q010_3"]
+tipo = "string"
+descricao = "Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar: (Atenção: 0 indica o motivo de menor importância e 5 o motivo de maior importância) Ser independente (Ganhar meu próprio dinheiro)."
+
+[[coluna]]
+nome = "resposta_questao_010_4"
+nome_na_fonte = ["Q010_4"]
+tipo = "string"
+descricao = "Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar: (Atenção: 0 indica o motivo de menor importância e 5 o motivo de maior importância) Adquirir experiência."
+
+[[coluna]]
+nome = "resposta_questao_010_5"
+nome_na_fonte = ["Q010_5"]
+tipo = "string"
+descricao = "Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar: (Atenção: 0 indica o motivo de menor importância e 5 o motivo de maior importância) Custear/Pagar meus estudos."
+
+[[coluna]]
+nome = "resposta_questao_10a"
+nome_na_fonte = ["Q10A"]
+tipo = "string"
+descricao = "Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar (0 indica o motivo de menor importância e 5 o motivo de maior importância): Ajudar nas despesas com a casa."
+
+[[coluna]]
+nome = "resposta_questao_010a"
+nome_na_fonte = ["Q010A"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Quem morava com você antes de ser privado(a) de liberdade? (Marque mais de uma resposta, se for o caso.) - Pai/Mãe. Em 2023 (QSE PPL): Quem morava com você antes de ser privado(a) de liberdade? Pai/Mãe."
+
+[[coluna]]
+nome = "resposta_questao_10b"
+nome_na_fonte = ["Q10B"]
+tipo = "string"
+descricao = "Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar (0 indica o motivo de menor importância e 5 o motivo de maior importância): Sustentar minha família (esposo/a, filhos/as etc)."
+
+[[coluna]]
+nome = "resposta_questao_010b"
+nome_na_fonte = ["Q010B"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Quem morava com você antes de ser privado(a) de liberdade? (Marque mais de uma resposta, se for o caso.) - Cônjuge/companheiro(a). Em 2023 (QSE PPL): Quem morava com você antes de ser privado(a) de liberdade? Cônjuge/companheiro(a)."
+
+[[coluna]]
+nome = "resposta_questao_10c"
+nome_na_fonte = ["Q10C"]
+tipo = "string"
+descricao = "Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar (0 indica o motivo de menor importância e 5 o motivo de maior importância): Ser independente (Ganhar meu próprio dinheiro)."
+
+[[coluna]]
+nome = "resposta_questao_010c"
+nome_na_fonte = ["Q010C"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Quem morava com você antes de ser privado(a) de liberdade? (Marque mais de uma resposta, se for o caso.) - Filho(s) ou filha(s). Em 2023 (QSE PPL): Quem morava com você antes de ser privado(a) de liberdade? Filho(s) ou filha(s)."
+
+[[coluna]]
+nome = "resposta_questao_10d"
+nome_na_fonte = ["Q10D"]
+tipo = "string"
+descricao = "Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar (0 indica o motivo de menor importância e 5 o motivo de maior importância): Adquirir experiência."
+
+[[coluna]]
+nome = "resposta_questao_010d"
+nome_na_fonte = ["Q010D"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Quem morava com você antes de ser privado(a) de liberdade? (Marque mais de uma resposta, se for o caso.) - Irmão(s) ou irmã(s). Em 2023 (QSE PPL): Quem morava com você antes de ser privado(a) de liberdade? Irmão(s) ou irmã(s)."
+
+[[coluna]]
+nome = "resposta_questao_10e"
+nome_na_fonte = ["Q10E"]
+tipo = "string"
+descricao = "Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar (0 indica o motivo de menor importância e 5 o motivo de maior importância): Custear/Pagar meus estudos."
+
+[[coluna]]
+nome = "resposta_questao_010e"
+nome_na_fonte = ["Q010E"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Quem morava com você antes de ser privado(a) de liberdade? (Marque mais de uma resposta, se for o caso.) - Outro(s) parente(s). Em 2023 (QSE PPL): Quem morava com você antes de ser privado(a) de liberdade? Outro(s) parente(s)."
+
+[[coluna]]
+nome = "resposta_questao_010f"
+nome_na_fonte = ["Q010F"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Quem morava com você antes de ser privado(a) de liberdade? (Marque mais de uma resposta, se for o caso.) - Amigo(s), colega(s) ou conhecido(s). Em 2023 (QSE PPL): Quem morava com você antes de ser privado(a) de liberdade? Amigo(s), colega(s) ou conhecido(s)."
+
+[[coluna]]
+nome = "resposta_questao_010g"
+nome_na_fonte = ["Q010G"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Quem morava com você antes de ser privado(a) de liberdade? (Marque mais de uma resposta, se for o caso.) - Pessoas abrigadas/institucionalizadas. Em 2023 (QSE PPL): Quem morava com você antes de ser privado(a) de liberdade? Pessoas abrigadas/institucionalizadas."
+
+[[coluna]]
+nome = "resposta_questao_11"
+nome_na_fonte = ["Q11"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Em que série você parou de estudar? Em 2013 (regular): Quantas horas semanais você trabalha?"
+
+[[coluna]]
+nome = "resposta_questao_011"
+nome_na_fonte = ["Q011"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): No local onde você morava antes de ser privado(a) de liberdade, com quantas pessoas você dividia o mesmo ambiente para dormir? Em 2014 (QSE PPL): Qual é o nível de escolaridade do seu pai? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_011a"
+nome_na_fonte = ["Q011A"]
+tipo = "string"
+descricao = "Quem morava com você antes de ser privado(a) de liberdade? Pai/Mãe. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_011b"
+nome_na_fonte = ["Q011B"]
+tipo = "string"
+descricao = "Quem morava com você antes de ser privado(a) de liberdade?Cônjuge/companheiro(a). (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_011c"
+nome_na_fonte = ["Q011C"]
+tipo = "string"
+descricao = "Quem morava com você antes de ser privado(a) de liberdade? Filho(s) ou filha(s). (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_011d"
+nome_na_fonte = ["Q011D"]
+tipo = "string"
+descricao = "Quem morava com você antes de ser privado(a) de liberdade? Irmão(s) ou irmã(s). (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_011e"
+nome_na_fonte = ["Q011E"]
+tipo = "string"
+descricao = "Quem morava com você antes de ser privado(a) de liberdade? Outros parentes. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_011f"
+nome_na_fonte = ["Q011F"]
+tipo = "string"
+descricao = "Quem morava com você antes de ser privado(a) de liberdade? Amigos, colegas ou conhecidos. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_011g"
+nome_na_fonte = ["Q011G"]
+tipo = "string"
+descricao = "Quem morava com você antes de ser privado(a) de liberdade? Pessoas abrigadas/institucionalizadas. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_12"
+nome_na_fonte = ["Q12"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Que idade você tinha quando deixou de frequentar a escola? Em 2013 (regular): Com que idade você começou a trabalhar?"
+
+[[coluna]]
+nome = "resposta_questao_012"
+nome_na_fonte = ["Q012"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Você tem filho(s)? Em 2014 (QSE PPL): Qual é o nível de escolaridade da sua mãe? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_13"
+nome_na_fonte = ["Q13"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): A seguir, são apresentadas algumas situações de vida pessoal. Marque \"sim\" ou \"não\" se você acredita que cada situação te influenciou a abandonar a escola: Exposição a… Em 2013 (regular): Como você avalia ter estudado e trabalhado durante seus estudos?"
+
+[[coluna]]
+nome = "resposta_questao_013"
+nome_na_fonte = ["Q013"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Quantos filhos você tem? Em 2014 (QSE PPL): Você tinha alguma renda antes de estar privado de liberdade? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_14"
+nome_na_fonte = ["Q14"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): A seguir, são apresentadas algumas situações de vida pessoal. Marque \"sim\" ou \"não\" se você acredita que cada situação te influenciou a abandonar a escola: Falta de… Em 2013 (regular): Você já reprovou alguma vez?"
+
+[[coluna]]
+nome = "resposta_questao_014"
+nome_na_fonte = ["Q014"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Com quem está ou estão seu(s) filho(s) menor(es) de idade? Em 2014 (QSE PPL): Qual era a sua renda mensal, aproximadamente? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_15"
+nome_na_fonte = ["Q15"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): A seguir, são apresentadas algumas situações de vida pessoal. Marque \"sim\" ou \"não\" se você acredita que cada situação te influenciou a abandonar a escola… Em 2013 (regular): Qual principal motivo faria você voltar a estudar ou continuar estudando?"
+
+[[coluna]]
+nome = "resposta_questao_015"
+nome_na_fonte = ["Q015"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Qual é o nível de escolaridade do seu pai? (Marque apenas uma resposta) Em 2014 (QSE PPL): Somando a sua renda com a renda das pessoas que moravam com você, quanto era, aproximadamente, a renda familiar mensal? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_16"
+nome_na_fonte = ["Q16"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): A seguir, são apresentadas algumas situações de vida pessoal. Marque \"sim\" ou \"não\" se você acredita que cada situação te influenciou a abandonar a escola: Necessidade… Em 2013 (regular): Se você já frequentou a escola regular, em que série você deixou de estudar?"
+
+[[coluna]]
+nome = "resposta_questao_016"
+nome_na_fonte = ["Q016"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Qual é o nível de escolaridade da sua mãe? (Marque apenas uma resposta) Em 2014 (QSE PPL): Você realiza algum trabalho na Unidade em que está inserido? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_17"
+nome_na_fonte = ["Q17"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): A seguir, são apresentadas algumas situações de vida pessoal. Marque \"sim\" ou \"não\" se você acredita que cada situação te influenciou a abandonar a escola: Necessidade… Em 2013 (regular): Se você deixou de frequentar a escola regular, quantos anos você tinha?"
+
+[[coluna]]
+nome = "resposta_questao_017"
+nome_na_fonte = ["Q017"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Você já frequentou a escola? (Marque apenas uma resposta) Em 2014 (QSE PPL): Antes de ter sua liberdade privada, você trabalhou ou teve alguma atividade remunerada durante seus estudos? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_018"
+nome_na_fonte = ["Q018"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Em que tipo de escola você cursou a maior parte do Ensino Fundamental ou Ensino Médio? (Marque apenas uma resposta) Em 2014 (QSE PPL): Com que idade você começou a trabalhar? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_18"
+nome_na_fonte = ["Q18"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): A seguir, são apresentadas algumas situações de vida pessoal. Marque \"sim\" ou \"não\" se você acredita que cada situação te influenciou a abandonar a escola: Proibição de… Em 2017 (regular): Você já reprovou alguma vez? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_018_2"
+nome_na_fonte = ["Q018_2"]
+tipo = "string"
+descricao = "Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: Atenção: 0 indica o motivo de menor importância e 5 o motivo de maior importância) Porque parentes, amigos(as) e professores(as) me recomendaram."
+
+[[coluna]]
+nome = "resposta_questao_018_3"
+nome_na_fonte = ["Q018_3"]
+tipo = "string"
+descricao = "Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: Atenção: 0 indica o motivo de menor importância e 5 o motivo de maior importância) Para continuar meus estudos."
+
+[[coluna]]
+nome = "resposta_questao_018_4"
+nome_na_fonte = ["Q018_4"]
+tipo = "string"
+descricao = "Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: Atenção: 0 indica o motivo de menor importância e 5 o motivo de maior importância) Porque não posso estudar."
+
+[[coluna]]
+nome = "resposta_questao_018_5"
+nome_na_fonte = ["Q018_5"]
+tipo = "string"
+descricao = "Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: Atenção: 0 indica o motivo de menor importância e 5 o motivo de maior importância) Porque não quero ou não gosto de estudar."
+
+[[coluna]]
+nome = "resposta_questao_018_6"
+nome_na_fonte = ["Q018_6"]
+tipo = "string"
+descricao = "Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: Atenção: 0 indica o motivo de menor importância e 5 o motivo de maior importância) Porque é a melhor maneira para conciliar meus estudos e trabalho."
+
+[[coluna]]
+nome = "resposta_questao_018_7"
+nome_na_fonte = ["Q018_7"]
+tipo = "string"
+descricao = "Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: Atenção: 0 indica o motivo de menor importância e 5 o motivo de maior importância) Para conseguir um emprego."
+
+[[coluna]]
+nome = "resposta_questao_018_8"
+nome_na_fonte = ["Q018_8"]
+tipo = "string"
+descricao = "Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: Atenção: 0 indica o motivo de menor importância e 5 o motivo de maior importância) Para fazer um curso profissionalizante e me preparar para o mercado de trabalho."
+
+[[coluna]]
+nome = "resposta_questao_018_9"
+nome_na_fonte = ["Q018_9"]
+tipo = "string"
+descricao = "Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: Atenção: 0 indica o motivo de menor importância e 5 o motivo de maior importância) Para progredir no emprego atual."
+
+[[coluna]]
+nome = "resposta_questao_18a"
+nome_na_fonte = ["Q18A"]
+tipo = "string"
+descricao = "Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: (Atenção: 0 indica o fator menos relevante e 5 o fator mais relevante.) Para conseguir o certificado de conclusão do Ensino Fundamental."
+
+[[coluna]]
+nome = "resposta_questao_18b"
+nome_na_fonte = ["Q18B"]
+tipo = "string"
+descricao = "Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: (Atenção: 0 indica o fator menos relevante e 5 o fator mais relevante.) Porque parentes, amigos(as) e professores(as) me recomendaram."
+
+[[coluna]]
+nome = "resposta_questao_18c"
+nome_na_fonte = ["Q18C"]
+tipo = "string"
+descricao = "Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: (Atenção: 0 indica o fator menos relevante e 5 o fator mais relevante.) Para continuar meus estudos."
+
+[[coluna]]
+nome = "resposta_questao_18d"
+nome_na_fonte = ["Q18D"]
+tipo = "string"
+descricao = "Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: (Atenção: 0 indica o fator menos relevante e 5 o fator mais relevante.) Porque não posso estudar."
+
+[[coluna]]
+nome = "resposta_questao_18e"
+nome_na_fonte = ["Q18E"]
+tipo = "string"
+descricao = "Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: (Atenção: 0 indica o fator menos relevante e 5 o fator mais relevante.) Porque não quero ou não gosto de estudar."
+
+[[coluna]]
+nome = "resposta_questao_18f"
+nome_na_fonte = ["Q18F"]
+tipo = "string"
+descricao = "Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: (Atenção: 0 indica o fator menos relevante e 5 o fator mais relevante.) Por que é a melhor maneira para conciliar meus estudos e trabalho."
+
+[[coluna]]
+nome = "resposta_questao_18g"
+nome_na_fonte = ["Q18G"]
+tipo = "string"
+descricao = "Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: (Atenção: 0 indica o fator menos relevante e 5 o fator mais relevante.) Para conseguir um emprego."
+
+[[coluna]]
+nome = "resposta_questao_18h"
+nome_na_fonte = ["Q18H"]
+tipo = "string"
+descricao = "Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: (Atenção: 0 indica o fator menos relevante e 5 o fator mais relevante.) Para fazer curso profissionalizante e me preparar para o trabalho."
+
+[[coluna]]
+nome = "resposta_questao_18i"
+nome_na_fonte = ["Q18I"]
+tipo = "string"
+descricao = "Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: (Atenção: 0 indica o fator menos relevante e 5 o fator mais relevante.) Para progredir no emprego atual."
+
+[[coluna]]
+nome = "resposta_questao_19"
+nome_na_fonte = ["Q19"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): A seguir, são apresentadas algumas situações de vida pessoal. Marque \"sim\" ou \"não\" se você acredita que cada situação te influenciou a abandonar a escola: Repetidas… Em 2013 (regular): Você cursa ou já cursou a Educação de Jovens e Adultos - EJA?"
+
+[[coluna]]
+nome = "resposta_questao_019"
+nome_na_fonte = ["Q019"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Em que série você parou de frequentar a escola? (Marque apenas uma resposta) Em 2014 (QSE PPL): Como você avalia ter trabalhado durante seus estudos? (Marque mais de uma resposta, se for o caso)."
+
+[[coluna]]
+nome = "resposta_questao_019a"
+nome_na_fonte = ["Q019A"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Como você avalia ter trabalhado durante seus estudos? Atrapalhou meus estudos. Em 2017 (QSE PPL): Como você avalia ter trabalhado durante seus estudos? (Marque mais de uma resposta, se for o caso) - Atrapalhou meus estudos."
+
+[[coluna]]
+nome = "resposta_questao_019b"
+nome_na_fonte = ["Q019B"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Como você avalia ter trabalhado durante seus estudos? Possibilitou meus estudos. Em 2017 (QSE PPL): Como você avalia ter trabalhado durante seus estudos? (Marque mais de uma resposta, se for o caso) - Possibilitou meus estudos."
+
+[[coluna]]
+nome = "resposta_questao_019c"
+nome_na_fonte = ["Q019C"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Como você avalia ter trabalhado durante seus estudos? Possibilitou meu crescimento pessoal. Em 2017 (QSE PPL): Como você avalia ter trabalhado durante seus estudos? (Marque mais de uma resposta, se for o caso) - Possibilitou meu crescimento pessoal."
+
+[[coluna]]
+nome = "resposta_questao_019d"
+nome_na_fonte = ["Q019D"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Como você avalia ter trabalhado durante seus estudos? Não atrapalhou meus estudos. Em 2017 (QSE PPL): Como você avalia ter trabalhado durante seus estudos? (Marque mais de uma resposta, se for o caso) - Não atrapalhou meus estudos."
+
+[[coluna]]
+nome = "resposta_questao_20"
+nome_na_fonte = ["Q20"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): A seguir, são apresentadas algumas situações relativas ao meio escolar. Marque \"sim\" ou \"não\" se você acredita que cada situação te influenciou a abandonar a escola… Em 2013 (regular): Como é ou era o curso de EJA que você frequenta ou frequentou?"
+
+[[coluna]]
+nome = "resposta_questao_020"
+nome_na_fonte = ["Q020"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Que idade você tinha quando deixou de frequentar a escola? (Marque apenas uma resposta) Em 2014 (QSE PPL): Quantas horas você trabalhava? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_021"
+nome_na_fonte = ["Q021"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022 (QSE PPL): Com quantos anos de idade você deixou de frequentar a escola regular? Em 2014 (QSE PPL): Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar: (Atenção: 0 indica nenhuma importância e 5 maior importância). Ajudar meus pais…."
+
+[[coluna]]
+nome = "resposta_questao_21"
+nome_na_fonte = ["Q21"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): A seguir, são apresentadas algumas situações relativas ao meio escolar. Marque \"sim\" ou \"não\" se você acredita que cada situação te influenciou a abandonar a escola… Em 2017 (regular): Se você deixou de frequentar a escola regular, quantos anos você tinha? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_021_1"
+nome_na_fonte = ["Q021_1"]
+tipo = "string"
+descricao = "Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar. Ajudar meus pais nas despesas com a casa. (0 = 0 indica nenhuma importância e 5 maior importância)."
+
+[[coluna]]
+nome = "resposta_questao_021_2"
+nome_na_fonte = ["Q021_2"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar. Sustentar minha família (esposo/a, companheiro /a, filhos/as etc.). Em 2014 (QSE PPL): Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar: (Atenção: 0 indica nenhuma importância e 5 maior importância). Sustentar minha…."
+
+[[coluna]]
+nome = "resposta_questao_021_3"
+nome_na_fonte = ["Q021_3"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar. Ser independente (ganhar meu próprio dinheiro). Em 2014 (QSE PPL): Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar: (Atenção: 0 indica nenhuma importância e 5 maior importância). Ser independente…."
+
+[[coluna]]
+nome = "resposta_questao_021_4"
+nome_na_fonte = ["Q021_4"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar. Adquirir experiência. Em 2014 (QSE PPL): Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar: (Atenção: 0 indica nenhuma importância e 5 maior importância). Adquirir…."
+
+[[coluna]]
+nome = "resposta_questao_021_5"
+nome_na_fonte = ["Q021_5"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar. Custear/ pagar meus estudos. Em 2014 (QSE PPL): Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar: (Atenção: 0 indica nenhuma importância e 5 maior importância). Custear/ pagar…."
+
+[[coluna]]
+nome = "resposta_questao_21a"
+nome_na_fonte = ["Q21A"]
+tipo = "string"
+descricao = "Caso tenha deixado de cursar a EJA indique o(s) motivos(s)? Trabalho/ não tinha tempo de estudar. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_021a"
+nome_na_fonte = ["Q021A"]
+tipo = "string"
+descricao = "Assinale \"sim\" ou \"não\" se os seguintes motivos pessoais influenciaram você a deixar de frequentar a escola regular: - Exposição a situações de maus-tratos na família. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_21b"
+nome_na_fonte = ["Q21B"]
+tipo = "string"
+descricao = "Caso tenha deixado de cursar a EJA indique o(s) motivos(s)? Estudava no curso da empresa e foi interrompido. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_021b"
+nome_na_fonte = ["Q021B"]
+tipo = "string"
+descricao = "Assinale \"sim\" ou \"não\" se os seguintes motivos pessoais influenciaram você a deixar de frequentar a escola regular: - Falta de tempo para estudar (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_21c"
+nome_na_fonte = ["Q21C"]
+tipo = "string"
+descricao = "Caso tenha deixado de cursar a EJA indique o(s) motivos(s)? Problemas de saúde ou acidentes comigo ou familiares. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_021c"
+nome_na_fonte = ["Q021C"]
+tipo = "string"
+descricao = "Assinale \"sim\" ou \"não\" se os seguintes motivos pessoais influenciaram você a deixar de frequentar a escola regular: - Maternidade/paternidade na adolescência. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_21d"
+nome_na_fonte = ["Q21D"]
+tipo = "string"
+descricao = "Caso tenha deixado de cursar a EJA indique o(s) motivos(s)? Mudança de estado, município ou cidade. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_021d"
+nome_na_fonte = ["Q021D"]
+tipo = "string"
+descricao = "Assinale \"sim\" ou \"não\" se os seguintes motivos pessoais influenciaram você a deixar de frequentar a escola regular: - Necessidade de ajudar nas tarefas de casa. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_21e"
+nome_na_fonte = ["Q21E"]
+tipo = "string"
+descricao = "Caso tenha deixado de cursar a EJA indique o(s) motivos(s)? Motivos pessoais: casamento / filhos. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_021e"
+nome_na_fonte = ["Q021E"]
+tipo = "string"
+descricao = "Assinale \"sim\" ou \"não\" se os seguintes motivos pessoais influenciaram você a deixar de frequentar a escola regular: - Necessidade de trabalhar para ajudar a família. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_21f"
+nome_na_fonte = ["Q21F"]
+tipo = "string"
+descricao = "Caso tenha deixado de cursar a EJA indique o(s) motivos(s)? Não tinha interesse / desisti. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_021f"
+nome_na_fonte = ["Q021F"]
+tipo = "string"
+descricao = "Assinale \"sim\" ou \"não\" se os seguintes motivos pessoais influenciaram você a deixar de frequentar a escola regular: - Proibição de estudar. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_21g"
+nome_na_fonte = ["Q21G"]
+tipo = "string"
+descricao = "Caso tenha deixado de cursar a EJA indique o(s) motivos(s)? Senti-me discriminado(a) / Sofri agressão (física ou verbal). (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_021g"
+nome_na_fonte = ["Q021G"]
+tipo = "string"
+descricao = "Assinale \"sim\" ou \"não\" se os seguintes motivos pessoais influenciaram você a deixar de frequentar a escola regular: - Repetidas mudanças de domicílio. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_21h"
+nome_na_fonte = ["Q21H"]
+tipo = "string"
+descricao = "Caso tenha deixado de cursar a EJA indique o(s) motivos(s)? Não se aplica. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_022"
+nome_na_fonte = ["Q022"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2014 (regular): Em que medida os motivos a seguir influenciaram no fato de você não ter frequentado ou ter abandonado a escola regular: (Atenção: 0 significa que não influenciou e 5… Em 2014 (QSE PPL): Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: (Atenção: 0 indica o fator menos relevante e 5 o fator mais relevante). Testar meus…."
+
+[[coluna]]
+nome = "resposta_questao_22"
+nome_na_fonte = ["Q22"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): A seguir, são apresentadas algumas situações relativas ao meio escolar. Marque \"sim\" ou \"não\" se você acredita que cada situação te influenciou a abandonar a escola… Em 2017 (regular): Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: Para conseguir o certificado de conclusão do Ensino Fundamental."
+
+[[coluna]]
+nome = "resposta_questao_022_1"
+nome_na_fonte = ["Q022_1"]
+tipo = "string"
+descricao = "Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA. Testar meus conhecimentos. (0 = 0 indica o fator menos relevante e 5 o fator mais relevante)."
+
+[[coluna]]
+nome = "resposta_questao_022_2"
+nome_na_fonte = ["Q022_2"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA. Prosseguir os estudos. Em 2014 (QSE PPL): Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: (Atenção: 0 indica o fator menos relevante e 5 o fator mais relevante). Prosseguir os…."
+
+[[coluna]]
+nome = "resposta_questao_022_3"
+nome_na_fonte = ["Q022_3"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA. Acelerar meus estudos. Em 2014 (QSE PPL): Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: (Atenção: 0 indica o fator menos relevante e 5 o fator mais relevante). Acelerar meus…."
+
+[[coluna]]
+nome = "resposta_questao_022_4"
+nome_na_fonte = ["Q022_4"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA. Conseguir um emprego. Em 2014 (QSE PPL): Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: (Atenção: 0 indica o fator menos relevante e 5 o fator mais relevante). Conseguir um…."
+
+[[coluna]]
+nome = "resposta_questao_022_5"
+nome_na_fonte = ["Q022_5"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA. Obter a certificação do Ensino Fundamental ou Ensino Médio. Em 2014 (QSE PPL): Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: (Atenção: 0 indica o fator menos relevante e 5 o fator mais relevante). Obter a…."
+
+[[coluna]]
+nome = "resposta_questao_022_6"
+nome_na_fonte = ["Q022_6"]
+tipo = "string"
+descricao = "Em que medida os motivos a seguir influenciaram no fato de você não ter frequentado ou ter abandonado a escola regular: (Atenção: 0 significa que não influenciou e 5 influenciou muito) Falta de apoio familiar."
+
+[[coluna]]
+nome = "resposta_questao_022_7"
+nome_na_fonte = ["Q022_7"]
+tipo = "string"
+descricao = "Em que medida os motivos a seguir influenciaram no fato de você não ter frequentado ou ter abandonado a escola regular: (Atenção: 0 significa que não influenciou e 5 influenciou muito) Problemas de saúde ou acidente comigo ou familiares."
+
+[[coluna]]
+nome = "resposta_questao_022_8"
+nome_na_fonte = ["Q022_8"]
+tipo = "string"
+descricao = "Em que medida os motivos a seguir influenciaram no fato de você não ter frequentado ou ter abandonado a escola regular: (Atenção: 0 significa que não influenciou e 5 influenciou muito) Discriminação/preconceitos de raça, sexo, cor, idade ou socioeconômico."
+
+[[coluna]]
+nome = "resposta_questao_22a"
+nome_na_fonte = ["Q22A"]
+tipo = "string"
+descricao = "Em que medida os motivos a seguir influenciaram no fato de você não ter frequentado ou ter abandonado a escola regular: (Atenção: 0 indica o fator menos relevante e 5 o fator mais relevante.) Inexistência de vaga em escola pública."
+
+[[coluna]]
+nome = "resposta_questao_022a"
+nome_na_fonte = ["Q022A"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): A seguir, são apresentadas algumas situações do meio escolar. Marque \"sim\" ou \"não\" se você acredita que cada situação te influenciou a abandonar a escola: - Constante… Em 2022 (QSE PPL): Qual dos seguintes motivos pessoais influenciou você a deixar de frequentar a escola regular? Faltava escola perto de casa."
+
+[[coluna]]
+nome = "resposta_questao_22b"
+nome_na_fonte = ["Q22B"]
+tipo = "string"
+descricao = "Em que medida os motivos a seguir influenciaram no fato de você não ter frequentado ou ter abandonado a escola regular: (Atenção: 0 indica o fator menos relevante e 5 o fator mais relevante.) Ausência de escola perto de casa."
+
+[[coluna]]
+nome = "resposta_questao_022b"
+nome_na_fonte = ["Q022B"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): A seguir, são apresentadas algumas situações do meio escolar. Marque \"sim\" ou \"não\" se você acredita que cada situação te influenciou a abandonar a escola: - Dificuldade… Em 2022 (QSE PPL): Qual dos seguintes motivos pessoais influenciou você a deixar de frequentar a escola regular? Vivi situações de maus tratos na família."
+
+[[coluna]]
+nome = "resposta_questao_22c"
+nome_na_fonte = ["Q22C"]
+tipo = "string"
+descricao = "Em que medida os motivos a seguir influenciaram no fato de você não ter frequentado ou ter abandonado a escola regular: (Atenção: 0 indica o fator menos relevante e 5 o fator mais relevante.) Falta de interesse em estudar."
+
+[[coluna]]
+nome = "resposta_questao_022c"
+nome_na_fonte = ["Q022C"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): A seguir, são apresentadas algumas situações do meio escolar. Marque \"sim\" ou \"não\" se você acredita que cada situação te influenciou a abandonar a escola: - Ter sofrido… Em 2022 (QSE PPL): Qual dos seguintes motivos pessoais influenciou você a deixar de frequentar a escola regular? Faltava apoio familiar."
+
+[[coluna]]
+nome = "resposta_questao_22d"
+nome_na_fonte = ["Q22D"]
+tipo = "string"
+descricao = "Em que medida os motivos a seguir influenciaram no fato de você não ter frequentado ou ter abandonado a escola regular: (Atenção: 0 indica o fator menos relevante e 5 o fator mais relevante.) Trabalho: falta de tempo para estudar."
+
+[[coluna]]
+nome = "resposta_questao_022d"
+nome_na_fonte = ["Q022D"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): A seguir, são apresentadas algumas situações do meio escolar. Marque \"sim\" ou \"não\" se você acredita que cada situação te influenciou a abandonar a escola: - Ter sofrido… Em 2022 (QSE PPL): Qual dos seguintes motivos pessoais influenciou você a deixar de frequentar a escola regular? Tive filho(s) na adolescência."
+
+[[coluna]]
+nome = "resposta_questao_22e"
+nome_na_fonte = ["Q22E"]
+tipo = "string"
+descricao = "Em que medida os motivos a seguir influenciaram no fato de você não ter frequentado ou ter abandonado a escola regular: (Atenção: 0 indica o fator menos relevante e 5 o fator mais relevante.) Motivos pessoais: casamento / filhos."
+
+[[coluna]]
+nome = "resposta_questao_022e"
+nome_na_fonte = ["Q022E"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): A seguir, são apresentadas algumas situações do meio escolar. Marque \"sim\" ou \"não\" se você acredita que cada situação te influenciou a abandonar a escola: - Ter sofrido… Em 2022 (QSE PPL): Qual dos seguintes motivos pessoais influenciou você a deixar de frequentar a escola regular? Precisei ajudar nas tarefas de casa."
+
+[[coluna]]
+nome = "resposta_questao_22f"
+nome_na_fonte = ["Q22F"]
+tipo = "string"
+descricao = "Em que medida os motivos a seguir influenciaram no fato de você não ter frequentado ou ter abandonado a escola regular: (Atenção: 0 indica o fator menos relevante e 5 o fator mais relevante.) Falta de apoio familiar."
+
+[[coluna]]
+nome = "resposta_questao_022f"
+nome_na_fonte = ["Q022F"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): A seguir, são apresentadas algumas situações do meio escolar. Marque \"sim\" ou \"não\" se você acredita que cada situação te influenciou a abandonar a escola: - Escola… Em 2022 (QSE PPL): Qual dos seguintes motivos pessoais influenciou você a deixar de frequentar a escola regular? Precisei trabalhar."
+
+[[coluna]]
+nome = "resposta_questao_22g"
+nome_na_fonte = ["Q22G"]
+tipo = "string"
+descricao = "Em que medida os motivos a seguir influenciaram no fato de você não ter frequentado ou ter abandonado a escola regular: (Atenção: 0 indica o fator menos relevante e 5 o fator mais relevante.) Problemas de saúde ou acidente comigo ou familiares."
+
+[[coluna]]
+nome = "resposta_questao_022g"
+nome_na_fonte = ["Q022G"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): A seguir, são apresentadas algumas situações do meio escolar. Marque \"sim\" ou \"não\" se você acredita que cada situação te influenciou a abandonar a escola: - Falta de… Em 2022 (QSE PPL): Qual dos seguintes motivos pessoais influenciou você a deixar de frequentar a escola regular? Mudei repetidas vezes de endereço."
+
+[[coluna]]
+nome = "resposta_questao_22h"
+nome_na_fonte = ["Q22H"]
+tipo = "string"
+descricao = "Em que medida os motivos a seguir influenciaram no fato de você não ter frequentado ou ter abandonado a escola regular: (Atenção: 0 indica o fator menos relevante e 5 o fator mais relevante.) Discriminação/preconceitos de raça, sexo, cor, idade ou socioeconômico."
+
+[[coluna]]
+nome = "resposta_questao_022h"
+nome_na_fonte = ["Q022H"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): A seguir, são apresentadas algumas situações do meio escolar. Marque \"sim\" ou \"não\" se você acredita que cada situação te influenciou a abandonar a escola: - Formas de… Em 2022 (QSE PPL): Qual dos seguintes motivos pessoais influenciou você a deixar de frequentar a escola regular? Eu não gostava de estudar."
+
+[[coluna]]
+nome = "resposta_questao_022i"
+nome_na_fonte = ["Q022I"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): A seguir, são apresentadas algumas situações do meio escolar. Marque \"sim\" ou \"não\" se você acredita que cada situação te influenciou a abandonar a escola: -… Em 2023 (QSE PPL): Marque “sim” ou “não” se você acredita que cada situação te influenciou a abandonar a escola: Inexistência de vaga em escola pública."
+
+[[coluna]]
+nome = "resposta_questao_022j"
+nome_na_fonte = ["Q022J"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): A seguir, são apresentadas algumas situações do meio escolar. Marque \"sim\" ou \"não\" se você acredita que cada situação te influenciou a abandonar a escola: - Percepção… Em 2023 (QSE PPL): Marque “sim” ou “não” se você acredita que cada situação te influenciou a abandonar a escola: Percepção de que os conteúdos das aulas não serviam para a vida."
+
+[[coluna]]
+nome = "resposta_questao_023"
+nome_na_fonte = ["Q023"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Antes de ter sua liberdade privada, você trabalhava? (Marque apenas uma resposta). Em 2014 (QSE PPL): Quais as três principais contribuições ao concluir o Ensino Fundamental? (Atenção: indique apenas as três principais alternativas). Obtenção de um certificado de…."
+
+[[coluna]]
+nome = "resposta_questao_23"
+nome_na_fonte = ["Q23"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): A seguir, são apresentadas algumas situações relativas ao meio escolar. Marque \"sim\" ou \"não\" se você acredita que cada situação te influenciou a abandonar a escola: Ter… Em 2017 (regular): Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: Para conseguir o certificado de conclusão do Ensino Médio."
+
+[[coluna]]
+nome = "resposta_questao_023_2"
+nome_na_fonte = ["Q023_2"]
+tipo = "string"
+descricao = "Quais as três principais contribuições ao concluir o Ensino Fundamental? (Atenção: indique apenas as três principais alternativas). Formação básica necessária para obter um emprego melhor."
+
+[[coluna]]
+nome = "resposta_questao_023_3"
+nome_na_fonte = ["Q023_3"]
+tipo = "string"
+descricao = "Quais as três principais contribuições ao concluir o Ensino Fundamental? (Atenção: indique apenas as três principais alternativas). Ampliação de minha formação pessoal."
+
+[[coluna]]
+nome = "resposta_questao_023_4"
+nome_na_fonte = ["Q023_4"]
+tipo = "string"
+descricao = "Quais as três principais contribuições ao concluir o Ensino Fundamental? (Atenção: indique apenas as três principais alternativas). Formação básica necessária para continuar os estudos."
+
+[[coluna]]
+nome = "resposta_questao_023_5"
+nome_na_fonte = ["Q023_5"]
+tipo = "string"
+descricao = "Quais as três principais contribuições ao concluir o Ensino Fundamental? (Atenção: indique apenas as três principais alternativas). Atender à expectativa de meus pais sobre meus estudos."
+
+[[coluna]]
+nome = "resposta_questao_023a"
+nome_na_fonte = ["Q023A"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022 (QSE PPL): Qual desses outros motivos influenciou você a deixar de frequentar a escola regular? Não havia vaga em escola pública. Em 2017 (QSE PPL): Quais as três principais contribuições ao concluir o Ensino Fundamental ou Médio? (Atenção: indique apenas as três principais alternativas) - Obtenção de um certificado…."
+
+[[coluna]]
+nome = "resposta_questao_023b"
+nome_na_fonte = ["Q023B"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022 (QSE PPL): Qual desses outros motivos influenciou você a deixar de frequentar a escola regular? Faltavam professores em minha escola. Em 2017 (QSE PPL): Quais as três principais contribuições ao concluir o Ensino Fundamental ou Médio? (Atenção: indique apenas as três principais alternativas) - Formação básica necessária…."
+
+[[coluna]]
+nome = "resposta_questao_023c"
+nome_na_fonte = ["Q023C"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022 (QSE PPL): Qual desses outros motivos influenciou você a deixar de frequentar a escola regular? Era difícil me relacionar com os professores. Em 2017 (QSE PPL): Quais as três principais contribuições ao concluir o Ensino Fundamental ou Médio? (Atenção: indique apenas as três principais alternativas) - Ampliação de minha formação…."
+
+[[coluna]]
+nome = "resposta_questao_023d"
+nome_na_fonte = ["Q023D"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022 (QSE PPL): Qual desses outros motivos influenciou você a deixar de frequentar a escola regular? Era difícil me relacionar com os meus colegas. Em 2017 (QSE PPL): Quais as três principais contribuições ao concluir o Ensino Fundamental ou Médio? (Atenção: indique apenas as três principais alternativas) - Formação básica necessária…."
+
+[[coluna]]
+nome = "resposta_questao_023e"
+nome_na_fonte = ["Q023E"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022 (QSE PPL): Qual desses outros motivos influenciou você a deixar de frequentar a escola regular? A escola era insegura e mal conservada. Em 2017 (QSE PPL): Quais as três principais contribuições ao concluir o Ensino Fundamental ou Médio? (Atenção: indique apenas as três principais alternativas) - Atender à expectativa de…."
+
+[[coluna]]
+nome = "resposta_questao_023f"
+nome_na_fonte = ["Q023F"]
+tipo = "string"
+descricao = "Qual desses outros motivos influenciou você a deixar de frequentar a escola regular? As formas de ensino e de avaliação eram desestimulantes. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_023g"
+nome_na_fonte = ["Q023G"]
+tipo = "string"
+descricao = "Qual desses outros motivos influenciou você a deixar de frequentar a escola regular? O conteúdo das aulas não servia para a vida. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_024"
+nome_na_fonte = ["Q024"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Com que idade você começou a trabalhar? (Marque apenas uma resposta) Em 2014 (QSE PPL): Você já frequentou alguma vez a escola regular? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_24"
+nome_na_fonte = ["Q24"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): A seguir, são apresentadas algumas situações relativas ao meio escolar. Marque \"sim\" ou \"não\" se você acredita que cada situação te influenciou a abandonar a escola: Ter… Em 2017 (regular): Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: Porque parentes, amigos(as) e professores(as) me recomendaram."
+
+[[coluna]]
+nome = "resposta_questao_025"
+nome_na_fonte = ["Q025"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Você realiza algum trabalho na Unidade em que está inserido? (Marque apenas uma resposta) Em 2014 (QSE PPL): Você já reprovou alguma vez? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_25"
+nome_na_fonte = ["Q25"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): A seguir, são apresentadas algumas situações relativas ao meio escolar. Marque \"sim\" ou \"não\" se você acredita que cada situação te influenciou a abandonar a escola: Ter… Em 2017 (regular): Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: Para continuar meus estudos."
+
+[[coluna]]
+nome = "resposta_questao_026"
+nome_na_fonte = ["Q026"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Qual é a sua renda mensal aproximadamente? (Marque apenas uma resposta) Em 2014 (QSE PPL): Se você já frequentou a escola regular, em que série você deixou de estudar? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_26"
+nome_na_fonte = ["Q26"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): A seguir, são apresentadas algumas situações relativas ao meio escolar. Marque \"sim\" ou \"não\" se você acredita que cada situação te influenciou a abandonar a escola… Em 2017 (regular): Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: Porque não posso estudar."
+
+[[coluna]]
+nome = "resposta_questao_027"
+nome_na_fonte = ["Q027"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022 (QSE PPL): Qual é a sua renda mensal aproximadamente? Em 2014 (QSE PPL): Em que tipo de escola você cursou maior parte do Ensino Fundamental? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_27"
+nome_na_fonte = ["Q27"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): A seguir, são apresentadas algumas situações relativas ao meio escolar. Marque \"sim\" ou \"não\" se você acredita que cada situação te influenciou a abandonar a escola… Em 2017 (regular): Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: Porque não quero ou não gosto de estudar."
+
+[[coluna]]
+nome = "resposta_questao_027a"
+nome_na_fonte = ["Q027A"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): O valor que você recebe pelo trabalho remunerado na Unidade em que você está inserido(a) destina-se a: (Marque até DUAS respostas) - Compor uma caderneta de poupança. Em 2023 (QSE PPL): O valor que você recebe pelo trabalho remunerado na Unidade em que você está inserido(a) destina-se a: Compor uma caderneta de poupança."
+
+[[coluna]]
+nome = "resposta_questao_027b"
+nome_na_fonte = ["Q027B"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): O valor que você recebe pelo trabalho remunerado na Unidade em que você está inserido(a) destina-se a: (Marque até DUAS respostas) - Custear despesas pessoais. Em 2023 (QSE PPL): O valor que você recebe pelo trabalho remunerado na Unidade em que você está inserido(a) destina-se a: Custear despesas pessoais."
+
+[[coluna]]
+nome = "resposta_questao_027c"
+nome_na_fonte = ["Q027C"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): O valor que você recebe pelo trabalho remunerado na Unidade em que você está inserido(a) destina-se a: (Marque até DUAS respostas) - Pagar indenização determinada… Em 2023 (QSE PPL): O valor que você recebe pelo trabalho remunerado na Unidade em que você está inserido(a) destina-se a: Pagar indenização determinada judicialmente."
+
+[[coluna]]
+nome = "resposta_questao_027d"
+nome_na_fonte = ["Q027D"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): O valor que você recebe pelo trabalho remunerado na Unidade em que você está inserido(a) destina-se a: (Marque até DUAS respostas) - Prestar assistência à família. Em 2023 (QSE PPL): O valor que você recebe pelo trabalho remunerado na Unidade em que você está inserido(a) destina-se a: Prestar assistência à família."
+
+[[coluna]]
+nome = "resposta_questao_027e"
+nome_na_fonte = ["Q027E"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): O valor que você recebe pelo trabalho remunerado na Unidade em que você está inserido(a) destina-se a: (Marque até DUAS respostas) - Ressarcir o Estado. Em 2023 (QSE PPL): O valor que você recebe pelo trabalho remunerado na Unidade em que você está inserido(a) destina-se a: Ressarcir o Estado."
+
+[[coluna]]
+nome = "resposta_questao_027f"
+nome_na_fonte = ["Q027F"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): O valor que você recebe pelo trabalho remunerado na Unidade em que você está inserido(a) destina-se a: (Marque até DUAS respostas) - Outro objetivo. Em 2023 (QSE PPL): O valor que você recebe pelo trabalho remunerado na Unidade em que você está inserido(a) destina-se a: Outro objetivo."
+
+[[coluna]]
+nome = "resposta_questao_028"
+nome_na_fonte = ["Q028"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Quantas horas você trabalha na Unidade em que você está inserido(a)? (Marque apenas uma resposta) Em 2014 (QSE PPL): Você deixou de estudar durante o Ensino Fundamental? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_28"
+nome_na_fonte = ["Q28"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): A seguir, são apresentadas algumas situações relativas ao meio escolar. Marque \"sim\" ou \"não\" se você acredita que cada situação te influenciou a abandonar a escola… Em 2017 (regular): Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: Por que é a melhor maneira para conciliar meus estudos e trabalho."
+
+[[coluna]]
+nome = "resposta_questao_028a"
+nome_na_fonte = ["Q028A"]
+tipo = "string"
+descricao = "O valor que você recebe pelo trabalho remunerado na Unidade em que você está inserido(a) destina-se a: compor uma caderneta de poupança. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_028b"
+nome_na_fonte = ["Q028B"]
+tipo = "string"
+descricao = "O valor que você recebe pelo trabalho remunerado na Unidade em que você está inserido(a) destina-se a: custear despesas pessoais. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_028c"
+nome_na_fonte = ["Q028C"]
+tipo = "string"
+descricao = "O valor que você recebe pelo trabalho remunerado na Unidade em que você está inserido(a) destina-se a: pagar indenização determinada judicialmente. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_028d"
+nome_na_fonte = ["Q028D"]
+tipo = "string"
+descricao = "O valor que você recebe pelo trabalho remunerado na Unidade em que você está inserido(a) destina-se a: prestar assistência à família. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_028e"
+nome_na_fonte = ["Q028E"]
+tipo = "string"
+descricao = "O valor que você recebe pelo trabalho remunerado na Unidade em que você está inserido(a) destina-se a: ressarcir o Estado. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_029"
+nome_na_fonte = ["Q029"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022 (QSE PPL): Quantas horas você trabalha na Unidade em que você está inserido(a)? Em 2014 (QSE PPL): Pensando nos seus conhecimentos, como você considera o seu preparo para conseguir um emprego ou exercer alguma atividade profissional? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_29"
+nome_na_fonte = ["Q29"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): A seguir, são apresentadas algumas situações relativas ao meio escolar. Marque \"sim\" ou \"não\" se você acredita que cada situação te influenciou a abandonar a escola… Em 2017 (regular): Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: Para conseguir um emprego."
+
+[[coluna]]
+nome = "resposta_questao_029a"
+nome_na_fonte = ["Q029A"]
+tipo = "string"
+descricao = "Item do questionário; as alternativas de resposta mudam entre as edições (aqui, 2025): Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar na Unidade em que você está inserido(a): - Adquirir experiência para reinserção… (lista de códigos no dicionário da fonte)."
+
+[[coluna]]
+nome = "resposta_questao_029b"
+nome_na_fonte = ["Q029B"]
+tipo = "string"
+descricao = "Item do questionário; as alternativas de resposta mudam entre as edições (aqui, 2025): Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar na Unidade em que você está inserido(a): - Aprender uma profissão. (lista de códigos no dicionário da fonte)."
+
+[[coluna]]
+nome = "resposta_questao_029c"
+nome_na_fonte = ["Q029C"]
+tipo = "string"
+descricao = "Item do questionário; as alternativas de resposta mudam entre as edições (aqui, 2025): Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar na Unidade em que você está inserido(a): - Ganhar meu próprio dinheiro. (lista de códigos no dicionário da fonte)."
+
+[[coluna]]
+nome = "resposta_questao_029d"
+nome_na_fonte = ["Q029D"]
+tipo = "string"
+descricao = "Item do questionário; as alternativas de resposta mudam entre as edições (aqui, 2025): Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar na Unidade em que você está inserido(a): - Pagar uma indenização. (lista de códigos no dicionário da fonte)."
+
+[[coluna]]
+nome = "resposta_questao_029e"
+nome_na_fonte = ["Q029E"]
+tipo = "string"
+descricao = "Item do questionário; as alternativas de resposta mudam entre as edições (aqui, 2025): Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar na Unidade em que você está inserido(a): - Possibilitar a remição da pena. (lista de códigos no dicionário da fonte)."
+
+[[coluna]]
+nome = "resposta_questao_029f"
+nome_na_fonte = ["Q029F"]
+tipo = "string"
+descricao = "Item do questionário; as alternativas de resposta mudam entre as edições (aqui, 2025): Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar na Unidade em que você está inserido(a): - Ressarcir o Estado. (lista de códigos no dicionário da fonte)."
+
+[[coluna]]
+nome = "resposta_questao_029g"
+nome_na_fonte = ["Q029G"]
+tipo = "string"
+descricao = "Item do questionário; as alternativas de resposta mudam entre as edições (aqui, 2025): Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar na Unidade em que você está inserido(a): - Sustentar minha família. (lista de códigos no dicionário da fonte)."
+
+[[coluna]]
+nome = "resposta_questao_030"
+nome_na_fonte = ["Q030"]
+tipo = "string"
+descricao = "Se você não frequentou ou abandonou a escola regular, em que medida os motivos abaixo influenciaram nesse fato: (Atenção: 0 significa que não influenciou e 5 influenciou muito). Inexistência de vaga em escola pública."
+
+[[coluna]]
+nome = "resposta_questao_30"
+nome_na_fonte = ["Q30"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): A seguir, são apresentadas algumas situações relativas ao meio escolar. Marque \"sim\" ou \"não\" se você acredita que cada situação te influenciou a abandonar a escola… Em 2017 (regular): Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: Para fazer curso profissionalizante e me preparar para o trabalho."
+
+[[coluna]]
+nome = "resposta_questao_030_1"
+nome_na_fonte = ["Q030_1"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022 (QSE PPL): Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar na Unidade em que você está inserido(a): Adquirir experiência para reinserção… Em 2018 (QSE PPL): Se você não frequentou ou abandonou a escola regular, em que medida os motivos abaixo influenciaram nesse fato? Inexistência de vaga em escola pública."
+
+[[coluna]]
+nome = "resposta_questao_030_2"
+nome_na_fonte = ["Q030_2"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022 (QSE PPL): Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar na Unidade em que você está inserido(a): Aprender uma profissão. Em 2014 (QSE PPL): Se você não frequentou ou abandonou a escola regular, em que medida os motivos abaixo influenciaram nesse fato: (Atenção: 0 significa que não influenciou e 5 influenciou…."
+
+[[coluna]]
+nome = "resposta_questao_030_3"
+nome_na_fonte = ["Q030_3"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022 (QSE PPL): Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar na Unidade em que você está inserido(a): Ganhar meu próprio dinheiro. Em 2014 (QSE PPL): Se você não frequentou ou abandonou a escola regular, em que medida os motivos abaixo influenciaram nesse fato: (Atenção: 0 significa que não influenciou e 5 influenciou…."
+
+[[coluna]]
+nome = "resposta_questao_030_4"
+nome_na_fonte = ["Q030_4"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022 (QSE PPL): Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar na Unidade em que você está inserido(a): Pagar uma indenização. Em 2014 (QSE PPL): Se você não frequentou ou abandonou a escola regular, em que medida os motivos abaixo influenciaram nesse fato: (Atenção: 0 significa que não influenciou e 5 influenciou…."
+
+[[coluna]]
+nome = "resposta_questao_030_5"
+nome_na_fonte = ["Q030_5"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022 (QSE PPL): Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar na Unidade em que você está inserido(a): Remir a pena. Em 2014 (QSE PPL): Se você não frequentou ou abandonou a escola regular, em que medida os motivos abaixo influenciaram nesse fato: (Atenção: 0 significa que não influenciou e 5 influenciou…."
+
+[[coluna]]
+nome = "resposta_questao_030_6"
+nome_na_fonte = ["Q030_6"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022 (QSE PPL): Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar na Unidade em que você está inserido(a): Ressarcir o Estado. Em 2014 (QSE PPL): Se você não frequentou ou abandonou a escola regular, em que medida os motivos abaixo influenciaram nesse fato: (Atenção: 0 significa que não influenciou e 5 influenciou…."
+
+[[coluna]]
+nome = "resposta_questao_030_7"
+nome_na_fonte = ["Q030_7"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022 (QSE PPL): Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar na Unidade em que você está inserido(a): Sustentar minha família. Em 2014 (QSE PPL): Se você não frequentou ou abandonou a escola regular, em que medida os motivos abaixo influenciaram nesse fato: (Atenção: 0 significa que não influenciou e 5 influenciou…."
+
+[[coluna]]
+nome = "resposta_questao_030_8"
+nome_na_fonte = ["Q030_8"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Se você não frequentou ou abandonou a escola regular, em que medida os motivos abaixo influenciaram nesse fato? Discriminação de raça, sexo, cor idade ou econômica. Em 2014 (QSE PPL): Se você não frequentou ou abandonou a escola regular, em que medida os motivos abaixo influenciaram nesse fato: (Atenção: 0 significa que não influenciou e 5 influenciou…."
+
+[[coluna]]
+nome = "resposta_questao_030a"
+nome_na_fonte = ["Q030A"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Qual dos cursos abaixo você já frequentou desde sua privação de liberdade? (Marque até DUAS respostas.) - Curso de informática. Em 2023 (QSE PPL): Qual dos cursos abaixo você já frequentou desde sua privação de liberdade? Curso de informática."
+
+[[coluna]]
+nome = "resposta_questao_030b"
+nome_na_fonte = ["Q030B"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Qual dos cursos abaixo você já frequentou desde sua privação de liberdade? (Marque até DUAS respostas.) - Curso de alfabetização. Em 2023 (QSE PPL): Qual dos cursos abaixo você já frequentou desde sua privação de liberdade? Curso de alfabetização."
+
+[[coluna]]
+nome = "resposta_questao_030c"
+nome_na_fonte = ["Q030C"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Qual dos cursos abaixo você já frequentou desde sua privação de liberdade? (Marque até DUAS respostas.) - Curso(s) profissionalizante(s). Em 2023 (QSE PPL): Qual dos cursos abaixo você já frequentou desde sua privação de liberdade? Curso(s) profissionalizante(s)."
+
+[[coluna]]
+nome = "resposta_questao_030d"
+nome_na_fonte = ["Q030D"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Qual dos cursos abaixo você já frequentou desde sua privação de liberdade? (Marque até DUAS respostas.) - Curso(s) supletivo(s). Em 2023 (QSE PPL): Qual dos cursos abaixo você já frequentou desde sua privação de liberdade? Curso(s) supletivo(s)."
+
+[[coluna]]
+nome = "resposta_questao_030e"
+nome_na_fonte = ["Q030E"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Qual dos cursos abaixo você já frequentou desde sua privação de liberdade? (Marque até DUAS respostas.) - Curso de idiomas/línguas (inglês, espanhol ou outro). Em 2023 (QSE PPL): Qual dos cursos abaixo você já frequentou desde sua privação de liberdade? Curso de idiomas/línguas (inglês, espanhol ou outro)."
+
+[[coluna]]
+nome = "resposta_questao_030f"
+nome_na_fonte = ["Q030F"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Qual dos cursos abaixo você já frequentou desde sua privação de liberdade? (Marque até DUAS respostas.) - Curso preparatório para o Encceja. Em 2023 (QSE PPL): Qual dos cursos abaixo você já frequentou desde sua privação de liberdade? Curso preparatório para o Encceja."
+
+[[coluna]]
+nome = "resposta_questao_030g"
+nome_na_fonte = ["Q030G"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Qual dos cursos abaixo você já frequentou desde sua privação de liberdade? (Marque até DUAS respostas.) - Outro curso. Em 2023 (QSE PPL): Qual dos cursos abaixo você já frequentou desde sua privação de liberdade? Outro curso."
+
+[[coluna]]
+nome = "resposta_questao_030h"
+nome_na_fonte = ["Q030H"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Qual dos cursos abaixo você já frequentou desde sua privação de liberdade? (Marque até DUAS respostas.) - Não frequentei nenhum curso. Em 2023 (QSE PPL): Qual dos cursos abaixo você já frequentou desde sua privação de liberdade? Não frequentei nenhum curso."
+
+[[coluna]]
+nome = "resposta_questao_031"
+nome_na_fonte = ["Q031"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Quantos anos de idade você tinha quando parou de frequentar a escola regular? Em 2014 (QSE PPL): Quantos anos de idade você tinha quando deixou de frequentar a escola regular? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_31"
+nome_na_fonte = ["Q31"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Marque \"sim\" ou \"não\" se você acredita que cada situação a seguir te influenciou a se inscrever no Encceja: Terminar/concluir os estudos. Em 2017 (regular): Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: Para progredir no emprego atual."
+
+[[coluna]]
+nome = "resposta_questao_031a"
+nome_na_fonte = ["Q031A"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Você realiza atividades educacionais ou culturais regularmente na Unidade em que você está inserido(a)? (Marque mais de uma resposta, se for o caso). - Sim, faço curso… Em 2022 (QSE PPL): Qual dos cursos abaixo você já concluiu desde sua privação de liberdade? Curso profissionalizante."
+
+[[coluna]]
+nome = "resposta_questao_031b"
+nome_na_fonte = ["Q031B"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Você realiza atividades educacionais ou culturais regularmente na Unidade em que você está inserido(a)? (Marque mais de uma resposta, se for o caso). - Sim, faço curso… Em 2022 (QSE PPL): Qual dos cursos abaixo você já concluiu desde sua privação de liberdade? Curso de língua estrangeira."
+
+[[coluna]]
+nome = "resposta_questao_031c"
+nome_na_fonte = ["Q031C"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Você realiza atividades educacionais ou culturais regularmente na Unidade em que você está inserido(a)? (Marque mais de uma resposta, se for o caso). - Sim, faço curso… Em 2022 (QSE PPL): Qual dos cursos abaixo você já concluiu desde sua privação de liberdade? Curso de computação ou informática."
+
+[[coluna]]
+nome = "resposta_questao_031d"
+nome_na_fonte = ["Q031D"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Você realiza atividades educacionais ou culturais regularmente na Unidade em que você está inserido(a)? (Marque mais de uma resposta, se for o caso). - Sim, participo de… Em 2022 (QSE PPL): Qual dos cursos abaixo você já concluiu desde sua privação de liberdade? Curso preparatório para testes, exames ou provas."
+
+[[coluna]]
+nome = "resposta_questao_031e"
+nome_na_fonte = ["Q031E"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Você realiza atividades educacionais ou culturais regularmente na Unidade em que você está inserido(a)? (Marque mais de uma resposta, se for o caso). - Sim, participo de… Em 2022 (QSE PPL): Qual dos cursos abaixo você já concluiu desde sua privação de liberdade? Outro curso."
+
+[[coluna]]
+nome = "resposta_questao_031f"
+nome_na_fonte = ["Q031F"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Você realiza atividades educacionais ou culturais regularmente na Unidade em que você está inserido(a)? (Marque mais de uma resposta, se for o caso). - Sim, realizo… Em 2022 (QSE PPL): Qual dos cursos abaixo você já concluiu desde sua privação de liberdade? Não realizei nenhum curso."
+
+[[coluna]]
+nome = "resposta_questao_031g"
+nome_na_fonte = ["Q031G"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Você realiza atividades educacionais ou culturais regularmente na Unidade em que você está inserido(a)? (Marque mais de uma resposta, se for o caso). - Sim, pratico… Em 2023 (QSE PPL): Você realiza atividades educacionais ou culturais regularmente na Unidade em que você está inserido(a)? Sim, pratico atividades de esporte/lazer."
+
+[[coluna]]
+nome = "resposta_questao_031h"
+nome_na_fonte = ["Q031H"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Você realiza atividades educacionais ou culturais regularmente na Unidade em que você está inserido(a)? (Marque mais de uma resposta, se for o caso). - Não realizo… Em 2023 (QSE PPL): Você realiza atividades educacionais ou culturais regularmente na Unidade em que você está inserido(a)? Não realizo nenhuma dessas atividades regularmente."
+
+[[coluna]]
+nome = "resposta_questao_032"
+nome_na_fonte = ["Q032"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Você estuda regularmente na Unidade em que você está inserido(a)? (Marque apenas uma resposta). Em 2014 (QSE PPL): Qual principal motivo faria você estudar ou continuar estudando? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_32"
+nome_na_fonte = ["Q32"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Marque \"sim\" ou \"não\" se você acredita que cada situação a seguir te influenciou a se inscrever no Encceja: Ingressar na faculdade/curso superior. Em 2017 (regular): Você cursa ou já cursou a Educação de Jovens e Adultos ¿ EJA? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_032a"
+nome_na_fonte = ["Q032A"]
+tipo = "string"
+descricao = "Você realiza atividades educacionais ou culturais regularmente na Unidade em que você está inserido(a)? Sim, faço curso profissionalizante. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_032b"
+nome_na_fonte = ["Q032B"]
+tipo = "string"
+descricao = "Você realiza atividades educacionais ou culturais regularmente na Unidade em que você está inserido(a)? Sim, faço curso de língua estrangeira. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_032c"
+nome_na_fonte = ["Q032C"]
+tipo = "string"
+descricao = "Você realiza atividades educacionais ou culturais regularmente na Unidade em que você está inserido(a)? Sim, faço curso de computação ou informática. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_032d"
+nome_na_fonte = ["Q032D"]
+tipo = "string"
+descricao = "Você realiza atividades educacionais ou culturais regularmente na Unidade em que você está inserido(a)? Sim, participo de oficinas culturais. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_032e"
+nome_na_fonte = ["Q032E"]
+tipo = "string"
+descricao = "Você realiza atividades educacionais ou culturais regularmente na Unidade em que você está inserido(a)? Sim, participo de grupos religiosos/de estudo bíblico. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_032f"
+nome_na_fonte = ["Q032F"]
+tipo = "string"
+descricao = "Você realiza atividades educacionais ou culturais regularmente na Unidade em que você está inserido(a)? Sim, realizo atividade regular de leitura. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_032g"
+nome_na_fonte = ["Q032G"]
+tipo = "string"
+descricao = "Você realiza atividades educacionais ou culturais regularmente na Unidade em que você está inserido(a)? Sim, pratico atividades de esporte/lazer. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_032h"
+nome_na_fonte = ["Q032H"]
+tipo = "string"
+descricao = "Você realiza atividades educacionais ou culturais regularmente na Unidade em que você está inserido(a)? Não realizo nenhuma dessas atividades regularmente. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_033"
+nome_na_fonte = ["Q033"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022 (QSE PPL): Você estuda regularmente na Unidade em que você está inserido(a)? Em 2014 (QSE PPL): Quais dos cursos abaixo você frequentou ou frequenta? (Marque apenas uma resposta). Curso profissionalizante."
+
+[[coluna]]
+nome = "resposta_questao_33"
+nome_na_fonte = ["Q33"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Marque \"sim\" ou \"não\" se você acredita que cada situação a seguir te influenciou a se inscrever no Encceja: Conseguir emprego. Em 2017 (regular): Como é ou era o curso de EJA que você frequenta ou frequentou? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_033_2"
+nome_na_fonte = ["Q033_2"]
+tipo = "string"
+descricao = "Quais dos cursos abaixo você frequentou ou frequenta? (Marque apenas uma resposta). Curso de língua estrangeira."
+
+[[coluna]]
+nome = "resposta_questao_033_3"
+nome_na_fonte = ["Q033_3"]
+tipo = "string"
+descricao = "Quais dos cursos abaixo você frequentou ou frequenta? (Marque apenas uma resposta). Curso de computação ou informática."
+
+[[coluna]]
+nome = "resposta_questao_033_4"
+nome_na_fonte = ["Q033_4"]
+tipo = "string"
+descricao = "Quais dos cursos abaixo você frequentou ou frequenta? (Marque apenas uma resposta). Curso preparatório para outros concursos públicos."
+
+[[coluna]]
+nome = "resposta_questao_033_5"
+nome_na_fonte = ["Q033_5"]
+tipo = "string"
+descricao = "Quais dos cursos abaixo você frequentou ou frequenta? (Marque apenas uma resposta). Outro curso."
+
+[[coluna]]
+nome = "resposta_questao_033_6"
+nome_na_fonte = ["Q033_6"]
+tipo = "string"
+descricao = "Quais dos cursos abaixo você frequentou ou frequenta? (Marque apenas uma resposta). Não frequentei cursos."
+
+[[coluna]]
+nome = "resposta_questao_033a"
+nome_na_fonte = ["Q033A"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Qual o principal motivo te influencia a estudar na Unidade em que você está inserido(a)? (Marque até DUAS respostas) - Adquirir mais conhecimento, ficar atualizado(a). Em 2023 (QSE PPL): Qual o principal motivo te influencia a estudar na Unidade em que você está inserido(a)? Adquirir mais conhecimento, ficar atualizado(a)."
+
+[[coluna]]
+nome = "resposta_questao_033b"
+nome_na_fonte = ["Q033B"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Qual o principal motivo te influencia a estudar na Unidade em que você está inserido(a)? (Marque até DUAS respostas) - Atender à expectativa de meus familiares. Em 2023 (QSE PPL): Qual o principal motivo te influencia a estudar na Unidade em que você está inserido(a)? Atender à expectativa de meus familiares."
+
+[[coluna]]
+nome = "resposta_questao_033c"
+nome_na_fonte = ["Q033C"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Qual o principal motivo te influencia a estudar na Unidade em que você está inserido(a)? (Marque até DUAS respostas) - Conseguir entrar na faculdade. Em 2023 (QSE PPL): Qual o principal motivo te influencia a estudar na Unidade em que você está inserido(a)? Conseguir entrar na faculdade."
+
+[[coluna]]
+nome = "resposta_questao_033d"
+nome_na_fonte = ["Q033D"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Qual o principal motivo te influencia a estudar na Unidade em que você está inserido(a)? (Marque até DUAS respostas) - Conseguir um emprego. Em 2023 (QSE PPL): Qual o principal motivo te influencia a estudar na Unidade em que você está inserido(a)? Conseguir um emprego."
+
+[[coluna]]
+nome = "resposta_questao_033e"
+nome_na_fonte = ["Q033E"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Qual o principal motivo te influencia a estudar na Unidade em que você está inserido(a)? (Marque até DUAS respostas) - Desenvolver novas habilidades. Em 2023 (QSE PPL): Qual o principal motivo te influencia a estudar na Unidade em que você está inserido(a)? Desenvolver novas habilidades."
+
+[[coluna]]
+nome = "resposta_questao_033f"
+nome_na_fonte = ["Q033F"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Qual o principal motivo te influencia a estudar na Unidade em que você está inserido(a)? (Marque até DUAS respostas) - Possibilitar a remição da pena. Em 2023 (QSE PPL): Qual o principal motivo te influencia a estudar na Unidade em que você está inserido(a)? Possibilitar a remição da pena."
+
+[[coluna]]
+nome = "resposta_questao_034"
+nome_na_fonte = ["Q034"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Você, hoje, tem acesso a biblioteca ou sala de leitura na Unidade em que você está inserido(a)? Em 2014 (QSE PPL): Qual curso ou formação fez mais falta para a sua vida? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_34"
+nome_na_fonte = ["Q34"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Marque \"sim\" ou \"não\" se você acredita que cada situação a seguir te influenciou a se inscrever no Encceja: Ser promovido(a) no trabalho. Em 2017 (regular): Caso tenha deixado de cursar a EJA indique o(s) motivos(s)? Não se aplica."
+
+[[coluna]]
+nome = "resposta_questao_034a"
+nome_na_fonte = ["Q034A"]
+tipo = "string"
+descricao = "Qual o principal motivo te influencia a estudar na Unidade em que você está inserido(a)? Adquirir mais conhecimento, ficar atualizado. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_034b"
+nome_na_fonte = ["Q034B"]
+tipo = "string"
+descricao = "Qual o principal motivo te influencia a estudar na Unidade em que você está inserido(a)? Atender à expectativa de meus familiares. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_034c"
+nome_na_fonte = ["Q034C"]
+tipo = "string"
+descricao = "Qual o principal motivo te influencia a estudar na Unidade em que você está inserido(a)? Conseguir entrar na faculdade. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_034d"
+nome_na_fonte = ["Q034D"]
+tipo = "string"
+descricao = "Qual o principal motivo te influencia a estudar na Unidade em que você está inserido(a)? Conseguir um emprego. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_034e"
+nome_na_fonte = ["Q034E"]
+tipo = "string"
+descricao = "Qual o principal motivo te influencia a estudar na Unidade em que você está inserido(a)? Desenvolver novas habilidades. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_034f"
+nome_na_fonte = ["Q034F"]
+tipo = "string"
+descricao = "Qual o principal motivo te influencia a estudar na Unidade em que você está inserido(a)? Remir a pena. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_035"
+nome_na_fonte = ["Q035"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Com que frequência você visita a biblioteca ou a sala de leitura na Unidade em que você está inserido(a)? Em 2014 (QSE PPL): Você frequentou curso de Educação de Jovens e Adultos - EJA? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_35"
+nome_na_fonte = ["Q35"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Assinale \"Sim\" ou \"Não\" se você realizou as seguintes atividades para participar do Encceja: Estudei materiais em papel. Em 2017 (regular): Caso tenha deixado de cursar a EJA indique o(s) motivos(s)? Trabalho/ não tinha tempo de estudar."
+
+[[coluna]]
+nome = "resposta_questao_036"
+nome_na_fonte = ["Q036"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022 (QSE PPL): Com que frequência você visita a biblioteca ou a sala de leitura na Unidade em que você está inserido(a)? Em 2014 (QSE PPL): Como você realiza ou realizou o curso de EJA? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_36"
+nome_na_fonte = ["Q36"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Assinale \"Sim\" ou \"Não\" se você realizou as seguintes atividades para participar do Encceja: Estudei materiais na internet. Em 2017 (regular): Caso tenha deixado de cursar a EJA indique o(s) motivos(s)? Estudava no curso da empresa e foi interrompido."
+
+[[coluna]]
+nome = "resposta_questao_036a"
+nome_na_fonte = ["Q036A"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Que gênero de livros você tem o hábito de ler em sua Unidade? (Marque até TRÊS respostas) - Artes/música. Em 2023 (QSE PPL): Que gênero de livros você tem o hábito de ler em sua Unidade? Artes/música."
+
+[[coluna]]
+nome = "resposta_questao_036b"
+nome_na_fonte = ["Q036B"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Que gênero de livros você tem o hábito de ler em sua Unidade? (Marque até TRÊS respostas) - Autoajuda. Em 2023 (QSE PPL): Que gênero de livros você tem o hábito de ler em sua Unidade? Autoajuda."
+
+[[coluna]]
+nome = "resposta_questao_036c"
+nome_na_fonte = ["Q036C"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Que gênero de livros você tem o hábito de ler em sua Unidade? (Marque até TRÊS respostas) - Biografias. Em 2023 (QSE PPL): Que gênero de livros você tem o hábito de ler em sua Unidade? Biografias."
+
+[[coluna]]
+nome = "resposta_questao_036d"
+nome_na_fonte = ["Q036D"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Que gênero de livros você tem o hábito de ler em sua Unidade? (Marque até TRÊS respostas) - Didáticos escolares. Em 2023 (QSE PPL): Que gênero de livros você tem o hábito de ler em sua Unidade? Didáticos escolares."
+
+[[coluna]]
+nome = "resposta_questao_036e"
+nome_na_fonte = ["Q036E"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Que gênero de livros você tem o hábito de ler em sua Unidade? (Marque até TRÊS respostas) - Infanto-juvenil. Em 2023 (QSE PPL): Que gênero de livros você tem o hábito de ler em sua Unidade? Infanto-juvenil."
+
+[[coluna]]
+nome = "resposta_questao_036f"
+nome_na_fonte = ["Q036F"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Que gênero de livros você tem o hábito de ler em sua Unidade? (Marque até TRÊS respostas) - Literatura brasileira/estrangeira. Em 2023 (QSE PPL): Que gênero de livros você tem o hábito de ler em sua Unidade? Literatura brasileira/estrangeira."
+
+[[coluna]]
+nome = "resposta_questao_036g"
+nome_na_fonte = ["Q036G"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Que gênero de livros você tem o hábito de ler em sua Unidade? (Marque até TRÊS respostas) - Poesia/poemas. Em 2023 (QSE PPL): Que gênero de livros você tem o hábito de ler em sua Unidade? Poesia/poemas."
+
+[[coluna]]
+nome = "resposta_questao_036h"
+nome_na_fonte = ["Q036H"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Que gênero de livros você tem o hábito de ler em sua Unidade? (Marque até TRÊS respostas) - Religião. Em 2023 (QSE PPL): Que gênero de livros você tem o hábito de ler em sua Unidade? Religião."
+
+[[coluna]]
+nome = "resposta_questao_036i"
+nome_na_fonte = ["Q036I"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Que gênero de livros você tem o hábito de ler em sua Unidade? (Marque até TRÊS respostas) - Revistas/gibis. Em 2023 (QSE PPL): Que gênero de livros você tem o hábito de ler em sua Unidade? Revistas/gibis."
+
+[[coluna]]
+nome = "resposta_questao_036j"
+nome_na_fonte = ["Q036J"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Que gênero de livros você tem o hábito de ler em sua Unidade? (Marque até TRÊS respostas) - Técnico-científico, jurídicos. Em 2023 (QSE PPL): Que gênero de livros você tem o hábito de ler em sua Unidade? Técnico-científico, jurídicos."
+
+[[coluna]]
+nome = "resposta_questao_036k"
+nome_na_fonte = ["Q036K"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Que gênero de livros você tem o hábito de ler em sua Unidade? (Marque até TRÊS respostas) - Não tenho o hábito de ler livros. (Passe para a questão 38). Em 2023 (QSE PPL): Que gênero de livros você tem o hábito de ler em sua Unidade? Não tenho o hábito de ler livros. (Passe para a questão 38)."
+
+[[coluna]]
+nome = "resposta_questao_037"
+nome_na_fonte = ["Q037"]
+tipo = "string"
+descricao = "Item do questionário; as alternativas de resposta mudam entre as edições (aqui, 2020): Em que período você cursou a EJA? (Marque apenas uma resposta) (A = Diurno; B = Noturno; C = Não cursei)."
+
+[[coluna]]
+nome = "resposta_questao_37"
+nome_na_fonte = ["Q37"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Assinale \"Sim\" ou \"Não\" se você realizou as seguintes atividades para participar do Encceja: Frequentei turma de EJA. Em 2017 (regular): Caso tenha deixado de cursar a EJA indique o(s) motivos(s)? Problemas de saúde ou acidentes comigo ou familiares."
+
+[[coluna]]
+nome = "resposta_questao_037a"
+nome_na_fonte = ["Q037A"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Qual o principal motivo de você ler livros na Unidade em que você está inserido(a)? (Marque até DUAS respostas) - Adquirir mais conhecimento, ficar atualizado(a). Em 2022 (QSE PPL): Que gênero de livros você tem o hábito de ler em sua Unidade? Artes/música."
+
+[[coluna]]
+nome = "resposta_questao_037b"
+nome_na_fonte = ["Q037B"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Qual o principal motivo de você ler livros na Unidade em que você está inserido(a)? (Marque até DUAS respostas) - Desenvolver autoconhecimento. Em 2022 (QSE PPL): Que gênero de livros você tem o hábito de ler em sua Unidade? Autoajuda."
+
+[[coluna]]
+nome = "resposta_questao_037c"
+nome_na_fonte = ["Q037C"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Qual o principal motivo de você ler livros na Unidade em que você está inserido(a)? (Marque até DUAS respostas) - Relaxar, me distrair. Em 2022 (QSE PPL): Que gênero de livros você tem o hábito de ler em sua Unidade? Biografias."
+
+[[coluna]]
+nome = "resposta_questao_037d"
+nome_na_fonte = ["Q037D"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Qual o principal motivo de você ler livros na Unidade em que você está inserido(a)? (Marque até DUAS respostas) - Melhorar minhas habilidades de comunicação. Em 2022 (QSE PPL): Que gênero de livros você tem o hábito de ler em sua Unidade? Didáticos escolares."
+
+[[coluna]]
+nome = "resposta_questao_037e"
+nome_na_fonte = ["Q037E"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Qual o principal motivo de você ler livros na Unidade em que você está inserido(a)? (Marque até DUAS respostas) - Possibilitar a remição da pena. Em 2022 (QSE PPL): Que gênero de livros você tem o hábito de ler em sua Unidade? Infanto-juvenil."
+
+[[coluna]]
+nome = "resposta_questao_037f"
+nome_na_fonte = ["Q037F"]
+tipo = "string"
+descricao = "Que gênero de livros você tem o hábito de ler em sua Unidade? Literatura brasileira/estrangeira. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_037g"
+nome_na_fonte = ["Q037G"]
+tipo = "string"
+descricao = "Que gênero de livros você tem o hábito de ler em sua Unidade? Poesia/poemas. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_037h"
+nome_na_fonte = ["Q037H"]
+tipo = "string"
+descricao = "Que gênero de livros você tem o hábito de ler em sua Unidade? Religião. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_037i"
+nome_na_fonte = ["Q037I"]
+tipo = "string"
+descricao = "Que gênero de livros você tem o hábito de ler em sua Unidade? Revistas/gibis. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_037j"
+nome_na_fonte = ["Q037J"]
+tipo = "string"
+descricao = "Que gênero de livros você tem o hábito de ler em sua Unidade? Técnico-científico, jurídicos. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_037k"
+nome_na_fonte = ["Q037K"]
+tipo = "string"
+descricao = "Que gênero de livros você tem o hábito de ler em sua Unidade? Não tenho hábito de leitura. (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_038"
+nome_na_fonte = ["Q038"]
+tipo = "string"
+descricao = "Item do questionário; as alternativas de resposta mudam entre as edições (aqui, 2020): Você, hoje, tem acesso a livros em biblioteca ou sala de leitura em sua Unidade? (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "resposta_questao_38"
+nome_na_fonte = ["Q38"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Assinale \"Sim\" ou \"Não\" se você realizou as seguintes atividades para participar do Encceja: Fiz curso preparatório na internet. Em 2017 (regular): Caso tenha deixado de cursar a EJA indique o(s) motivos(s)? Mudança de estado, município ou cidade."
+
+[[coluna]]
+nome = "resposta_questao_038a"
+nome_na_fonte = ["Q038A"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: - Atender à expectativa dos meus familiares. Em 2022 (QSE PPL): Qual o principal motivo de você ler livros na Unidade em que você está inserido(a)? Adquirir mais conhecimento, ficar atualizado."
+
+[[coluna]]
+nome = "resposta_questao_038b"
+nome_na_fonte = ["Q038B"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: - Conquistar reconhecimento profissional. Em 2022 (QSE PPL): Qual o principal motivo de você ler livros na Unidade em que você está inserido(a)? Desenvolver autoconhecimento."
+
+[[coluna]]
+nome = "resposta_questao_038c"
+nome_na_fonte = ["Q038C"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: - Conseguir entrar na faculdade. Em 2022 (QSE PPL): Qual o principal motivo de você ler livros na Unidade em que você está inserido(a)? Relaxar, me distrair."
+
+[[coluna]]
+nome = "resposta_questao_038d"
+nome_na_fonte = ["Q038D"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: - Conseguir um emprego. Em 2022 (QSE PPL): Qual o principal motivo de você ler livros na Unidade em que você está inserido(a)? Melhorar minhas habilidades de comunicação."
+
+[[coluna]]
+nome = "resposta_questao_038e"
+nome_na_fonte = ["Q038E"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (QSE PPL): Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: - Obter um certificado do Ensino Fundamental/Médio. Em 2022 (QSE PPL): Qual o principal motivo de você ler livros na Unidade em que você está inserido(a)? Remir a pena."
+
+[[coluna]]
+nome = "resposta_questao_038f"
+nome_na_fonte = ["Q038F"]
+tipo = "string"
+descricao = "Item do questionário; as alternativas de resposta mudam entre as edições (aqui, 2025): Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: - Possibilitar a remição da pena. (lista de códigos no dicionário da fonte)."
+
+[[coluna]]
+nome = "resposta_questao_038g"
+nome_na_fonte = ["Q038G"]
+tipo = "string"
+descricao = "Item do questionário; as alternativas de resposta mudam entre as edições (aqui, 2025): Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA: - Testar meus conhecimentos. (lista de códigos no dicionário da fonte)."
+
+[[coluna]]
+nome = "resposta_questao_039"
+nome_na_fonte = ["Q039"]
+tipo = "string"
+descricao = "Você já sofreu algum tipo de discriminação? (Marque mais de uma resposta, se for o caso). Discriminação econômica."
+
+[[coluna]]
+nome = "resposta_questao_39"
+nome_na_fonte = ["Q39"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Assinale \"Sim\" ou \"Não\" se você realizou as seguintes atividades para participar do Encceja: Tive ajuda de familiares ou amigos para fazer as lições e tarefas. Em 2017 (regular): Caso tenha deixado de cursar a EJA indique o(s) motivos(s)? Motivos pessoais: casamento / filhos."
+
+[[coluna]]
+nome = "resposta_questao_039_1"
+nome_na_fonte = ["Q039_1"]
+tipo = "string"
+descricao = "Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA. Atender à expectativa dos meus familiares. (0 = 0 indica o fator menos relevante e 5 o fator mais relevante)."
+
+[[coluna]]
+nome = "resposta_questao_039_2"
+nome_na_fonte = ["Q039_2"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022 (QSE PPL): Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA. Conquistar reconhecimento profissional. Em 2014 (QSE PPL): Você já sofreu algum tipo de discriminação? (Marque mais de uma resposta, se for o caso). Discriminação étnica, racial ou de cor."
+
+[[coluna]]
+nome = "resposta_questao_039_3"
+nome_na_fonte = ["Q039_3"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022 (QSE PPL): Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA. Conseguir entrar na faculdade. Em 2014 (QSE PPL): Você já sofreu algum tipo de discriminação? (Marque mais de uma resposta, se for o caso). Discriminação de gênero (por ser mulher ou por ser homem)."
+
+[[coluna]]
+nome = "resposta_questao_039_4"
+nome_na_fonte = ["Q039_4"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022 (QSE PPL): Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA. Conseguir um emprego. Em 2014 (QSE PPL): Você já sofreu algum tipo de discriminação? (Marque mais de uma resposta, se for o caso). Por ser ou ter sido identificado como homossexual / gay, lésbica, bissexual…."
+
+[[coluna]]
+nome = "resposta_questao_039_5"
+nome_na_fonte = ["Q039_5"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022 (QSE PPL): Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA. Obter a certificação do Ensino Fundamental/Médio. Em 2014 (QSE PPL): Você já sofreu algum tipo de discriminação? (Marque mais de uma resposta, se for o caso). Por causa de sua religião."
+
+[[coluna]]
+nome = "resposta_questao_039_6"
+nome_na_fonte = ["Q039_6"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022 (QSE PPL): Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA. Remir a pena. Em 2014 (QSE PPL): Você já sofreu algum tipo de discriminação? (Marque mais de uma resposta, se for o caso). Por não ter religião."
+
+[[coluna]]
+nome = "resposta_questao_039_7"
+nome_na_fonte = ["Q039_7"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022 (QSE PPL): Indique o grau de importância dos motivos que levaram você a participar do ENCCEJA. Testar meus conhecimentos. Em 2014 (QSE PPL): Você já sofreu algum tipo de discriminação? (Marque mais de uma resposta, se for o caso). Por causa do local de seu nascimento (em outra cidade, no interior, em outra…."
+
+[[coluna]]
+nome = "resposta_questao_039_8"
+nome_na_fonte = ["Q039_8"]
+tipo = "string"
+descricao = "Você já sofreu algum tipo de discriminação? (Marque mais de uma resposta, se for o caso). Por causa da sua idade."
+
+[[coluna]]
+nome = "resposta_questao_039_9"
+nome_na_fonte = ["Q039_9"]
+tipo = "string"
+descricao = "Você já sofreu algum tipo de discriminação? (Marque mais de uma resposta, se for o caso). Por ser pessoa com deficiência física ou intelectual."
+
+[[coluna]]
+nome = "resposta_questao_039_10"
+nome_na_fonte = ["Q039_10"]
+tipo = "string"
+descricao = "Você já sofreu algum tipo de discriminação? (Marque mais de uma resposta, se for o caso). Por causa de sua aparência física (gordo/a, magro/a, alto/ a, baixo/a etc)."
+
+[[coluna]]
+nome = "resposta_questao_039_11"
+nome_na_fonte = ["Q039_11"]
+tipo = "string"
+descricao = "Você já sofreu algum tipo de discriminação? (Marque mais de uma resposta, se for o caso). Por causa do lugar de sua moradia."
+
+[[coluna]]
+nome = "resposta_questao_039_12"
+nome_na_fonte = ["Q039_12"]
+tipo = "string"
+descricao = "Você já sofreu algum tipo de discriminação? (Marque mais de uma resposta, se for o caso). Nunca sofri os tipos de discriminação acima mencionados."
+
+[[coluna]]
+nome = "resposta_questao_039a"
+nome_na_fonte = ["Q039A"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Você já sofreu algum tipo de discriminação? Discriminação econômica. Em 2017 (QSE PPL): Você já sofreu algum tipo de discriminação? (Marque mais de uma resposta, se for o caso) - Discriminação econômica."
+
+[[coluna]]
+nome = "resposta_questao_039b"
+nome_na_fonte = ["Q039B"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Você já sofreu algum tipo de discriminação? Discriminação étnica, racial ou de cor. Em 2017 (QSE PPL): Você já sofreu algum tipo de discriminação? (Marque mais de uma resposta, se for o caso) - Discriminação étnica, racial ou de cor."
+
+[[coluna]]
+nome = "resposta_questao_039c"
+nome_na_fonte = ["Q039C"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Você já sofreu algum tipo de discriminação? Discriminação de gênero (por ser mulher ou por ser homem). Em 2017 (QSE PPL): Você já sofreu algum tipo de discriminação? (Marque mais de uma resposta, se for o caso) - Discriminação de gênero (por ser mulher ou por ser homem."
+
+[[coluna]]
+nome = "resposta_questao_039d"
+nome_na_fonte = ["Q039D"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Você já sofreu algum tipo de discriminação? Por ser ou ter sido identificado como homossexual / gay, lésbica, bissexual, travesti ou transexual. Em 2017 (QSE PPL): Você já sofreu algum tipo de discriminação? (Marque mais de uma resposta, se for o caso) - Por ser ou ter sido identificado como homossexual / gay, lésbica, bissexual…."
+
+[[coluna]]
+nome = "resposta_questao_039e"
+nome_na_fonte = ["Q039E"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Você já sofreu algum tipo de discriminação? Por causa de sua religião. Em 2017 (QSE PPL): Você já sofreu algum tipo de discriminação? (Marque mais de uma resposta, se for o caso) - Por causa de sua religião."
+
+[[coluna]]
+nome = "resposta_questao_039f"
+nome_na_fonte = ["Q039F"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Você já sofreu algum tipo de discriminação? Por não ter religião. Em 2017 (QSE PPL): Você já sofreu algum tipo de discriminação? (Marque mais de uma resposta, se for o caso) - Por não ter religião."
+
+[[coluna]]
+nome = "resposta_questao_039g"
+nome_na_fonte = ["Q039G"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Você já sofreu algum tipo de discriminação? Por causa do local de seu nascimento (em outra cidade, no interior, em outra região, em outro país, etc.). Em 2017 (QSE PPL): Você já sofreu algum tipo de discriminação? (Marque mais de uma resposta, se for o caso) - Por causa do local de seu nascimento (em outra cidade, no interior, em outra…."
+
+[[coluna]]
+nome = "resposta_questao_039h"
+nome_na_fonte = ["Q039H"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Você já sofreu algum tipo de discriminação? Por causa da sua idade. Em 2017 (QSE PPL): Você já sofreu algum tipo de discriminação? (Marque mais de uma resposta, se for o caso) - Por causa da sua idade."
+
+[[coluna]]
+nome = "resposta_questao_039i"
+nome_na_fonte = ["Q039I"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Você já sofreu algum tipo de discriminação? Por ser pessoa com deficiência física ou intelectual. Em 2017 (QSE PPL): Você já sofreu algum tipo de discriminação? (Marque mais de uma resposta, se for o caso) - Por ser pessoa com deficiência física ou intelectual."
+
+[[coluna]]
+nome = "resposta_questao_039j"
+nome_na_fonte = ["Q039J"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Você já sofreu algum tipo de discriminação? Por causa de sua aparência física (gordo/a, magro/a, alto/a, baixo/a etc.). Em 2017 (QSE PPL): Você já sofreu algum tipo de discriminação? (Marque mais de uma resposta, se for o caso) - Por causa de sua aparência física (gordo/a, magro/a, alto/ a, baixo/a etc.)."
+
+[[coluna]]
+nome = "resposta_questao_039k"
+nome_na_fonte = ["Q039K"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Você já sofreu algum tipo de discriminação? Por causa do lugar de sua moradia. Em 2017 (QSE PPL): Você já sofreu algum tipo de discriminação? (Marque mais de uma resposta, se for o caso) - Por causa do lugar de sua moradia."
+
+[[coluna]]
+nome = "resposta_questao_039l"
+nome_na_fonte = ["Q039L"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Você já sofreu algum tipo de discriminação? Nunca sofri os tipos de discriminação acima mencionados. Em 2017 (QSE PPL): Você já sofreu algum tipo de discriminação? (Marque mais de uma resposta, se for o caso) - Nunca sofri os tipos de discriminação acima mencionados."
+
+[[coluna]]
+nome = "resposta_questao_040"
+nome_na_fonte = ["Q040"]
+tipo = "string"
+descricao = "Qual(is) o(s) documento(s) abaixo você possui? (Marque mais de uma resposta, se for o caso). Certidão de nascimento."
+
+[[coluna]]
+nome = "resposta_questao_40"
+nome_na_fonte = ["Q40"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Indique o maior nível de escolaridade do seu pai: Em 2017 (regular): Caso tenha deixado de cursar a EJA indique o(s) motivos(s)? Não tinha interesse / desisti."
+
+[[coluna]]
+nome = "resposta_questao_040_2"
+nome_na_fonte = ["Q040_2"]
+tipo = "string"
+descricao = "Qual(is) o(s) documento(s) abaixo você possui? (Marque mais de uma resposta, se for o caso). Carteira de Identidade."
+
+[[coluna]]
+nome = "resposta_questao_040_3"
+nome_na_fonte = ["Q040_3"]
+tipo = "string"
+descricao = "Qual(is) o(s) documento(s) abaixo você possui? (Marque mais de uma resposta, se for o caso). CPF."
+
+[[coluna]]
+nome = "resposta_questao_040_4"
+nome_na_fonte = ["Q040_4"]
+tipo = "string"
+descricao = "Qual(is) o(s) documento(s) abaixo você possui? (Marque mais de uma resposta, se for o caso). Carteira de Trabalho."
+
+[[coluna]]
+nome = "resposta_questao_040_5"
+nome_na_fonte = ["Q040_5"]
+tipo = "string"
+descricao = "Qual(is) o(s) documento(s) abaixo você possui? (Marque mais de uma resposta, se for o caso). Carteira de Motorista."
+
+[[coluna]]
+nome = "resposta_questao_040_6"
+nome_na_fonte = ["Q040_6"]
+tipo = "string"
+descricao = "Qual(is) o(s) documento(s) abaixo você possui? (Marque mais de uma resposta, se for o caso). Titulo de Eleitor."
+
+[[coluna]]
+nome = "resposta_questao_040_7"
+nome_na_fonte = ["Q040_7"]
+tipo = "string"
+descricao = "Qual(is) o(s) documento(s) abaixo você possui? (Marque mais de uma resposta, se for o caso). Não tenho nenhum dos documentos acima mencionados."
+
+[[coluna]]
+nome = "resposta_questao_040a"
+nome_na_fonte = ["Q040A"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Qual(is) documento(s) abaixo você possui? Certidão de nascimento. Em 2017 (QSE PPL): Qual(is) o(s) documento(s) abaixo você possui? (Marque mais de uma resposta, se for o caso) - Certidão de nascimento."
+
+[[coluna]]
+nome = "resposta_questao_040b"
+nome_na_fonte = ["Q040B"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Qual(is) documento(s) abaixo você possui? Carteira de Identidade. Em 2017 (QSE PPL): Qual(is) o(s) documento(s) abaixo você possui? (Marque mais de uma resposta, se for o caso) - Carteira de Identidade."
+
+[[coluna]]
+nome = "resposta_questao_040c"
+nome_na_fonte = ["Q040C"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Qual(is) documento(s) abaixo você possui? CPF. Em 2017 (QSE PPL): Qual(is) o(s) documento(s) abaixo você possui? (Marque mais de uma resposta, se for o caso) - CPF."
+
+[[coluna]]
+nome = "resposta_questao_040d"
+nome_na_fonte = ["Q040D"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Qual(is) documento(s) abaixo você possui? Carteira de Trabalho. Em 2017 (QSE PPL): Qual(is) o(s) documento(s) abaixo você possui? (Marque mais de uma resposta, se for o caso) - Carteira de Trabalho."
+
+[[coluna]]
+nome = "resposta_questao_040e"
+nome_na_fonte = ["Q040E"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Qual(is) documento(s) abaixo você possui? Carteira de Motorista. Em 2017 (QSE PPL): Qual(is) o(s) documento(s) abaixo você possui? (Marque mais de uma resposta, se for o caso) - Carteira de Motorista."
+
+[[coluna]]
+nome = "resposta_questao_040f"
+nome_na_fonte = ["Q040F"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Qual(is) documento(s) abaixo você possui? Titulo de Eleitor. Em 2017 (QSE PPL): Qual(is) o(s) documento(s) abaixo você possui? (Marque mais de uma resposta, se for o caso) - Titulo de Eleitor."
+
+[[coluna]]
+nome = "resposta_questao_040g"
+nome_na_fonte = ["Q040G"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2020 (QSE PPL): Qual(is) documento(s) abaixo você possui? Não tenho nenhum dos documentos acima mencionados. Em 2017 (QSE PPL): Qual(is) o(s) documento(s) abaixo você possui? (Marque mais de uma resposta, se for o caso) - Não tenho nenhum dos documentos acima mencionados."
+
+[[coluna]]
+nome = "resposta_questao_41"
+nome_na_fonte = ["Q41"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Qual o tipo de vínculo de trabalho do seu pai? Em 2017 (regular): Caso tenha deixado de cursar a EJA indique o(s) motivos(s)? Senti-me discriminado(a) / Sofri agressão (física ou verbal)."
+
+[[coluna]]
+nome = "resposta_questao_42"
+nome_na_fonte = ["Q42"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Indique o maior nível de escolaridade da sua mãe: Em 2017 (regular): Em que medida os motivos a seguir influenciaram no fato de você não ter frequentado ou ter abandonado a escola regular: Inexistência de vaga em escola pública."
+
+[[coluna]]
+nome = "resposta_questao_43"
+nome_na_fonte = ["Q43"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Qual o tipo de vínculo de trabalho da sua mãe? Em 2017 (regular): Em que medida os motivos a seguir influenciaram no fato de você não ter frequentado ou ter abandonado a escola regular: Ausência de escola perto de casa."
+
+[[coluna]]
+nome = "resposta_questao_44"
+nome_na_fonte = ["Q44"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Você trabalha? Em 2017 (regular): Em que medida os motivos a seguir influenciaram no fato de você não ter frequentado ou ter abandonado a escola regular: Falta de interesse em estudar."
+
+[[coluna]]
+nome = "resposta_questao_45"
+nome_na_fonte = ["Q45"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Onde você costuma exercer o seu trabalho? Em 2017 (regular): Em que medida os motivos a seguir influenciaram no fato de você não ter frequentado ou ter abandonado a escola regular: Trabalho - falta de tempo para estudar."
+
+[[coluna]]
+nome = "resposta_questao_46"
+nome_na_fonte = ["Q46"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Qual o tipo de vínculo do seu trabalho? Em 2017 (regular): Em que medida os motivos a seguir influenciaram no fato de você não ter frequentado ou ter abandonado a escola regular: Motivos pessoais - casamento / filhos."
+
+[[coluna]]
+nome = "resposta_questao_47"
+nome_na_fonte = ["Q47"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Quantas horas semanais você trabalha? Em 2017 (regular): Em que medida os motivos a seguir influenciaram no fato de você não ter frequentado ou ter abandonado a escola regular: Falta de apoio familiar."
+
+[[coluna]]
+nome = "resposta_questao_48"
+nome_na_fonte = ["Q48"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Qual é a sua renda mensal, aproximadamente? (Considere bolsa, pensão, auxílio, salário, mesada, etc) Em 2017 (regular): Em que medida os motivos a seguir influenciaram no fato de você não ter frequentado ou ter abandonado a escola regular: Problemas de saúde ou acidente comigo ou…."
+
+[[coluna]]
+nome = "resposta_questao_49"
+nome_na_fonte = ["Q49"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Você mora sozinho(a)? Em 2017 (regular): Em que medida os motivos a seguir influenciaram no fato de você não ter frequentado ou ter abandonado a escola regular: Discriminação/preconceitos de raça, sexo, cor…."
+
+[[coluna]]
+nome = "resposta_questao_50"
+nome_na_fonte = ["Q50"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Somando a sua renda com a renda das pessoas que moram com você, quanto é, aproximadamente, a renda mensal familiar? Em 2020 (regular): Qual a sua renda mensal, aproximadamente?"
+
+[[coluna]]
+nome = "resposta_questao_51"
+nome_na_fonte = ["Q51"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): No local em que você mora, quantas pessoas compartilham o mesmo ambiente para dormir? Em 2020 (regular): Somando a sua renda com a renda das pessoas que moram com você, quanto é, aproximadamente, a renda familiar mensal?"
+
+[[coluna]]
+nome = "resposta_questao_52"
+nome_na_fonte = ["Q52"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): O local onde você mora situa-se em: Em 2020 (regular): Você mora sozinho(a)?"
+
+[[coluna]]
+nome = "resposta_questao_53"
+nome_na_fonte = ["Q53"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Você mora em: Em 2020 (regular): No local em que você mora, quantas pessoas compartilham o mesmo ambiente para dormir?"
+
+[[coluna]]
+nome = "resposta_questao_54"
+nome_na_fonte = ["Q54"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Você paga o aluguel ou financiamento do local onde você mora? Em 2020 (regular): O local onde você mora situa-se em:."
+
+[[coluna]]
+nome = "resposta_questao_55"
+nome_na_fonte = ["Q55"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Quanto da renda mensal familiar é usado para pagar moradia? (Se você mora sozinho(a), considere apenas a sua renda mensal) Em 2020 (regular): O local onde você mora é:."
+
+[[coluna]]
+nome = "resposta_questao_56"
+nome_na_fonte = ["Q56"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Qual desses dispositivos eletrônicos você usa mais em seu dia-a-dia? Em 2020 (regular): Você é responsável por pagar o aluguel ou financiamento de sua casa?"
+
+[[coluna]]
+nome = "resposta_questao_57"
+nome_na_fonte = ["Q57"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Marque \"Sim\" ou \"Não\" se você realiza as seguintes atividades quando usa seu dispositivo eletrônico: Acessar redes sociais (Whatsapp, Facebook, Instagram, TikTok). Em 2020 (regular): Quanto da renda familiar é comprometido com o custeio da moradia?"
+
+[[coluna]]
+nome = "resposta_questao_58"
+nome_na_fonte = ["Q58"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Marque \"Sim\" ou \"Não\" se você realiza as seguintes atividades quando usa seu dispositivo eletrônico: Assistir videos, videoaulas ou ouvir podcasts. Em 2020 (regular): Você sabe usar um computador?"
+
+[[coluna]]
+nome = "resposta_questao_59"
+nome_na_fonte = ["Q59"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Marque \"Sim\" ou \"Não\" se você realiza as seguintes atividades quando usa seu dispositivo eletrônico: Realizar atividades de trabalho Em 2020 (regular): Assinale Sim ou Não se você costuma realizar as seguintes atividades ao usar o computador: Escrever e editar textos."
+
+[[coluna]]
+nome = "resposta_questao_60"
+nome_na_fonte = ["Q60"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Marque \"Sim\" ou \"Não\" se você realiza as seguintes atividades quando usa seu dispositivo eletrônico: Buscar informações e notícias atuais. Em 2020 (regular): Assinale Sim ou Não se você costuma realizar as seguintes atividades ao usar o computador: Elaborar apresentações."
+
+[[coluna]]
+nome = "resposta_questao_61"
+nome_na_fonte = ["Q61"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Marque \"Sim\" ou \"Não\" se você realiza as seguintes atividades quando usa seu dispositivo eletrônico: Escrever e editar textos. Em 2020 (regular): Assinale Sim ou Não se você costuma realizar as seguintes atividades ao usar o computador: Enviar e receber e-mails."
+
+[[coluna]]
+nome = "resposta_questao_62"
+nome_na_fonte = ["Q62"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Marque \"Sim\" ou \"Não\" se você realiza as seguintes atividades quando usa seu dispositivo eletrônico: Elaborar apresentações. Em 2020 (regular): Assinale Sim ou Não se você costuma realizar as seguintes atividades ao usar o computador: Fazer planilhas e tabelas."
+
+[[coluna]]
+nome = "resposta_questao_63"
+nome_na_fonte = ["Q63"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Marque \"Sim\" ou \"Não\" se você realiza as seguintes atividades quando usa seu dispositivo eletrônico: Enviar e receber e-mails. Em 2020 (regular): Assinale Sim ou Não se você costuma realizar as seguintes atividades ao usar o computador: Navegar na internet."
+
+[[coluna]]
+nome = "resposta_questao_64"
+nome_na_fonte = ["Q64"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Marque \"Sim\" ou \"Não\" se você realiza as seguintes atividades quando usa seu dispositivo eletrônico: Fazer fotos e/ou gravar vídeos. Em 2020 (regular): Com que frequência você acessa e-mails?"
+
+[[coluna]]
+nome = "resposta_questao_65"
+nome_na_fonte = ["Q65"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Marque \"Sim\" ou \"Não\" se você realiza as seguintes atividades quando usa seu dispositivo eletrônico: Fazer planilhas e tabelas. Em 2020 (regular): Não saber usar o computador já prejudicou suas oportunidades profissionais?"
+
+[[coluna]]
+nome = "resposta_questao_66"
+nome_na_fonte = ["Q66"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Marque \"Sim\" ou \"Não\" se você realiza as seguintes atividades quando usa seu dispositivo eletrônico: Fazer cálculos matemáticos. Em 2020 (regular): Quais dessas oportunidades foram prejudicadas por você não saber usar o computador?"
+
+[[coluna]]
+nome = "resposta_questao_67"
+nome_na_fonte = ["Q67"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Marque \"Sim\" ou \"Não\" se você realiza as seguintes atividades quando usa seu dispositivo eletrônico: Ouvir músicas e/ou assistir filmes. Em 2023 (regular): O que você leu nos últimos três meses? Jornais, revistas e blogs."
+
+[[coluna]]
+nome = "resposta_questao_68"
+nome_na_fonte = ["Q68"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Qual a sua frequência semanal de leitura? Em 2023 (regular): O que você leu nos últimos três meses? Livros didáticos."
+
+[[coluna]]
+nome = "resposta_questao_69"
+nome_na_fonte = ["Q69"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): O que você leu nos últimos três meses? Jornais, revistas e blogs Em 2023 (regular): O que você leu nos últimos três meses? Livros de literatura."
+
+[[coluna]]
+nome = "resposta_questao_70"
+nome_na_fonte = ["Q70"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): O que você leu nos últimos três meses? Livros didáticos Em 2023 (regular): O que você leu nos últimos três meses? Livros religiosos."
+
+[[coluna]]
+nome = "resposta_questao_71"
+nome_na_fonte = ["Q71"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): O que você leu nos últimos três meses? Livros de literatura Em 2023 (regular): O que você leu nos últimos três meses? Livros de trabalho, técnicos, para formação profissional."
+
+[[coluna]]
+nome = "resposta_questao_72"
+nome_na_fonte = ["Q72"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): O que você leu nos últimos três meses? Livros religiosos Em 2023 (regular): O que você leu nos últimos três meses? Livros em geral, de outros tipos."
+
+[[coluna]]
+nome = "resposta_questao_73"
+nome_na_fonte = ["Q73"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): O que você leu nos últimos três meses? Livros de trabalho, técnicos, para formação profissional Em 2023 (regular): O que você leu nos últimos três meses? Gibis ou histórias em quadrinhos."
+
+[[coluna]]
+nome = "resposta_questao_74"
+nome_na_fonte = ["Q74"]
+tipo = "string"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): O que você leu nos últimos três meses? Livros em geral, de outros tipos Em 2023 (regular): Qual a sua frequência de leitura?"
+
+[[coluna]]
+nome = "resposta_questao_75"
+nome_na_fonte = ["Q75"]
+tipo = "string"
+descricao = "O que você leu nos últimos três meses? Gibis ou histórias em quadrinhos (A = Sim; B = Não)."
+
+[[coluna]]
+nome = "codigo_tipo_prova"
+nome_na_fonte = ["TP_PROVA"]
+tipo = "string"
+descricao = "Tipo da Prova (1 = Nacional Regular; 2 = Nacional PPL; 3 = Exterior Regular; 4 = Exterior PPL; 5 = Nacional Regular (Reaplicação); 6 = Exterior Regular (Reaplicação)) Códigos da edição 2025; podem mudar em edições anteriores."
+
+[[coluna]]
+nome = "codigo_prova"
+nome_na_fonte = ["CO_PROVA"]
+tipo = "string"
+descricao = "Identificador da Prova."
+
+[[coluna]]
+nome = "posicao_item_prova"
+nome_na_fonte = ["CO_POSICAO"]
+tipo = "int32"
+descricao = "Posição do Item na Prova."
+
+[[coluna]]
+nome = "sigla_area_conhecimento"
+nome_na_fonte = ["SG_AREA"]
+tipo = "string"
+descricao = "Área de Conhecimento do Item (lista de códigos no dicionário da fonte)."
+
+[[coluna]]
+nome = "codigo_item"
+nome_na_fonte = ["CO_ITEM"]
+tipo = "string"
+descricao = "Código do Item."
+
+[[coluna]]
+nome = "gabarito_item"
+nome_na_fonte = ["TX_GABARITO"]
+tipo = "string"
+descricao = "Gabarito do Item."
+
+[[coluna]]
+nome = "codigo_habilidade"
+nome_na_fonte = ["CO_HABILIDADE"]
+tipo = "string"
+descricao = "Habilidade do Item."
+
+[[coluna]]
+nome = "cor_prova"
+nome_na_fonte = ["TX_COR"]
+tipo = "string"
+descricao = "Cor da Prova."
+
+[[coluna]]
+nome = "item_e_adaptado"
+nome_na_fonte = ["IN_ITEM_ADAPTADO"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Item pertencente à prova adaptada (0 = Não; 1 = Sim)."
+
+[[coluna]]
+nome = "item_foi_abandonado"
+nome_na_fonte = ["IN_ITEM_ABAN"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de item abandonado (0 = Não; 1 = Sim)."
+
+[[coluna]]
+nome = "motivo_abandono_item"
+nome_na_fonte = ["TX_MOTIVO_ABAN"]
+tipo = "string"
+descricao = "Motivo para o abandono do item (\"NA\" para não se aplica)."
+
+[[coluna]]
+nome = "parametro_acerto_acaso"
+nome_na_fonte = ["NU_PARAM_C"]
+tipo = "float64"
+separador_decimal = "ambos"
+sentinelas = ["_"]
+descricao = "Parâmetro de acerto ao acaso: é a probabilidade de acerto ao item quando o participante não domina a habilidade exigida. Na edição de 2024 a fonte grafa `_` nos itens abandonados, sem parâmetro; o valor vira vazio."
+
+[[coluna]]
+nome = "parametro_dificuldade"
+nome_na_fonte = ["NU_PARAM_B"]
+tipo = "float64"
+separador_decimal = "ambos"
+sentinelas = ["_"]
+descricao = "Parâmetro de dificuldade: associado à dificuldade do item, sendo que quanto maior seu valor, mais difícil é o item. Na edição de 2024 a fonte grafa `_` nos itens abandonados, sem parâmetro; o valor vira vazio."
+
+[[coluna]]
+nome = "parametro_discriminacao"
+nome_na_fonte = ["NU_PARAM_A"]
+tipo = "float64"
+separador_decimal = "ambos"
+sentinelas = ["_"]
+descricao = "Parâmetro de discriminação: é o poder de discriminação do item para diferenciar os participantes que dominam dos participantes que não dominam a habilidade avaliada. Na edição de 2024 a fonte grafa `_` nos itens abandonados, sem parâmetro; o valor vira vazio."

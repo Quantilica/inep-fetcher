@@ -1,0 +1,1705 @@
+# Contrato de colunas do dataset inep/enade.
+# Lido por inep_fetcher.lake.contrato(); descreve o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "enade"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "ano_realizacao"
+nome_na_fonte = ["NU_ANO"]
+tipo = "int32"
+chave_cruzamento = true
+descricao = "Ano de realização do Enade, como gravado em cada arquivo de dados (o mapa de rotação dos itens de 2025 não traz a coluna); a partição `ano` do lake traz o ano em todos os arquivos."
+
+[[coluna]]
+nome = "codigo_tipo_inscricao"
+nome_na_fonte = ["TP_INSCRICAO"]
+tipo = "string"
+descricao = "Tipo de inscrição do estudante (edições de 2004 a 2009). Códigos: 0 = concluinte; os demais códigos, do dicionário da fonte."
+
+[[coluna]]
+nome = "codigo_curso"
+nome_na_fonte = ["CO_CURSO"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do curso no Enade."
+
+[[coluna]]
+nome = "codigo_ies"
+nome_na_fonte = ["CO_IES"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código da IES (e-MEC)."
+
+[[coluna]]
+nome = "codigo_categoria_administrativa"
+nome_na_fonte = ["CO_CATEGAD"]
+tipo = "string"
+descricao = "Código da categoria administrativa da IES (1 = Pública Federal; 2 = Pública Estadual; 3 = Pública Municipal; 4 = Privada com fins lucrativos; 5 = Privada sem fins lucrativos; 7 = Especial; 8 = Comunitária/Confessional) Códigos da edição 2025; podem mudar em edições anteriores."
+
+[[coluna]]
+nome = "codigo_organizacao_academica"
+nome_na_fonte = ["CO_ORGACAD"]
+tipo = "string"
+descricao = "Código da organização acadêmica da IES (10019 = Centro Federal de Educação Tecnológica; 10020 = Centro Universitário; 10022 = Faculdade; 10026 = Instituto Federal de Educação, Ciência e Tecnologia; 10028 = Universidade) Códigos da edição 2025; podem mudar em edições anteriores."
+
+[[coluna]]
+nome = "codigo_area_enquadramento_enade"
+nome_na_fonte = ["CO_GRUPO"]
+tipo = "string"
+descricao = "Código da Área de enquadramento do curso no Enade (lista de códigos no dicionário da fonte) Códigos da edição 2025; podem mudar em edições anteriores."
+
+[[coluna]]
+nome = "codigo_modalidade_ensino"
+nome_na_fonte = ["CO_MODALIDADE"]
+tipo = "string"
+descricao = "Código da Modalidade de Ensino (0 = EaD; 1 = Presencial); em 2025 o dicionário chama a variável de Código de Formato de Oferta."
+
+[[coluna]]
+nome = "codigo_municipio_ibge"
+nome_na_fonte = ["CO_MUNIC_CURSO"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE (7 dígitos) do município de funcionamento do curso."
+
+[[coluna]]
+nome = "codigo_uf"
+nome_na_fonte = ["CO_UF_CURSO"]
+tipo = "string"
+descricao = "Código IBGE (2 dígitos) da unidade da federação de funcionamento do curso."
+
+[[coluna]]
+nome = "codigo_regiao"
+nome_na_fonte = ["CO_REGIAO_CURSO"]
+tipo = "string"
+descricao = "Código da região de funcionamento do curso (1 = Região Norte (N); 2 = Região Nordeste (NE); 3 = Região Sudeste (SE); 4 = Região Sul (SUL); 5 = Região Centro-Oeste (CO))."
+
+[[coluna]]
+nome = "codigo_subarea"
+nome_na_fonte = ["CO_SUBAREA"]
+tipo = "string"
+descricao = "Código da subárea do curso no Enade (edições de 2006, 2008 e 2009), com a lista de códigos no dicionário da fonte."
+
+[[coluna]]
+nome = "codigo_inscricao_regular_pela_ies"
+nome_na_fonte = ["IN_INSCR"]
+tipo = "string"
+descricao = "Indica se o estudante está regularmente inscrito pela IES (edição de 2008); a fonte grava 0 = Sim e outros códigos conforme o dicionário."
+
+[[coluna]]
+nome = "peso_amostra"
+nome_na_fonte = ["PESO_AMOSTRA"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Peso da amostra de estudantes, de 0 a 98,8571 (edições de 2004 a 2008)."
+
+[[coluna]]
+nome = "sexo"
+nome_na_fonte = ["TP_SEXO"]
+tipo = "string"
+descricao = "Sexo do inscrito: M = masculino; F = feminino; 9 = indefinido."
+
+[[coluna]]
+nome = "idade"
+nome_na_fonte = ["NU_IDADE"]
+tipo = "int32"
+unidade = "anos"
+descricao = "Idade do inscrito no dia da prova."
+
+[[coluna]]
+nome = "ano_conclusao_ensino_medio"
+nome_na_fonte = ["ANO_FIM_EM"]
+tipo = "int32"
+descricao = "Ano de conclusão do Ensino Médio."
+
+[[coluna]]
+nome = "ano_inicio_graduacao"
+nome_na_fonte = ["ANO_IN_GRAD"]
+tipo = "int32"
+descricao = "Ano de início da graduação."
+
+[[coluna]]
+nome = "codigo_turno_graduacao"
+nome_na_fonte = ["CO_TURNO_GRADUACAO"]
+tipo = "string"
+descricao = "Código do turno de graduação cursado pelo estudante (1 = Matutino; 2 = Vespertino; 3 = Integral; 4 = Noturno)."
+
+[[coluna]]
+nome = "cursa_turno_matutino"
+nome_na_fonte = ["IN_MATUT"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de turno matutino (0 = Não; 1 = Sim)."
+
+[[coluna]]
+nome = "cursa_turno_noturno"
+nome_na_fonte = ["IN_NOTURNO"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de turno noturno (0 = Não; 1 = Sim)."
+
+[[coluna]]
+nome = "cursa_turno_vespertino"
+nome_na_fonte = ["IN_VESPER"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicador de turno vespertino (0 = Não; 1 = Sim)."
+
+[[coluna]]
+nome = "codigo_caderno"
+nome_na_fonte = ["CO_CADERNO"]
+tipo = "string"
+descricao = "Código do caderno de prova: quatro dígitos, os dois primeiros da área de avaliação (ordem alfabética das áreas) e os dois últimos do caderno da área. Códigos: 1801 a 1808 = Administração; 1901 a 1911 = Ciências Contábeis; 2001 a 2014 = Ciências Econômicas; 2101 a 2105 = Design; 2201 a 2220 = Direito; … (lista completa no dicionário da fonte)."
+
+[[coluna]]
+nome = "quantidade_itens_anulados_componente_especifico"
+nome_na_fonte = ["NU_ITEM_OCE_Z"]
+tipo = "int32"
+unidade = "itens"
+descricao = "Número de itens da parte objetiva de Componente Específico que foram excluídos devido a anulação."
+
+[[coluna]]
+nome = "quantidade_itens_anulados_formacao_geral"
+nome_na_fonte = ["NU_ITEM_OFG_Z"]
+tipo = "int32"
+unidade = "itens"
+descricao = "Número de itens da parte objetiva da Formação Geral que foram excluídos devido a anulação."
+
+[[coluna]]
+nome = "quantidade_itens_discursivos_componente_especifico"
+nome_na_fonte = ["NU_ITEM_DICE"]
+tipo = "int32"
+unidade = "itens"
+descricao = "Número de itens da parte discursiva de Componente Específico (edições de 2004 a 2009)."
+
+[[coluna]]
+nome = "quantidade_itens_discursivos_formacao_geral"
+nome_na_fonte = ["NU_ITEM_DIFG"]
+tipo = "int32"
+unidade = "itens"
+descricao = "Número de itens da parte discursiva da Formação Geral (edições de 2004 a 2009)."
+
+[[coluna]]
+nome = "quantidade_itens_excluidos_bisserial_componente_especifico"
+nome_na_fonte = ["NU_ITEM_OCE_X"]
+tipo = "int32"
+unidade = "itens"
+descricao = "Número de itens da parte objetiva de Componente Específico que foram excluídos devido ao coeficiente ponto-bisserial menor que 0,20."
+
+[[coluna]]
+nome = "quantidade_itens_excluidos_bisserial_formacao_geral"
+nome_na_fonte = ["NU_ITEM_OFG_X"]
+tipo = "int32"
+unidade = "itens"
+descricao = "Número de itens da parte objetiva da Formação Geral que foram excluídos devido ao coeficiente ponto-bisserial menor que 0,20."
+
+[[coluna]]
+nome = "quantidade_itens_nao_aplicaveis_componente_especifico"
+nome_na_fonte = ["NU_ITEM_OCE_N"]
+tipo = "int32"
+unidade = "itens"
+descricao = "Número de itens da parte objetiva de Componente Específico que não se aplicam ao grupo de curso."
+
+[[coluna]]
+nome = "quantidade_itens_nao_aplicaveis_formacao_geral"
+nome_na_fonte = ["NU_ITEM_OFG_N"]
+tipo = "int32"
+unidade = "itens"
+descricao = "Número de itens da parte objetiva da Formação Geral que não se aplicam ao grupo de curso."
+
+[[coluna]]
+nome = "quantidade_itens_objetivos_componente_especifico"
+nome_na_fonte = ["NU_ITEM_OCE"]
+tipo = "int32"
+unidade = "itens"
+descricao = "Número de itens da parte objetiva de Componente Específico."
+
+[[coluna]]
+nome = "quantidade_itens_objetivos_formacao_geral"
+nome_na_fonte = ["NU_ITEM_OFG"]
+tipo = "int32"
+unidade = "itens"
+descricao = "Número de itens da parte objetiva da Formação Geral."
+
+[[coluna]]
+nome = "vetor_acerto_componente_especifico"
+nome_na_fonte = ["DS_VT_ACE_OCE"]
+tipo = "string"
+descricao = "Vetor que representa os acertos da parte objetiva do Componente Específico (0 = Errado; 1 = Certo; 8 = Anulada pela comissão; 9 = Anulada pelo índice de discriminação)."
+
+[[coluna]]
+nome = "vetor_acerto_formacao_geral"
+nome_na_fonte = ["DS_VT_ACE_OFG"]
+tipo = "string"
+descricao = "Vetor que representa os acertos da parte objetiva na Formação Geral (0 = Errado; 1 = Certo; 8 = Anulada pela comissão; 9 = Anulada pelo índice de discriminação (correlação pontobisserial < 0,20))."
+
+[[coluna]]
+nome = "vetor_acerto_prova_objetiva"
+nome_na_fonte = ["DS_VT_ACE_OBJ"]
+tipo = "string"
+descricao = "Vetor que representa os acertos das questões objetivas (resultado de cada item). Códigos: 0 = Errada; 1 = Correta; 4 = Participante eliminado; 6 = Questão anulada pela Comissão Assessora de Área; 7 = Questão que não faz parte do caderno; 8 = Questão desconsiderada pelo coeficiente de correlação bisserial; 9 = Participante ausente."
+
+[[coluna]]
+nome = "vetor_gabarito_componente_especifico"
+nome_na_fonte = ["DS_VT_GAB_OCE_FIN"]
+tipo = "string"
+descricao = "Vetor que representa o gabarito final de Componente Específico (1 letra por item (intervalo de A a E); 8 = questão excluída devido à anulação; 9 = questão excluída devido ao coeficiente ponto-bisserial < 0,20) Códigos da edição 2023; podem mudar em edições anteriores."
+
+[[coluna]]
+nome = "vetor_gabarito_formacao_geral"
+nome_na_fonte = ["DS_VT_GAB_OFG_FIN"]
+tipo = "string"
+descricao = "Vetor que representa o gabarito final de Formação Geral (1 letra por item (intervalo de A a E); Z = questão excluída devido à anulação; X = questão excluída devido ao coeficiente ponto-bisserial < 0,20)."
+
+[[coluna]]
+nome = "vetor_gabarito_prova_objetiva"
+nome_na_fonte = ["DS_VT_GAB_OBJ"]
+tipo = "string"
+descricao = "Vetor que representa o gabarito final das questões objetivas (uma letra por item, de A a D). Códigos: 6 = Questão anulada pela Comissão Assessora de Área ou administrativamente pelo Inep."
+
+[[coluna]]
+nome = "vetor_resposta_componente_especifico"
+nome_na_fonte = ["DS_VT_ESC_OCE"]
+tipo = "string"
+descricao = "Vetor que representa a escolha de resposta da parte objetiva do Componente Específico."
+
+[[coluna]]
+nome = "vetor_resposta_formacao_geral"
+nome_na_fonte = ["DS_VT_ESC_OFG"]
+tipo = "string"
+descricao = "Vetor que representa a escolha de resposta da parte objetiva da Formação Geral."
+
+[[coluna]]
+nome = "vetor_resposta_prova_objetiva"
+nome_na_fonte = ["DS_VT_ESC_OBJ"]
+tipo = "string"
+descricao = "Vetor que representa a escolha de resposta das questões objetivas (uma letra por item, de A a D). Códigos: . = em branco; * = múltiplas escolhas."
+
+[[coluna]]
+nome = "codigo_tipo_presenca"
+nome_na_fonte = ["TP_PRES"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Tipo de presença no Enade (222 = Ausente; 334 = Eliminado; 444 = Ausente devido a múltiplas inscrições; 555 = Presente com resultado válido; 571 = Dispensado pelo Inep, munícipio com poucos inscritos; . = Ausência de ensalamento) Códigos da edição 2025; podem mudar em edições anteriores."
+
+[[coluna]]
+nome = "codigo_tipo_presenca_discursiva_componente_especifico"
+nome_na_fonte = ["TP_PR_DI_CE"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Tipo de presença na parte discursiva no componente específico (lista de códigos no dicionário da fonte) Códigos da edição 2023; podem mudar em edições anteriores."
+
+[[coluna]]
+nome = "codigo_tipo_presenca_discursiva_formacao_geral"
+nome_na_fonte = ["TP_PR_DI_FG"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Tipo de presença na parte discursiva na formação geral (lista de códigos no dicionário da fonte) Códigos da edição 2023; podem mudar em edições anteriores."
+
+[[coluna]]
+nome = "codigo_tipo_presenca_objetiva_componente_especifico"
+nome_na_fonte = ["TP_PR_OB_CE"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Tipo de presença na parte objetiva no componente específico (lista de códigos no dicionário da fonte) Códigos da edição 2023; podem mudar em edições anteriores."
+
+[[coluna]]
+nome = "codigo_tipo_presenca_objetiva_formacao_geral"
+nome_na_fonte = ["TP_PR_OB_FG"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Tipo de presença na parte objetiva na formação geral (lista de códigos no dicionário da fonte) Códigos da edição 2023; podem mudar em edições anteriores."
+
+[[coluna]]
+nome = "codigo_tipo_presenca_prova"
+nome_na_fonte = ["TP_PR_GER"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Tipo de presença na prova (lista de códigos no dicionário da fonte) Códigos da edição 2023; podem mudar em edições anteriores."
+
+[[coluna]]
+nome = "codigo_tipo_situacao_discursiva_formacao_geral_1"
+nome_na_fonte = ["TP_SFG_D1"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Tipo de situação da questão 1 da parte discursiva da formação geral (lista de códigos no dicionário da fonte) Códigos da edição 2023; podem mudar em edições anteriores."
+
+[[coluna]]
+nome = "codigo_tipo_situacao_discursiva_formacao_geral_2"
+nome_na_fonte = ["TP_SFG_D2"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Tipo de situação da questão 2 da parte discursiva da formação geral (lista de códigos no dicionário da fonte) Códigos da edição 2022; podem mudar em edições anteriores."
+
+[[coluna]]
+nome = "codigo_tipo_situacao_discursiva_formacao_geral_3"
+nome_na_fonte = ["TP_SFG_D3"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Tipo de situação da questão 3 da parte discursiva da formação geral (edição de 2005). Códigos: 222 = não se aplica (estudante ausente); demais códigos no dicionário da fonte."
+
+[[coluna]]
+nome = "codigo_tipo_situacao_discursiva"
+nome_na_fonte = ["TP_SIT_DISC"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Tipo de situação na parte discursiva (um asterisco: resultado considerado no cálculo da nota do estudante; dois: desconsiderado). Códigos: 222 = Não se aplica (estudante ausente)**; 333 = Questão em branco - estudante presente (nota=zero)*; 335 = Questão zerada por motivo de resposta nula (nota=zero)*; 336 = Questão com resposta divergente da temática (nota=zero)*; 555 = Questão com resultado válido*; . = Ausência de ensalamento."
+
+[[coluna]]
+nome = "codigo_tipo_situacao_discursiva_componente_especifico_1"
+nome_na_fonte = ["TP_SCE_D1"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Tipo de situação da questão 1 da parte discursiva do componente específico (lista de códigos no dicionário da fonte) Códigos da edição 2023; podem mudar em edições anteriores."
+
+[[coluna]]
+nome = "codigo_tipo_situacao_discursiva_componente_especifico_2"
+nome_na_fonte = ["TP_SCE_D2"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Tipo de situação da questão 2 da parte discursiva do componente específico (lista de códigos no dicionário da fonte) Códigos da edição 2022; podem mudar em edições anteriores."
+
+[[coluna]]
+nome = "codigo_tipo_situacao_discursiva_componente_especifico_3"
+nome_na_fonte = ["TP_SCE_D3"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Tipo de situação da questão 3 da parte discursiva do componente específico (lista de códigos no dicionário da fonte) Códigos da edição 2022; podem mudar em edições anteriores."
+
+[[coluna]]
+nome = "codigo_tipo_situacao_discursiva_componente_especifico_4"
+nome_na_fonte = ["TP_SCE_D4"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Tipo de situação da questão 4 da parte discursiva do componente específico (edições de 2004 a 2009 que trazem a questão). Códigos: 0 = estudante fora do cadastro geral de participantes, implantado por liminar ou recurso administrativo; demais códigos no dicionário da fonte."
+
+[[coluna]]
+nome = "codigo_tipo_situacao_discursiva_componente_especifico_5"
+nome_na_fonte = ["TP_SCE_D5"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Tipo de situação da questão 5 da parte discursiva do componente específico (edições de 2004 a 2009 que trazem a questão). Códigos: 0 = estudante fora do cadastro geral de participantes, implantado por liminar ou recurso administrativo; demais códigos no dicionário da fonte."
+
+[[coluna]]
+nome = "codigo_tipo_situacao_discursiva_componente_especifico_6"
+nome_na_fonte = ["TP_SCE_D6"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Tipo de situação da questão 6 da parte discursiva do componente específico (edições de 2004 a 2009 que trazem a questão). Códigos: 0 = estudante fora do cadastro geral de participantes, implantado por liminar ou recurso administrativo; demais códigos no dicionário da fonte."
+
+[[coluna]]
+nome = "codigo_tipo_situacao_discursiva_componente_especifico_7"
+nome_na_fonte = ["TP_SCE_D7"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Tipo de situação da questão 7 da parte discursiva do componente específico (edições de 2004 a 2009 que trazem a questão). Códigos: 0 = estudante fora do cadastro geral de participantes, implantado por liminar ou recurso administrativo; demais códigos no dicionário da fonte."
+
+[[coluna]]
+nome = "codigo_tipo_situacao_discursiva_componente_especifico_8"
+nome_na_fonte = ["TP_SCE_D8"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Tipo de situação da questão 8 da parte discursiva do componente específico (edições de 2004 a 2009 que trazem a questão). Códigos: 0 = estudante fora do cadastro geral de participantes, implantado por liminar ou recurso administrativo; demais códigos no dicionário da fonte."
+
+[[coluna]]
+nome = "codigo_tipo_situacao_discursiva_componente_especifico_9"
+nome_na_fonte = ["TP_SCE_D9"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Tipo de situação da questão 9 da parte discursiva do componente específico (edições de 2004 a 2009 que trazem a questão). Códigos: 0 = estudante fora do cadastro geral de participantes, implantado por liminar ou recurso administrativo; demais códigos no dicionário da fonte."
+
+[[coluna]]
+nome = "codigo_tipo_situacao_discursiva_componente_especifico_10"
+nome_na_fonte = ["TP_SCE_D10"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Tipo de situação da questão 10 da parte discursiva do componente específico (edições de 2004 a 2009 que trazem a questão). Códigos: 0 = estudante fora do cadastro geral de participantes, implantado por liminar ou recurso administrativo; demais códigos no dicionário da fonte."
+
+[[coluna]]
+nome = "codigo_tipo_situacao_discursiva_componente_especifico_11"
+nome_na_fonte = ["TP_SCE_D11"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Tipo de situação da questão 11 da parte discursiva do componente específico (edições de 2004 a 2009 que trazem a questão). Códigos: 0 = estudante fora do cadastro geral de participantes, implantado por liminar ou recurso administrativo; demais códigos no dicionário da fonte."
+
+[[coluna]]
+nome = "codigo_tipo_situacao_discursiva_componente_especifico_12"
+nome_na_fonte = ["TP_SCE_D12"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Tipo de situação da questão 12 da parte discursiva do componente específico (edições de 2004 a 2009 que trazem a questão). Códigos: 0 = estudante fora do cadastro geral de participantes, implantado por liminar ou recurso administrativo; demais códigos no dicionário da fonte."
+
+[[coluna]]
+nome = "codigo_tipo_situacao_discursiva_componente_especifico_13"
+nome_na_fonte = ["TP_SCE_D13"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Tipo de situação da questão 13 da parte discursiva do componente específico (edições de 2004 a 2009 que trazem a questão). Códigos: 0 = estudante fora do cadastro geral de participantes, implantado por liminar ou recurso administrativo; demais códigos no dicionário da fonte."
+
+[[coluna]]
+nome = "codigo_tipo_situacao_discursiva_componente_especifico_14"
+nome_na_fonte = ["TP_SCE_D14"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Tipo de situação da questão 14 da parte discursiva do componente específico (edições de 2004 a 2009 que trazem a questão). Códigos: 0 = estudante fora do cadastro geral de participantes, implantado por liminar ou recurso administrativo; demais códigos no dicionário da fonte."
+
+[[coluna]]
+nome = "codigo_tipo_situacao_discursiva_componente_especifico_15"
+nome_na_fonte = ["TP_SCE_D15"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Tipo de situação da questão 15 da parte discursiva do componente específico (edições de 2004 a 2009 que trazem a questão). Códigos: 0 = estudante fora do cadastro geral de participantes, implantado por liminar ou recurso administrativo; demais códigos no dicionário da fonte."
+
+[[coluna]]
+nome = "codigo_tipo_situacao_discursiva_componente_especifico_16"
+nome_na_fonte = ["TP_SCE_D16"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Tipo de situação da questão 16 da parte discursiva do componente específico (edições de 2004 a 2009 que trazem a questão). Códigos: 0 = estudante fora do cadastro geral de participantes, implantado por liminar ou recurso administrativo; demais códigos no dicionário da fonte."
+
+[[coluna]]
+nome = "codigo_tipo_situacao_discursiva_componente_especifico_17"
+nome_na_fonte = ["TP_SCE_D17"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Tipo de situação da questão 17 da parte discursiva do componente específico (edições de 2004 a 2009 que trazem a questão). Códigos: 0 = estudante fora do cadastro geral de participantes, implantado por liminar ou recurso administrativo; demais códigos no dicionário da fonte."
+
+[[coluna]]
+nome = "codigo_tipo_situacao_discursiva_componente_especifico_18"
+nome_na_fonte = ["TP_SCE_D18"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Tipo de situação da questão 18 da parte discursiva do componente específico (edições de 2004 a 2009 que trazem a questão). Códigos: 0 = estudante fora do cadastro geral de participantes, implantado por liminar ou recurso administrativo; demais códigos no dicionário da fonte."
+
+[[coluna]]
+nome = "nota_bruta_geral"
+nome_na_fonte = ["NT_GER"]
+tipo = "float64"
+separador_decimal = "ambos"
+unidade = "pontos (0 a 100)"
+descricao = "Nota bruta da prova (valor de 0 a 100): média ponderada da formação geral (25%) e do componente específico (75%) até 2023; em 2025, da prova objetiva (80%) e da questão discursiva (20%). Em 2025 o decimal vem com vírgula (`10,287`)."
+
+[[coluna]]
+nome = "nota_bruta_componente_especifico"
+nome_na_fonte = ["NT_CE"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 100)"
+descricao = "Nota bruta no componente específico - Média ponderada da parte objetiva (85%) e discursiva (15%) no componente específico. (valor de 0 a 100)."
+
+[[coluna]]
+nome = "nota_bruta_discursiva_componente_especifico"
+nome_na_fonte = ["NT_DIS_CE"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 100)"
+descricao = "Nota bruta na parte discursiva do componente específico. (valor de 0 a 100)."
+
+[[coluna]]
+nome = "nota_bruta_discursiva_formacao_geral"
+nome_na_fonte = ["NT_DIS_FG"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 100)"
+descricao = "Nota bruta na parte discursiva da formação geral. (valor de 0 a 100)."
+
+[[coluna]]
+nome = "nota_bruta_formacao_geral"
+nome_na_fonte = ["NT_FG"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 100)"
+descricao = "Nota bruta na formação geral - Média ponderada da parte objetiva (60%) e discursiva (40%) na formação geral. (valor de 0 a 100)."
+
+[[coluna]]
+nome = "nota_bruta_objetiva_componente_especifico"
+nome_na_fonte = ["NT_OBJ_CE"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 100)"
+descricao = "Nota bruta na parte objetiva do componente específico. (valor de 0 a 100)."
+
+[[coluna]]
+nome = "nota_bruta_objetiva_formacao_geral"
+nome_na_fonte = ["NT_OBJ_FG"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 100)"
+descricao = "Nota bruta na parte objetiva da formação geral. (valor de 0 a 100)."
+
+[[coluna]]
+nome = "nota_discursiva_componente_especifico_questao_1"
+nome_na_fonte = ["NT_CE_D1"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 100)"
+descricao = "Nota da questão 1 da parte discursiva do componente específico. (valor de 0 a 100)."
+
+[[coluna]]
+nome = "nota_discursiva_componente_especifico_questao_2"
+nome_na_fonte = ["NT_CE_D2"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 100)"
+descricao = "Nota da questão 2 da parte discursiva do componente específico. (valor de 0 a 100)."
+
+[[coluna]]
+nome = "nota_discursiva_componente_especifico_questao_3"
+nome_na_fonte = ["NT_CE_D3"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 100)"
+descricao = "Nota da questão 3 da parte discursiva do componente específico. (valor de 0 a 100)."
+
+[[coluna]]
+nome = "nota_discursiva_componente_especifico_questao_4"
+nome_na_fonte = ["NT_CE_D4"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 100)"
+descricao = "Nota da questão 4 da parte discursiva do componente específico (de 0 a 100; edições de 2004 a 2009 que trazem a questão)."
+
+[[coluna]]
+nome = "nota_discursiva_componente_especifico_questao_5"
+nome_na_fonte = ["NT_CE_D5"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 100)"
+descricao = "Nota da questão 5 da parte discursiva do componente específico (de 0 a 100; edições de 2004 a 2009 que trazem a questão)."
+
+[[coluna]]
+nome = "nota_discursiva_componente_especifico_questao_6"
+nome_na_fonte = ["NT_CE_D6"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 100)"
+descricao = "Nota da questão 6 da parte discursiva do componente específico (de 0 a 100; edições de 2004 a 2009 que trazem a questão)."
+
+[[coluna]]
+nome = "nota_discursiva_componente_especifico_questao_7"
+nome_na_fonte = ["NT_CE_D7"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 100)"
+descricao = "Nota da questão 7 da parte discursiva do componente específico (de 0 a 100; edições de 2004 a 2009 que trazem a questão)."
+
+[[coluna]]
+nome = "nota_discursiva_componente_especifico_questao_8"
+nome_na_fonte = ["NT_CE_D8"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 100)"
+descricao = "Nota da questão 8 da parte discursiva do componente específico (de 0 a 100; edições de 2004 a 2009 que trazem a questão)."
+
+[[coluna]]
+nome = "nota_discursiva_componente_especifico_questao_9"
+nome_na_fonte = ["NT_CE_D9"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 100)"
+descricao = "Nota da questão 9 da parte discursiva do componente específico (de 0 a 100; edições de 2004 a 2009 que trazem a questão)."
+
+[[coluna]]
+nome = "nota_discursiva_componente_especifico_questao_10"
+nome_na_fonte = ["NT_CE_D10"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 100)"
+descricao = "Nota da questão 10 da parte discursiva do componente específico (de 0 a 100; edições de 2004 a 2009 que trazem a questão)."
+
+[[coluna]]
+nome = "nota_discursiva_componente_especifico_questao_11"
+nome_na_fonte = ["NT_CE_D11"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 100)"
+descricao = "Nota da questão 11 da parte discursiva do componente específico (de 0 a 100; edições de 2004 a 2009 que trazem a questão)."
+
+[[coluna]]
+nome = "nota_discursiva_componente_especifico_questao_12"
+nome_na_fonte = ["NT_CE_D12"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 100)"
+descricao = "Nota da questão 12 da parte discursiva do componente específico (de 0 a 100; edições de 2004 a 2009 que trazem a questão)."
+
+[[coluna]]
+nome = "nota_discursiva_componente_especifico_questao_13"
+nome_na_fonte = ["NT_CE_D13"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 100)"
+descricao = "Nota da questão 13 da parte discursiva do componente específico (de 0 a 100; edições de 2004 a 2009 que trazem a questão)."
+
+[[coluna]]
+nome = "nota_discursiva_componente_especifico_questao_14"
+nome_na_fonte = ["NT_CE_D14"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 100)"
+descricao = "Nota da questão 14 da parte discursiva do componente específico (de 0 a 100; edições de 2004 a 2009 que trazem a questão)."
+
+[[coluna]]
+nome = "nota_discursiva_componente_especifico_questao_15"
+nome_na_fonte = ["NT_CE_D15"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 100)"
+descricao = "Nota da questão 15 da parte discursiva do componente específico (de 0 a 100; edições de 2004 a 2009 que trazem a questão)."
+
+[[coluna]]
+nome = "nota_discursiva_componente_especifico_questao_16"
+nome_na_fonte = ["NT_CE_D16"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 100)"
+descricao = "Nota da questão 16 da parte discursiva do componente específico (de 0 a 100; edições de 2004 a 2009 que trazem a questão)."
+
+[[coluna]]
+nome = "nota_discursiva_componente_especifico_questao_17"
+nome_na_fonte = ["NT_CE_D17"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 100)"
+descricao = "Nota da questão 17 da parte discursiva do componente específico (de 0 a 100; edições de 2004 a 2009 que trazem a questão)."
+
+[[coluna]]
+nome = "nota_discursiva_componente_especifico_questao_18"
+nome_na_fonte = ["NT_CE_D18"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 100)"
+descricao = "Nota da questão 18 da parte discursiva do componente específico (de 0 a 100; edições de 2004 a 2009 que trazem a questão)."
+
+[[coluna]]
+nome = "nota_discursiva_formacao_geral_questao_1"
+nome_na_fonte = ["NT_FG_D1"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 100)"
+descricao = "Nota da questão 1 da parte discursiva da formação geral - Média ponderada da parte de Língua Portuguesa (20%) e Conteúdo (80%) da Questão 1 da parte discursiva (valor de 0 a 100)."
+
+[[coluna]]
+nome = "nota_discursiva_formacao_geral_questao_1_conteudo"
+nome_na_fonte = ["NT_FG_D1_CT"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 100)"
+descricao = "Nota de Conteúdo da questão 1 da parte discursiva da formação geral. (valor de 0 a 100)."
+
+[[coluna]]
+nome = "nota_discursiva_formacao_geral_questao_1_lingua_portuguesa"
+nome_na_fonte = ["NT_FG_D1_PT"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 100)"
+descricao = "Nota de Língua Portuguesa da questão 1 da parte discursiva da formação geral. (valor de 0 a 100)."
+
+[[coluna]]
+nome = "nota_discursiva_formacao_geral_questao_2"
+nome_na_fonte = ["NT_FG_D2"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 100)"
+descricao = "Nota da questão 2 da parte discursiva na formação geral - Média ponderada da parte de Língua Portuguesa (20%) e Conteúdo (80%) da Questão 2 da parte discursiva. (valor de 0 a 100)."
+
+[[coluna]]
+nome = "nota_discursiva_formacao_geral_questao_2_conteudo"
+nome_na_fonte = ["NT_FG_D2_CT"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 100)"
+descricao = "Nota de Conteúdo da questão 2 da parte discursiva da formação geral. (valor de 0 a 100)."
+
+[[coluna]]
+nome = "nota_discursiva_formacao_geral_questao_2_lingua_portuguesa"
+nome_na_fonte = ["NT_FG_D2_PT"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 100)"
+descricao = "Nota de Língua Portuguesa da questão 2 da parte discursiva da formação geral. (valor de 0 a 100)."
+
+[[coluna]]
+nome = "nota_discursiva_formacao_geral_questao_3"
+nome_na_fonte = ["NT_FG_D3"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 100)"
+descricao = "Nota da questão 3 da parte discursiva da formação geral, média ponderada de Língua Portuguesa (20%) e Conteúdo (80%) (edição de 2005; de 0 a 100)."
+
+[[coluna]]
+nome = "nota_prova_objetiva"
+nome_na_fonte = ["NT_OBJ"]
+tipo = "float64"
+separador_decimal = ","
+unidade = "pontos (0 a 100)"
+descricao = "Nota da prova objetiva, de 0 a 100 (edição de 2025, em que a fonte grafa o decimal com vírgula)."
+
+[[coluna]]
+nome = "nota_questao_discursiva"
+nome_na_fonte = ["NT_DIS"]
+tipo = "float64"
+separador_decimal = ","
+unidade = "pontos (0 a 20)"
+descricao = "Nota da questão discursiva, de 0 a 20 (edição de 2025, em que a fonte grafa o decimal com vírgula)."
+
+[[coluna]]
+nome = "quantidade_acertos"
+nome_na_fonte = ["QT_ACERTOS"]
+tipo = "int32"
+unidade = "acertos"
+descricao = "Quantidade de acertos na prova objetiva (de 0 a 45)."
+
+[[coluna]]
+nome = "codigo_situacao_questionario_socioeconomico"
+nome_na_fonte = ["TP_SIT_SOC"]
+tipo = "string"
+descricao = "Situação do questionário socioeconômico (edições de 2004 a 2009). Códigos: 0 = não respondeu; os demais códigos, do dicionário da fonte."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_00"
+nome_na_fonte = ["QE_I00"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário do estudante nas edições de 2004 a 2009; o enunciado muda entre as edições (aqui, 2007): Em qual Unidade da Federação você nasceu?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_01"
+nome_na_fonte = ["QE_I01"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário; as alternativas de resposta mudam entre as edições (aqui, 2025): Qual o seu estado civil? (A = Solteiro(a); B = Casado(a) ou vivendo em união estável; C = Separado(a) judicialmente/divorciado(a); D = Viúvo(a); E = Outro)."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_02"
+nome_na_fonte = ["QE_I02"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: Você tem filhos? Em 2010: Como você se considera [raça/cor]?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_03"
+nome_na_fonte = ["QE_I03"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: Qual é a sua cor ou raça? Em 2010: Onde e com quem você mora atualmente?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_04"
+nome_na_fonte = ["QE_I04"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: Você tem alguma deficiência, transtorno global do desenvolvimento ou altas habilidades? Em 2010: Quantas pessoas, da sua família, moram com você na mesma casa? (Contando com seus pais, irmãos, cônjuge, filhos ou outros parentes que moram na mesma casa com você)."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_05"
+nome_na_fonte = ["QE_I05"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: Alguém em sua família concluiu um curso superior? Em 2010: Somando a sua renda com a renda dos familiares que moram com você, quanto é, aproximadamente, a renda familiar? (Considere a renda de todos os seus familiares que moram…."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_06"
+nome_na_fonte = ["QE_I06"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: Até que etapa de escolarização sua mãe concluiu? Em 2010: Assinale a situação [financeira] abaixo que melhor descreve seu caso (incluindo bolsa)."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_07"
+nome_na_fonte = ["QE_I07"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: Até que etapa de escolarização seu pai concluiu? Em 2010: Indique a resposta que melhor descreve sua atual situação de trabalho (Não contar estágio, bolsas de pesquisa ou monitoria)."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_08"
+nome_na_fonte = ["QE_I08"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: Qual alternativa a seguir melhor descreve sua situação financeira (incluindo bolsas)? Em 2010: Durante o curso de graduação (responder somente no caso de ser concluinte):."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_09"
+nome_na_fonte = ["QE_I09"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: Qual a renda total de sua família, incluindo seus rendimentos? (considere como família a sua unidade de origem composta por pessoas que possuem vínculos consanguíneos e/ou de parentesco, todas moradoras do mesmo domicílio). Em 2010: Você recebe ou recebeu algum tipo de bolsa de estudos ou financiamento para custear as mensalidades do curso?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_10"
+nome_na_fonte = ["QE_I10"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: Qual alternativa melhor descreve a sua situação de trabalho durante a maior parte do curso? (Excluindo trabalhos acadêmicos e bolsas). Em 2010: Que tipo de bolsa de estudos ou financiamento você recebe ou recebeu para custear as mensalidades do curso?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_10a"
+nome_na_fonte = ["QE_I10A"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário do estudante nas edições de 2004 a 2009; o enunciado muda entre as edições (aqui, 2007): Que tipo de bolsa de estudos você recebe ou recebeu para auxiliar a sua formação universitária?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_11"
+nome_na_fonte = ["QE_I11"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: Seu ingresso no curso de graduação se deu por meio de políticas de ação afirmativa ou inclusão social? (Exemplos de políticas de ação afirmativa ou inclusão social são as Cotas e o Prouni.) Em 2010: Você recebe ou recebeu alguma bolsa para custear outras despesas do curso?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_12"
+nome_na_fonte = ["QE_I12"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: Qual a principal razão para você ter escolhido a sua instituição de educação superior? Em 2010: Seu ingresso no curso de graduação se deu por meio de políticas de ação afirmativa?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_12a"
+nome_na_fonte = ["QE_I12A"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário do estudante nas edições de 2004 a 2009; o enunciado muda entre as edições (aqui, 2007): Em qual Unidade da Federação você concluiu o ensino fundamental?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_12b"
+nome_na_fonte = ["QE_I12B"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário do estudante nas edições de 2004 a 2009; o enunciado muda entre as edições (aqui, 2007): Em qual Unidade da Federação você concluiu o ensino médio?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_13"
+nome_na_fonte = ["QE_I13"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: Que tipo de bolsa de estudos ou financiamento do curso você recebeu para custear todas ou a maior parte das mensalidades? No caso de haver mais de uma opção, marcar apenas a bolsa de maior duração. Em 2010: Até que nível seu pai estudou?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_14"
+nome_na_fonte = ["QE_I14"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: Algum fator dificultou sua permanência no ensino superior? Em 2010: Até que nível de ensino sua mãe estudou?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_15"
+nome_na_fonte = ["QE_I15"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: Ao longo da sua trajetória acadêmica, você recebeu algum tipo de auxílio permanência? No caso de haver mais de uma opção, marcar apenas a bolsa de maior duração. Em 2010: Em que unidade da Federação você concluiu o ensino médio?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_16"
+nome_na_fonte = ["QE_I16"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: Ao longo da sua trajetória acadêmica, você recebeu algum tipo de bolsa acadêmica? (Você pode marcar quantas alternativas considerar necessário). Em 2010: Você mudou de cidade, estado ou país para realizar este curso?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_17"
+nome_na_fonte = ["QE_I17"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário; as alternativas de resposta mudam entre as edições (aqui, 2025): Quantas horas por semana, aproximadamente, você dedicou aos estudos, excetuando as horas de aula? (A = Nenhuma, apenas assisto às aulas; B = De uma a três; C = De quatro a sete; D = De oito a doze; E = Mais de doze)."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_18"
+nome_na_fonte = ["QE_I18"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: Foram oferecidas oportunidades para os estudantes participarem de programas, projetos ou atividades de extensão universitária. Em 2010: Que tipo de curso de ensino médio você concluiu?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_19"
+nome_na_fonte = ["QE_I19"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: As atividades realizadas durante seu trabalho de conclusão de curso contribuíram para qualificar sua formação profissional. Em 2010: Excetuando-se os livros indicados na bibliografia do seu curso, quantos livros você leu este ano?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_20"
+nome_na_fonte = ["QE_I20"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: As relações professor-aluno ao longo do curso foram positivas, estimulando os estudantes a estudar e aprender. Em 2010: Quantas horas por semana, aproximadamente, você dedica aos estudos, excetuando as horas de aula?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_21"
+nome_na_fonte = ["QE_I21"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: Os professores apresentaram e discutiram os planos de ensino/curso das disciplinas com os estudantes. Em 2010: Até o momento, qual turno concentrou a maior parte das disciplinas do seu curso?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_22"
+nome_na_fonte = ["QE_I22"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: As referências bibliográficas indicadas pelos professores contribuíram para seus estudos e aprendizagens. Em 2010: As condições gerais das instalações físicas de salas de aula, bibliotecas e ambientes de trabalho e estudo para o funcionamento do curso são adequadas? (Se for estudante…."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_23"
+nome_na_fonte = ["QE_I23"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: As avaliações da aprendizagem realizadas durante o curso foram compatíveis com os conteúdos ou temas trabalhados pelos professores. Em 2010: As salas de aula são adequadas à quantidade de estudantes? (Se for estudante de EAD - Educação a distância, considere as condições do polo de apoio presencial e/ou sede)."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_24"
+nome_na_fonte = ["QE_I24"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: Os professores demonstraram domínio dos conteúdos abordados nas disciplinas. Em 2010: As instalações de laboratórios, os equipamentos, os materiais e os serviços de apoio específicos do curso são adequados? (Se for estudante de EAD - Educação a distância…."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_25"
+nome_na_fonte = ["QE_I25"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: Os professores utilizaram estratégias e instrumentos de avaliação diversificados (provas, seminários, trabalhos em grupo, portfólio, autoavaliação, etc) Em 2010: Os ambientes para aulas práticas específicas do curso são adequados à quantidade de estudantes? (Se for estudante de EAD - Educação a distância, considere as condições…."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_26"
+nome_na_fonte = ["QE_I26"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: Os professores ofereceram devolutivas das avaliações (comentários, explicações, sugestões para melhoria) que auxiliaram os estudantes a avançar em suas aprendizagens. Em 2010: Os equipamentos e/ou materiais disponíveis nos ambientes para aulas práticas são suficientes para o número de estudantes? (Se for estudante de EAD - Educação a…."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_27"
+nome_na_fonte = ["QE_I27"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: Os professores estimularam a participação ativa dos estudantes durante as aulas (por meio de atividades em grupo, discussões, seminários, etc) não se limitando às aulas expositivas. Em 2010: Como a sua instituição viabiliza o acesso dos estudantes de graduação à Internet para atender às necessidades do curso?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_28"
+nome_na_fonte = ["QE_I28"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: O curso disponibilizou quantidade suficiente de professores ou tutores para auxiliar os estudantes nas disciplinas a distância. Em 2010: Como você caracteriza o uso de recursos audiovisuais e tecnológicos no seu curso?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_29"
+nome_na_fonte = ["QE_I29"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: Nas disciplinas a distância, houve interação ao vivo (presencial ou síncrona, mediada por tecnologia) entre os estudantes e o professor. Em 2010: Com que frequência você normalmente utiliza a biblioteca de sua instituição? (Se for estudante de EAD – Educação a distância, considere as condições do polo de apoio…."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_30"
+nome_na_fonte = ["QE_I30"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: Foram oferecidas oportunidades para os estudantes superarem dificuldades relacionadas ao processo de formação. Em 2010: Dentre as vezes em que precisou utilizar o acervo da biblioteca, você conseguiu? (Se for estudante de EAD – Educação a distância, considere as condições do polo de apoio…."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_31"
+nome_na_fonte = ["QE_I31"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: A coordenação do curso esteve disponível para orientação acadêmica dos estudantes. Em 2010: Como você avalia o acervo da biblioteca, quanto à atualização, em face das necessidades curriculares do seu curso?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_32"
+nome_na_fonte = ["QE_I32"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: O curso favoreceu a articulação do conhecimento teórico com atividades práticas. Em 2010: Como você avalia o acervo de periódicos científicos/acadêmicos disponíveis na biblioteca quanto à atualização?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_33"
+nome_na_fonte = ["QE_I33"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: O curso propiciou acesso a conhecimentos atualizados e/ou contemporâneos em sua área de formação. Em 2010: O horário de funcionamento da biblioteca atende às suas necessidades? (Se for estudante de EAD – Educação a distância, considere as condições do polo de apoio presencial…."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_34"
+nome_na_fonte = ["QE_I34"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: As disciplinas cursadas contribuíram para sua formação como profissional. Em 2010: Na maioria das vezes, os planos de ensino apresentados pelos professores contêm os seguintes aspectos: objetivos, metodologias de ensino e critérios de avaliação…."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_35"
+nome_na_fonte = ["QE_I35"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: As metodologias de ensino utilizadas no curso desafiaram você a se posicionar mais criticamente diante do conhecimento. Em 2010: Os conteúdos trabalhados pela maioria dos professores são coerentes com os que foram apresentados nos respectivos planos de ensino?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_36"
+nome_na_fonte = ["QE_I36"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: Os estudantes participaram de avaliações periódicas das condições de formação (disciplinas, atuação dos professores, infraestrutura). Em 2010: Os professores solicitam em suas disciplinas a realização de atividades de pesquisa?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_37"
+nome_na_fonte = ["QE_I37"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: O Ambiente Virtual de Aprendizagem - AVA (Moodle, Google Classroom, etc.) apresentou materiais, recursos e tecnologias apropriados para o desenvolvimento das disciplinas. Em 2010: Os professores indicam como material de estudo a utilização de livros-texto ?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_38"
+nome_na_fonte = ["QE_I38"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: O curso proporcionou condições de acesso adequado às bibliografias indicadas nas disciplinas, de forma física ou virtual. Em 2010: Os professores indicam como material de estudo a utilização de artigos de periódicos especializados (artigos científicos)?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_39"
+nome_na_fonte = ["QE_I39"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: As salas de aula apresentaram tamanho, mobiliário e recursos tecnológicos adequados. Em 2010: Os professores indicam a utilização em suas disciplinas materiais elaborados por eles?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_40"
+nome_na_fonte = ["QE_I40"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: As condições de infraestrutura dos polos foram adequadas para os encontros presenciais (não se aplica para cursos presenciais). Em 2010: As disciplinas do curso exigem domínio de língua estrangeira?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_41"
+nome_na_fonte = ["QE_I41"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: Durante o curso, utilizei o polo de apoio presencial para atividades além da realização de provas (não se aplica para cursos presenciais). Em 2010: Os professores têm disponibilidade para atendimento fora do período de aula?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_42"
+nome_na_fonte = ["QE_I42"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: Os ambientes e equipamentos destinados às aulas práticas foram adequados ao curso e à quantidade de estudantes. Em 2010: Os professores demonstram domínio do conteúdo das disciplinas?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_43"
+nome_na_fonte = ["QE_I43"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: Em uma escala de 0 a 10, o quanto você recomendaria o seu curso para um amigo ou colega? Em 2010: O curso contextualiza o conhecimento da área (teorias, procedimentos, técnicas, instrumentos, etc.) com os temas gerais e situações do cotidiano da realidade brasileira?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_44"
+nome_na_fonte = ["QE_I44"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025: Em uma escala de 0 a 10, o quanto você recomendaria a sua Instituição de Educação Superior para um amigo ou colega? Em 2010: Como você avalia o currículo do seu curso em relação à integração entre os conteúdos das diferentes disciplinas?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_45"
+nome_na_fonte = ["QE_I45"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2023: O curso ofereceu condições para os estudantes participarem de eventos internos e/ou externos à instituição. Em 2010: Seu curso oferece atividades complementares?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_46"
+nome_na_fonte = ["QE_I46"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2023: A instituição ofereceu oportunidades para os estudantes atuarem como representantes em órgãos colegiados. Em 2010: Você participou de programas de iniciação científica? Como foi a contribuição para a sua formação?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_47"
+nome_na_fonte = ["QE_I47"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2023: O curso favoreceu a articulação do conhecimento teórico com atividades práticas. Em 2010: Você participou de programas de monitoria? Como foi a contribuição para a sua formação?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_48"
+nome_na_fonte = ["QE_I48"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2023: As atividades práticas foram suficientes para relacionar os conteúdos do curso com a prática, contribuindo para sua formação profissional. Em 2010: Você participou de programas de extensão? Como foi a contribuição para a sua formação?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_49"
+nome_na_fonte = ["QE_I49"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2023: O curso propiciou acesso a conhecimentos atualizados e/ou contemporâneos em sua área de formação. Em 2010: Sua IES apoia financeiramente a participação dos estudantes em eventos (congressos, encontros, seminários, visitas técnicas etc.)?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_50"
+nome_na_fonte = ["QE_I50"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2023: O estágio supervisionado proporcionou experiências diversificadas para a sua formação. Em 2010: Como você avalia o nível de exigência do curso?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_51"
+nome_na_fonte = ["QE_I51"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2023: As atividades realizadas durante seu trabalho de conclusão de curso contribuíram para qualificar sua formação profissional. Em 2010: Você considera que seu curso contribui para a aquisição de cultura geral?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_52"
+nome_na_fonte = ["QE_I52"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2023: Foram oferecidas oportunidades para os estudantes realizarem intercâmbios e/ou estágios no país. Em 2010: Você considera que seu curso contribui para a aquisição de formação teórica na área?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_53"
+nome_na_fonte = ["QE_I53"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2023: Foram oferecidas oportunidades para os estudantes realizarem intercâmbios e/ou estágios fora do país. Em 2010: Você considera que seu curso contribui na preparação para o exercício profissional?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_54"
+nome_na_fonte = ["QE_I54"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2023: Os estudantes participaram de avaliações periódicas do curso (disciplinas, atuação dos professores, infraestrutura). Em 2010: Como você avalia a contribuição do curso para a sua formação?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_55"
+nome_na_fonte = ["QE_I55"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2023: As avaliações de aprendizagem realizadas durante o curso foram compatíveis com os conteúdos ou temas trabalhados pelos professores. Em 2013: Os professores apresentaram disponibilidade para atender os estudantes."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_56"
+nome_na_fonte = ["QE_I56"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2023: Os professores apresentaram disponibilidade para atender os estudantes fora do horário das aulas. Em 2013: Os professores demonstraram domínio do conteúdo das disciplinas que ministraram."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_57"
+nome_na_fonte = ["QE_I57"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2023: Os professores demonstraram domínio dos conteúdos abordados nas disciplinas. Em 2013: Os professores utilizaram tecnologias de informação e comunicação (TICs) no processo de ensino‐aprendizagem."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_58"
+nome_na_fonte = ["QE_I58"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2023: Os professores utilizaram tecnologias da informação e comunicação (TIC's) como estratégia de ensino (projetor, multimídia, laboratório de informática, ambiente virtual… Em 2013: A instituição dispôs de quantidade suficiente de funcionários para o apoio administrativo e acadêmico."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_59"
+nome_na_fonte = ["QE_I59"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2023: A instituição dispôs de quantidade suficiente de funcionários para o apoio administrativo e acadêmico. Em 2013: O curso disponibilizou monitores ou tutores para auxiliar os estudantes."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_60"
+nome_na_fonte = ["QE_I60"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2023: O curso disponibilizou monitores ou tutores para auxiliar os estudantes. Em 2013: As condições de infraestrutura das salas de aula foram adequadas."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_61"
+nome_na_fonte = ["QE_I61"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2023: As condições de infraestrutura das salas de aula foram adequadas. Em 2013: Os equipamentos e materiais disponíveis para as aulas práticas foram adequados para a quantidade de estudantes."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_62"
+nome_na_fonte = ["QE_I62"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2023: Os equipamentos e materiais disponíveis para as aulas práticas foram adequados para a quantidade de estudantes. Em 2013: Os ambientes e equipamentos destinados às aulas práticas foram adequados ao curso."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_63"
+nome_na_fonte = ["QE_I63"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2023: Os ambientes e equipamentos destinados às aulas práticas foram adequados ao curso. Em 2013: A biblioteca dispôs das referências bibliográficas que os estudantes necessitaram."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_64"
+nome_na_fonte = ["QE_I64"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2023: A biblioteca dispôs das referências bibliográficas que os estudantes necessitaram. Em 2013: A instituição contou com biblioteca virtual ou conferiu acesso a obras disponíveis em acervos virtuais."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_65"
+nome_na_fonte = ["QE_I65"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2023: A instituição contou com biblioteca virtual ou conferiu acesso a obras disponíveis em acervos virtuais. Em 2013: O ambiente acadêmico favoreceu a reflexão e convivência social de forma a promover um clima de respeito à diversidade."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_66"
+nome_na_fonte = ["QE_I66"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2023: As atividades acadêmicas desenvolvidas dentro e fora da sala de aula possibilitaram reflexão, convivência e respeito à diversidade. Em 2013: A instituição contou com espaços de cultura, de lazer, de convívio e interação social."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_67"
+nome_na_fonte = ["QE_I67"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2023: A instituição promoveu atividades de cultura, de lazer e de interação social. Em 2013: A instituição dispôs de refeitório, cantina e banheiros em condições adequadas que atenderam as necessidades dos seus usuários."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_68"
+nome_na_fonte = ["QE_I68"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário; as alternativas de resposta mudam entre as edições (aqui, 2023): A instituição dispôs de refeitório, cantina e banheiros em condições adequadas que atenderam as necessidades dos seus usuários. (1 = Discordo totalmente)."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_69"
+nome_na_fonte = ["QE_I69"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022: Com o início da pandemia sua instituição passou rapidamente a ofertar aulas não presenciais. Em 2014: Você pretende exercer o magistério após o término do curso?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_70"
+nome_na_fonte = ["QE_I70"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022: Sua instituição ofereceu suporte para os estudantes superarem dificuldades tecnológicas de acesso às atividades não presenciais. Em 2014: Qual a principal razão para você ter escolhido a Licenciatura?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_71"
+nome_na_fonte = ["QE_I71"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022: As referências bibliográficas (livros, artigos, textos) necessárias às aulas continuaram acessíveis após o início da pandemia. Em 2014: Você já tem experiência profissional no magistério, qual a forma de contrato? Assinale a alternativa mais relevante para você."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_72"
+nome_na_fonte = ["QE_I72"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022: As atividades de pesquisa e/ou extensão que você participava antes do início da pandemia continuaram sendo ofertadas. Em 2014: Se você tem experiência no magistério, em qual etapa/modalidade atuou? Assinale a alternativa mais relevante para você."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_73"
+nome_na_fonte = ["QE_I73"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022: As atividades de estágio supervisionado puderam ser realizadas ao longo da pandemia Em 2014: Em que instituição você realizou seu estágio curricular obrigatório? Assinale a alternativa mais relevante para você."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_74"
+nome_na_fonte = ["QE_I74"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022: Os professores demonstraram domínio dos recursos tecnológicos que passaram a ser utilizados nas aulas não presenciais. Em 2014: Em qual turno você realizou o estágio curricular obrigatório?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_75"
+nome_na_fonte = ["QE_I75"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022: A didática dos seus professores foi adequada para as aulas não presenciais. Em 2014: Em qual etapa/modalidade de ensino você realizou seu estágio curricular obrigatório? Assinale a alternativa mais relevante para você."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_76"
+nome_na_fonte = ["QE_I76"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022: Os recursos tecnológicos e o acesso à internet que você possuía no início da pandemia eram adequados para acompanhar as aulas não presenciais. Em 2014: Quantas horas de estágio curricular obrigatório você integralizou?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_77"
+nome_na_fonte = ["QE_I77"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022: Durante a pandemia, você desenvolveu a capacidade de aprender por meio do ensino não presencial. Em 2014: Onde você pretende atuar daqui a cinco anos?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_78"
+nome_na_fonte = ["QE_I78"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022: A implementação de aulas não presenciais e uso de tecnologias digitais decorrentes da pandemia prejudicaram seu processo formativo. Em 2014: A fundamentação teórica oferecida no curso de Licenciatura foi suficiente para sua compreensão sobre a educação escolar e sua preparação para o exercício da docência?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_79"
+nome_na_fonte = ["QE_I79"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2022: As dificuldades geradas pela pandemia para a continuidade dos estudos levaram você a pensar em trancar ou desistir do curso. Em 2014: Você vivenciou, durante o curso de graduação, experiências pedagógicas que gostaria de proporcionar aos seus futuros alunos?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_80"
+nome_na_fonte = ["QE_I80"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "No decorrer do estágio curricular obrigatório, você teve suficiente orientação e supervisão de professores do seu curso? (A = Sim, durante todo o tempo; B = Sim, em grande parte do tempo; C = Apenas em algumas disciplinas/situações; D = Não)."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_81"
+nome_na_fonte = ["QE_I81"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "No decorrer do estágio curricular obrigatório, você teve adequado acompanhamento de um ou mais professores da instituição em que estagiou? (A = Sim, durante todo o tempo; B = Sim, em grande parte do tempo; C = Apenas em algumas disciplinas/situações; D = Não)."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_82"
+nome_na_fonte = ["QE_I82"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Com o início da pandemia sua instituição passou rapidamente a ofertar aulas não presenciais. (1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não se aplica; 8 = Não sei responder)."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_83"
+nome_na_fonte = ["QE_I83"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Sua instituição ofereceu suporte para os estudantes superarem dificuldades tecnológicas de acesso às atividades não presenciais. (1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não se aplica; 8 = Não sei responder)."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_84"
+nome_na_fonte = ["QE_I84"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "As referências bibliográficas (livros, artigos, textos) necessárias às aulas continuaram acessíveis após o início da pandemia. (1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não se aplica; 8 = Não sei responder)."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_85"
+nome_na_fonte = ["QE_I85"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "As atividades de pesquisa e/ou extensão que você participava antes do início da pandemia continuaram sendo ofertadas. (1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não se aplica; 8 = Não sei responder)."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_86"
+nome_na_fonte = ["QE_I86"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "As atividades de estágio supervisionado puderam ser realizadas ao longo da pandemia (1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não se aplica; 8 = Não sei responder)."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_87"
+nome_na_fonte = ["QE_I87"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Os professores demonstraram domínio dos recursos tecnológicos que passaram a ser utilizados nas aulas não presenciais. (1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não se aplica; 8 = Não sei responder)."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_88"
+nome_na_fonte = ["QE_I88"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "A didática dos seus professores foi adequada para as aulas não presenciais. (1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não se aplica; 8 = Não sei responder)."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_89"
+nome_na_fonte = ["QE_I89"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Os recursos tecnológicos e o acesso à internet que você possuía no início da pandemia eram adequados para acompanhar as aulas não presenciais. (1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não se aplica; 8 = Não sei responder)."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_90"
+nome_na_fonte = ["QE_I90"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Durante a pandemia, você desenvolveu a capacidade de aprender por meio do ensino não presencial. (1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não se aplica; 8 = Não sei responder)."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_91"
+nome_na_fonte = ["QE_I91"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "A implementação de aulas não presenciais e uso de tecnologias digitais decorrentes da pandemia prejudicaram seu processo formativo. (1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não se aplica; 8 = Não sei responder)."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_92"
+nome_na_fonte = ["QE_I92"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "As dificuldades geradas pela pandemia para a continuidade dos estudos levaram você a pensar em trancar ou desistir do curso. (1 = Discordo totalmente; 2 = Discordo; 3 = Discordo parcialmente; 4 = Concordo parcialmente; 5 = Concordo; 6 = Concordo totalmente; 7 = Não se aplica; 8 = Não sei responder)."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_93"
+nome_na_fonte = ["QE_I93"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário do estudante nas edições de 2004 a 2009; o enunciado muda entre as edições (aqui, 2008): Extensão."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_94"
+nome_na_fonte = ["QE_I94"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário do estudante nas edições de 2004 a 2009; o enunciado muda entre as edições (aqui, 2008): Monitoria."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_95"
+nome_na_fonte = ["QE_I95"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário do estudante nas edições de 2004 a 2009; o enunciado muda entre as edições (aqui, 2008): Seu curso apoia a participação dos estudantes em eventos de caráter científico (congressos, encontros, seminários etc.)?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_96"
+nome_na_fonte = ["QE_I96"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário do estudante nas edições de 2004 a 2009; o enunciado muda entre as edições (aqui, 2008): Como você avalia o nível de exigência do curso?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_97"
+nome_na_fonte = ["QE_I97"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário do estudante nas edições de 2004 a 2009; o enunciado muda entre as edições (aqui, 2008): Qual você considera a principal contribuição do curso?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_98"
+nome_na_fonte = ["QE_I98"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário do estudante nas edições de 2004 a 2009; o enunciado muda entre as edições (aqui, 2008): Como você avalia a contribuição do curso para sua formação?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_99"
+nome_na_fonte = ["QE_I99"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário do estudante nas edições de 2004 a 2009; o enunciado muda entre as edições (aqui, 2008): Atuação ética, com responsabilidade social, para a construção de uma sociedade includente e solidária."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_100"
+nome_na_fonte = ["QE_I100"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário do estudante nas edições de 2004 a 2009; o enunciado muda entre as edições (aqui, 2008): Organização, expressão e comunicação do pensamento."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_101"
+nome_na_fonte = ["QE_I101"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário do estudante nas edições de 2004 a 2009; o enunciado muda entre as edições (aqui, 2008): Raciocínio lógico e análise crítica."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_102"
+nome_na_fonte = ["QE_I102"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário do estudante nas edições de 2004 a 2009; o enunciado muda entre as edições (aqui, 2008): Compreensão de processos, tomada de decisão e resolução de problemas no âmbito de sua área de atuação."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_103"
+nome_na_fonte = ["QE_I103"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário do estudante nas edições de 2004 a 2009; o enunciado muda entre as edições (aqui, 2008): Atuação em equipes multi, pluri e interdisciplinares."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_104"
+nome_na_fonte = ["QE_I104"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário do estudante nas edições de 2004 a 2009; o enunciado muda entre as edições (aqui, 2008): Atuação profissional responsável em relação ao meio ambiente."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_105"
+nome_na_fonte = ["QE_I105"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário do estudante nas edições de 2004 a 2009; o enunciado muda entre as edições (aqui, 2008): Observação, interpretação e análise de dados e informações."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_106"
+nome_na_fonte = ["QE_I106"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário do estudante nas edições de 2004 a 2009; o enunciado muda entre as edições (aqui, 2008): Utilização de procedimentos de metodologia científica e de conhecimentos tecnológicos para a prática da profissão."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_107"
+nome_na_fonte = ["QE_I107"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário do estudante nas edições de 2004 a 2009; o enunciado muda entre as edições (aqui, 2008): Utilização de recursos de informática necessários para o exercício profissional."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_108"
+nome_na_fonte = ["QE_I108"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário do estudante nas edições de 2004 a 2009; o enunciado muda entre as edições (aqui, 2008): Assimilação crítica de novos conceitos científicos e de novas tecnologias."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_109"
+nome_na_fonte = ["QE_I109"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário do estudante nas edições de 2004 a 2009; o enunciado muda entre as edições (aqui, 2008): Qual o período em que você está matriculado?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_110"
+nome_na_fonte = ["QE_I110"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário do estudante nas edições de 2004 a 2009; o enunciado muda entre as edições (aqui, 2008): Entre as alternativas a seguir, assinale a que melhor expressa sua perspectiva profissional futura."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_111"
+nome_na_fonte = ["QE_I111"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário do estudante nas edições de 2004 a 2009; o enunciado muda entre as edições (aqui, 2008): Você quer ser professor?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_112"
+nome_na_fonte = ["QE_I112"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário do estudante nas edições de 2004 a 2009; o enunciado muda entre as edições (aqui, 2008): Você já teve experiência no magistério?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_113"
+nome_na_fonte = ["QE_I113"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário do estudante nas edições de 2004 a 2009; o enunciado muda entre as edições (aqui, 2008): Se a sua resposta na questão 112 foi afirmativa, onde você atua / atuou como professor?"
+
+[[coluna]]
+nome = "resposta_questionario_estudante_114"
+nome_na_fonte = ["QE_I114"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário do estudante nas edições de 2004 a 2009; o enunciado muda entre as edições (aqui, 2008): Qual foi a principal razão que levou você a escolher a Licenciatura? Escolha apenas a razão principal."
+
+[[coluna]]
+nome = "resposta_questionario_estudante_115"
+nome_na_fonte = ["QE_I115"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário do estudante nas edições de 2004 a 2009; o enunciado muda entre as edições (aqui, 2008): O seu curso oferece / ofereceu um conjunto de competências que vão facilitar sua tarefa de professor?"
+
+[[coluna]]
+nome = "resposta_percepcao_prova_01"
+nome_na_fonte = ["CO_RS_I1"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "1 - Qual o grau de dificuldade desta prova na parte de Formação Geral? (A = Muito fácil; B = Fácil; C = Médio; D = Difícil; E = Muito difícil; * = Resposta anulada; . = Sem resposta; Valor em branco= Resposta não válida)."
+
+[[coluna]]
+nome = "resposta_percepcao_prova_02"
+nome_na_fonte = ["CO_RS_I2"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "2 - Qual o grau de dificuldade desta prova na parte do Componente Específico? (A = Muito fácil; B = Fácil; C = Médio; D = Difícil; E = Muito difícil; * = Resposta anulada; . = Sem resposta; Valor em branco= Resposta não válida)."
+
+[[coluna]]
+nome = "resposta_percepcao_prova_03"
+nome_na_fonte = ["CO_RS_I3"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "3 - Considerando a extensão da prova, em relação ao tempo total, você considera que a prova foi: (A = Muito longa; B = Longa; C = Adequada; D = Curta; E = Muito curta; * = Resposta anulada; . = Sem resposta; Valor em branco= Resposta não válida)."
+
+[[coluna]]
+nome = "resposta_percepcao_prova_04"
+nome_na_fonte = ["CO_RS_I4"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "4 - Os enunciados das questões da prova na parte de Formação Geral estavam claros e objetivos? (A = Sim, todos; B = Sim, a maioria; C = Apenas cerca da metade; D = Poucos; E = Não, nenhum; * = Resposta anulada; . = Sem resposta; Valor em branco= Resposta não válida)."
+
+[[coluna]]
+nome = "resposta_percepcao_prova_05"
+nome_na_fonte = ["CO_RS_I5"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário; as alternativas de resposta mudam entre as edições (aqui, 2025): 5 - Os enunciados das questões na parte do Componente Específico estavam claros e objetivos? (A = Sim, todos; B = Sim, a maioria; C = Apenas cerca da metade; D = Poucos se apresentam; E = Não, nenhum; * = Resposta anulada; . = Sem resposta; Valor em branco= Resposta não válida)."
+
+[[coluna]]
+nome = "resposta_percepcao_prova_06"
+nome_na_fonte = ["CO_RS_I6"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "6 - As informações/instruções fornecidas para a resolução das questões foram suficientes para resolvê-las? (A = Sim, até excessivas; B = Sim, em todas elas; C = Sim, na maioria delas; D = Sim, somente em algumas; E = Não, em nenhuma delas; * = Resposta anulada; . = Sem resposta; Valor em branco= Resposta não válida)."
+
+[[coluna]]
+nome = "resposta_percepcao_prova_07"
+nome_na_fonte = ["CO_RS_I7"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Item do questionário; as alternativas de resposta mudam entre as edições (aqui, 2025): 7 - Você se deparou com alguma dificuldade ao responder à prova. Qual? (A = Desconhecimento do conteúdo; B = Forma diferente de abordagem do conteúdo; C = Espaço insuficiente para responder às questões; D = Falta de motivação para fazer a prova; E = Não tive qualquer tipo de dificuldade para responder à prova; * = Resposta anulada; . = Sem resposta; Valor em branco= Resposta não válida)."
+
+[[coluna]]
+nome = "resposta_percepcao_prova_08"
+nome_na_fonte = ["CO_RS_I8"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "8 - Considerando apenas as questões objetivas da prova, você percebeu que: (A = Não estudou ainda a maioria desses conteúdos; B = Estudou alguns desses conteúdos, mas não os aprendeu; C = Estudou a maioria desses conteúdos, mas não os aprendeu; D = Estudou e aprendeu muitos desses conteúdos; E = Estudou e aprendeu todos esses conteúdos; * = Resposta anulada; . = Sem resposta; Valor em branco= Resposta não válida)."
+
+[[coluna]]
+nome = "resposta_percepcao_prova_09"
+nome_na_fonte = ["CO_RS_I9"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "9 - Qual foi o tempo gasto por você para concluir a prova? (A = Menos de uma hora; B = Entre uma e duas horas; C = Entre duas e três horas; D = Entre três e quatro horas; E = Quatro horas e não consegui terminar; * = Resposta anulada; . = Sem resposta; Valor em branco= Resposta não válida)."
+
+[[coluna]]
+nome = "codigo_item"
+nome_na_fonte = ["CODIGO_ITEM"]
+tipo = "string"
+descricao = "Código do item (questão) no mapa de rotação dos itens por caderno (planilha de 2025, uma aba por área de avaliação)."
+
+[[coluna]]
+nome = "ordem_item"
+nome_na_fonte = ["ORDEM_ITEM"]
+tipo = "int32"
+descricao = "Ordem do item na sequência de referência do mapa de rotação, de 1 a 75."
+
+[[coluna]]
+nome = "posicao_item_caderno_01"
+nome_na_fonte = ["01"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Posição do item no caderno 1 da área (últimos dois dígitos de `codigo_caderno`: 01), no mapa de rotação; `-` quando o item não consta do caderno."
+
+[[coluna]]
+nome = "posicao_item_caderno_02"
+nome_na_fonte = ["02"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Posição do item no caderno 2 da área (últimos dois dígitos de `codigo_caderno`: 02), no mapa de rotação; `-` quando o item não consta do caderno."
+
+[[coluna]]
+nome = "posicao_item_caderno_03"
+nome_na_fonte = ["03"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Posição do item no caderno 3 da área (últimos dois dígitos de `codigo_caderno`: 03), no mapa de rotação; `-` quando o item não consta do caderno."
+
+[[coluna]]
+nome = "posicao_item_caderno_04"
+nome_na_fonte = ["04"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Posição do item no caderno 4 da área (últimos dois dígitos de `codigo_caderno`: 04), no mapa de rotação; `-` quando o item não consta do caderno."
+
+[[coluna]]
+nome = "posicao_item_caderno_05"
+nome_na_fonte = ["05"]
+tipo = "string"
+limpeza = "aparar"
+descricao = "Posição do item no caderno 5 da área (últimos dois dígitos de `codigo_caderno`: 05), no mapa de rotação; `-` quando o item não consta do caderno."
