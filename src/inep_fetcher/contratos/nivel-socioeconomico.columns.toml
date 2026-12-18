@@ -1,0 +1,194 @@
+# Contrato de colunas do dataset inep/nivel-socioeconomico.
+# Lido por inep_fetcher.lake.contrato(); descreve o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "nivel-socioeconomico"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_escola"
+nome_na_fonte = ["CO_ESCOLA", "ID_ESCOLA", "COD_ESCOLA"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código INEP da escola (8 dígitos). Cabeçalhos da fonte: `CO_ESCOLA` (2015 e 2019), `COD_ESCOLA` (planilha «Indicador INSE por escola», 2015) e `ID_ESCOLA` (2021 e 2023)."
+
+[[coluna]]
+nome = "nome_escola"
+nome_na_fonte = ["NOME_ESCOLA", "NO_ESCOLA"]
+tipo = "string"
+descricao = "Nome da escola, como a planilha publica."
+
+[[coluna]]
+nome = "codigo_uf"
+nome_na_fonte = ["CO_UF", "COD_ESTADO"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE (2 dígitos) da unidade da federação."
+
+[[coluna]]
+nome = "nome_uf"
+nome_na_fonte = ["NOME_UF", "NO_UF"]
+tipo = "string"
+descricao = "Nome da unidade da federação, como a planilha publica (por exemplo «São Paulo»)."
+
+[[coluna]]
+nome = "codigo_municipio_ibge"
+nome_na_fonte = ["CO_MUNICIPIO", "COD_MUNICIPIO"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE (7 dígitos) do município."
+
+[[coluna]]
+nome = "nome_municipio"
+nome_na_fonte = ["NOME_MUNICIPIO", "NO_MUNICIPIO"]
+tipo = "string"
+descricao = "Nome do município, como a planilha publica (em maiúsculas sem acento na planilha de 2015 por escola; com acento nas demais). Na planilha «INSE 2015» o cabeçalho `NOME_MUNICIPIO` traz, por erro da fonte, o código IBGE do município em vez do nome."
+
+[[coluna]]
+nome = "codigo_area"
+nome_na_fonte = ["ID_AREA"]
+tipo = "string"
+descricao = "Código da área da escola, só nas planilhas por escola de 2015 e 2019. Na planilha «INSE 2015» vale 0 para interior e 1 para capital; na planilha «Indicador INSE por escola» (2015) e na de 2019, 1 para capital e 2 para interior."
+
+[[coluna]]
+nome = "codigo_tipo_rede"
+nome_na_fonte = ["TP_DEPENDENCIA", "TP_TIPO_REDE", "ID_REDE"]
+tipo = "string"
+descricao = "Código da rede de ensino. 0 total; 1 federal; 2 estadual; 3 municipal; 4 privada; 5 estaduais e municipais somadas; 6 as três redes públicas somadas (5 e 6 só nas planilhas de agregados de 2019 a 2023). Cabeçalhos da fonte: `TP_TIPO_REDE` (2019 a 2023), `TP_DEPENDENCIA` (2015 e 2019 por escola) e `ID_REDE` (planilha «Indicador INSE por escola», 2015)."
+
+[[coluna]]
+nome = "codigo_tipo_localizacao"
+nome_na_fonte = ["TP_LOCALIZACAO", "ID_LOCALIZACAO"]
+tipo = "string"
+descricao = "Código da localização da escola: 0 total (só nos agregados de 2019 a 2023), 1 urbana, 2 rural. Cabeçalhos da fonte: `TP_LOCALIZACAO` e `ID_LOCALIZACAO` (planilha «Indicador INSE por escola», 2015)."
+
+[[coluna]]
+nome = "quantidade_alunos_inse"
+nome_na_fonte = ["QTD_ALUNOS_INSE"]
+tipo = "int32"
+unidade = "alunos"
+descricao = "Quantidade de alunos com INSE calculado no recorte da linha (escola, município, UF ou Brasil)."
+
+[[coluna]]
+nome = "inse_valor_absoluto"
+nome_na_fonte = ["INSE_VALOR_ABSOLUTO", "INSE - VALOR ABSOLUTO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos do INSE"
+descricao = "Valor do INSE da escola. A escala muda entre as edições: em 2015 vai de cerca de 9 a 77 (planilha «INSE 2015») e de 14 a 77 (planilha «Indicador INSE por escola»); na planilha por escola de 2019, de 2 a 7; a partir de 2021 o valor da escola vem em `inse_media`. Não compare valores de edições diferentes sem conferir a nota técnica do Inep."
+
+[[coluna]]
+nome = "inse_classificacao"
+nome_na_fonte = ["INSE_CLASSIFICACAO", "INSE - CLASSIFICAÇÃO"]
+tipo = "string"
+descricao = "Classificação do INSE da escola. Os rótulos mudam entre as edições: «Grupo 1» a «Grupo 6» (planilha «INSE 2015»); «Muito Baixo», «Baixo», «Médio Baixo», «Médio», «Médio Alto», «Alto» e «Muito Alto» (planilha «Indicador INSE por escola», 2015); «Nível I» a «Nível VII» (2019 a 2023)."
+
+[[coluna]]
+nome = "percentual_alunos_nivel_1"
+nome_na_fonte = ["PC_NIVEL_1"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de alunos do recorte da linha no nível 1 do INSE (de 2019 a 2023, os níveis I a VIII da escala do indicador; vazio quando o recorte não tem alunos nesse nível ou não é divulgado)."
+
+[[coluna]]
+nome = "percentual_alunos_nivel_2"
+nome_na_fonte = ["PC_NIVEL_2"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de alunos do recorte da linha no nível 2 do INSE (de 2019 a 2023, os níveis I a VIII da escala do indicador; vazio quando o recorte não tem alunos nesse nível ou não é divulgado)."
+
+[[coluna]]
+nome = "percentual_alunos_nivel_3"
+nome_na_fonte = ["PC_NIVEL_3"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de alunos do recorte da linha no nível 3 do INSE (de 2019 a 2023, os níveis I a VIII da escala do indicador; vazio quando o recorte não tem alunos nesse nível ou não é divulgado)."
+
+[[coluna]]
+nome = "percentual_alunos_nivel_4"
+nome_na_fonte = ["PC_NIVEL_4"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de alunos do recorte da linha no nível 4 do INSE (de 2019 a 2023, os níveis I a VIII da escala do indicador; vazio quando o recorte não tem alunos nesse nível ou não é divulgado)."
+
+[[coluna]]
+nome = "percentual_alunos_nivel_5"
+nome_na_fonte = ["PC_NIVEL_5"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de alunos do recorte da linha no nível 5 do INSE (de 2019 a 2023, os níveis I a VIII da escala do indicador; vazio quando o recorte não tem alunos nesse nível ou não é divulgado)."
+
+[[coluna]]
+nome = "percentual_alunos_nivel_6"
+nome_na_fonte = ["PC_NIVEL_6"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de alunos do recorte da linha no nível 6 do INSE (de 2019 a 2023, os níveis I a VIII da escala do indicador; vazio quando o recorte não tem alunos nesse nível ou não é divulgado)."
+
+[[coluna]]
+nome = "percentual_alunos_nivel_7"
+nome_na_fonte = ["PC_NIVEL_7"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de alunos do recorte da linha no nível 7 do INSE (de 2019 a 2023, os níveis I a VIII da escala do indicador; vazio quando o recorte não tem alunos nesse nível ou não é divulgado)."
+
+[[coluna]]
+nome = "percentual_alunos_nivel_8"
+nome_na_fonte = ["PC_NIVEL_8"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Percentual de alunos do recorte da linha no nível 8 do INSE (de 2019 a 2023, os níveis I a VIII da escala do indicador; vazio quando o recorte não tem alunos nesse nível ou não é divulgado)."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["SIGLA_UF", "SG_UF", "NOME_ESTADO"]
+tipo = "string"
+descricao = "Sigla da unidade da federação. Na planilha «Indicador INSE por escola» (2015) a sigla vem no cabeçalho `NOME_ESTADO`."
+
+[[coluna]]
+nome = "codigo_tipo_capital"
+nome_na_fonte = ["TP_CAPITAL"]
+tipo = "string"
+descricao = "Código do recorte capital/interior (2019 a 2023): 0 total, 1 capital, 2 interior."
+
+[[coluna]]
+nome = "inse_media"
+nome_na_fonte = ["MEDIA_INSE"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos do INSE"
+descricao = "Valor médio do INSE do recorte da linha (escola, município, UF ou Brasil), de 2019 a 2023, na escala de cerca de 2 a 7 dessas edições (as planilhas de agregados trazem 0 quando o recorte não tem alunos com INSE)."
+
+[[coluna]]
+nome = "ano_saeb"
+nome_na_fonte = ["NU_ANO_SAEB"]
+tipo = "int32"
+chave_cruzamento = true
+descricao = "Ano da edição do Saeb a que o INSE se refere, nas planilhas de 2021 e 2023 (as de 2015 e 2019 não trazem a coluna, e o lake as deixa nulas); onde existe, é igual à partição `ano` do lake."
+
+[[coluna]]
+nome = "descricao_area"
+nome_na_fonte = ["AREA"]
+tipo = "string"
+descricao = "Rótulo da área da escola: «Capital» ou «Interior» (planilha «Indicador INSE por escola», 2015)."
+
+[[coluna]]
+nome = "descricao_rede"
+nome_na_fonte = ["REDE"]
+tipo = "string"
+descricao = "Rótulo da rede de ensino: Federal, Estadual, Municipal ou Privada (planilha «Indicador INSE por escola», 2015)."
+
+[[coluna]]
+nome = "descricao_localizacao"
+nome_na_fonte = ["LOCALIZACAO"]
+tipo = "string"
+descricao = "Rótulo da localização da escola: «Urbana» ou «Rural» (planilha «Indicador INSE por escola», 2015)."

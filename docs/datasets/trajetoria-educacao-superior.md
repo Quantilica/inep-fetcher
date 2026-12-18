@@ -21,37 +21,20 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 33
+    colunas: 30
   unidades_de_medida:
-    Categoria Administrativa: código da categoria (sem unidade)
-    Organização Acadêmica: código da categoria (sem unidade)
-    Grau Acadêmico: código da categoria (sem unidade)
-    Modalidade de Ensino: código da categoria (sem unidade)
-    Código da Instituição: ano, código ou quantidade de alunos
-    Código do Curso de Graduação: ano, código ou quantidade de alunos
-    Código da Região Geográfica do Curso: ano, código ou quantidade de alunos
-    Código da Unidade Federativa do Curso: ano, código ou quantidade de alunos
-    Código do Município do Curso: ano, código ou quantidade de alunos
-    Código da área do Curso segundo a classificação CINE BRASIL: ano, código ou quantidade de alunos
-    Código da Grande Área do Curso segundo a classificação CINE BRASIL: ano, código ou quantidade de alunos
-    Ano de Ingresso: ano, código ou quantidade de alunos
-    Ano de Referência: ano, código ou quantidade de alunos
-    Prazo de Integralização em Anos: ano, código ou quantidade de alunos
-    Ano de Integralização do Curso: ano, código ou quantidade de alunos
-    Prazo de Acompanhamento do Curso em anos: ano, código ou quantidade de alunos
-    Ano Máximo de Acompanhamento do Curso: ano, código ou quantidade de alunos
-    Quantidade de Ingressantes no Curso: ano, código ou quantidade de alunos
-    Quantidade de Permanência no Curso no ano de referência: ano, código ou quantidade de alunos
-    Quantidade de Concluintes no Curso no ano de referência: ano, código ou quantidade de alunos
-    Quantidade de Desistência no Curso no ano de referência: ano, código ou quantidade de alunos
-    Quantidade de Falecimentos no Curso no ano de referência: ano, código ou quantidade de alunos
-    Indicadores de Trajetória - Taxa de Permanência - TAP: '%'
-    Indicadores de Trajetória - Taxa de Conclusão Acumulada - TCA: '%'
-    Indicadores de Trajetória - Taxa de Desistência Acumulada - TODA: '%'
-    Indicadores de Trajetória - Taxa de Conclusão Anual - TCAN: '%'
-    Indicadores de Trajetória - Taxa de Desistência Anual - TDAN: '%'
-    Indicadores de Trajetória - Taxa de Desistência Acumulada - TDA: '%'
-    Indicadores de Trajetória - Taxa de Desistência Anual - TADA: '%'
+    prazo_integralizacao_anos: anos
+    prazo_acompanhamento_anos: anos
+    quantidade_ingressantes: alunos
+    quantidade_permanencia: alunos
+    quantidade_concluintes: alunos
+    quantidade_desistencia: alunos
+    quantidade_falecimentos: alunos
+    taxa_permanencia: '%'
+    taxa_conclusao_acumulada: '%'
+    taxa_desistencia_acumulada: '%'
+    taxa_conclusao_anual: '%'
+    taxa_desistencia_anual: '%'
   dados_pessoais: nenhum
   eras: []
   revisado_em: '2026-11-15'
@@ -82,8 +65,8 @@ Indicadores de trajetória de curso de graduação do Inep: para cada curso e co
 | Estado no lake | convertido |
 | Partições | `ano` |
 | Chave | — |
-| Colunas | 33 |
-| Unidades de medida | `Categoria Administrativa`: código da categoria (sem unidade); `Organização Acadêmica`: código da categoria (sem unidade); `Grau Acadêmico`: código da categoria (sem unidade); `Modalidade de Ensino`: código da categoria (sem unidade); `Código da Instituição`: ano, código ou quantidade de alunos; `Código do Curso de Graduação`: ano, código ou quantidade de alunos; `Código da Região Geográfica do Curso`: ano, código ou quantidade de alunos; `Código da Unidade Federativa do Curso`: ano, código ou quantidade de alunos; `Código do Município do Curso`: ano, código ou quantidade de alunos; `Código da área do Curso segundo a classificação CINE BRASIL`: ano, código ou quantidade de alunos; `Código da Grande Área do Curso segundo a classificação CINE BRASIL`: ano, código ou quantidade de alunos; `Ano de Ingresso`: ano, código ou quantidade de alunos; `Ano de Referência`: ano, código ou quantidade de alunos; `Prazo de Integralização em Anos`: ano, código ou quantidade de alunos; `Ano de Integralização do Curso`: ano, código ou quantidade de alunos; `Prazo de Acompanhamento do Curso em anos`: ano, código ou quantidade de alunos; `Ano Máximo de Acompanhamento do Curso`: ano, código ou quantidade de alunos; `Quantidade de Ingressantes no Curso`: ano, código ou quantidade de alunos; `Quantidade de Permanência no Curso no ano de referência`: ano, código ou quantidade de alunos; `Quantidade de Concluintes no Curso no ano de referência`: ano, código ou quantidade de alunos; `Quantidade de Desistência no Curso no ano de referência`: ano, código ou quantidade de alunos; `Quantidade de Falecimentos no Curso no ano de referência`: ano, código ou quantidade de alunos; `Indicadores de Trajetória - Taxa de Permanência - TAP`: %; `Indicadores de Trajetória - Taxa de Conclusão Acumulada - TCA`: %; `Indicadores de Trajetória - Taxa de Desistência Acumulada - TODA`: %; `Indicadores de Trajetória - Taxa de Conclusão Anual - TCAN`: %; `Indicadores de Trajetória - Taxa de Desistência Anual - TDAN`: %; `Indicadores de Trajetória - Taxa de Desistência Acumulada - TDA`: %; `Indicadores de Trajetória - Taxa de Desistência Anual - TADA`: % |
+| Colunas | 30 |
+| Unidades de medida | `prazo_integralizacao_anos`: anos; `prazo_acompanhamento_anos`: anos; `quantidade_ingressantes`: alunos; `quantidade_permanencia`: alunos; `quantidade_concluintes`: alunos; `quantidade_desistencia`: alunos; `quantidade_falecimentos`: alunos; `taxa_permanencia`: %; `taxa_conclusao_acumulada`: %; `taxa_desistencia_acumulada`: %; `taxa_conclusao_anual`: %; `taxa_desistencia_anual`: % |
 | Dados pessoais | nenhum |
 | Eras | nenhuma |
 | Revisado em | 2026-11-15 |
@@ -98,78 +81,81 @@ Indicadores de trajetória de curso de graduação do Inep: para cada curso e co
 ## Conteúdo
 
 - Título das planilhas: "Indicadores de Trajetória de Curso de Graduação".
-- Cada linha é um curso de graduação de uma instituição, para uma coorte de ingresso e um ano de referência, com prazo de integralização e de acompanhamento do curso.
+- Cada linha é um curso de graduação de uma instituição, para uma coorte de ingresso e um ano de acompanhamento (`ano_acompanhamento`, o «Ano de Referência» da planilha), com prazo de integralização e de acompanhamento do curso.
+- A partição `ano` e a coluna `ano` são o ano de ingresso da coorte (cada arquivo traz uma coorte, acompanhada por vários anos até o fim do período do arquivo, por exemplo 2010 a 2019).
+- As quantidades (`quantidade_permanencia`, `quantidade_concluintes`, `quantidade_desistencia`, `quantidade_falecimentos`) são do ano de acompanhamento, e as taxas as relacionam com os ingressantes da coorte: a taxa de permanência, a de conclusão acumulada e a de desistência acumulada somam 100% em cada linha.
 
 Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 2026-11-15):
 
 | Ano | Arquivos (colunas) |
 |---|---|
-| 2010 | `indicadores_trajetoria_educacao_superior` (31) |
-| 2011 | `indicadores_trajetoria_educacao_superior` (31) |
-| 2012 | `indicadores_trajetoria_educacao_superior` (31) |
-| 2013 | `indicadores_trajetoria_educacao_superior` (31) |
-| 2014 | `indicadores_trajetoria_educacao_superior` (31) |
-| 2015 | `indicadores_trajetoria_educacao_superior` (31) |
-| 2016 | `indicadores_trajetoria_educacao_superior` (31) |
-| 2017 | `indicadores_trajetoria_educacao_superior` (31) |
-| 2018 | `indicadores_trajetoria_educacao_superior` (31) |
-| 2019 | `indicadores_trajetoria_educacao_superior` (31) |
-| 2020 | `indicadores_trajetoria_educacao_superior` (31) |
+| 2010 | `indicadores_trajetoria_educacao_superior` (30) |
+| 2011 | `indicadores_trajetoria_educacao_superior` (30) |
+| 2012 | `indicadores_trajetoria_educacao_superior` (30) |
+| 2013 | `indicadores_trajetoria_educacao_superior` (30) |
+| 2014 | `indicadores_trajetoria_educacao_superior` (30) |
+| 2015 | `indicadores_trajetoria_educacao_superior` (30) |
+| 2016 | `indicadores_trajetoria_educacao_superior` (30) |
+| 2017 | `indicadores_trajetoria_educacao_superior` (30) |
+| 2018 | `indicadores_trajetoria_educacao_superior` (30) |
+| 2019 | `indicadores_trajetoria_educacao_superior` (30) |
+| 2020 | `indicadores_trajetoria_educacao_superior` (30) |
 
 ## Variáveis
 
-A fonte não publica dicionário de variáveis para estes indicadores: o significado de cada coluna está no título da planilha, nos cabeçalhos e nas notas de rodapé. A descrição de cada coluna abaixo é derivada do nome da coluna no lake, que reúne os níveis do cabeçalho da planilha separados por ` - `.
-A coluna *Arquivos* diz de que arquivo do lake vem a coluna (o nome do arquivo sem o ano); a coluna *Período* diz em que edições ela existe.
+A fonte não publica dicionário de variáveis para estes indicadores: o significado de cada coluna vem do título da planilha, dos cabeçalhos e das notas de rodapé, e as descrições abaixo foram escritas a partir deles. A coluna *Na fonte* traz o cabeçalho da planilha (todos os que a fonte usou nas edições, quando mudaram) e a coluna *Período* diz em que edições a coluna existe.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `Código da Instituição` | `Código da Instituição` | inteiro | Coluna «Código da Instituição» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo |
-| `Nome da Instituição` | `Nome da Instituição` | texto | Coluna «Nome da Instituição» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo |
-| `Categoria Administrativa` | `Categoria Administrativa` | inteiro | Coluna «Categoria Administrativa» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo |
-| `Organização Acadêmica` | `Organização Acadêmica` | inteiro | Coluna «Organização Acadêmica» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo |
-| `Código do Curso de Graduação` | `Código do Curso de Graduação` | inteiro | Coluna «Código do Curso de Graduação» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo |
-| `Nome do Curso de Graduação` | `Nome do Curso de Graduação` | texto | Coluna «Nome do Curso de Graduação» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo |
-| `Código da Região Geográfica do Curso` | `Código da Região Geográfica do Curso` | inteiro | Coluna «Código da Região Geográfica do Curso» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo |
-| `Código da Unidade Federativa do Curso` | `Código da Unidade Federativa do Curso` | inteiro | Coluna «Código da Unidade Federativa do Curso» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo |
-| `Código do Município do Curso` | `Código do Município do Curso` | inteiro | Coluna «Código do Município do Curso» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo |
-| `Grau Acadêmico` | `Grau Acadêmico` | inteiro | Coluna «Grau Acadêmico» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo |
-| `Modalidade de Ensino` | `Modalidade de Ensino` | inteiro | Coluna «Modalidade de Ensino» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo |
-| `Código da área do Curso segundo a classificação CINE BRASIL` | `Código da área do Curso segundo a classificação CINE BRASIL` | texto | Coluna «Código da área do Curso segundo a classificação CINE BRASIL» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo |
-| `Nome da área do Curso segundo a classificação CINE BRASIL` | `Nome da área do Curso segundo a classificação CINE BRASIL` | texto | Coluna «Nome da área do Curso segundo a classificação CINE BRASIL» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo |
-| `Código da Grande Área do Curso segundo a classificação CINE BRASIL` | `Código da Grande Área do Curso segundo a classificação CINE BRASIL` | texto | Coluna «Código da Grande Área do Curso segundo a classificação CINE BRASIL» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo |
-| `Nome da Grande Área do Curso segundo a classificação CINE BRASIL` | `Nome da Grande Área do Curso segundo a classificação CINE BRASIL` | texto | Coluna «Nome da Grande Área do Curso segundo a classificação CINE BRASIL» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo |
-| `Ano de Ingresso` | `Ano de Ingresso` | inteiro | Coluna «Ano de Ingresso» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo |
-| `Ano de Referência` | `Ano de Referência` | inteiro | Coluna «Ano de Referência» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo |
-| `Prazo de Integralização em Anos` | `Prazo de Integralização em Anos` | inteiro | Coluna «Prazo de Integralização em Anos» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo |
-| `Ano de Integralização do Curso` | `Ano de Integralização do Curso` | inteiro | Coluna «Ano de Integralização do Curso» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo |
-| `Prazo de Acompanhamento do Curso em anos` | `Prazo de Acompanhamento do Curso em anos` | inteiro | Coluna «Prazo de Acompanhamento do Curso em anos» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo |
-| `Ano Máximo de Acompanhamento do Curso` | `Ano Máximo de Acompanhamento do Curso` | inteiro | Coluna «Ano Máximo de Acompanhamento do Curso» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo |
-| `Quantidade de Ingressantes no Curso` | `Quantidade de Ingressantes no Curso` | inteiro | Coluna «Quantidade de Ingressantes no Curso» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo |
-| `Quantidade de Permanência no Curso no ano de referência` | `Quantidade de Permanência no Curso no ano de referência` | inteiro | Coluna «Quantidade de Permanência no Curso no ano de referência» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo |
-| `Quantidade de Concluintes no Curso no ano de referência` | `Quantidade de Concluintes no Curso no ano de referência` | inteiro | Coluna «Quantidade de Concluintes no Curso no ano de referência» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo |
-| `Quantidade de Desistência no Curso no ano de referência` | `Quantidade de Desistência no Curso no ano de referência` | inteiro | Coluna «Quantidade de Desistência no Curso no ano de referência» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo |
-| `Quantidade de Falecimentos no Curso no ano de referência` | `Quantidade de Falecimentos no Curso no ano de referência` | inteiro | Coluna «Quantidade de Falecimentos no Curso no ano de referência» da planilha; descrição derivada do cabeçalho, que a fonte não explica à parte | — | todo |
-| `Indicadores de Trajetória - Taxa de Permanência - TAP` | `Indicadores de Trajetória - Taxa de Permanência - TAP` | decimal | Valor de «Indicadores de Trajetória» no recorte «Taxa de Permanência › TAP»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo |
-| `Indicadores de Trajetória - Taxa de Conclusão Acumulada - TCA` | `Indicadores de Trajetória - Taxa de Conclusão Acumulada - TCA` | decimal | Valor de «Indicadores de Trajetória» no recorte «Taxa de Conclusão Acumulada › TCA»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo |
-| `Indicadores de Trajetória - Taxa de Desistência Acumulada - TODA` | `Indicadores de Trajetória - Taxa de Desistência Acumulada - TODA` | decimal | Valor de «Indicadores de Trajetória» no recorte «Taxa de Desistência Acumulada › TODA»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2010 |
-| `Indicadores de Trajetória - Taxa de Conclusão Anual - TCAN` | `Indicadores de Trajetória - Taxa de Conclusão Anual - TCAN` | decimal | Valor de «Indicadores de Trajetória» no recorte «Taxa de Conclusão Anual › TCAN»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | todo |
-| `Indicadores de Trajetória - Taxa de Desistência Anual - TDAN` | `Indicadores de Trajetória - Taxa de Desistência Anual - TDAN` | decimal | Valor de «Indicadores de Trajetória» no recorte «Taxa de Desistência Anual › TDAN»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2010 a 2015 |
-| `Indicadores de Trajetória - Taxa de Desistência Acumulada - TDA` | `Indicadores de Trajetória - Taxa de Desistência Acumulada - TDA` | decimal | Valor de «Indicadores de Trajetória» no recorte «Taxa de Desistência Acumulada › TDA»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2011 a 2020 |
-| `Indicadores de Trajetória - Taxa de Desistência Anual - TADA` | `Indicadores de Trajetória - Taxa de Desistência Anual - TADA` | decimal | Valor de «Indicadores de Trajetória» no recorte «Taxa de Desistência Anual › TADA»; descrição derivada do cabeçalho da planilha, que a fonte não explica à parte | — | 2016 a 2020 |
+| `codigo_instituicao` | `Código da Instituição` | texto | Código da instituição de educação superior (código do Censo da Educação Superior). | — | 2010 a 2020 |
+| `nome_instituicao` | `Nome da Instituição` | texto | Nome da instituição de educação superior, como a planilha publica. | — | 2010 a 2020 |
+| `codigo_categoria_administrativa` | `Categoria Administrativa` | texto | Código da categoria administrativa da instituição, na codificação do Censo da Educação Superior: 1 pública federal, 2 pública estadual, 3 pública municipal, 4 privada com fins lucrativos, 5 privada sem fins lucrativos, 7 especial (a planilha traz só os códigos 1 a 5 e 7). | — | 2010 a 2020 |
+| `codigo_organizacao_academica` | `Organização Acadêmica` | texto | Código da organização acadêmica da instituição, na codificação do Censo da Educação Superior: 1 universidade, 2 centro universitário, 3 faculdade, 4 instituto federal de educação, ciência e tecnologia, 5 centro federal de educação tecnológica. | — | 2010 a 2020 |
+| `codigo_curso` | `Código do Curso de Graduação` | texto | Código do curso de graduação (código do curso no Censo da Educação Superior; a planilha traz um inteiro, sem zeros à esquerda). | — | 2010 a 2020 |
+| `nome_curso` | `Nome do Curso de Graduação` | texto | Nome do curso de graduação, como a planilha publica. | — | 2010 a 2020 |
+| `codigo_regiao_geografica` | `Código da Região Geográfica do Curso` | texto | Código IBGE da grande região onde o curso funciona (1 Norte, 2 Nordeste, 3 Sudeste, 4 Sul, 5 Centro-Oeste); vazio nos cursos a distância, que a planilha não localiza. | — | 2010 a 2020 |
+| `codigo_uf` | `Código da Unidade Federativa do Curso` | texto | Código IBGE (2 dígitos) da unidade da federação do curso; vazio nos cursos a distância, que a planilha não localiza. | — | 2010 a 2020 |
+| `codigo_municipio_ibge` | `Código do Município do Curso` | texto | Código IBGE (7 dígitos) do município do curso; vazio nos cursos a distância, que a planilha não localiza. | — | 2010 a 2020 |
+| `codigo_grau_academico` | `Grau Acadêmico` | texto | Código do grau acadêmico do curso, na codificação do Censo da Educação Superior: 1 bacharelado, 2 licenciatura, 3 tecnológico. | — | 2010 a 2020 |
+| `codigo_modalidade_ensino` | `Modalidade de Ensino` | texto | Código da modalidade de ensino do curso, na codificação do Censo da Educação Superior: 1 presencial, 2 a distância. | — | 2010 a 2020 |
+| `codigo_area_cine_brasil` | `Código da área do Curso segundo a classificação CINE BRASIL` | texto | Código da área do curso segundo a classificação CINE Brasil (código de sete caracteres, como `0413A01`; um dos caracteres pode ser uma letra, por isso é texto). | — | 2010 a 2020 |
+| `nome_area_cine_brasil` | `Nome da área do Curso segundo a classificação CINE BRASIL` | texto | Nome da área do curso segundo a classificação CINE Brasil. | — | 2010 a 2020 |
+| `codigo_grande_area_cine_brasil` | `Código da Grande Área do Curso segundo a classificação CINE BRASIL` | texto | Código da grande área do curso segundo a classificação CINE Brasil (dois dígitos, de `01` a `10`, com zero à esquerda). | — | 2010 a 2020 |
+| `nome_grande_area_cine_brasil` | `Nome da Grande Área do Curso segundo a classificação CINE BRASIL` | texto | Nome da grande área do curso segundo a classificação CINE Brasil. | — | 2010 a 2020 |
+| `ano` | `Ano de Ingresso` | inteiro | Ano de ingresso da coorte acompanhada; é igual à partição `ano` do lake. | — | — |
+| `ano_acompanhamento` | `Ano de Referência` | inteiro | Ano de referência do acompanhamento: o ano do calendário a que se referem as quantidades de permanência, conclusão, desistência e falecimento da linha (vai do ano de ingresso ao fim do período do arquivo). | — | 2010 a 2020 |
+| `prazo_integralizacao_anos` | `Prazo de Integralização em Anos` | inteiro | Prazo de integralização do curso, em anos (tempo previsto para concluir). | anos | 2010 a 2020 |
+| `ano_integralizacao_curso` | `Ano de Integralização do Curso` | inteiro | Último ano do prazo de integralização da coorte (ano de ingresso mais o prazo de integralização, menos um). | — | 2010 a 2020 |
+| `prazo_acompanhamento_anos` | `Prazo de Acompanhamento do Curso em anos` | inteiro | Prazo de acompanhamento da coorte, em anos contados do ano de ingresso: o prazo de integralização somado a um período adicional que a fonte define por curso. | anos | 2010 a 2020 |
+| `ano_maximo_acompanhamento` | `Ano Máximo de Acompanhamento do Curso` | inteiro | Último ano em que a coorte é acompanhada (ano de ingresso mais o prazo de acompanhamento, menos um). | — | 2010 a 2020 |
+| `quantidade_ingressantes` | `Quantidade de Ingressantes no Curso` | inteiro | Quantidade de ingressantes da coorte no curso (alunos que ingressaram no ano de ingresso). | alunos | 2010 a 2020 |
+| `quantidade_permanencia` | `Quantidade de Permanência no Curso no ano de referência` | inteiro | Quantidade de alunos da coorte que permanecem matriculados no curso no ano de acompanhamento. | alunos | 2010 a 2020 |
+| `quantidade_concluintes` | `Quantidade de Concluintes no Curso no ano de referência` | inteiro | Quantidade de alunos da coorte que concluíram o curso no ano de acompanhamento. | alunos | 2010 a 2020 |
+| `quantidade_desistencia` | `Quantidade de Desistência no Curso no ano de referência` | inteiro | Quantidade de alunos da coorte que desistiram do curso no ano de acompanhamento. | alunos | 2010 a 2020 |
+| `quantidade_falecimentos` | `Quantidade de Falecimentos no Curso no ano de referência` | inteiro | Quantidade de alunos da coorte falecidos no ano de acompanhamento. | alunos | 2010 a 2020 |
+| `taxa_permanencia` | `Indicadores de Trajetória - Taxa de Permanência - TAP` | número | Taxa de permanência (TAP): percentual dos ingressantes da coorte que permanecem no curso no ano de acompanhamento. | % | 2010 a 2020 |
+| `taxa_conclusao_acumulada` | `Indicadores de Trajetória - Taxa de Conclusão Acumulada - TCA` | número | Taxa de conclusão acumulada (TCA): percentual dos ingressantes da coorte que concluíram o curso até o ano de acompanhamento. | % | 2010 a 2020 |
+| `taxa_desistencia_acumulada` | `Indicadores de Trajetória - Taxa de Desistência Acumulada - TODA` / `Indicadores de Trajetória - Taxa de Desistência Acumulada - TDA` | número | Taxa de desistência acumulada: percentual dos ingressantes da coorte que desistiram do curso até o ano de acompanhamento. O arquivo da coorte de 2010 rotula o indicador como TODA; os das coortes de 2011 a 2020, como TDA. | % | 2010 a 2020 |
+| `taxa_conclusao_anual` | `Indicadores de Trajetória - Taxa de Conclusão Anual - TCAN` | número | Taxa de conclusão anual (TCAN): percentual dos ingressantes da coorte que concluíram o curso no próprio ano de acompanhamento. | % | 2010 a 2020 |
+| `taxa_desistencia_anual` | `Indicadores de Trajetória - Taxa de Desistência Anual - TDAN` / `Indicadores de Trajetória - Taxa de Desistência Anual - TADA` | número | Taxa de desistência anual: percentual dos ingressantes da coorte que desistiram do curso no próprio ano de acompanhamento. Os arquivos das coortes de 2010 a 2015 rotulam o indicador como TDAN; os de 2016 a 2020, como TADA. | % | 2010 a 2020 |
 
 ## No lake
 
+- **Parquet tipado, com nomes descritivos.** O conversor grava cada coluna com o tipo do contrato de colunas do dataset (`quantilica.schema_version` 2; texto, inteiros, decimais, datas e lógicos, sem coluna nula) e com o nome descritivo da primeira coluna da tabela *Variáveis*; a coluna *Na fonte* lista os nomes que a fonte usa (e o lake anterior, em texto, gravava em minúsculas). Códigos e identificadores seguem como texto, com os zeros à esquerda.
 - Dataset `inep/trajetoria-educacao-superior`, particionado por `ano` (tirado do nome do arquivo de origem)
 - Um Parquet por planilha. O conversor acha o cabeçalho real, junta os níveis num nome só (` - `), tira título, notas e rodapé e tipa as colunas (número ou texto).
 - Nesta documentação, o esquema de referência vem de conversão local, com o conversor atual, dos arquivos do catálogo.
-- Nomes de coluna saem como estão na planilha (com maiúsculas, acentos e espaços). Nesta página, espaços nas pontas foram removidos e `|` virou `/`, porque a verificação da documentação não os aceita.
+- Os nomes das colunas são os do contrato de colunas do dataset (descritivos, em minúsculas, sem acento); a coluna *Na fonte* da tabela *Variáveis* lista os cabeçalhos da planilha que alimentam cada uma. Cabeçalhos que a fonte escreveu de forma diferente em edições distintas para o mesmo conceito alimentam uma só coluna. Remissões de nota no fim do cabeçalho (`*`, `¹`) já saem na leitura da planilha, e os marcadores de sem dado (`--`, `-`, `...`, `*`, `***`) viram nulo.
 
 ## Cuidados de uso
 
-- **Os nomes de coluna mudam entre edições.** Os títulos das planilhas e os níveis do cabeçalho variam; junte edições pelo nome e confira a coluna *Período*.
-- **Tipos mistos.** Uma coluna que aparece com mais de um tipo no esquema (número e texto) é número em umas edições e texto em outras, por exemplo por causa de marcadores de ausência ou sigilo da planilha; faça o cast ao empilhar.
+- **Cursos a distância não têm localização.** Nos cursos a distância (`codigo_modalidade_ensino` igual a `2`) a planilha deixa vazios a região, a UF e o município do curso; `codigo_regiao_geografica`, `codigo_uf` e `codigo_municipio_ibge` ficam nulos nessas linhas.
+- **Códigos em texto.** Os códigos de categoria administrativa, organização acadêmica, grau, modalidade e região são inteiros pequenos na planilha, mas ficam em texto no lake, como os demais códigos; o código da área CINE Brasil mistura dígitos e letra (`0413A01`, `0311E01`) e o da grande área tem zero à esquerda (`01` a `10`).
+- **Indicadores com dois rótulos.** A planilha da coorte de 2010 rotula a desistência acumulada como «TODA» e as demais, «TDA»; a desistência anual aparece como «TDAN» nas coortes de 2010 a 2015 e como «TADA» nas de 2016 a 2020. O contrato junta cada par numa só coluna (`taxa_desistencia_acumulada`, `taxa_desistencia_anual`); confira a coluna *Período*.
+- **Um conceito, um nome.** O contrato junta numa só coluna os cabeçalhos que a fonte escreveu de forma diferente em cada edição; confira a coluna *Período* para saber em que edições a coluna existe e a nota técnica do Inep quando a definição do indicador mudou.
+- **Tipos fixos.** Cada coluna tem um só tipo em todos os arquivos (contrato de colunas): percentuais e médias em `float64` (unidade na tabela *Variáveis*), contagens em inteiros, códigos e identificadores em texto. Ausência de dado vira nulo; valor que não converte, acima de 0,1% das linhas do arquivo, derruba a conversão.
 - **Colunas de identificação variam por recorte.** Os arquivos de Brasil, regiões e UFs, de municípios e de escolas têm colunas diferentes; as linhas de totais (Brasil, região) convivem com as de UF no mesmo arquivo.
-- **Descrições derivadas do cabeçalho.** A fonte não traz dicionário; consulte o título e as notas da planilha de origem e a nota técnica do Inep para a definição do indicador.
+- **Descrições escritas à mão.** A fonte não traz dicionário; as descrições foram escritas a partir do título e dos cabeçalhos da planilha. Consulte a nota técnica do Inep para a definição exata do indicador.
 
 ## Exemplos
 
@@ -179,7 +165,7 @@ Primeiras linhas do arquivo `indicadores_trajetoria_educacao_superior_2020_2024.
 import duckdb
 
 duckdb.sql("""
-    SELECT "Código da Instituição", "Nome da Instituição", "Categoria Administrativa"
+    SELECT codigo_instituicao, nome_instituicao, codigo_categoria_administrativa
     FROM read_parquet('lake/inep/trajetoria-educacao-superior/ano=2020/indicadores-trajetoria-educacao-superior-indicadores-trajetoria-es-2020-2024__indicadores_trajetoria_educacao_superior_2020_2024.parquet')
     LIMIT 10
 """).show()

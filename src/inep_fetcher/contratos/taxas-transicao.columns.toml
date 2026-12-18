@@ -1,0 +1,569 @@
+# Contrato de colunas do dataset inep/taxas-transicao.
+# Lido por inep_fetcher.lake.contrato(); descreve o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "taxas-transicao"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "periodo_transicao"
+nome_na_fonte = ["Ano"]
+tipo = "string"
+descricao = "Par de anos consecutivos que a transição cobre, no formato «2007/2008» (ano de origem e ano seguinte). O lake guarda o primeiro ano na partição `ano`."
+
+[[coluna]]
+nome = "unidade_geografica"
+nome_na_fonte = ["Unidade Geográfica"]
+tipo = "string"
+descricao = "Unidade geográfica da linha: Brasil, grande região ou UF, pelo nome (arquivos de Brasil, regiões e UFs a partir de 2017)."
+
+[[coluna]]
+nome = "localizacao"
+nome_na_fonte = ["Localização"]
+tipo = "string"
+descricao = "Localização das escolas do recorte: urbana, rural ou total."
+
+[[coluna]]
+nome = "dependencia_administrativa"
+nome_na_fonte = ["Dependência Administrativa"]
+tipo = "string"
+descricao = "Dependência administrativa das escolas do recorte: federal, estadual, municipal, privada, pública ou total, conforme a planilha."
+
+[[coluna]]
+nome = "taxa_promocao_fundamental_total"
+nome_na_fonte = ["Taxa de Promoção - Ensino Fundamental - Total"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de promoção na etapa «Ensino Fundamental», recorte «total da etapa»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam em série ou ano superior (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_promocao_fundamental_anos_iniciais"
+nome_na_fonte = ["Taxa de Promoção - Ensino Fundamental - Anos Iniciais"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de promoção na etapa «Ensino Fundamental», recorte «anos iniciais (1º ao 5º ano)»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam em série ou ano superior (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_promocao_fundamental_anos_finais"
+nome_na_fonte = ["Taxa de Promoção - Ensino Fundamental - Anos Finais"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de promoção na etapa «Ensino Fundamental», recorte «anos finais (6º ao 9º ano)»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam em série ou ano superior (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_promocao_fundamental_ano_1"
+nome_na_fonte = ["Taxa de Promoção - Ensino Fundamental - 1º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de promoção na etapa «Ensino Fundamental», recorte «1º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam em série ou ano superior (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_promocao_fundamental_ano_2"
+nome_na_fonte = ["Taxa de Promoção - Ensino Fundamental - 2º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de promoção na etapa «Ensino Fundamental», recorte «2º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam em série ou ano superior (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_promocao_fundamental_ano_3"
+nome_na_fonte = ["Taxa de Promoção - Ensino Fundamental - 3º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de promoção na etapa «Ensino Fundamental», recorte «3º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam em série ou ano superior (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_promocao_fundamental_ano_4"
+nome_na_fonte = ["Taxa de Promoção - Ensino Fundamental - 4º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de promoção na etapa «Ensino Fundamental», recorte «4º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam em série ou ano superior (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_promocao_fundamental_ano_5"
+nome_na_fonte = ["Taxa de Promoção - Ensino Fundamental - 5º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de promoção na etapa «Ensino Fundamental», recorte «5º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam em série ou ano superior (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_promocao_fundamental_ano_6"
+nome_na_fonte = ["Taxa de Promoção - Ensino Fundamental - 6º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de promoção na etapa «Ensino Fundamental», recorte «6º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam em série ou ano superior (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_promocao_fundamental_ano_7"
+nome_na_fonte = ["Taxa de Promoção - Ensino Fundamental - 7º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de promoção na etapa «Ensino Fundamental», recorte «7º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam em série ou ano superior (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_promocao_fundamental_ano_8"
+nome_na_fonte = ["Taxa de Promoção - Ensino Fundamental - 8º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de promoção na etapa «Ensino Fundamental», recorte «8º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam em série ou ano superior (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_promocao_fundamental_ano_9"
+nome_na_fonte = ["Taxa de Promoção - Ensino Fundamental - 9º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de promoção na etapa «Ensino Fundamental», recorte «9º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam em série ou ano superior (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_promocao_medio_total"
+nome_na_fonte = ["Taxa de Promoção - Ensino Médio - Total"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de promoção na etapa «Ensino Médio», recorte «total da etapa»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam em série ou ano superior (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_promocao_medio_serie_1"
+nome_na_fonte = ["Taxa de Promoção - Ensino Médio - 1ª série"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de promoção na etapa «Ensino Médio», recorte «1ª série»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam em série ou ano superior (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_promocao_medio_serie_2"
+nome_na_fonte = ["Taxa de Promoção - Ensino Médio - 2ª série"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de promoção na etapa «Ensino Médio», recorte «2ª série»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam em série ou ano superior (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_promocao_medio_serie_3"
+nome_na_fonte = ["Taxa de Promoção - Ensino Médio - 3ª série"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de promoção na etapa «Ensino Médio», recorte «3ª série»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam em série ou ano superior (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_repetencia_fundamental_total"
+nome_na_fonte = ["Taxa de Repetência - Ensino Fundamental - Total"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de repetência na etapa «Ensino Fundamental», recorte «total da etapa»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam na mesma série ou ano (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_repetencia_fundamental_anos_iniciais"
+nome_na_fonte = ["Taxa de Repetência - Ensino Fundamental - Anos Iniciais"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de repetência na etapa «Ensino Fundamental», recorte «anos iniciais (1º ao 5º ano)»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam na mesma série ou ano (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_repetencia_fundamental_anos_finais"
+nome_na_fonte = ["Taxa de Repetência - Ensino Fundamental - Anos Finais"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de repetência na etapa «Ensino Fundamental», recorte «anos finais (6º ao 9º ano)»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam na mesma série ou ano (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_repetencia_fundamental_ano_1"
+nome_na_fonte = ["Taxa de Repetência - Ensino Fundamental - 1º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de repetência na etapa «Ensino Fundamental», recorte «1º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam na mesma série ou ano (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_repetencia_fundamental_ano_2"
+nome_na_fonte = ["Taxa de Repetência - Ensino Fundamental - 2º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de repetência na etapa «Ensino Fundamental», recorte «2º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam na mesma série ou ano (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_repetencia_fundamental_ano_3"
+nome_na_fonte = ["Taxa de Repetência - Ensino Fundamental - 3º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de repetência na etapa «Ensino Fundamental», recorte «3º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam na mesma série ou ano (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_repetencia_fundamental_ano_4"
+nome_na_fonte = ["Taxa de Repetência - Ensino Fundamental - 4º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de repetência na etapa «Ensino Fundamental», recorte «4º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam na mesma série ou ano (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_repetencia_fundamental_ano_5"
+nome_na_fonte = ["Taxa de Repetência - Ensino Fundamental - 5º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de repetência na etapa «Ensino Fundamental», recorte «5º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam na mesma série ou ano (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_repetencia_fundamental_ano_6"
+nome_na_fonte = ["Taxa de Repetência - Ensino Fundamental - 6º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de repetência na etapa «Ensino Fundamental», recorte «6º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam na mesma série ou ano (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_repetencia_fundamental_ano_7"
+nome_na_fonte = ["Taxa de Repetência - Ensino Fundamental - 7º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de repetência na etapa «Ensino Fundamental», recorte «7º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam na mesma série ou ano (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_repetencia_fundamental_ano_8"
+nome_na_fonte = ["Taxa de Repetência - Ensino Fundamental - 8º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de repetência na etapa «Ensino Fundamental», recorte «8º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam na mesma série ou ano (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_repetencia_fundamental_ano_9"
+nome_na_fonte = ["Taxa de Repetência - Ensino Fundamental - 9º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de repetência na etapa «Ensino Fundamental», recorte «9º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam na mesma série ou ano (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_repetencia_medio_total"
+nome_na_fonte = ["Taxa de Repetência - Ensino Médio - Total"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de repetência na etapa «Ensino Médio», recorte «total da etapa»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam na mesma série ou ano (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_repetencia_medio_serie_1"
+nome_na_fonte = ["Taxa de Repetência - Ensino Médio - 1ª série"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de repetência na etapa «Ensino Médio», recorte «1ª série»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam na mesma série ou ano (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_repetencia_medio_serie_2"
+nome_na_fonte = ["Taxa de Repetência - Ensino Médio - 2ª série"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de repetência na etapa «Ensino Médio», recorte «2ª série»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam na mesma série ou ano (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_repetencia_medio_serie_3"
+nome_na_fonte = ["Taxa de Repetência - Ensino Médio - 3ª série"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de repetência na etapa «Ensino Médio», recorte «3ª série»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam na mesma série ou ano (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_evasao_fundamental_total"
+nome_na_fonte = ["Taxa de Evasão - Ensino Fundamental - Total"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de evasão na etapa «Ensino Fundamental», recorte «total da etapa»: percentual de alunos matriculados no recorte no primeiro ano do par que não se matriculam no ano seguinte (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_evasao_fundamental_anos_iniciais"
+nome_na_fonte = ["Taxa de Evasão - Ensino Fundamental - Anos Iniciais"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de evasão na etapa «Ensino Fundamental», recorte «anos iniciais (1º ao 5º ano)»: percentual de alunos matriculados no recorte no primeiro ano do par que não se matriculam no ano seguinte (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_evasao_fundamental_anos_finais"
+nome_na_fonte = ["Taxa de Evasão - Ensino Fundamental - Anos Finais"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de evasão na etapa «Ensino Fundamental», recorte «anos finais (6º ao 9º ano)»: percentual de alunos matriculados no recorte no primeiro ano do par que não se matriculam no ano seguinte (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_evasao_fundamental_ano_1"
+nome_na_fonte = ["Taxa de Evasão - Ensino Fundamental - 1º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de evasão na etapa «Ensino Fundamental», recorte «1º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que não se matriculam no ano seguinte (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_evasao_fundamental_ano_2"
+nome_na_fonte = ["Taxa de Evasão - Ensino Fundamental - 2º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de evasão na etapa «Ensino Fundamental», recorte «2º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que não se matriculam no ano seguinte (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_evasao_fundamental_ano_3"
+nome_na_fonte = ["Taxa de Evasão - Ensino Fundamental - 3º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de evasão na etapa «Ensino Fundamental», recorte «3º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que não se matriculam no ano seguinte (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_evasao_fundamental_ano_4"
+nome_na_fonte = ["Taxa de Evasão - Ensino Fundamental - 4º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de evasão na etapa «Ensino Fundamental», recorte «4º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que não se matriculam no ano seguinte (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_evasao_fundamental_ano_5"
+nome_na_fonte = ["Taxa de Evasão - Ensino Fundamental - 5º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de evasão na etapa «Ensino Fundamental», recorte «5º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que não se matriculam no ano seguinte (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_evasao_fundamental_ano_6"
+nome_na_fonte = ["Taxa de Evasão - Ensino Fundamental - 6º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de evasão na etapa «Ensino Fundamental», recorte «6º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que não se matriculam no ano seguinte (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_evasao_fundamental_ano_7"
+nome_na_fonte = ["Taxa de Evasão - Ensino Fundamental - 7º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de evasão na etapa «Ensino Fundamental», recorte «7º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que não se matriculam no ano seguinte (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_evasao_fundamental_ano_8"
+nome_na_fonte = ["Taxa de Evasão - Ensino Fundamental - 8º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de evasão na etapa «Ensino Fundamental», recorte «8º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que não se matriculam no ano seguinte (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_evasao_fundamental_ano_9"
+nome_na_fonte = ["Taxa de Evasão - Ensino Fundamental - 9º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de evasão na etapa «Ensino Fundamental», recorte «9º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que não se matriculam no ano seguinte (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_evasao_medio_total"
+nome_na_fonte = ["Taxa de Evasão - Ensino Médio - Total"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de evasão na etapa «Ensino Médio», recorte «total da etapa»: percentual de alunos matriculados no recorte no primeiro ano do par que não se matriculam no ano seguinte (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_evasao_medio_serie_1"
+nome_na_fonte = ["Taxa de Evasão - Ensino Médio - 1ª série"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de evasão na etapa «Ensino Médio», recorte «1ª série»: percentual de alunos matriculados no recorte no primeiro ano do par que não se matriculam no ano seguinte (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_evasao_medio_serie_2"
+nome_na_fonte = ["Taxa de Evasão - Ensino Médio - 2ª série"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de evasão na etapa «Ensino Médio», recorte «2ª série»: percentual de alunos matriculados no recorte no primeiro ano do par que não se matriculam no ano seguinte (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_evasao_medio_serie_3"
+nome_na_fonte = ["Taxa de Evasão - Ensino Médio - 3ª série"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de evasão na etapa «Ensino Médio», recorte «3ª série»: percentual de alunos matriculados no recorte no primeiro ano do par que não se matriculam no ano seguinte (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_migracao_eja_fundamental_total"
+nome_na_fonte = ["Migração para EJA - Ensino Fundamental - Total"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de migração para a EJA na etapa «Ensino Fundamental», recorte «total da etapa»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam na educação de jovens e adultos (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_migracao_eja_fundamental_anos_iniciais"
+nome_na_fonte = ["Migração para EJA - Ensino Fundamental - Anos Iniciais"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de migração para a EJA na etapa «Ensino Fundamental», recorte «anos iniciais (1º ao 5º ano)»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam na educação de jovens e adultos (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_migracao_eja_fundamental_anos_finais"
+nome_na_fonte = ["Migração para EJA - Ensino Fundamental - Anos Finais"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de migração para a EJA na etapa «Ensino Fundamental», recorte «anos finais (6º ao 9º ano)»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam na educação de jovens e adultos (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_migracao_eja_fundamental_ano_1"
+nome_na_fonte = ["Migração para EJA - Ensino Fundamental - 1º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de migração para a EJA na etapa «Ensino Fundamental», recorte «1º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam na educação de jovens e adultos (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_migracao_eja_fundamental_ano_2"
+nome_na_fonte = ["Migração para EJA - Ensino Fundamental - 2º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de migração para a EJA na etapa «Ensino Fundamental», recorte «2º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam na educação de jovens e adultos (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_migracao_eja_fundamental_ano_3"
+nome_na_fonte = ["Migração para EJA - Ensino Fundamental - 3º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de migração para a EJA na etapa «Ensino Fundamental», recorte «3º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam na educação de jovens e adultos (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_migracao_eja_fundamental_ano_4"
+nome_na_fonte = ["Migração para EJA - Ensino Fundamental - 4º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de migração para a EJA na etapa «Ensino Fundamental», recorte «4º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam na educação de jovens e adultos (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_migracao_eja_fundamental_ano_5"
+nome_na_fonte = ["Migração para EJA - Ensino Fundamental - 5º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de migração para a EJA na etapa «Ensino Fundamental», recorte «5º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam na educação de jovens e adultos (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_migracao_eja_fundamental_ano_6"
+nome_na_fonte = ["Migração para EJA - Ensino Fundamental - 6º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de migração para a EJA na etapa «Ensino Fundamental», recorte «6º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam na educação de jovens e adultos (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_migracao_eja_fundamental_ano_7"
+nome_na_fonte = ["Migração para EJA - Ensino Fundamental - 7º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de migração para a EJA na etapa «Ensino Fundamental», recorte «7º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam na educação de jovens e adultos (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_migracao_eja_fundamental_ano_8"
+nome_na_fonte = ["Migração para EJA - Ensino Fundamental - 8º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de migração para a EJA na etapa «Ensino Fundamental», recorte «8º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam na educação de jovens e adultos (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_migracao_eja_fundamental_ano_9"
+nome_na_fonte = ["Migração para EJA - Ensino Fundamental - 9º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de migração para a EJA na etapa «Ensino Fundamental», recorte «9º ano»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam na educação de jovens e adultos (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_migracao_eja_medio_total"
+nome_na_fonte = ["Migração para EJA - Ensino Médio - Total"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de migração para a EJA na etapa «Ensino Médio», recorte «total da etapa»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam na educação de jovens e adultos (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_migracao_eja_medio_serie_1"
+nome_na_fonte = ["Migração para EJA - Ensino Médio - 1ª série"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de migração para a EJA na etapa «Ensino Médio», recorte «1ª série»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam na educação de jovens e adultos (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_migracao_eja_medio_serie_2"
+nome_na_fonte = ["Migração para EJA - Ensino Médio - 2ª série"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de migração para a EJA na etapa «Ensino Médio», recorte «2ª série»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam na educação de jovens e adultos (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "taxa_migracao_eja_medio_serie_3"
+nome_na_fonte = ["Migração para EJA - Ensino Médio - 3ª série"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de migração para a EJA na etapa «Ensino Médio», recorte «3ª série»: percentual de alunos matriculados no recorte no primeiro ano do par que, no ano seguinte, se matriculam na educação de jovens e adultos (promoção, repetência, evasão e migração para a EJA somam 100%)."
+
+[[coluna]]
+nome = "nome_regiao"
+nome_na_fonte = ["Região"]
+tipo = "string"
+descricao = "Nome da grande região (Norte, Nordeste, Sudeste, Sul, Centro-Oeste) da escola, do município ou da UF da linha, como a planilha publica (a grafia pode variar entre edições)."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["UF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Sigla da unidade da federação."
+
+[[coluna]]
+nome = "codigo_municipio_ibge"
+nome_na_fonte = ["Código do município"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE (7 dígitos) do município."
+
+[[coluna]]
+nome = "nome_municipio"
+nome_na_fonte = ["Nome do município"]
+tipo = "string"
+descricao = "Nome do município, como a planilha publica."

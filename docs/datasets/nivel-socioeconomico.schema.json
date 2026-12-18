@@ -1,133 +1,109 @@
 {
   "fonte": "inep",
   "dataset": "nivel-socioeconomico",
-  "gerado_em": "2026-11-16T03:34:45+00:00",
+  "gerado_em": "2026-12-17T22:42:55+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "CO_ESCOLA",
+      "nome": "codigo_escola",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2015"
-    },
-    {
-      "nome": "NOME_ESCOLA",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2015"
-    },
-    {
-      "nome": "CO_UF",
-      "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2023"
     },
     {
-      "nome": "NOME_UF",
+      "nome": "nome_escola",
       "tipos": [
-        "large_string"
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "codigo_uf",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "nome_uf",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "codigo_municipio_ibge",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "nome_municipio",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "codigo_area",
+      "tipos": [
+        "string"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2019"
     },
     {
-      "nome": "CO_MUNICIPIO",
+      "nome": "codigo_tipo_rede",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2023"
     },
     {
-      "nome": "NOME_MUNICIPIO",
+      "nome": "codigo_tipo_localizacao",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2015"
-    },
-    {
-      "nome": "ID_AREA",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2015"
-    },
-    {
-      "nome": "TP_DEPENDENCIA",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2015"
-    },
-    {
-      "nome": "TP_LOCALIZACAO",
-      "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2023"
     },
     {
-      "nome": "QTD_ALUNOS_INSE",
+      "nome": "quantidade_alunos_inse",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2015",
       "periodo_fim": "2023"
     },
     {
-      "nome": "INSE_VALOR_ABSOLUTO",
+      "nome": "inse_valor_absoluto",
       "tipos": [
         "double"
       ],
       "periodo_inicio": "2015",
-      "periodo_fim": "2015"
-    },
-    {
-      "nome": "INSE_CLASSIFICACAO",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2023"
-    },
-    {
-      "nome": "SIGLA_UF",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2019",
       "periodo_fim": "2019"
     },
     {
-      "nome": "TP_TIPO_REDE",
+      "nome": "inse_classificacao",
       "tipos": [
-        "int64"
+        "string"
       ],
-      "periodo_inicio": "2019",
+      "periodo_inicio": "2015",
       "periodo_fim": "2023"
     },
     {
-      "nome": "TP_CAPITAL",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2019",
-      "periodo_fim": "2023"
-    },
-    {
-      "nome": "MEDIA_INSE",
+      "nome": "percentual_alunos_nivel_1",
       "tipos": [
         "double"
       ],
@@ -135,7 +111,7 @@
       "periodo_fim": "2023"
     },
     {
-      "nome": "PC_NIVEL_1",
+      "nome": "percentual_alunos_nivel_2",
       "tipos": [
         "double"
       ],
@@ -143,7 +119,7 @@
       "periodo_fim": "2023"
     },
     {
-      "nome": "PC_NIVEL_2",
+      "nome": "percentual_alunos_nivel_3",
       "tipos": [
         "double"
       ],
@@ -151,7 +127,7 @@
       "periodo_fim": "2023"
     },
     {
-      "nome": "PC_NIVEL_3",
+      "nome": "percentual_alunos_nivel_4",
       "tipos": [
         "double"
       ],
@@ -159,7 +135,7 @@
       "periodo_fim": "2023"
     },
     {
-      "nome": "PC_NIVEL_4",
+      "nome": "percentual_alunos_nivel_5",
       "tipos": [
         "double"
       ],
@@ -167,7 +143,7 @@
       "periodo_fim": "2023"
     },
     {
-      "nome": "PC_NIVEL_5",
+      "nome": "percentual_alunos_nivel_6",
       "tipos": [
         "double"
       ],
@@ -175,7 +151,7 @@
       "periodo_fim": "2023"
     },
     {
-      "nome": "PC_NIVEL_6",
+      "nome": "percentual_alunos_nivel_7",
       "tipos": [
         "double"
       ],
@@ -183,7 +159,7 @@
       "periodo_fim": "2023"
     },
     {
-      "nome": "PC_NIVEL_7",
+      "nome": "percentual_alunos_nivel_8",
       "tipos": [
         "double"
       ],
@@ -191,7 +167,23 @@
       "periodo_fim": "2023"
     },
     {
-      "nome": "PC_NIVEL_8",
+      "nome": "sigla_uf",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "codigo_tipo_capital",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "inse_media",
       "tipos": [
         "double"
       ],
@@ -199,52 +191,30 @@
       "periodo_fim": "2023"
     },
     {
-      "nome": "NU_ANO_SAEB",
+      "nome": "ano_saeb",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2021",
       "periodo_fim": "2023"
     },
     {
-      "nome": "SG_UF",
+      "nome": "descricao_area",
       "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+        "string"
+      ]
     },
     {
-      "nome": "NO_UF",
+      "nome": "descricao_rede",
       "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+        "string"
+      ]
     },
     {
-      "nome": "NO_MUNICIPIO",
+      "nome": "descricao_localizacao",
       "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2023",
-      "periodo_fim": "2023"
-    },
-    {
-      "nome": "ID_ESCOLA",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2023",
-      "periodo_fim": "2023"
-    },
-    {
-      "nome": "NO_ESCOLA",
-      "tipos": [
-        "large_string"
-      ],
-      "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+        "string"
+      ]
     }
   ],
   "arquivos": 8

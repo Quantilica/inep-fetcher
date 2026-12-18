@@ -1,0 +1,508 @@
+# Contrato de colunas do dataset inep/taxas-rendimento-escolar.
+# Lido por inep_fetcher.lake.contrato(); descreve o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "taxas-rendimento-escolar"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "ano_indicador"
+nome_na_fonte = ["Ano", "L - Taxas de Rendimento por escola, em 2014. - Taxa de Aprovação - Ano", "L - Taxas de Rendimento por escola, em 2015. - Taxa de Aprovação - Ano", "L - Taxas de Rendimento Escolar por escola, em 2016. - Ano", "L - Taxas de Rendimento Escolar por escola - Ano"]
+tipo = "int32"
+descricao = "Ano letivo a que se referem as taxas de rendimento (resultado do ano, apurado no Censo da Educação Básica); é igual à partição `ano` do lake."
+
+[[coluna]]
+nome = "nome_regiao"
+nome_na_fonte = ["Região", "L - Taxas de Rendimento por escola, em 2014. - Taxa de Aprovação - Região", "L - Taxas de Rendimento por escola, em 2015. - Taxa de Aprovação - Região", "L - Taxas de Rendimento Escolar por escola, em 2016. - Região", "L - Taxas de Rendimento Escolar por escola - Região"]
+tipo = "string"
+descricao = "Nome da grande região (Norte, Nordeste, Sudeste, Sul, Centro-Oeste) da escola, do município ou da UF da linha, como a planilha publica (a grafia pode variar entre edições)."
+
+[[coluna]]
+nome = "localizacao"
+nome_na_fonte = ["Localização", "Ministério da Educação - Localização"]
+tipo = "string"
+descricao = "Localização das escolas do recorte: urbana, rural ou total."
+
+[[coluna]]
+nome = "dependencia_administrativa"
+nome_na_fonte = ["Rede", "Dependência Administrativa", "Ministério da Educação - Dependência Administrativa"]
+tipo = "string"
+descricao = "Dependência administrativa (rede) das escolas do recorte: federal, estadual, municipal, privada, pública ou total, conforme a planilha (cabeçalho «Rede» nos arquivos de Brasil, regiões e UFs até 2015)."
+
+[[coluna]]
+nome = "taxa_aprovacao_fundamental_ano_1"
+nome_na_fonte = ["Taxa de Aprovação - Aprovação no 1º Ano do Ensino Fundamental", "Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Aprovação no 1º Ano", "Ministério da Educação - Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Aprovação no 1º Ano", "Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - 1º Ano", "Ministério da Educação - Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - 1º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de aprovação na etapa «Ensino Fundamental», recorte «1º ano»: percentual de alunos do recorte aprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_aprovacao_fundamental_ano_2"
+nome_na_fonte = ["Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Aprovação na 1ª série/2º Ano", "Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Aprovação no 2º Ano", "Ministério da Educação - Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Aprovação no 2º Ano", "Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - 2º Ano", "Ministério da Educação - Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - 2º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de aprovação na etapa «Ensino Fundamental», recorte «2º ano»: percentual de alunos do recorte aprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_aprovacao_fundamental_ano_3"
+nome_na_fonte = ["Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Aprovação na 2ª série/3º Ano", "Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Aprovação no 3º Ano", "Ministério da Educação - Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Aprovação no 3º Ano", "Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - 3º Ano", "Ministério da Educação - Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - 3º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de aprovação na etapa «Ensino Fundamental», recorte «3º ano»: percentual de alunos do recorte aprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_aprovacao_fundamental_ano_4"
+nome_na_fonte = ["Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Aprovação na 3ª série/4º Ano", "Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Aprovação no 4º Ano", "Ministério da Educação - Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Aprovação no 4º Ano", "Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - 4º Ano", "Ministério da Educação - Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - 4º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de aprovação na etapa «Ensino Fundamental», recorte «4º ano»: percentual de alunos do recorte aprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_aprovacao_fundamental_ano_5"
+nome_na_fonte = ["Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Aprovação na 4ª série/5º Ano", "Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Aprovaçãona 4ª série/5º Ano", "Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Aprovação no 5º Ano", "Ministério da Educação - Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Aprovação no 5º Ano", "Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - 5º Ano", "Ministério da Educação - Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - 5º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de aprovação na etapa «Ensino Fundamental», recorte «5º ano»: percentual de alunos do recorte aprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_aprovacao_fundamental_ano_6"
+nome_na_fonte = ["Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Aprovação na 5ª série/6º Ano", "Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Aprovação no 6º Ano", "Ministério da Educação - Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Aprovação no 6º Ano", "Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - 6º Ano", "Ministério da Educação - Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - 6º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de aprovação na etapa «Ensino Fundamental», recorte «6º ano»: percentual de alunos do recorte aprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_aprovacao_fundamental_ano_7"
+nome_na_fonte = ["Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Aprovação na 6ª série/7º Ano", "Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Aprovação no 7º Ano", "Ministério da Educação - Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Aprovação no 7º Ano", "Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - 7º Ano", "Ministério da Educação - Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - 7º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de aprovação na etapa «Ensino Fundamental», recorte «7º ano»: percentual de alunos do recorte aprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_aprovacao_fundamental_ano_8"
+nome_na_fonte = ["Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Aprovação na 7ª série/8º Ano", "Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Aprovação no 8º Ano", "Ministério da Educação - Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Aprovação no 8º Ano", "Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - 8º Ano", "Ministério da Educação - Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - 8º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de aprovação na etapa «Ensino Fundamental», recorte «8º ano»: percentual de alunos do recorte aprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_aprovacao_fundamental_ano_9"
+nome_na_fonte = ["Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Aprovação na 8ª série/9º Ano", "Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Aprovação no 9º Ano", "Ministério da Educação - Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Aprovação no 9º Ano", "Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - 9º Ano", "Ministério da Educação - Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - 9º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de aprovação na etapa «Ensino Fundamental», recorte «9º ano»: percentual de alunos do recorte aprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_aprovacao_fundamental_anos_iniciais"
+nome_na_fonte = ["Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Aprovação 1ª a 4ª Série/1º a 5º Ano", "Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Aprovação - Anos Iniciais (1º ao 5º Ano)", "Ministério da Educação - Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Aprovação - Anos Iniciais (1º ao 5º Ano)", "Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Anos Iniciais", "Ministério da Educação - Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Anos Iniciais"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de aprovação na etapa «Ensino Fundamental», recorte «anos iniciais (1º ao 5º ano)»: percentual de alunos do recorte aprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_aprovacao_fundamental_anos_finais"
+nome_na_fonte = ["Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Aprovação 5ª a 8ª Série/ 6º ao 9º Ano", "Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Aprovação - Anos Finais (6º ao 9º Ano)", "Ministério da Educação - Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Aprovação - Anos Finais (6º ao 9º Ano)", "Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Anos Finais", "Ministério da Educação - Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Anos Finais"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de aprovação na etapa «Ensino Fundamental», recorte «anos finais (6º ao 9º ano)»: percentual de alunos do recorte aprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_aprovacao_fundamental_total"
+nome_na_fonte = ["Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Total Aprovação Fundamental", "Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Total Aprovação no Ens. Fundamental", "Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Total Aprovação Fundamental no Ens. Fundamental", "Ministério da Educação - Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Total Aprovação no Ens. Fundamental", "Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Total", "Ministério da Educação - Taxa de Aprovação - Ensino Fundamental de 8 e 9 anos - Total"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de aprovação na etapa «Ensino Fundamental», recorte «total da etapa»: percentual de alunos do recorte aprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_aprovacao_medio_serie_1"
+nome_na_fonte = ["Taxa de Aprovação - Ensino Médio - Aprovação na 1ª série - Médio", "Taxa de Aprovação - Ensino Médio - Aprovação na 1ª série", "Ministério da Educação - Taxa de Aprovação - Ensino Médio - Aprovação na 1ª série", "Taxa de Aprovação - Ensino Médio - 1ª série", "Ministério da Educação - Taxa de Aprovação - Ensino Médio - 1ª série"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de aprovação na etapa «Ensino Médio», recorte «1ª série»: percentual de alunos do recorte aprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_aprovacao_medio_serie_2"
+nome_na_fonte = ["Taxa de Aprovação - Ensino Médio - Aprovação na 2ª série - Médio", "Taxa de Aprovação - Ensino Médio - Aprovação na 2ª série", "Ministério da Educação - Taxa de Aprovação - Ensino Médio - Aprovação na 2ª série", "Taxa de Aprovação - Ensino Médio - 2ª série", "Ministério da Educação - Taxa de Aprovação - Ensino Médio - 2ª série"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de aprovação na etapa «Ensino Médio», recorte «2ª série»: percentual de alunos do recorte aprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_aprovacao_medio_serie_3"
+nome_na_fonte = ["Taxa de Aprovação - Ensino Médio - Aprovação na 3ª série - Médio", "Taxa de Aprovação - Ensino Médio - Aprovação na 3ª série", "Ministério da Educação - Taxa de Aprovação - Ensino Médio - Aprovação na 3ª série", "Taxa de Aprovação - Ensino Médio - 3ª série", "Ministério da Educação - Taxa de Aprovação - Ensino Médio - 3ª série"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de aprovação na etapa «Ensino Médio», recorte «3ª série»: percentual de alunos do recorte aprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_aprovacao_medio_serie_4"
+nome_na_fonte = ["Taxa de Aprovação - Ensino Médio - Aprovação na 4ª série - Médio", "Taxa de Aprovação - Ensino Médio - Aprovação na 4ª série", "Ministério da Educação - Taxa de Aprovação - Ensino Médio - Aprovação na 4ª série", "Taxa de Aprovação - Ensino Médio - 4ª série", "Ministério da Educação - Taxa de Aprovação - Ensino Médio - 4ª série"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de aprovação na etapa «Ensino Médio», recorte «4ª série»: percentual de alunos do recorte aprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_aprovacao_medio_nao_seriado"
+nome_na_fonte = ["Taxa de Aprovação - Ensino Médio - Total Aprovação Médio Não Seriado", "Taxa de Aprovação - Ensino Médio - Total Aprovação Médio Não-Seriado", "Taxa de Aprovação - Ensino Médio - Aprovação Médio Não-Seriado", "Ministério da Educação - Taxa de Aprovação - Ensino Médio - Aprovação Médio Não-Seriado", "Taxa de Aprovação - Ensino Médio - Não-Seriado", "Ministério da Educação - Taxa de Aprovação - Ensino Médio - Não-Seriado"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de aprovação na etapa «Ensino Médio», recorte «ensino médio não seriado»: percentual de alunos do recorte aprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_aprovacao_medio_total"
+nome_na_fonte = ["Taxa de Aprovação - Ensino Médio - Total Aprovação Médio", "Taxa de Aprovação - Ensino Médio - Total Aprovação no Ens. Médio", "Ministério da Educação - Taxa de Aprovação - Ensino Médio - Total Aprovação no Ens. Médio", "Taxa de Aprovação - Ensino Médio - Total", "Ministério da Educação - Taxa de Aprovação - Ensino Médio - Total"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de aprovação na etapa «Ensino Médio», recorte «total da etapa»: percentual de alunos do recorte aprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_reprovacao_fundamental_ano_1"
+nome_na_fonte = ["Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Reprovação no 1º Ano do Ensino Fundamental", "Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Reprovação no 1º Ano", "Ministério da Educação - Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Reprovação no 1º Ano", "Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - 1º Ano", "Ministério da Educação - Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - 1º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de reprovação na etapa «Ensino Fundamental», recorte «1º ano»: percentual de alunos do recorte reprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_reprovacao_fundamental_ano_2"
+nome_na_fonte = ["Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Reprovação na 1ª série/2º Ano", "Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Reprovação no 2º Ano", "Ministério da Educação - Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Reprovação no 2º Ano", "Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - 2º Ano", "Ministério da Educação - Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - 2º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de reprovação na etapa «Ensino Fundamental», recorte «2º ano»: percentual de alunos do recorte reprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_reprovacao_fundamental_ano_3"
+nome_na_fonte = ["Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Reprovação na 2ª série/3º Ano", "Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Reprovação no 3º Ano", "Ministério da Educação - Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Reprovação no 3º Ano", "Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - 3º Ano", "Ministério da Educação - Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - 3º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de reprovação na etapa «Ensino Fundamental», recorte «3º ano»: percentual de alunos do recorte reprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_reprovacao_fundamental_ano_4"
+nome_na_fonte = ["Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Reprovação na 3ª série/4º Ano", "Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Reprovação no 4º Ano", "Ministério da Educação - Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Reprovação no 4º Ano", "Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - 4º Ano", "Ministério da Educação - Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - 4º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de reprovação na etapa «Ensino Fundamental», recorte «4º ano»: percentual de alunos do recorte reprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_reprovacao_fundamental_ano_5"
+nome_na_fonte = ["Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Reprovação na 4ª série/5º Ano", "Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Reprovação no 5º Ano", "Ministério da Educação - Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Reprovação no 5º Ano", "Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - 5º Ano", "Ministério da Educação - Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - 5º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de reprovação na etapa «Ensino Fundamental», recorte «5º ano»: percentual de alunos do recorte reprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_reprovacao_fundamental_ano_6"
+nome_na_fonte = ["Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Reprovação na 5ª série/6º Ano", "Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Reprovação no 6º Ano", "Ministério da Educação - Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Reprovação no 6º Ano", "Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - 6º Ano", "Ministério da Educação - Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - 6º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de reprovação na etapa «Ensino Fundamental», recorte «6º ano»: percentual de alunos do recorte reprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_reprovacao_fundamental_ano_7"
+nome_na_fonte = ["Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Reprovação na 6ª série/7º Ano", "Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Reprovação no 7º Ano", "Ministério da Educação - Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Reprovação no 7º Ano", "Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - 7º Ano", "Ministério da Educação - Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - 7º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de reprovação na etapa «Ensino Fundamental», recorte «7º ano»: percentual de alunos do recorte reprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_reprovacao_fundamental_ano_8"
+nome_na_fonte = ["Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Reprovação na 7ª série/8º Ano", "Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Reprovação no 8º Ano", "Ministério da Educação - Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Reprovação no 8º Ano", "Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - 8º Ano", "Ministério da Educação - Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - 8º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de reprovação na etapa «Ensino Fundamental», recorte «8º ano»: percentual de alunos do recorte reprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_reprovacao_fundamental_ano_9"
+nome_na_fonte = ["Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Reprovação na 8ª série/9º Ano", "Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Reprovação no 9º Ano", "Ministério da Educação - Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Reprovação no 9º Ano", "Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - 9º Ano", "Ministério da Educação - Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - 9º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de reprovação na etapa «Ensino Fundamental», recorte «9º ano»: percentual de alunos do recorte reprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_reprovacao_fundamental_anos_iniciais"
+nome_na_fonte = ["Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Reprovação 1ª a 4ª Série/1º a 5º Ano", "Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Reprovação - Anos Iniciais (1º ao 5º Ano)", "Ministério da Educação - Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Reprovação - Anos Iniciais (1º ao 5º Ano)", "Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Anos Iniciais", "Ministério da Educação - Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Anos Iniciais"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de reprovação na etapa «Ensino Fundamental», recorte «anos iniciais (1º ao 5º ano)»: percentual de alunos do recorte reprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_reprovacao_fundamental_anos_finais"
+nome_na_fonte = ["Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Reprovação 5ª a 8ª Série/ 6º ao 9º Ano", "Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Reprovação - Anos Finais (6º ao 9º Ano)", "Ministério da Educação - Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Reprovação - Anos Finais (6º ao 9º Ano)", "Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Anos Finais", "Ministério da Educação - Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Anos Finais"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de reprovação na etapa «Ensino Fundamental», recorte «anos finais (6º ao 9º ano)»: percentual de alunos do recorte reprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_reprovacao_fundamental_total"
+nome_na_fonte = ["Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Total Reprovação Fundamental", "Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Total Reprovação no Ens. Fundamental", "Ministério da Educação - Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Total Reprovação no Ens. Fundamental", "Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Total", "Ministério da Educação - Taxa de Reprovação - Ensino Fundamental de 8 e 9 anos - Total"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de reprovação na etapa «Ensino Fundamental», recorte «total da etapa»: percentual de alunos do recorte reprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_reprovacao_medio_serie_1"
+nome_na_fonte = ["Taxa de Reprovação - Ensino Médio - Reprovação na 1ª série - Médio", "Taxa de Reprovação - Ensino Médio - Reprovação na 1ª série", "Ministério da Educação - Taxa de Reprovação - Ensino Médio - Reprovação na 1ª série", "Taxa de Reprovação - Ensino Médio - 1ª série", "Ministério da Educação - Taxa de Reprovação - Ensino Médio - 1ª série"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de reprovação na etapa «Ensino Médio», recorte «1ª série»: percentual de alunos do recorte reprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_reprovacao_medio_serie_2"
+nome_na_fonte = ["Taxa de Reprovação - Ensino Médio - Reprovação na 2ª série - Médio", "Taxa de Reprovação - Ensino Médio - Reprovação na 2ª série", "Ministério da Educação - Taxa de Reprovação - Ensino Médio - Reprovação na 2ª série", "Taxa de Reprovação - Ensino Médio - 2ª série", "Ministério da Educação - Taxa de Reprovação - Ensino Médio - 2ª série"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de reprovação na etapa «Ensino Médio», recorte «2ª série»: percentual de alunos do recorte reprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_reprovacao_medio_serie_3"
+nome_na_fonte = ["Taxa de Reprovação - Ensino Médio - Reprovação na 3ª série - Médio", "Taxa de Reprovação - Ensino Médio - Reprovação na 3ª série", "Ministério da Educação - Taxa de Reprovação - Ensino Médio - Reprovação na 3ª série", "Taxa de Reprovação - Ensino Médio - 3ª série", "Ministério da Educação - Taxa de Reprovação - Ensino Médio - 3ª série"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de reprovação na etapa «Ensino Médio», recorte «3ª série»: percentual de alunos do recorte reprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_reprovacao_medio_serie_4"
+nome_na_fonte = ["Taxa de Reprovação - Ensino Médio - Reprovação na 4ª série - Médio", "Taxa de Reprovação - Ensino Médio - Reprovação na 4ª série", "Ministério da Educação - Taxa de Reprovação - Ensino Médio - Reprovação na 4ª série", "Taxa de Reprovação - Ensino Médio - 4ª série", "Ministério da Educação - Taxa de Reprovação - Ensino Médio - 4ª série"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de reprovação na etapa «Ensino Médio», recorte «4ª série»: percentual de alunos do recorte reprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_reprovacao_medio_nao_seriado"
+nome_na_fonte = ["Taxa de Reprovação - Ensino Médio - Total Reprovação Médio Não Seriado", "Taxa de Reprovação - Ensino Médio - Total Reprovação Médio Não-Seriado", "Taxa de Reprovação - Ensino Médio - Reprovação Médio Não-Seriado", "Ministério da Educação - Taxa de Reprovação - Ensino Médio - Reprovação Médio Não-Seriado", "Taxa de Reprovação - Ensino Médio - Não-Seriado", "Ministério da Educação - Taxa de Reprovação - Ensino Médio - Não-Seriado"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de reprovação na etapa «Ensino Médio», recorte «ensino médio não seriado»: percentual de alunos do recorte reprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_reprovacao_medio_total"
+nome_na_fonte = ["Taxa de Reprovação - Ensino Médio - Total Reprovação Médio", "Taxa de Reprovação - Ensino Médio - Total Reprovação no Ens. Médio", "Ministério da Educação - Taxa de Reprovação - Ensino Médio - Total Reprovação no Ens. Médio", "Taxa de Reprovação - Ensino Médio - Total", "Ministério da Educação - Taxa de Reprovação - Ensino Médio - Total"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de reprovação na etapa «Ensino Médio», recorte «total da etapa»: percentual de alunos do recorte reprovados ao final do ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_abandono_fundamental_ano_1"
+nome_na_fonte = ["Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Abandono no 1º Ano do Ensino Fundamental", "Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Abandono no 1º Ano", "Ministério da Educação - Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Abandono no 1º Ano", "Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - 1º Ano", "Ministério da Educação - Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - 1º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de abandono na etapa «Ensino Fundamental», recorte «1º ano»: percentual de alunos do recorte que abandonaram a escola durante o ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_abandono_fundamental_ano_2"
+nome_na_fonte = ["Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Abandono na 1ª série/2º Ano", "Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Abandono no 2º Ano", "Ministério da Educação - Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Abandono no 2º Ano", "Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - 2º Ano", "Ministério da Educação - Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - 2º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de abandono na etapa «Ensino Fundamental», recorte «2º ano»: percentual de alunos do recorte que abandonaram a escola durante o ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_abandono_fundamental_ano_3"
+nome_na_fonte = ["Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Abandono na 2ª série/3º Ano", "Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Abandono no 3º Ano", "Ministério da Educação - Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Abandono no 3º Ano", "Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - 3º Ano", "Ministério da Educação - Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - 3º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de abandono na etapa «Ensino Fundamental», recorte «3º ano»: percentual de alunos do recorte que abandonaram a escola durante o ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_abandono_fundamental_ano_4"
+nome_na_fonte = ["Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Abandono na 3ª série/4º Ano", "Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Abandono no 4º Ano", "Ministério da Educação - Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Abandono no 4º Ano", "Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - 4º Ano", "Ministério da Educação - Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - 4º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de abandono na etapa «Ensino Fundamental», recorte «4º ano»: percentual de alunos do recorte que abandonaram a escola durante o ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_abandono_fundamental_ano_5"
+nome_na_fonte = ["Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Abandono na 4ª série/5º Ano", "Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Abandono no 5º Ano", "Ministério da Educação - Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Abandono no 5º Ano", "Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - 5º Ano", "Ministério da Educação - Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - 5º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de abandono na etapa «Ensino Fundamental», recorte «5º ano»: percentual de alunos do recorte que abandonaram a escola durante o ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_abandono_fundamental_ano_6"
+nome_na_fonte = ["Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Abandono na 5ª série/6º Ano", "Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Abandono no 6º Ano", "Ministério da Educação - Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Abandono no 6º Ano", "Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - 6º Ano", "Ministério da Educação - Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - 6º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de abandono na etapa «Ensino Fundamental», recorte «6º ano»: percentual de alunos do recorte que abandonaram a escola durante o ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_abandono_fundamental_ano_7"
+nome_na_fonte = ["Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Abandono na 6ª série/7º Ano", "Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Abandono no 7º Ano", "Ministério da Educação - Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Abandono no 7º Ano", "Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - 7º Ano", "Ministério da Educação - Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - 7º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de abandono na etapa «Ensino Fundamental», recorte «7º ano»: percentual de alunos do recorte que abandonaram a escola durante o ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_abandono_fundamental_ano_8"
+nome_na_fonte = ["Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Abandono na 7ª série/8º Ano", "Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Abandono no 8º Ano", "Ministério da Educação - Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Abandono no 8º Ano", "Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - 8º Ano", "Ministério da Educação - Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - 8º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de abandono na etapa «Ensino Fundamental», recorte «8º ano»: percentual de alunos do recorte que abandonaram a escola durante o ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_abandono_fundamental_ano_9"
+nome_na_fonte = ["Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Abandono na 8ª série/9º Ano", "Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Abandono no 9º Ano", "Ministério da Educação - Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Abandono no 9º Ano", "Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - 9º Ano", "Ministério da Educação - Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - 9º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de abandono na etapa «Ensino Fundamental», recorte «9º ano»: percentual de alunos do recorte que abandonaram a escola durante o ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_abandono_fundamental_anos_iniciais"
+nome_na_fonte = ["Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Abandono 1ª a 4ª Série/1º a 5º Ano", "Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Abandono - Anos Iniciais (1º ao 5º Ano)", "Ministério da Educação - Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Abandono - Anos Iniciais (1º ao 5º Ano)", "Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Anos Iniciais", "Ministério da Educação - Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Anos Iniciais"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de abandono na etapa «Ensino Fundamental», recorte «anos iniciais (1º ao 5º ano)»: percentual de alunos do recorte que abandonaram a escola durante o ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_abandono_fundamental_anos_finais"
+nome_na_fonte = ["Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Abandono 5ª a 8ª Série/ 6º ao 9º Ano", "Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Abandono - Anos Finais (6º ao 9º Ano)", "Ministério da Educação - Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Abandono - Anos Finais (6º ao 9º Ano)", "Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Anos Finais", "Ministério da Educação - Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Anos Finais"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de abandono na etapa «Ensino Fundamental», recorte «anos finais (6º ao 9º ano)»: percentual de alunos do recorte que abandonaram a escola durante o ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_abandono_fundamental_total"
+nome_na_fonte = ["Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Total Abandono Fundamental", "Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Total Abandono no Ens. Fundamental", "Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Total Abandono Ens. Fundamental", "Ministério da Educação - Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Total Abandono Ens. Fundamental", "Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Total", "Ministério da Educação - Taxa de Abandono - Ensino Fundamental de 8 e 9 anos - Total"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de abandono na etapa «Ensino Fundamental», recorte «total da etapa»: percentual de alunos do recorte que abandonaram a escola durante o ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_abandono_medio_serie_1"
+nome_na_fonte = ["Taxa de Abandono - Ensino Médio - Abandono na 1ª série - Médio", "Taxa de Abandono - Ensino Médio - Abandono na 1ª série", "Ministério da Educação - Taxa de Abandono - Ensino Médio - Abandono na 1ª série", "Taxa de Abandono - Ensino Médio - 1ª série", "Ministério da Educação - Taxa de Abandono - Ensino Médio - 1ª série"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de abandono na etapa «Ensino Médio», recorte «1ª série»: percentual de alunos do recorte que abandonaram a escola durante o ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_abandono_medio_serie_2"
+nome_na_fonte = ["Taxa de Abandono - Ensino Médio - Abandono na 2ª série - Médio", "Taxa de Abandono - Ensino Médio - Abandono na 2ª série", "Ministério da Educação - Taxa de Abandono - Ensino Médio - Abandono na 2ª série", "Taxa de Abandono - Ensino Médio - 2ª série", "Ministério da Educação - Taxa de Abandono - Ensino Médio - 2ª série"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de abandono na etapa «Ensino Médio», recorte «2ª série»: percentual de alunos do recorte que abandonaram a escola durante o ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_abandono_medio_serie_3"
+nome_na_fonte = ["Taxa de Abandono - Ensino Médio - Abandono na 3ª série - Médio", "Taxa de Abandono - Ensino Médio - Abandono na 3ª série", "Ministério da Educação - Taxa de Abandono - Ensino Médio - Abandono na 3ª série", "Taxa de Abandono - Ensino Médio - 3ª série", "Ministério da Educação - Taxa de Abandono - Ensino Médio - 3ª série"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de abandono na etapa «Ensino Médio», recorte «3ª série»: percentual de alunos do recorte que abandonaram a escola durante o ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_abandono_medio_serie_4"
+nome_na_fonte = ["Taxa de Abandono - Ensino Médio - Abandono na 4ª série - Médio", "Taxa de Abandono - Ensino Médio - Abandono na 4ª série", "Ministério da Educação - Taxa de Abandono - Ensino Médio - Abandono na 4ª série", "Taxa de Abandono - Ensino Médio - 4ª série", "Ministério da Educação - Taxa de Abandono - Ensino Médio - 4ª série"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de abandono na etapa «Ensino Médio», recorte «4ª série»: percentual de alunos do recorte que abandonaram a escola durante o ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_abandono_medio_nao_seriado"
+nome_na_fonte = ["Taxa de Abandono - Ensino Médio - Total Abandono Médio Não Seriado", "Taxa de Abandono - Ensino Médio - Total Abandono Médio Não-Seriado", "Taxa de Abandono - Ensino Médio - Abandono Médio Não-Seriado", "Ministério da Educação - Taxa de Abandono - Ensino Médio - Abandono Médio Não-Seriado", "Taxa de Abandono - Ensino Médio - Não-Seriado", "Ministério da Educação - Taxa de Abandono - Ensino Médio - Não-Seriado"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de abandono na etapa «Ensino Médio», recorte «ensino médio não seriado»: percentual de alunos do recorte que abandonaram a escola durante o ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "taxa_abandono_medio_total"
+nome_na_fonte = ["Taxa de Abandono - Ensino Médio - Total Abandono - Médio", "Taxa de Abandono - Ensino Médio - Total Abandono Médio", "Taxa de Abandono - Ensino Médio - Total Abandono no Ens. Médio", "Ministério da Educação - Taxa de Abandono - Ensino Médio - Total Abandono no Ens. Médio", "Taxa de Abandono - Ensino Médio - Total", "Ministério da Educação - Taxa de Abandono - Ensino Médio - Total"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de abandono na etapa «Ensino Médio», recorte «total da etapa»: percentual de alunos do recorte que abandonaram a escola durante o ano letivo (aprovação, reprovação e abandono somam 100% em cada recorte)."
+
+[[coluna]]
+nome = "abrangencia"
+nome_na_fonte = ["Abrangência"]
+tipo = "string"
+descricao = "Abrangência geográfica da linha: Brasil ou grande região (arquivos de Brasil e de regiões até 2016)."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["UF", "Ministério da Educação - UF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Sigla da unidade da federação."
+
+[[coluna]]
+nome = "codigo_municipio_ibge"
+nome_na_fonte = ["Código do Município", "Ministério da Educação - Código do Município"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE (7 dígitos) do município."
+
+[[coluna]]
+nome = "nome_municipio"
+nome_na_fonte = ["Nome do Município", "Ministério da Educação - Nome do Município"]
+tipo = "string"
+descricao = "Nome do município, como a planilha publica."
+
+[[coluna]]
+nome = "codigo_escola"
+nome_na_fonte = ["Código da Escola", "Ministério da Educação - Código da Escola"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código INEP da escola (8 dígitos)."
+
+[[coluna]]
+nome = "nome_escola"
+nome_na_fonte = ["Nome da Escola", "Ministério da Educação - Nome da Escola"]
+tipo = "string"
+descricao = "Nome da escola, como a planilha publica."
+
+[[coluna]]
+nome = "unidade_geografica"
+nome_na_fonte = ["Unidade Geográfica"]
+tipo = "string"
+descricao = "Unidade geográfica da linha: Brasil, grande região ou UF, pelo nome (arquivos de Brasil, regiões e UFs a partir de 2017)."

@@ -1,53 +1,45 @@
 {
   "fonte": "inep",
   "dataset": "taxas-transicao",
-  "gerado_em": "2026-11-16T03:34:43+00:00",
+  "gerado_em": "2026-12-17T22:35:02+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "Ano",
+      "nome": "periodo_transicao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2007",
       "periodo_fim": "2021"
     },
     {
-      "nome": "Unidade Geográfica",
+      "nome": "unidade_geografica",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2007",
       "periodo_fim": "2021"
     },
     {
-      "nome": "Localização",
+      "nome": "localizacao",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2007",
       "periodo_fim": "2021"
     },
     {
-      "nome": "Dependência Administrativa",
+      "nome": "dependencia_administrativa",
       "tipos": [
-        "large_string"
+        "string"
       ],
       "periodo_inicio": "2007",
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Promoção - Ensino Fundamental - Total",
-      "tipos": [
-        "double"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2021"
-    },
-    {
-      "nome": "Taxa de Promoção - Ensino Fundamental - Anos Iniciais",
+      "nome": "taxa_promocao_fundamental_total",
       "tipos": [
         "double"
       ],
@@ -55,7 +47,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Promoção - Ensino Fundamental - Anos Finais",
+      "nome": "taxa_promocao_fundamental_anos_iniciais",
       "tipos": [
         "double"
       ],
@@ -63,7 +55,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Promoção - Ensino Fundamental - 1º Ano",
+      "nome": "taxa_promocao_fundamental_anos_finais",
       "tipos": [
         "double"
       ],
@@ -71,7 +63,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Promoção - Ensino Fundamental - 2º Ano",
+      "nome": "taxa_promocao_fundamental_ano_1",
       "tipos": [
         "double"
       ],
@@ -79,7 +71,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Promoção - Ensino Fundamental - 3º Ano",
+      "nome": "taxa_promocao_fundamental_ano_2",
       "tipos": [
         "double"
       ],
@@ -87,7 +79,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Promoção - Ensino Fundamental - 4º Ano",
+      "nome": "taxa_promocao_fundamental_ano_3",
       "tipos": [
         "double"
       ],
@@ -95,7 +87,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Promoção - Ensino Fundamental - 5º Ano",
+      "nome": "taxa_promocao_fundamental_ano_4",
       "tipos": [
         "double"
       ],
@@ -103,7 +95,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Promoção - Ensino Fundamental - 6º Ano",
+      "nome": "taxa_promocao_fundamental_ano_5",
       "tipos": [
         "double"
       ],
@@ -111,7 +103,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Promoção - Ensino Fundamental - 7º Ano",
+      "nome": "taxa_promocao_fundamental_ano_6",
       "tipos": [
         "double"
       ],
@@ -119,7 +111,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Promoção - Ensino Fundamental - 8º Ano",
+      "nome": "taxa_promocao_fundamental_ano_7",
       "tipos": [
         "double"
       ],
@@ -127,7 +119,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Promoção - Ensino Fundamental - 9º Ano",
+      "nome": "taxa_promocao_fundamental_ano_8",
       "tipos": [
         "double"
       ],
@@ -135,7 +127,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Promoção - Ensino Médio - Total",
+      "nome": "taxa_promocao_fundamental_ano_9",
       "tipos": [
         "double"
       ],
@@ -143,7 +135,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Promoção - Ensino Médio - 1ª série",
+      "nome": "taxa_promocao_medio_total",
       "tipos": [
         "double"
       ],
@@ -151,7 +143,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Promoção - Ensino Médio - 2ª série",
+      "nome": "taxa_promocao_medio_serie_1",
       "tipos": [
         "double"
       ],
@@ -159,7 +151,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Promoção - Ensino Médio - 3ª série",
+      "nome": "taxa_promocao_medio_serie_2",
       "tipos": [
         "double"
       ],
@@ -167,7 +159,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Repetência - Ensino Fundamental - Total",
+      "nome": "taxa_promocao_medio_serie_3",
       "tipos": [
         "double"
       ],
@@ -175,7 +167,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Repetência - Ensino Fundamental - Anos Iniciais",
+      "nome": "taxa_repetencia_fundamental_total",
       "tipos": [
         "double"
       ],
@@ -183,7 +175,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Repetência - Ensino Fundamental - Anos Finais",
+      "nome": "taxa_repetencia_fundamental_anos_iniciais",
       "tipos": [
         "double"
       ],
@@ -191,7 +183,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Repetência - Ensino Fundamental - 1º Ano",
+      "nome": "taxa_repetencia_fundamental_anos_finais",
       "tipos": [
         "double"
       ],
@@ -199,7 +191,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Repetência - Ensino Fundamental - 2º Ano",
+      "nome": "taxa_repetencia_fundamental_ano_1",
       "tipos": [
         "double"
       ],
@@ -207,7 +199,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Repetência - Ensino Fundamental - 3º Ano",
+      "nome": "taxa_repetencia_fundamental_ano_2",
       "tipos": [
         "double"
       ],
@@ -215,7 +207,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Repetência - Ensino Fundamental - 4º Ano",
+      "nome": "taxa_repetencia_fundamental_ano_3",
       "tipos": [
         "double"
       ],
@@ -223,7 +215,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Repetência - Ensino Fundamental - 5º Ano",
+      "nome": "taxa_repetencia_fundamental_ano_4",
       "tipos": [
         "double"
       ],
@@ -231,7 +223,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Repetência - Ensino Fundamental - 6º Ano",
+      "nome": "taxa_repetencia_fundamental_ano_5",
       "tipos": [
         "double"
       ],
@@ -239,7 +231,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Repetência - Ensino Fundamental - 7º Ano",
+      "nome": "taxa_repetencia_fundamental_ano_6",
       "tipos": [
         "double"
       ],
@@ -247,7 +239,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Repetência - Ensino Fundamental - 8º Ano",
+      "nome": "taxa_repetencia_fundamental_ano_7",
       "tipos": [
         "double"
       ],
@@ -255,7 +247,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Repetência - Ensino Fundamental - 9º Ano",
+      "nome": "taxa_repetencia_fundamental_ano_8",
       "tipos": [
         "double"
       ],
@@ -263,7 +255,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Repetência - Ensino Médio - Total",
+      "nome": "taxa_repetencia_fundamental_ano_9",
       "tipos": [
         "double"
       ],
@@ -271,7 +263,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Repetência - Ensino Médio - 1ª série",
+      "nome": "taxa_repetencia_medio_total",
       "tipos": [
         "double"
       ],
@@ -279,7 +271,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Repetência - Ensino Médio - 2ª série",
+      "nome": "taxa_repetencia_medio_serie_1",
       "tipos": [
         "double"
       ],
@@ -287,7 +279,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Repetência - Ensino Médio - 3ª série",
+      "nome": "taxa_repetencia_medio_serie_2",
       "tipos": [
         "double"
       ],
@@ -295,7 +287,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Evasão - Ensino Fundamental - Total",
+      "nome": "taxa_repetencia_medio_serie_3",
       "tipos": [
         "double"
       ],
@@ -303,7 +295,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Evasão - Ensino Fundamental - Anos Iniciais",
+      "nome": "taxa_evasao_fundamental_total",
       "tipos": [
         "double"
       ],
@@ -311,7 +303,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Evasão - Ensino Fundamental - Anos Finais",
+      "nome": "taxa_evasao_fundamental_anos_iniciais",
       "tipos": [
         "double"
       ],
@@ -319,7 +311,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Evasão - Ensino Fundamental - 1º Ano",
+      "nome": "taxa_evasao_fundamental_anos_finais",
       "tipos": [
         "double"
       ],
@@ -327,7 +319,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Evasão - Ensino Fundamental - 2º Ano",
+      "nome": "taxa_evasao_fundamental_ano_1",
       "tipos": [
         "double"
       ],
@@ -335,7 +327,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Evasão - Ensino Fundamental - 3º Ano",
+      "nome": "taxa_evasao_fundamental_ano_2",
       "tipos": [
         "double"
       ],
@@ -343,7 +335,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Evasão - Ensino Fundamental - 4º Ano",
+      "nome": "taxa_evasao_fundamental_ano_3",
       "tipos": [
         "double"
       ],
@@ -351,7 +343,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Evasão - Ensino Fundamental - 5º Ano",
+      "nome": "taxa_evasao_fundamental_ano_4",
       "tipos": [
         "double"
       ],
@@ -359,7 +351,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Evasão - Ensino Fundamental - 6º Ano",
+      "nome": "taxa_evasao_fundamental_ano_5",
       "tipos": [
         "double"
       ],
@@ -367,7 +359,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Evasão - Ensino Fundamental - 7º Ano",
+      "nome": "taxa_evasao_fundamental_ano_6",
       "tipos": [
         "double"
       ],
@@ -375,7 +367,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Evasão - Ensino Fundamental - 8º Ano",
+      "nome": "taxa_evasao_fundamental_ano_7",
       "tipos": [
         "double"
       ],
@@ -383,7 +375,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Evasão - Ensino Fundamental - 9º Ano",
+      "nome": "taxa_evasao_fundamental_ano_8",
       "tipos": [
         "double"
       ],
@@ -391,7 +383,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Evasão - Ensino Médio - Total",
+      "nome": "taxa_evasao_fundamental_ano_9",
       "tipos": [
         "double"
       ],
@@ -399,7 +391,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Evasão - Ensino Médio - 1ª série",
+      "nome": "taxa_evasao_medio_total",
       "tipos": [
         "double"
       ],
@@ -407,7 +399,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Evasão - Ensino Médio - 2ª série",
+      "nome": "taxa_evasao_medio_serie_1",
       "tipos": [
         "double"
       ],
@@ -415,7 +407,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Taxa de Evasão - Ensino Médio - 3ª série",
+      "nome": "taxa_evasao_medio_serie_2",
       "tipos": [
         "double"
       ],
@@ -423,7 +415,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Migração para EJA - Ensino Fundamental - Total",
+      "nome": "taxa_evasao_medio_serie_3",
       "tipos": [
         "double"
       ],
@@ -431,7 +423,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Migração para EJA - Ensino Fundamental - Anos Iniciais",
+      "nome": "taxa_migracao_eja_fundamental_total",
       "tipos": [
         "double"
       ],
@@ -439,7 +431,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Migração para EJA - Ensino Fundamental - Anos Finais",
+      "nome": "taxa_migracao_eja_fundamental_anos_iniciais",
       "tipos": [
         "double"
       ],
@@ -447,16 +439,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Migração para EJA - Ensino Fundamental - 1º Ano",
-      "tipos": [
-        "double",
-        "int64"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2021"
-    },
-    {
-      "nome": "Migração para EJA - Ensino Fundamental - 2º Ano",
+      "nome": "taxa_migracao_eja_fundamental_anos_finais",
       "tipos": [
         "double"
       ],
@@ -464,7 +447,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Migração para EJA - Ensino Fundamental - 3º Ano",
+      "nome": "taxa_migracao_eja_fundamental_ano_1",
       "tipos": [
         "double"
       ],
@@ -472,7 +455,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Migração para EJA - Ensino Fundamental - 4º Ano",
+      "nome": "taxa_migracao_eja_fundamental_ano_2",
       "tipos": [
         "double"
       ],
@@ -480,7 +463,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Migração para EJA - Ensino Fundamental - 5º Ano",
+      "nome": "taxa_migracao_eja_fundamental_ano_3",
       "tipos": [
         "double"
       ],
@@ -488,7 +471,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Migração para EJA - Ensino Fundamental - 6º Ano",
+      "nome": "taxa_migracao_eja_fundamental_ano_4",
       "tipos": [
         "double"
       ],
@@ -496,7 +479,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Migração para EJA - Ensino Fundamental - 7º Ano",
+      "nome": "taxa_migracao_eja_fundamental_ano_5",
       "tipos": [
         "double"
       ],
@@ -504,7 +487,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Migração para EJA - Ensino Fundamental - 8º Ano",
+      "nome": "taxa_migracao_eja_fundamental_ano_6",
       "tipos": [
         "double"
       ],
@@ -512,7 +495,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Migração para EJA - Ensino Fundamental - 9º Ano",
+      "nome": "taxa_migracao_eja_fundamental_ano_7",
       "tipos": [
         "double"
       ],
@@ -520,7 +503,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Migração para EJA - Ensino Médio - Total",
+      "nome": "taxa_migracao_eja_fundamental_ano_8",
       "tipos": [
         "double"
       ],
@@ -528,7 +511,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Migração para EJA - Ensino Médio - 1ª série",
+      "nome": "taxa_migracao_eja_fundamental_ano_9",
       "tipos": [
         "double"
       ],
@@ -536,7 +519,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Migração para EJA - Ensino Médio - 2ª série",
+      "nome": "taxa_migracao_eja_medio_total",
       "tipos": [
         "double"
       ],
@@ -544,7 +527,7 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Migração para EJA - Ensino Médio - 3ª série",
+      "nome": "taxa_migracao_eja_medio_serie_1",
       "tipos": [
         "double"
       ],
@@ -552,35 +535,51 @@
       "periodo_fim": "2021"
     },
     {
-      "nome": "Região",
+      "nome": "taxa_migracao_eja_medio_serie_2",
       "tipos": [
-        "large_string"
+        "double"
       ],
-      "periodo_inicio": "2021",
+      "periodo_inicio": "2007",
       "periodo_fim": "2021"
     },
     {
-      "nome": "UF",
+      "nome": "taxa_migracao_eja_medio_serie_3",
       "tipos": [
-        "large_string"
+        "double"
       ],
-      "periodo_inicio": "2021",
+      "periodo_inicio": "2007",
       "periodo_fim": "2021"
     },
     {
-      "nome": "Código do município",
+      "nome": "nome_regiao",
       "tipos": [
-        "int64"
+        "string"
       ],
-      "periodo_inicio": "2021",
+      "periodo_inicio": "2007",
       "periodo_fim": "2021"
     },
     {
-      "nome": "Nome do município",
+      "nome": "sigla_uf",
       "tipos": [
-        "large_string"
+        "string"
       ],
-      "periodo_inicio": "2021",
+      "periodo_inicio": "2007",
+      "periodo_fim": "2021"
+    },
+    {
+      "nome": "codigo_municipio_ibge",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2007",
+      "periodo_fim": "2021"
+    },
+    {
+      "nome": "nome_municipio",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2007",
       "periodo_fim": "2021"
     }
   ],

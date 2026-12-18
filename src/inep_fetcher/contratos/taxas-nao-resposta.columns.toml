@@ -1,0 +1,221 @@
+# Contrato de colunas do dataset inep/taxas-nao-resposta.
+# Lido por inep_fetcher.lake.contrato(); descreve o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "taxas-nao-resposta"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["Ano"]
+tipo = "int32"
+chave_cruzamento = true
+descricao = "Ano do Censo da Educação Básica a que se refere a taxa; é igual à partição `ano` do lake."
+
+[[coluna]]
+nome = "abrangencia"
+nome_na_fonte = ["Abrangência"]
+tipo = "string"
+descricao = "Abrangência geográfica da linha: Brasil ou grande região (arquivos de Brasil e de regiões até 2016)."
+
+[[coluna]]
+nome = "localizacao"
+nome_na_fonte = ["Localização"]
+tipo = "string"
+descricao = "Localização das escolas do recorte: urbana, rural ou total."
+
+[[coluna]]
+nome = "dependencia_administrativa"
+nome_na_fonte = ["Rede", "Dependência Administrativa"]
+tipo = "string"
+descricao = "Dependência administrativa (rede) das escolas do recorte: federal, estadual, municipal, privada, pública ou total, conforme a planilha (cabeçalho «Rede» nos arquivos de Brasil, regiões e UFs até 2015)."
+
+[[coluna]]
+nome = "taxa_nao_resposta_fundamental_total"
+nome_na_fonte = ["Taxa de Não-Resposta - Ensino Fundamental de 8 e 9 anos - Total Ens. Fundamental", "Ensino Fundamental de 8 e 9 anos - Total"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de não resposta na etapa «Ensino Fundamental», recorte «total da etapa»: percentual de alunos do recorte sem informação de rendimento ou movimento escolar no Censo Escolar, por falta de informação ou por inconsistências."
+
+[[coluna]]
+nome = "taxa_nao_resposta_fundamental_anos_iniciais"
+nome_na_fonte = ["Taxa de Não-Resposta - Ensino Fundamental de 8 e 9 anos - Anos Iniciais (1º ao 5º Ano)", "Ensino Fundamental de 8 e 9 anos - Anos Iniciais"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de não resposta na etapa «Ensino Fundamental», recorte «anos iniciais (1º ao 5º ano)»: percentual de alunos do recorte sem informação de rendimento ou movimento escolar no Censo Escolar, por falta de informação ou por inconsistências."
+
+[[coluna]]
+nome = "taxa_nao_resposta_fundamental_anos_finais"
+nome_na_fonte = ["Taxa de Não-Resposta - Ensino Fundamental de 8 e 9 anos - Anos Finais (6º ao 9º Ano)", "Ensino Fundamental de 8 e 9 anos - Anos Finais"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de não resposta na etapa «Ensino Fundamental», recorte «anos finais (6º ao 9º ano)»: percentual de alunos do recorte sem informação de rendimento ou movimento escolar no Censo Escolar, por falta de informação ou por inconsistências."
+
+[[coluna]]
+nome = "taxa_nao_resposta_fundamental_ano_1"
+nome_na_fonte = ["Taxa de Não-Resposta - Ensino Fundamental de 8 e 9 anos - 1º Ano", "Ensino Fundamental de 8 e 9 anos - 1º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de não resposta na etapa «Ensino Fundamental», recorte «1º ano»: percentual de alunos do recorte sem informação de rendimento ou movimento escolar no Censo Escolar, por falta de informação ou por inconsistências."
+
+[[coluna]]
+nome = "taxa_nao_resposta_fundamental_ano_2"
+nome_na_fonte = ["Taxa de Não-Resposta - Ensino Fundamental de 8 e 9 anos - 2º Ano", "Ensino Fundamental de 8 e 9 anos - 2º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de não resposta na etapa «Ensino Fundamental», recorte «2º ano»: percentual de alunos do recorte sem informação de rendimento ou movimento escolar no Censo Escolar, por falta de informação ou por inconsistências."
+
+[[coluna]]
+nome = "taxa_nao_resposta_fundamental_ano_3"
+nome_na_fonte = ["Taxa de Não-Resposta - Ensino Fundamental de 8 e 9 anos - 3º Ano", "Ensino Fundamental de 8 e 9 anos - 3º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de não resposta na etapa «Ensino Fundamental», recorte «3º ano»: percentual de alunos do recorte sem informação de rendimento ou movimento escolar no Censo Escolar, por falta de informação ou por inconsistências."
+
+[[coluna]]
+nome = "taxa_nao_resposta_fundamental_ano_4"
+nome_na_fonte = ["Taxa de Não-Resposta - Ensino Fundamental de 8 e 9 anos - 4º Ano", "Ensino Fundamental de 8 e 9 anos - 4º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de não resposta na etapa «Ensino Fundamental», recorte «4º ano»: percentual de alunos do recorte sem informação de rendimento ou movimento escolar no Censo Escolar, por falta de informação ou por inconsistências."
+
+[[coluna]]
+nome = "taxa_nao_resposta_fundamental_ano_5"
+nome_na_fonte = ["Taxa de Não-Resposta - Ensino Fundamental de 8 e 9 anos - 5º Ano", "Ensino Fundamental de 8 e 9 anos - 5º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de não resposta na etapa «Ensino Fundamental», recorte «5º ano»: percentual de alunos do recorte sem informação de rendimento ou movimento escolar no Censo Escolar, por falta de informação ou por inconsistências."
+
+[[coluna]]
+nome = "taxa_nao_resposta_fundamental_ano_6"
+nome_na_fonte = ["Taxa de Não-Resposta - Ensino Fundamental de 8 e 9 anos - 6º Ano", "Ensino Fundamental de 8 e 9 anos - 6º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de não resposta na etapa «Ensino Fundamental», recorte «6º ano»: percentual de alunos do recorte sem informação de rendimento ou movimento escolar no Censo Escolar, por falta de informação ou por inconsistências."
+
+[[coluna]]
+nome = "taxa_nao_resposta_fundamental_ano_7"
+nome_na_fonte = ["Taxa de Não-Resposta - Ensino Fundamental de 8 e 9 anos - 7º Ano", "Ensino Fundamental de 8 e 9 anos - 7º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de não resposta na etapa «Ensino Fundamental», recorte «7º ano»: percentual de alunos do recorte sem informação de rendimento ou movimento escolar no Censo Escolar, por falta de informação ou por inconsistências."
+
+[[coluna]]
+nome = "taxa_nao_resposta_fundamental_ano_8"
+nome_na_fonte = ["Taxa de Não-Resposta - Ensino Fundamental de 8 e 9 anos - 8º Ano", "Ensino Fundamental de 8 e 9 anos - 8º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de não resposta na etapa «Ensino Fundamental», recorte «8º ano»: percentual de alunos do recorte sem informação de rendimento ou movimento escolar no Censo Escolar, por falta de informação ou por inconsistências."
+
+[[coluna]]
+nome = "taxa_nao_resposta_fundamental_ano_9"
+nome_na_fonte = ["Taxa de Não-Resposta - Ensino Fundamental de 8 e 9 anos - 9º Ano", "Ensino Fundamental de 8 e 9 anos - 9º Ano"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de não resposta na etapa «Ensino Fundamental», recorte «9º ano»: percentual de alunos do recorte sem informação de rendimento ou movimento escolar no Censo Escolar, por falta de informação ou por inconsistências."
+
+[[coluna]]
+nome = "taxa_nao_resposta_medio_total"
+nome_na_fonte = ["Taxa de Não-Resposta - Ensino Médio - Total Médio", "Ensino Médio - Total"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de não resposta na etapa «Ensino Médio», recorte «total da etapa»: percentual de alunos do recorte sem informação de rendimento ou movimento escolar no Censo Escolar, por falta de informação ou por inconsistências."
+
+[[coluna]]
+nome = "taxa_nao_resposta_medio_serie_1"
+nome_na_fonte = ["Taxa de Não-Resposta - Ensino Médio - 1ª série", "Ensino Médio - 1ª série"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de não resposta na etapa «Ensino Médio», recorte «1ª série»: percentual de alunos do recorte sem informação de rendimento ou movimento escolar no Censo Escolar, por falta de informação ou por inconsistências."
+
+[[coluna]]
+nome = "taxa_nao_resposta_medio_serie_2"
+nome_na_fonte = ["Taxa de Não-Resposta - Ensino Médio - 2ª série", "Ensino Médio - 2ª série"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de não resposta na etapa «Ensino Médio», recorte «2ª série»: percentual de alunos do recorte sem informação de rendimento ou movimento escolar no Censo Escolar, por falta de informação ou por inconsistências."
+
+[[coluna]]
+nome = "taxa_nao_resposta_medio_serie_3"
+nome_na_fonte = ["Taxa de Não-Resposta - Ensino Médio - 3ª série", "Ensino Médio - 3ª série"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de não resposta na etapa «Ensino Médio», recorte «3ª série»: percentual de alunos do recorte sem informação de rendimento ou movimento escolar no Censo Escolar, por falta de informação ou por inconsistências."
+
+[[coluna]]
+nome = "taxa_nao_resposta_medio_serie_4"
+nome_na_fonte = ["Taxa de Não-Resposta - Ensino Médio - 4ª série", "Ensino Médio - 4ª série"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de não resposta na etapa «Ensino Médio», recorte «4ª série»: percentual de alunos do recorte sem informação de rendimento ou movimento escolar no Censo Escolar, por falta de informação ou por inconsistências."
+
+[[coluna]]
+nome = "taxa_nao_resposta_medio_nao_seriado"
+nome_na_fonte = ["Taxa de Não-Resposta - Ensino Médio - Total Médio Não-Seriado", "Ensino Médio - Não-Seriado"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "%"
+descricao = "Taxa de não resposta na etapa «Ensino Médio», recorte «ensino médio não seriado»: percentual de alunos do recorte sem informação de rendimento ou movimento escolar no Censo Escolar, por falta de informação ou por inconsistências."
+
+[[coluna]]
+nome = "nome_regiao"
+nome_na_fonte = ["Região"]
+tipo = "string"
+descricao = "Nome da grande região (Norte, Nordeste, Sudeste, Sul, Centro-Oeste) da escola, do município ou da UF da linha, como a planilha publica (a grafia pode variar entre edições)."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["UF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Sigla da unidade da federação."
+
+[[coluna]]
+nome = "codigo_municipio_ibge"
+nome_na_fonte = ["Código do Município"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE (7 dígitos) do município."
+
+[[coluna]]
+nome = "nome_municipio"
+nome_na_fonte = ["Município", "Nome do Município"]
+tipo = "string"
+descricao = "Nome do município, como a planilha publica (em maiúsculas sem acento em parte das edições)."
+
+[[coluna]]
+nome = "codigo_escola"
+nome_na_fonte = ["Código da Escola"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código INEP da escola (8 dígitos)."
+
+[[coluna]]
+nome = "nome_escola"
+nome_na_fonte = ["Nome da Escola"]
+tipo = "string"
+descricao = "Nome da escola, como a planilha publica."
+
+[[coluna]]
+nome = "unidade_geografica"
+nome_na_fonte = ["Unidade Geográfica"]
+tipo = "string"
+descricao = "Unidade geográfica da linha: Brasil, grande região ou UF, pelo nome (arquivos de Brasil, regiões e UFs a partir de 2017)."
