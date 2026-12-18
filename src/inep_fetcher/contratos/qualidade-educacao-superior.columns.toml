@@ -1,0 +1,862 @@
+# Contrato de colunas do dataset inep/qualidade-educacao-superior.
+# Lido por inep_fetcher.lake.contrato(); descreve o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "qualidade-educacao-superior"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_area_enquadramento"
+nome_na_fonte = ["co_grupo", "codigo_da_area", "codigo_area", "Cód.Área"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código da área de enquadramento (grupo de cursos) do Enade, como a planilha publica; o esquema de códigos muda entre as edições (por exemplo, 12 é Medicina nas planilhas recentes)."
+
+[[coluna]]
+nome = "codigo_ies"
+nome_na_fonte = ["co_ies", "CÓD. IES", "codigo_da_ies", "codigo_ies"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código da instituição de educação superior no cadastro do Inep (e-MEC), sem zeros à esquerda."
+
+[[coluna]]
+nome = "codigo_municipio_ibge"
+nome_na_fonte = ["co_munic", "codigo_do_municipio", "Código do Município do Curso", "Cód. Município"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE (7 dígitos) do município de funcionamento do curso; a planilha traz inteiro, sem zeros à esquerda."
+
+[[coluna]]
+nome = "ano_enade"
+nome_na_fonte = ["ano_enade"]
+tipo = "int32"
+descricao = "Ano do Enade a que o resultado se refere, nas tabelas de 2004 a 2011."
+
+[[coluna]]
+nome = "nome_area_enquadramento"
+nome_na_fonte = ["area", "area_enquadramento", "Descrição da Área", "area_de_enquadramento", "Área de Avaliação"]
+tipo = "string"
+descricao = "Nome da área de enquadramento (área de avaliação) do curso no Enade, como a planilha publica (por exemplo, ADMINISTRAÇÃO, DIREITO, MEDICINA)."
+
+[[coluna]]
+nome = "nome_ies"
+nome_na_fonte = ["nome_da_ies", "IES", "no_ies", "Nome da IES¹"]
+tipo = "string"
+descricao = "Nome da instituição de educação superior, como a planilha publica."
+
+[[coluna]]
+nome = "sigla_ies"
+nome_na_fonte = ["sigla_ies", "Sigla", "sigla_da_ies", "sg_ies", "Sigla da IES ¹"]
+tipo = "string"
+descricao = "Sigla da instituição de educação superior; em algumas edições o valor 0 aparece no lugar da sigla ausente e é mantido como está."
+
+[[coluna]]
+nome = "nome_municipio"
+nome_na_fonte = ["municipio_funcionamento_do_curso", "municipio", "Município do Curso", "Nome do Município"]
+tipo = "string"
+descricao = "Nome do município de funcionamento do curso, como a planilha publica (maiúsculas ou não, com ou sem acento, conforme a edição)."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["uf", "sigla_uf", "UF do Curso", "sigla_da_uf"]
+tipo = "string"
+descricao = "Sigla da unidade da federação do curso. Na tabela de 2009 pode trazer várias siglas separadas por vírgula (curso em mais de uma UF); na tabela de 2010 a fonte troca os cabeçalhos e esta coluna traz o código numérico da UF (a sigla fica em `sigla_uf_cabecalho_codigo_uf`)."
+
+[[coluna]]
+nome = "media_formacao_geral_ingressantes"
+nome_na_fonte = ["media_fg_ing"]
+tipo = "float64"
+separador_decimal = ","
+unidade = "pontos (0 a 100)"
+descricao = "Média das notas de formação geral dos ingressantes no Enade, de 0 a 100, nas tabelas de 2004 a 2010."
+
+[[coluna]]
+nome = "media_formacao_geral_concluintes"
+nome_na_fonte = ["media_fg_conc"]
+tipo = "float64"
+separador_decimal = ","
+sentinelas = ["-"]
+unidade = "pontos (0 a 100)"
+descricao = "Média das notas de formação geral dos concluintes no Enade, de 0 a 100, nas tabelas de 2004 a 2011."
+
+[[coluna]]
+nome = "media_componente_especifico_ingressantes"
+nome_na_fonte = ["media_ce_ing"]
+tipo = "float64"
+separador_decimal = ","
+unidade = "pontos (0 a 100)"
+descricao = "Média das notas do componente específico dos ingressantes no Enade, de 0 a 100, nas tabelas de 2004 a 2010."
+
+[[coluna]]
+nome = "media_componente_especifico_concluintes"
+nome_na_fonte = ["media_ce_conc"]
+tipo = "float64"
+separador_decimal = ","
+sentinelas = ["-"]
+unidade = "pontos (0 a 100)"
+descricao = "Média das notas do componente específico dos concluintes no Enade, de 0 a 100, nas tabelas de 2004 a 2011."
+
+[[coluna]]
+nome = "media_geral_ingressantes"
+nome_na_fonte = ["media_geral_ing"]
+tipo = "float64"
+separador_decimal = ","
+unidade = "pontos (0 a 100)"
+descricao = "Média geral (formação geral e componente específico) dos ingressantes no Enade, de 0 a 100, nas tabelas de 2004 a 2008."
+
+[[coluna]]
+nome = "media_geral_concluintes"
+nome_na_fonte = ["media_geral_conc"]
+tipo = "float64"
+separador_decimal = ","
+sentinelas = ["-"]
+unidade = "pontos (0 a 100)"
+descricao = "Média geral (formação geral e componente específico) dos concluintes no Enade, de 0 a 100, nas tabelas de 2004 a 2008."
+
+[[coluna]]
+nome = "conceito_enade_faixa"
+nome_na_fonte = ["conceito_enade", "conceito_enade_faixa"]
+tipo = "string"
+descricao = "Conceito Enade em faixa, de 1 a 5, ou SC (sem conceito)."
+
+[[coluna]]
+nome = "conceito_idd_faixa"
+nome_na_fonte = ["conceito_idd", "IDD (Faixa)"]
+tipo = "string"
+descricao = "Conceito do IDD (Indicador de Diferença entre os Desempenhos Observado e Esperado) em faixa, de 1 a 5, ou SC (sem conceito)."
+
+[[coluna]]
+nome = "nome_subarea"
+nome_na_fonte = ["sub_area"]
+tipo = "string"
+descricao = "Nome da subárea do curso (por exemplo, bacharelado em sistemas de informação), nas tabelas de 2005 a 2009."
+
+[[coluna]]
+nome = "observacao"
+nome_na_fonte = ["observacao", "Obs:", "TX_OBS", "TX_OBS (Observação)"]
+tipo = "string"
+descricao = "Observação da fonte sobre a linha (por exemplo, curso sem resultado, divulgado conforme regra, unidade sem curso), em texto livre."
+
+[[coluna]]
+nome = "codigo_municipio_inep"
+nome_na_fonte = ["codmunic_inep", "codigo_municipio"]
+tipo = "string"
+descricao = "Código do município em 12 dígitos usado nas tabelas de 2007, 2008 e 2011: os dois primeiros e os cinco últimos dígitos formam o código IBGE do município."
+
+[[coluna]]
+nome = "codigo_uf"
+nome_na_fonte = ["codigo_uf", "Código da UF do Curso"]
+tipo = "string"
+descricao = "Código IBGE (2 dígitos) da unidade da federação do curso."
+
+[[coluna]]
+nome = "codigo_dependencia_administrativa"
+nome_na_fonte = ["cd_dep"]
+tipo = "string"
+descricao = "Código da dependência administrativa da instituição (1 e 2), na tabela de 2007."
+
+[[coluna]]
+nome = "rede"
+nome_na_fonte = ["rede"]
+tipo = "string"
+descricao = "Rede da instituição (Pública ou Privada), na tabela de 2007."
+
+[[coluna]]
+nome = "codigo_categoria_administrativa"
+nome_na_fonte = ["cd_catad"]
+tipo = "string"
+descricao = "Código da categoria administrativa da instituição, nas tabelas de 2007 e 2008."
+
+[[coluna]]
+nome = "dependencia_administrativa"
+nome_na_fonte = ["dep_administrativa", "Dependência Administrativa"]
+tipo = "string"
+descricao = "Dependência administrativa da instituição por extenso (Federal, Estadual, Municipal, Privada), nas tabelas de 2007 a 2009 e no IGC de 2008."
+
+[[coluna]]
+nome = "codigo_organizacao_academica"
+nome_na_fonte = ["cd_orgac"]
+tipo = "string"
+descricao = "Código da organização acadêmica da instituição, na tabela de 2007 e 2008."
+
+[[coluna]]
+nome = "codigo_regiao_habil"
+nome_na_fonte = ["co_regiao_habil"]
+tipo = "string"
+descricao = "Código da região hábil (coluna `co_regiao_habil` da fonte) nas tabelas de 2007 e 2008; a fonte não publica a legenda."
+
+[[coluna]]
+nome = "numero_alunos_presentes_enade"
+nome_na_fonte = ["n_alunos_presentes_enade"]
+tipo = "int32"
+unidade = "estudantes"
+descricao = "Número de alunos presentes na prova do Enade, nas tabelas de 2007 e 2008."
+
+[[coluna]]
+nome = "numero_ingressantes_participantes"
+nome_na_fonte = ["participantes_ingressantes", "numero_de_participantes_ingressantes"]
+tipo = "int32"
+unidade = "estudantes"
+descricao = "Número de estudantes ingressantes que participaram do Enade no curso."
+
+[[coluna]]
+nome = "numero_concluintes_participantes"
+nome_na_fonte = ["participantes_concluintes", "numero_de_participantes_concluintes", "numero_de_concluintes_participantes", "numero_concluintes_participantes_no_enade", "Concluintes Participantes", "Nº  de Concluintes Participantes"]
+tipo = "int32"
+separador_decimal = ","
+unidade = "estudantes"
+descricao = "Número de estudantes concluintes que participaram do Enade no curso."
+
+[[coluna]]
+nome = "cpc_faixa"
+nome_na_fonte = ["conceito_preliminar_curso", "cpc_faixa"]
+tipo = "string"
+descricao = "Conceito Preliminar de Curso (CPC) em faixa, de 1 a 5, ou SC (sem conceito). Na tabela de 2012 a fonte escreve nesta coluna também situações por extenso (por exemplo, unidade com cursos não reconhecidos, descredenciada, sob supervisão), mantidas como estão."
+
+[[coluna]]
+nome = "percentual_avaliam_bem_plano_ensino_texto"
+nome_na_fonte = ["avaliam_bem_o_plano_de_ensino_resp_a", "% avaliam bem o plano de ensino (resp. A)"]
+tipo = "string"
+descricao = "Percentual de respostas que avaliam bem o plano de ensino, escrito como texto com sinal de porcentagem (por exemplo 50,00%), nas tabelas de 2007 e 2008; fica em texto porque o sinal de porcentagem não é lido como número."
+
+[[coluna]]
+nome = "percentual_equipamentos_suficientes_texto"
+nome_na_fonte = ["equipamentos_disponiveis_sao_suficientes_resp_a_b", "% equipamentos disponíveis são suficientes (resp. A/B)"]
+tipo = "string"
+descricao = "Percentual de respostas que avaliam suficientes os equipamentos disponíveis (respostas A e B), escrito como texto com sinal de porcentagem (por exemplo 100,00%), nas tabelas de 2007 e 2008; fica em texto porque o sinal de porcentagem não é lido como número."
+
+[[coluna]]
+nome = "numero_docentes"
+nome_na_fonte = ["numero_de_docentes", "numero_docentes", "nr_de_docentes", "Nº de Docentes"]
+tipo = "float64"
+separador_decimal = ","
+unidade = "docentes"
+descricao = "Número de docentes do curso considerados no CPC; em 2009 a fonte traz valores com resíduo de ponto flutuante (por exemplo 19,99999952)."
+
+[[coluna]]
+nome = "numero_docentes_doutores"
+nome_na_fonte = ["docentes_doutores"]
+tipo = "float64"
+separador_decimal = ","
+unidade = "docentes"
+descricao = "Número de docentes doutores do curso, nas tabelas de 2007 e 2008."
+
+[[coluna]]
+nome = "numero_docentes_regime_parcial_integral"
+nome_na_fonte = ["docentes_regime_parcial_integral"]
+tipo = "int32"
+unidade = "docentes"
+descricao = "Número de docentes em regime de trabalho parcial ou integral, nas tabelas de 2007 e 2008."
+
+[[coluna]]
+nome = "nota_bruta_doutores"
+nome_na_fonte = ["docentes_doutores_2", "proporcao_de_docentes_no_minimo_doutores", "proporcao_docentes_doutores", "nota_bruta_doutores", "% Docentes Doutores"]
+tipo = "float64"
+separador_decimal = ","
+unidade = "proporção (0 a 1)"
+descricao = "Nota bruta do CPC para doutores: proporção de docentes doutores, de 0 a 1."
+
+[[coluna]]
+nome = "nota_bruta_regime_trabalho"
+nome_na_fonte = ["docentes_regime_parcial_integral_2", "proporcao_de_docentes_regime_parcial_integral", "proporcao_docentes_parc_integral", "nota_bruta_regime_de_trabalho", "% Docentes Regime Parcial/Integral"]
+tipo = "float64"
+separador_decimal = ","
+unidade = "proporção (0 a 1)"
+descricao = "Nota bruta do CPC para regime de trabalho: proporção de docentes em regime parcial ou integral, de 0 a 1."
+
+[[coluna]]
+nome = "nota_padronizada_infraestrutura"
+nome_na_fonte = ["nota_infra", "nota_de_infraestrutura", "nota_padronizada_de_infraestrutura", "nota_padronizada_infraestrutura_e_instalacoes_fisicas", "nota_padronizada_infraestrutura"]
+tipo = "float64"
+separador_decimal = ","
+sentinelas = ["-"]
+unidade = "pontos (0 a 5)"
+descricao = "Nota padronizada de infraestrutura e instalações físicas do CPC, de 0 a 5; a marca - da fonte vira nulo."
+
+[[coluna]]
+nome = "nota_padronizada_organizacao_didatico_pedagogica"
+nome_na_fonte = ["nota_pedag", "nota_de_organizacao_pedagogica", "nota_padronizada_de_organizacao_didatico_pedagogica", "nota_padronizada_organizacao_didatico_pedagogica", "nota_padronizada_org_didatico_pedagogica"]
+tipo = "float64"
+separador_decimal = ","
+sentinelas = ["-"]
+unidade = "pontos (0 a 5)"
+descricao = "Nota padronizada de organização didático-pedagógica do CPC, de 0 a 5; a marca - da fonte vira nulo."
+
+[[coluna]]
+nome = "nota_padronizada_regime_trabalho"
+nome_na_fonte = ["nota_regime", "nota_padronizada_de_regime_de_trabalho_integral_parcial", "nota_padronizada_regime_de_trabalho", "nota_padronizada_de_regime_de_trabalho"]
+tipo = "float64"
+separador_decimal = ","
+sentinelas = ["-"]
+unidade = "pontos (0 a 5)"
+descricao = "Nota padronizada do CPC para regime de trabalho, de 0 a 5; a marca - da fonte vira nulo."
+
+[[coluna]]
+nome = "nota_padronizada_doutores"
+nome_na_fonte = ["nota_doutor", "nota_doutorado", "nota_padronizada_de_doutores", "nota_padronizada_doutores"]
+tipo = "float64"
+separador_decimal = ","
+sentinelas = ["-"]
+unidade = "pontos (0 a 5)"
+descricao = "Nota padronizada do CPC para doutores, de 0 a 5; a marca - da fonte vira nulo."
+
+[[coluna]]
+nome = "termo_insumos"
+nome_na_fonte = ["termo_insumos"]
+tipo = "float64"
+separador_decimal = ","
+unidade = "pontos"
+descricao = "Termo de insumos do CPC de 2007, como a fonte publica."
+
+[[coluna]]
+nome = "conceito_enade_continuo"
+nome_na_fonte = ["nota_enade", "nota_enade_concluintes", "nota_enade_concluintes_conceito_enade_continuo", "Conceito Enade (Contínuo)", "nota_de_concluintes", "Nota Contínua do Enade"]
+tipo = "float64"
+separador_decimal = "ambos"
+sentinelas = [".", "-"]
+unidade = "pontos (0 a 5)"
+descricao = "Conceito Enade contínuo (nota dos concluintes no Enade), de 0 a 5; as marcas . e - da fonte, que coincidem com a faixa SC, viram nulo."
+
+[[coluna]]
+nome = "nota_padronizada_idd"
+nome_na_fonte = ["nota_idd", "nota_padronizada_do_idd", "nota_padronizada_idd"]
+tipo = "float64"
+separador_decimal = "ambos"
+sentinelas = [".", "-"]
+unidade = "pontos (0 a 5)"
+descricao = "Nota padronizada do IDD, de 0 a 5; as marcas . e - da fonte viram nulo."
+
+[[coluna]]
+nome = "cpc_continuo"
+nome_na_fonte = ["cpc_continuo"]
+tipo = "float64"
+separador_decimal = "ambos"
+sentinelas = [".", "-"]
+unidade = "pontos (0 a 5)"
+descricao = "Conceito Preliminar de Curso (CPC) contínuo, de 0 a 5; as marcas . e - da fonte, que coincidem com a faixa SC, viram nulo."
+
+[[coluna]]
+nome = "organizacao_academica"
+nome_na_fonte = ["organizacao", "organizacao_academica", "Org. Acadêmica", "no_orgacad", "Organização Acadêmica ¹"]
+tipo = "string"
+descricao = "Organização acadêmica da instituição por extenso (Universidade, Centro Universitário, Faculdade, Instituto Federal etc.)."
+
+[[coluna]]
+nome = "numero_docentes_mestres"
+nome_na_fonte = ["docentes_mestres"]
+tipo = "float64"
+separador_decimal = ","
+unidade = "docentes"
+descricao = "Número de docentes mestres do curso, na tabela de 2008."
+
+[[coluna]]
+nome = "nota_bruta_mestres"
+nome_na_fonte = ["docentes_mestres_2", "proporcao_de_docentes_no_minimo_mestres", "proporcao_docentes_mestres", "nota_bruta_mestres", "% Docentes Mestres"]
+tipo = "float64"
+separador_decimal = ","
+unidade = "proporção (0 a 1)"
+descricao = "Nota bruta do CPC para mestres: proporção de docentes com titulação mínima de mestre, de 0 a 1."
+
+[[coluna]]
+nome = "idd_indice_auxiliar"
+nome_na_fonte = ["idd_indice_auxiliar"]
+tipo = "float64"
+separador_decimal = ","
+unidade = "pontos"
+descricao = "Índice auxiliar do IDD da tabela de 2008, como a fonte publica (valores positivos e negativos)."
+
+[[coluna]]
+nome = "idd_indice"
+nome_na_fonte = ["idd_indice"]
+tipo = "float64"
+separador_decimal = ","
+unidade = "pontos"
+descricao = "Índice do IDD da tabela de 2008, como a fonte publica."
+
+[[coluna]]
+nome = "nota_padronizada_mestres"
+nome_na_fonte = ["nota_mestre", "nota_mestrado", "nota_padronizada_de_mestres", "nota_padronizada_mestres"]
+tipo = "float64"
+separador_decimal = ","
+sentinelas = ["-"]
+unidade = "pontos (0 a 5)"
+descricao = "Nota padronizada do CPC para mestres, de 0 a 5; a marca - da fonte vira nulo."
+
+[[coluna]]
+nome = "nota_enade_ingressantes"
+nome_na_fonte = ["nota_enade_ingressantes"]
+tipo = "float64"
+separador_decimal = ","
+unidade = "pontos (0 a 5)"
+descricao = "Nota dos ingressantes no Enade usada no CPC, de 0 a 5, nas tabelas de 2008 a 2010."
+
+[[coluna]]
+nome = "ano_indicador"
+nome_na_fonte = ["Ano", "nu_ano"]
+tipo = "int32"
+chave_cruzamento = true
+descricao = "Ano de referência escrito na planilha do indicador; em geral é o ano da edição (partição `ano` do lake), mas em alguns arquivos difere dela."
+
+[[coluna]]
+nome = "sigla_uf_ies"
+nome_na_fonte = ["UF (Sede)", "UF da IES", "sg_uf"]
+tipo = "string"
+descricao = "Sigla da unidade da federação da sede da instituição, nas tabelas do IGC."
+
+[[coluna]]
+nome = "numero_cursos_enade_trienio"
+nome_na_fonte = ["Nº de cursos que fizeram Enade nos últimos três anos"]
+tipo = "int32"
+unidade = "cursos"
+descricao = "Número de cursos da instituição que fizeram o Enade nos últimos três anos, no IGC de 2008."
+
+[[coluna]]
+nome = "numero_cursos_cpc_trienio"
+nome_na_fonte = ["Nº de cursos com CPC nos últimos três anos", "Nr. de Cursos com CPC no Triênio", "n_cursos_cpc", "Nº de Cursos com CPC no Triênio"]
+tipo = "int32"
+unidade = "cursos"
+descricao = "Número de cursos da instituição com CPC no triênio, usado no IGC."
+
+[[coluna]]
+nome = "igc_continuo"
+nome_na_fonte = ["IGC - Contínuo", "igc"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos"
+descricao = "Índice Geral de Cursos (IGC) contínuo da instituição. A escala muda: na tabela de 2008 vai de 0 a 500 aproximadamente, e nas demais de 0 a 5."
+
+[[coluna]]
+nome = "igc_faixa"
+nome_na_fonte = ["IGC - Faixas", "IGC (faixa)", "fx_igc"]
+tipo = "string"
+descricao = "Índice Geral de Cursos (IGC) em faixa, de 1 a 5, ou SC (sem conceito)."
+
+[[coluna]]
+nome = "codigo_ies_antigo"
+nome_na_fonte = ["codigo_da_ies_antiga"]
+tipo = "string"
+descricao = "Código antigo da instituição de educação superior, na tabela de 2009."
+
+[[coluna]]
+nome = "codigo_subarea"
+nome_na_fonte = ["codigo_da_subarea"]
+tipo = "string"
+descricao = "Código da subárea do curso, na tabela de 2009."
+
+[[coluna]]
+nome = "numero_alunos_resposta_infraestrutura"
+nome_na_fonte = ["numero_de_alunos_que_responderam_a_pergunta_sobre_infraestrutura"]
+tipo = "int32"
+unidade = "estudantes"
+descricao = "Número de alunos que responderam à pergunta do questionário sobre a infraestrutura do curso, nas tabelas de 2009 e 2010."
+
+[[coluna]]
+nome = "proporcao_avaliam_infraestrutura_adequada"
+nome_na_fonte = ["proporcao_que_avalia_que_os_equipamentos_disponiveis_sao_suficientes_resp_a_b", "proporcao_de_respostas_sobre_infraestrutura"]
+tipo = "float64"
+separador_decimal = ","
+unidade = "proporção (0 a 1)"
+descricao = "Proporção de respostas dos estudantes que avaliam como suficientes os equipamentos e a infraestrutura, de 0 a 1, nas tabelas de 2009 a 2011."
+
+[[coluna]]
+nome = "numero_alunos_resposta_plano_ensino"
+nome_na_fonte = ["numero_de_alunos_que_responderam_a_pergunta_sobre_plano_de_ensino"]
+tipo = "int32"
+unidade = "estudantes"
+descricao = "Número de alunos que responderam à pergunta do questionário sobre o plano de ensino, nas tabelas de 2009 e 2010."
+
+[[coluna]]
+nome = "proporcao_avaliam_bem_plano_ensino"
+nome_na_fonte = ["proporcao_que_avalia_bem_o_plano_de_ensino_resp_a", "proporcao_de_respostas_sobre_plano_ensino"]
+tipo = "float64"
+separador_decimal = ","
+unidade = "proporção (0 a 1)"
+descricao = "Proporção de respostas dos estudantes que avaliam bem o plano de ensino, de 0 a 1, nas tabelas de 2009 a 2011."
+
+[[coluna]]
+nome = "sigla_uf_cabecalho_codigo_uf"
+nome_na_fonte = ["codigo_da_uf"]
+tipo = "string"
+descricao = "Somente na tabela de 2010: coluna que a fonte rotula como código da UF e que traz a sigla da UF do curso (a coluna rotulada UF traz o código numérico, em `sigla_uf`). Nas demais tabelas essa coluna não existe."
+
+[[coluna]]
+nome = "categoria_administrativa"
+nome_na_fonte = ["categoria_administrativa", "Categ. Administrativa", "no_categad", "Categoria Administrativa ²"]
+tipo = "string"
+descricao = "Categoria administrativa da instituição por extenso (por exemplo, Privada com fins lucrativos, Pública Federal); os rótulos variam entre as edições."
+
+[[coluna]]
+nome = "numero_cursos_unidade"
+nome_na_fonte = ["numero_de_cursos_na_unidade_de_calculo", "numero_cursos_unidade", "Número de Cursos na Unidade", "numero_de_cursos_da_unidade", "Nr. Cursos da Unidade"]
+tipo = "int32"
+unidade = "cursos"
+descricao = "Número de cursos da unidade (instituição, área e município) em que o indicador é calculado."
+
+[[coluna]]
+nome = "numero_concluintes_inscritos"
+nome_na_fonte = ["numero_de_concluintes_inscritos", "numero_concluintes_inscritos", "numero_concluintes_inscritos_no_enade", "Conluintes Inscritos", "concluintes_inscritos", "Nº de Concluintes Inscritos"]
+tipo = "int32"
+separador_decimal = ","
+sentinelas = ["Resultado desconsiderado devido à Política de Transferência Assistida (Portaria MEC nº 24/2016)"]
+unidade = "estudantes"
+descricao = "Número de estudantes concluintes inscritos no Enade no curso. Em dois cursos de 2016 a fonte escreve no lugar do número o aviso de resultado desconsiderado por Transferência Assistida (Portaria MEC nº 24/2016); esse aviso vira nulo."
+
+[[coluna]]
+nome = "numero_ingressantes_inscritos"
+nome_na_fonte = ["numero_de_ingressantes_inscritos", "numero_ingressantes_inscritos", "numero_de_ingressantes_inscritos_no_enade", "ingressantes_inscritos_no_enade"]
+tipo = "int32"
+unidade = "estudantes"
+descricao = "Número de estudantes ingressantes inscritos no Enade no curso."
+
+[[coluna]]
+nome = "codigo_area_agrupamento"
+nome_na_fonte = ["codigo_area_agrupamento"]
+tipo = "string"
+descricao = "Código da área de agrupamento do curso no Enade, na tabela de 2011 (coincide com o código da área de enquadramento)."
+
+[[coluna]]
+nome = "numero_ingressantes_participantes_enem"
+nome_na_fonte = ["numero_ingressantes_participantes_no_enem", "numero_de_ingressantes_participantes_no_enem", "ingressantes_participantes_no_enem"]
+tipo = "int32"
+unidade = "estudantes"
+descricao = "Número de ingressantes participantes do Enem considerados no cálculo do indicador de entrada do curso."
+
+[[coluna]]
+nome = "nota_enem_ingressantes"
+nome_na_fonte = ["nota_enem_ingressantes", "nota_dos_ingressantes_no_enem"]
+tipo = "float64"
+separador_decimal = ","
+sentinelas = ["."]
+unidade = "pontos (0 a 100)"
+descricao = "Nota média dos ingressantes no Enem, de 0 a 100, usada no IDD e no CPC; a marca . da fonte vira nulo."
+
+[[coluna]]
+nome = "numero_estudantes_inscritos"
+nome_na_fonte = ["Número de Estudantes Inscritos", "Inscritos"]
+tipo = "int32"
+unidade = "estudantes"
+descricao = "Número de estudantes inscritos no Enade no curso (Enade de 2012 e de 2014, quando a planilha não separa ingressantes e concluintes)."
+
+[[coluna]]
+nome = "numero_estudantes_participantes"
+nome_na_fonte = ["Número de Estudantes Participantes", "Participantes"]
+tipo = "int32"
+unidade = "estudantes"
+descricao = "Número de estudantes participantes do Enade no curso (Enade de 2012 e de 2014)."
+
+[[coluna]]
+nome = "nota_bruta_formacao_geral"
+nome_na_fonte = ["Nota Bruta do Curso - Formação Geral", "nota_bruta_de_formacao_geral", "Nota Bruta - FG"]
+tipo = "float64"
+separador_decimal = "ambos"
+sentinelas = ["."]
+unidade = "pontos (0 a 100)"
+descricao = "Nota bruta de formação geral do curso no Enade, de 0 a 100; a marca . da fonte vira nulo."
+
+[[coluna]]
+nome = "nota_padronizada_formacao_geral"
+nome_na_fonte = ["Nota padronizada do curso - Formação Geral", "nota_padronizada_de_formacao_geral", "Nota Padronizada - FG"]
+tipo = "float64"
+separador_decimal = "ambos"
+sentinelas = [".", "-", "#N/D"]
+unidade = "pontos (0 a 5)"
+descricao = "Nota padronizada de formação geral do curso no Enade, de 0 a 5; as marcas ., - e #N/D da fonte viram nulo."
+
+[[coluna]]
+nome = "nota_bruta_componente_especifico"
+nome_na_fonte = ["Nota Bruta do Curso - Componente Específico", "nota_bruta_de_componente_especifico", "Nota Bruta - CE"]
+tipo = "float64"
+separador_decimal = "ambos"
+sentinelas = ["."]
+unidade = "pontos (0 a 100)"
+descricao = "Nota bruta do componente específico do curso no Enade, de 0 a 100; a marca . da fonte vira nulo."
+
+[[coluna]]
+nome = "nota_padronizada_componente_especifico"
+nome_na_fonte = ["Nota padronizada do curso - Componente Específico", "nota_padronizada_de_componente_especifico", "Nota Padronizada - CE"]
+tipo = "float64"
+separador_decimal = "ambos"
+sentinelas = [".", "-", "#N/D"]
+unidade = "pontos (0 a 5)"
+descricao = "Nota padronizada do componente específico do curso no Enade, de 0 a 5; as marcas ., - e #N/D da fonte viram nulo."
+
+[[coluna]]
+nome = "nota_bruta_geral"
+nome_na_fonte = ["nota_bruta_geral"]
+tipo = "float64"
+separador_decimal = ","
+sentinelas = ["."]
+unidade = "pontos (0 a 100)"
+descricao = "Nota bruta geral do curso no Enade (formação geral e componente específico), de 0 a 100; a marca . da fonte vira nulo."
+
+[[coluna]]
+nome = "percentual_ingressantes_pais_ensino_superior"
+nome_na_fonte = ["escolaridade_dos_pais_superior_dos_ingressantes_no_enem", "de_ingressantes_cujos_pais_tem_ensino_superior"]
+tipo = "float64"
+separador_decimal = ","
+sentinelas = ["."]
+unidade = "%"
+descricao = "Percentual de ingressantes cujos pais têm ensino superior, de 0 a 100; a marca . da fonte vira nulo."
+
+[[coluna]]
+nome = "nota_bruta_idd"
+nome_na_fonte = ["nota_bruta_do_idd", "nota_bruta_idd"]
+tipo = "float64"
+separador_decimal = ","
+sentinelas = ["."]
+unidade = "pontos"
+descricao = "Nota bruta do IDD: diferença entre o desempenho observado e o esperado do curso; vai de valores negativos a positivos. A marca . da fonte vira nulo."
+
+[[coluna]]
+nome = "percentual_infraestrutura"
+nome_na_fonte = ["de_infraestrutura"]
+tipo = "float64"
+separador_decimal = ","
+sentinelas = ["."]
+unidade = "%"
+descricao = "Percentual de infraestrutura do curso, de 0 a 100, na tabela de 2012 (cabeçalho original com o sinal de porcentagem); a marca . da fonte vira nulo."
+
+[[coluna]]
+nome = "percentual_organizacao_didatico_pedagogica"
+nome_na_fonte = ["organizacao_didatico_pedagogica"]
+tipo = "float64"
+separador_decimal = ","
+sentinelas = ["."]
+unidade = "%"
+descricao = "Percentual de organização didático-pedagógica do curso, de 0 a 100, na tabela de 2012; a marca . da fonte vira nulo."
+
+[[coluna]]
+nome = "percentual_doutores"
+nome_na_fonte = ["doutores", "de_doutores"]
+tipo = "float64"
+separador_decimal = ","
+unidade = "%"
+descricao = "Percentual de docentes doutores do curso, de 0 a 100, na tabela de 2012."
+
+[[coluna]]
+nome = "percentual_mestres"
+nome_na_fonte = ["de_mestres"]
+tipo = "float64"
+separador_decimal = ","
+unidade = "%"
+descricao = "Percentual de docentes mestres do curso, de 0 a 100, na tabela de 2012."
+
+[[coluna]]
+nome = "percentual_regime_trabalho_integral_parcial"
+nome_na_fonte = ["de_regime_de_trabalho_integral_parcial", "regime_de_trabalho_minimo_parcial"]
+tipo = "float64"
+separador_decimal = ","
+unidade = "%"
+descricao = "Percentual de docentes em regime de trabalho integral ou parcial (mínimo parcial), de 0 a 100, nas tabelas de 2012."
+
+[[coluna]]
+nome = "nome_regiao"
+nome_na_fonte = ["Região do Curso"]
+tipo = "string"
+descricao = "Nome da grande região do curso (Norte, Nordeste, Sudeste, Sul, Centro-Oeste), na planilha de 2013; a caixa varia entre os arquivos."
+
+[[coluna]]
+nome = "codigo_cursos_unidade"
+nome_na_fonte = ["Cód. Cursos da Unidade"]
+tipo = "string"
+descricao = "Código de identificação dos cursos da unidade de cálculo do indicador, na tabela de 2013."
+
+[[coluna]]
+nome = "numero_cursos_avaliados_trienio"
+nome_na_fonte = ["Nr. de Cursos Avaliados no Triênio"]
+tipo = "int32"
+unidade = "cursos"
+descricao = "Número de cursos da instituição avaliados no triênio, usado no IGC."
+
+[[coluna]]
+nome = "alfa_proporcao_graduandos"
+nome_na_fonte = ["alfa(Proporção de Graduandos)", "alfa", "Alfa (Proporção de Graduação)"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "proporção (0 a 1)"
+descricao = "Proporção de graduandos da instituição (alfa) usada no IGC, de 0 a 1."
+
+[[coluna]]
+nome = "conceito_medio_graduacao"
+nome_na_fonte = ["Conceito médio da Graduação", "G_ies", "Conceito Médio de Graduação"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 5)"
+descricao = "Conceito médio da graduação da instituição, de 0 a 5, usado no IGC."
+
+[[coluna]]
+nome = "beta_proporcao_mestrandos_equivalente"
+nome_na_fonte = ["beta(Proporção de Mestrandos - Equivalente)", "beta", "Beta (Proporção de Mestrado - Equivalente)"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "proporção (0 a 1)"
+descricao = "Proporção de mestrandos equivalentes da instituição (beta) usada no IGC, de 0 a 1."
+
+[[coluna]]
+nome = "conceito_medio_mestrado"
+nome_na_fonte = ["Conceito Médio do Mestrado", "M", "Conceito Médio de Mestrado"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 5)"
+descricao = "Conceito médio do mestrado da instituição, de 0 a 5, usado no IGC."
+
+[[coluna]]
+nome = "conceito_medio_doutorado"
+nome_na_fonte = ["Conceito Médio do doutorado", "D"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos (0 a 5)"
+descricao = "Conceito médio do doutorado da instituição, de 0 a 5, usado no IGC."
+
+[[coluna]]
+nome = "nota_padronizada_geral"
+nome_na_fonte = ["Nota Padronizada - Geral"]
+tipo = "float64"
+separador_decimal = ","
+sentinelas = ["-"]
+unidade = "pontos (0 a 5)"
+descricao = "Nota padronizada geral do curso no Enade, de 0 a 5; a marca - da fonte vira nulo."
+
+[[coluna]]
+nome = "gama_proporcao_doutorandos_equivalente"
+nome_na_fonte = ["gama(Proporção de Doutorandos - Equivalente)", "gama"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "proporção (0 a 1)"
+descricao = "Proporção de doutorandos equivalentes da instituição (gama) usada no IGC, de 0 a 1."
+
+[[coluna]]
+nome = "codigo_curso"
+nome_na_fonte = ["codigo_do_curso"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do curso no cadastro do Inep (e-MEC), sem zeros à esquerda."
+
+[[coluna]]
+nome = "modalidade_ensino"
+nome_na_fonte = ["modalidade_de_ensino"]
+tipo = "string"
+descricao = "Modalidade de ensino do curso por extenso (Educação Presencial, Educação a Distância)."
+
+[[coluna]]
+nome = "numero_concluintes_participantes_enem"
+nome_na_fonte = ["concluintes_participantes_com_nota_no_enem", "Nº de Concluintes Participantes com nota no Enem"]
+tipo = "int32"
+unidade = "estudantes"
+descricao = "Número de concluintes participantes do Enade que têm nota do Enem, usada no cálculo do IDD."
+
+[[coluna]]
+nome = "nota_bruta_organizacao_didatico_pedagogica"
+nome_na_fonte = ["nota_bruta_organizacao_didatico_pedagogica", "nota_bruta_org_didatico_pedagogica"]
+tipo = "float64"
+separador_decimal = ","
+sentinelas = ["-"]
+unidade = "pontos"
+descricao = "Nota bruta de organização didático-pedagógica do CPC (resposta dos estudantes), de 0 a 6 aproximadamente; a marca - da fonte vira nulo."
+
+[[coluna]]
+nome = "nota_bruta_infraestrutura"
+nome_na_fonte = ["nota_bruta_infraestrutura_e_instalacoes_fisicas", "nota_bruta_infraestrutura"]
+tipo = "float64"
+separador_decimal = ","
+sentinelas = ["-"]
+unidade = "pontos"
+descricao = "Nota bruta de infraestrutura e instalações físicas do CPC (resposta dos estudantes), de 0 a 6 aproximadamente; a marca - da fonte vira nulo."
+
+[[coluna]]
+nome = "nota_bruta_oportunidades_ampliacao_formacao"
+nome_na_fonte = ["nota_bruta_oportunidades_de_ampliacao_da_formacao", "Nota Bruta – Oportunidade de Ampliação da Formação", "nota_bruta_oport_ampliacao"]
+tipo = "float64"
+separador_decimal = ","
+sentinelas = ["-"]
+unidade = "pontos"
+descricao = "Nota bruta de oportunidades de ampliação da formação do CPC, de 0 a 6 aproximadamente; a marca - da fonte vira nulo."
+
+[[coluna]]
+nome = "nota_padronizada_oportunidades_ampliacao_formacao"
+nome_na_fonte = ["nota_padronizada_oportunidades_de_ampliacao_da_formacao", "Nota Padronizada - Oportunidade de Ampliação da Formação", "nota_padronizada_oport_ampliacao"]
+tipo = "float64"
+separador_decimal = ","
+sentinelas = ["-"]
+unidade = "pontos (0 a 5)"
+descricao = "Nota padronizada de oportunidades de ampliação da formação do CPC, de 0 a 5; a marca - da fonte vira nulo."
+
+[[coluna]]
+nome = "ano_edicao"
+nome_na_fonte = ["Edição"]
+tipo = "int32"
+descricao = "Ano da edição do indicador (coluna Edição das planilhas de 2017)."
+
+[[coluna]]
+nome = "proporcao_concluintes_participantes_enem"
+nome_na_fonte = ["Proporção de Concluintes participantes com nota no Enem", "percentual_de_concluintes_participantes_com_nota_no_enem"]
+tipo = "float64"
+separador_decimal = "ambos"
+sentinelas = ["#NÚM!"]
+unidade = "proporção (0 a 1)"
+descricao = "Proporção de concluintes participantes do Enade que têm nota do Enem, de 0 a 1 (em uma edição de 2022 aparece valor até 1,5, como a fonte publica)."
+
+[[coluna]]
+nome = "idd_continuo"
+nome_na_fonte = ["IDD (Contínuo)"]
+tipo = "float64"
+separador_decimal = ","
+unidade = "pontos (0 a 5)"
+descricao = "IDD contínuo (nota do IDD na escala de 0 a 5)."
+
+[[coluna]]
+nome = "cebas"
+nome_na_fonte = ["Entidade Beneficiente de Assistência Social (CEBAS)", "CEBAS"]
+tipo = "string"
+descricao = "Indicação de entidade beneficente de assistência social (CEBAS) da instituição: Sim, Não ou X, com - ou texto explicativo quando não se aplica; mantida como a fonte publica."
+
+[[coluna]]
+nome = "coluna_x"
+nome_na_fonte = ["X"]
+tipo = "string"
+descricao = "Coluna da planilha de 2021 com o cabeçalho X e sem nenhum valor."
+
+[[coluna]]
+nome = "grau_academico"
+nome_na_fonte = ["Grau acadêmico"]
+tipo = "string"
+descricao = "Grau acadêmico do curso (Bacharelado, Licenciatura, Tecnológico); as edições escrevem em maiúsculas ou minúsculas de formas diferentes."
+
+[[coluna]]
+nome = "numero_concluintes_acima_padrao"
+nome_na_fonte = ["Total Concluinte Acima do Padrão"]
+tipo = "int32"
+unidade = "estudantes"
+descricao = "Total de concluintes acima do padrão de proficiência, no Enade de Medicina de 2025."
+
+[[coluna]]
+nome = "proporcao_concluintes_acima_padrao"
+nome_na_fonte = ["Percentual Concluintes Acima do Padrão"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "proporção (0 a 1)"
+descricao = "Proporção de concluintes acima do padrão de proficiência, de 0 a 1, no Enade de Medicina de 2025 (cabeçalho original: percentual)."
+
+[[coluna]]
+nome = "numero_concluintes_igual_acima_padrao_1_proficiencia"
+nome_na_fonte = ["Total de Concluinte  Igual ou Acima do Padrão 1 de Proficiência"]
+tipo = "int32"
+unidade = "estudantes"
+descricao = "Total de concluintes iguais ou acima do padrão 1 de proficiência, no Enade de licenciaturas."
+
+[[coluna]]
+nome = "proporcao_concluintes_igual_acima_padrao_1_proficiencia"
+nome_na_fonte = ["Percentual de Concluintes Igual ou Acima do Padrão 1 de Proficiência"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "proporção (0 a 1)"
+descricao = "Proporção de concluintes iguais ou acima do padrão 1 de proficiência, de 0 a 1, no Enade de licenciaturas (cabeçalho original: percentual)."
+
+[[coluna]]
+nome = "numero_matriculas"
+nome_na_fonte = ["Nr. de Matrículas"]
+tipo = "int32"
+separador_decimal = ","
+unidade = "matrículas"
+descricao = "Número de matrículas do curso na tabela do CPC de 2014; o CSV escreve milhares com ponto (1.259) e a planilha traz o inteiro."
