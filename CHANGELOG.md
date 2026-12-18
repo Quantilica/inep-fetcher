@@ -7,6 +7,20 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+### Adicionado
+
+- **Contrato de colunas por dataset** (`src/inep_fetcher/contratos/<dataset_id>.columns.toml`, empacotado com o fetcher e lido por `inep_fetcher.lake.contrato()`): nome descritivo, nomes que a fonte usa em cada edição (`nome_na_fonte`), tipo, formato, sentinelas, descrição e unidade de cada coluna dos 34 datasets (microdados e indicadores educacionais). A tabela *Variáveis* e o `schema.json` das páginas em `docs/datasets/` passam a derivar do contrato.
+
+### Alterado
+
+- **BREAKING (para quem lê o lake): o Parquet passa a ser tipado e os nomes das colunas mudam** (`contract_version` 2, `quantilica.schema_version` 2, revisão da conversão 3). Os prefixos do Inep viram palavras (`co_` em `codigo_`, `no_` em `nome_`, `sg_` em `sigla_`, `qt_` em `quantidade_`, `nt_` em `nota_`, `tp_` em `codigo_tipo_`, `dt_` em `data_`); `NU_ANO_CENSO`, `NU_ANO` e equivalentes viram a partição `ano`; `CO_ENTIDADE` vira `codigo_escola`, `CO_MUNICIPIO` vira `codigo_municipio_ibge`, `SG_UF` vira `sigla_uf`, `NU_INSCRICAO` vira `codigo_inscricao`, `NU_NOTA_*` viram `nota_*`; as `IN_*` de domínio 0/1 viram colunas lógicas com nome de predicado (o código 9, "não informado", vira nulo onde o dicionário o documenta). Códigos e identificadores seguem como texto (zeros à esquerda preservados); contagens são `int32`; notas, proficiências e percentuais são `double`; datas completas são `date`. O mapa completo antigo para novo de cada coluna fica na coluna *Na fonte* da tabela *Variáveis* de cada página. Um lake gerado por versões anteriores é reconvertido, arquivo a arquivo, na primeira rodada (o Parquet sem contrato não conta como em dia); a mudança de nomes exige reconstruir a fonte, não reconverter por cima.
+- **Uma coluna por conceito entre as edições.** Onde o cabeçalho muda entre as eras (`UF`, `Unidade da Federação`, `SG_UF`...), o lake tem uma só coluna, com todos os cabeçalhos em `nome_na_fonte`. O mesmo arquivo com dois cabeçalhos do mesmo conceito falha na conversão, nomeando os dois.
+- Uma coluna da fonte que o contrato não declara faz a conversão do arquivo falhar, com o nome da coluna na mensagem (antes era gravada como texto); o mesmo vale para um valor que não converte acima de 0,1% das linhas. A mensagem de erro de conversão de um arquivo passa a ter todas as linhas do erro do motor.
+- Decisões de tipo que o dado impôs: campos de data truncados na fonte (`censo-educacao-superior` de 1995 a 1999: `texto_data_*`) ficam como texto; as três colunas de 2007 do `censo-escolar` em que `IN_*` traz contagens ficam `int32`; `TP_*`, respostas de questionário e vetores de resposta ficam como texto; os decimais com vírgula do `enade` (2025), do `enade-licenciaturas` e do `pnd` e os com ponto (`enade` 2010 a 2023, `talis` 2018) são lidos com o separador declarado; contagens com ponto de milhar (`1.268`, `censo-educacao-superior` 2025) são lidas como inteiro.
+- Os leiautes de largura fixa do `saeb` (1995 a 2005) entregam o campo numérico sem casas decimais como texto quando o dataset tem contrato: o contrato decide entre código e inteiro, sem perder zeros à esquerda.
+- O extra `analysis` passa a depender de um `quantilica-analytics` (e de um `quantilica-core`) com contrato de colunas tipado (`DataContract.from_toml`, `write_polars(contract=)`, `SCHEMA_VERSION`); os pisos de versão são fixados na release.
+- Limitação conhecida (motor): no `enem` de 2001 e 2002 os cabeçalhos `Q6_7` e `Q67` (e mais 21 pares) chegam no mesmo arquivo e dobram para a mesma chave de casamento; esses dois arquivos não convertem até o motor casar o nome exato antes do dobrado.
+
 ## [0.14.0] - 2026-12-15
 
 ### Adicionado
