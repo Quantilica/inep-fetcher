@@ -1,69 +1,61 @@
 {
   "fonte": "inep",
   "dataset": "pnd",
-  "gerado_em": "2026-11-16T00:56:45+00:00",
+  "gerado_em": "2026-12-18T09:53:30+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "CO_GRUPO",
+      "nome": "codigo_grupo",
       "tipos": [
-        "int64"
+        "string"
       ],
       "periodo_inicio": "2025",
       "periodo_fim": "2025"
     },
     {
-      "nome": "NU_ITEM_PROVA_1",
+      "nome": "numero_item_prova_1",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025",
       "periodo_fim": "2025"
     },
     {
-      "nome": "NU_ITEM_PROVA_2",
+      "nome": "numero_item_prova_2",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025",
       "periodo_fim": "2025"
     },
     {
-      "nome": "NU_ITEM_PROVA_3",
+      "nome": "numero_item_prova_3",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025",
       "periodo_fim": "2025"
     },
     {
-      "nome": "NU_ITEM_PROVA_4",
+      "nome": "numero_item_prova_4",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2025",
       "periodo_fim": "2025"
     },
     {
-      "nome": "NU_ITEM_PROVA_5",
+      "nome": "item_mantido",
       "tipos": [
-        "int64"
+        "bool"
       ],
       "periodo_inicio": "2025",
       "periodo_fim": "2025"
     },
     {
-      "nome": "ITEM_MANTIDO",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2025",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "COR_BISSERIAL",
+      "nome": "correlacao_bisserial",
       "tipos": [
         "double"
       ],
@@ -71,7 +63,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "PARAMETRO_B",
+      "nome": "parametro_dificuldade_b",
       "tipos": [
         "double"
       ],
@@ -79,7 +71,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "INFIT",
+      "nome": "infit",
       "tipos": [
         "double"
       ],
@@ -87,7 +79,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "OUTFIT",
+      "nome": "outfit",
       "tipos": [
         "double"
       ],
@@ -95,7 +87,15 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "nu_ano",
+      "nome": "numero_item_prova_5",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "codigo_municipio_prova",
       "tipos": [
         "string"
       ],
@@ -103,7 +103,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "co_grupo",
+      "nome": "sigla_uf_municipio_prova",
       "tipos": [
         "string"
       ],
@@ -111,7 +111,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "co_municipio_prova",
+      "nome": "codigo_tipo_inscricao",
       "tipos": [
         "string"
       ],
@@ -119,7 +119,15 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "sg_uf_municipio_prova",
+      "nome": "prova_reaplicacao",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "codigo_caderno",
       "tipos": [
         "string"
       ],
@@ -127,7 +135,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "tp_inscricao_pnd",
+      "nome": "vetor_gabarito_objetiva",
       "tipos": [
         "string"
       ],
@@ -135,7 +143,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "in_reaplicacao",
+      "nome": "vetor_respostas_objetiva",
       "tipos": [
         "string"
       ],
@@ -143,7 +151,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "co_caderno",
+      "nome": "vetor_acertos_objetiva",
       "tipos": [
         "string"
       ],
@@ -151,7 +159,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "ds_vt_gab_obj",
+      "nome": "codigo_presenca",
       "tipos": [
         "string"
       ],
@@ -159,31 +167,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "ds_vt_esc_obj",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2025",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "ds_vt_ace_obj",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2025",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "tp_pres",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2025",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "tp_sit_disc",
+      "nome": "codigo_situacao_prova_discursiva",
       "tipos": [
         "string"
       ],
@@ -199,7 +183,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "nt_obj",
+      "nome": "nota_objetiva",
       "tipos": [
         "double"
       ],
@@ -207,7 +191,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "nt_dis",
+      "nome": "nota_discursiva",
       "tipos": [
         "double"
       ],
@@ -215,7 +199,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "nt_ger",
+      "nome": "nota_geral",
       "tipos": [
         "double"
       ],
@@ -223,7 +207,15 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "qt_acertos",
+      "nome": "quantidade_acertos",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_percepcao_prova_1",
       "tipos": [
         "string"
       ],
@@ -231,7 +223,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "co_rs_i1",
+      "nome": "resposta_percepcao_prova_2",
       "tipos": [
         "string"
       ],
@@ -239,7 +231,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "co_rs_i2",
+      "nome": "resposta_percepcao_prova_3",
       "tipos": [
         "string"
       ],
@@ -247,7 +239,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "co_rs_i3",
+      "nome": "resposta_percepcao_prova_4",
       "tipos": [
         "string"
       ],
@@ -255,7 +247,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "co_rs_i4",
+      "nome": "resposta_percepcao_prova_5",
       "tipos": [
         "string"
       ],
@@ -263,7 +255,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "co_rs_i5",
+      "nome": "resposta_percepcao_prova_6",
       "tipos": [
         "string"
       ],
@@ -271,7 +263,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "co_rs_i6",
+      "nome": "resposta_percepcao_prova_7",
       "tipos": [
         "string"
       ],
@@ -279,7 +271,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "co_rs_i7",
+      "nome": "resposta_percepcao_prova_8",
       "tipos": [
         "string"
       ],
@@ -287,7 +279,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "co_rs_i8",
+      "nome": "resposta_percepcao_prova_9",
       "tipos": [
         "string"
       ],
@@ -295,7 +287,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "co_rs_i9",
+      "nome": "resposta_questionario_07",
       "tipos": [
         "string"
       ],
@@ -303,7 +295,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "nu_questao_07",
+      "nome": "resposta_questionario_08",
       "tipos": [
         "string"
       ],
@@ -311,7 +303,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "nu_questao_08",
+      "nome": "resposta_questionario_09",
       "tipos": [
         "string"
       ],
@@ -319,7 +311,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "nu_questao_09",
+      "nome": "resposta_questionario_10",
       "tipos": [
         "string"
       ],
@@ -327,7 +319,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "nu_questao_10",
+      "nome": "sexo",
       "tipos": [
         "string"
       ],
@@ -335,7 +327,15 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "tp_sexo",
+      "nome": "idade",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_01",
       "tipos": [
         "string"
       ],
@@ -343,7 +343,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "nu_idade",
+      "nome": "resposta_questionario_02",
       "tipos": [
         "string"
       ],
@@ -351,7 +351,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "nu_questao_01",
+      "nome": "resposta_questionario_03",
       "tipos": [
         "string"
       ],
@@ -359,7 +359,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "nu_questao_02",
+      "nome": "resposta_questionario_04",
       "tipos": [
         "string"
       ],
@@ -367,7 +367,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "nu_questao_03",
+      "nome": "resposta_questionario_05",
       "tipos": [
         "string"
       ],
@@ -375,23 +375,7 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "nu_questao_04",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2025",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "nu_questao_05",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2025",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "nu_questao_06",
+      "nome": "resposta_questionario_06",
       "tipos": [
         "string"
       ],

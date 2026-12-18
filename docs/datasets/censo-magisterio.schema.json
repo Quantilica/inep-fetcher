@@ -1,13 +1,13 @@
 {
   "fonte": "inep",
   "dataset": "censo-magisterio",
-  "gerado_em": "2026-11-16T00:46:52+00:00",
+  "gerado_em": "2026-12-17T22:21:08+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "campo_chave",
+      "nome": "codigo_profissional",
       "tipos": [
         "string"
       ],
@@ -15,7 +15,7 @@
       "periodo_fim": "2003"
     },
     {
-      "nome": "mascara_esc",
+      "nome": "codigo_mascara_escola",
       "tipos": [
         "string"
       ],
@@ -23,7 +23,15 @@
       "periodo_fim": "2003"
     },
     {
-      "nome": "ano_mascara",
+      "nome": "ano_mascara_escola",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2003",
+      "periodo_fim": "2003"
+    },
+    {
+      "nome": "codigo_municipio_escola",
       "tipos": [
         "string"
       ],
@@ -31,7 +39,7 @@
       "periodo_fim": "2003"
     },
     {
-      "nome": "codmunic_esc",
+      "nome": "nome_uf_escola",
       "tipos": [
         "string"
       ],
@@ -39,7 +47,7 @@
       "periodo_fim": "2003"
     },
     {
-      "nome": "uf_esc",
+      "nome": "sigla_uf_escola",
       "tipos": [
         "string"
       ],
@@ -47,7 +55,7 @@
       "periodo_fim": "2003"
     },
     {
-      "nome": "sigla",
+      "nome": "municipal_escola",
       "tipos": [
         "string"
       ],
@@ -55,7 +63,7 @@
       "periodo_fim": "2003"
     },
     {
-      "nome": "mun_esc",
+      "nome": "codigo_regiao",
       "tipos": [
         "string"
       ],
@@ -63,7 +71,7 @@
       "periodo_fim": "2003"
     },
     {
-      "nome": "reg",
+      "nome": "codigo_rede",
       "tipos": [
         "string"
       ],
@@ -71,15 +79,7 @@
       "periodo_fim": "2003"
     },
     {
-      "nome": "rede",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2003",
-      "periodo_fim": "2003"
-    },
-    {
-      "nome": "dep",
+      "nome": "codigo_dependencia_administrativa",
       "tipos": [
         "string"
       ],
@@ -105,7 +105,7 @@
     {
       "nome": "q3_dia",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -113,7 +113,7 @@
     {
       "nome": "q3_mes",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -121,7 +121,7 @@
     {
       "nome": "q3_ano",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -153,7 +153,7 @@
     {
       "nome": "q17",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -161,7 +161,7 @@
     {
       "nome": "q18",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -169,7 +169,7 @@
     {
       "nome": "q19",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -193,7 +193,7 @@
     {
       "nome": "q22",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -201,7 +201,7 @@
     {
       "nome": "q23_a_1",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -209,7 +209,7 @@
     {
       "nome": "q23_a_2",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -217,7 +217,7 @@
     {
       "nome": "q23_a_3",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -225,7 +225,7 @@
     {
       "nome": "q23_a_4",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -233,7 +233,7 @@
     {
       "nome": "q23_a_5",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -241,7 +241,7 @@
     {
       "nome": "q23_a_6",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -249,7 +249,7 @@
     {
       "nome": "q23_b_1",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -257,7 +257,7 @@
     {
       "nome": "q23_b_2",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -265,7 +265,7 @@
     {
       "nome": "q23_b_3",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -273,7 +273,7 @@
     {
       "nome": "q23_b_4",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -281,7 +281,7 @@
     {
       "nome": "q23_b_5",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -289,7 +289,7 @@
     {
       "nome": "q23_b_6",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -297,7 +297,7 @@
     {
       "nome": "q23_c_1",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -305,7 +305,7 @@
     {
       "nome": "q23_c_2",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -313,7 +313,7 @@
     {
       "nome": "q23_c_3",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -321,23 +321,23 @@
     {
       "nome": "q23_c_4",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
     },
     {
-      "nome": "q23_d_1",
+      "nome": "q23_diurno_1",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
     },
     {
-      "nome": "q23_d_2",
+      "nome": "q23_diurno_2",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -345,7 +345,7 @@
     {
       "nome": "q24_1",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -353,7 +353,7 @@
     {
       "nome": "q24_2",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -361,7 +361,7 @@
     {
       "nome": "q24_3",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -369,7 +369,7 @@
     {
       "nome": "q24_4",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -377,7 +377,7 @@
     {
       "nome": "q24_5",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -385,7 +385,7 @@
     {
       "nome": "q24_6",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -393,7 +393,7 @@
     {
       "nome": "q24_7",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -401,7 +401,7 @@
     {
       "nome": "q24_8",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -409,7 +409,7 @@
     {
       "nome": "q24_9",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -417,7 +417,7 @@
     {
       "nome": "q24_10",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -425,7 +425,7 @@
     {
       "nome": "q24_11",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -433,7 +433,7 @@
     {
       "nome": "q24_12",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -441,7 +441,7 @@
     {
       "nome": "q24_13",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -449,7 +449,7 @@
     {
       "nome": "q24_14",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -457,7 +457,7 @@
     {
       "nome": "q24_15",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -465,7 +465,7 @@
     {
       "nome": "q24_16",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -473,7 +473,7 @@
     {
       "nome": "q24_17",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -481,7 +481,7 @@
     {
       "nome": "q24_18",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -489,7 +489,7 @@
     {
       "nome": "q24_19",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -497,7 +497,7 @@
     {
       "nome": "q24_20",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -505,7 +505,7 @@
     {
       "nome": "q24_21",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -513,7 +513,7 @@
     {
       "nome": "q24_22",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -529,7 +529,7 @@
     {
       "nome": "q25_a_1",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -537,7 +537,7 @@
     {
       "nome": "q25_a_2",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -545,7 +545,7 @@
     {
       "nome": "q35_a_3",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -553,7 +553,7 @@
     {
       "nome": "q25_a_4",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -561,7 +561,7 @@
     {
       "nome": "q25_b_1",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -569,7 +569,7 @@
     {
       "nome": "q25_b_2",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -577,7 +577,7 @@
     {
       "nome": "q25_b_3",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -585,7 +585,7 @@
     {
       "nome": "q25_b_4",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -593,7 +593,7 @@
     {
       "nome": "q25_c_1",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -601,7 +601,7 @@
     {
       "nome": "q25_c_2",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -609,7 +609,7 @@
     {
       "nome": "q25_c_3",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -617,39 +617,39 @@
     {
       "nome": "q25_c_4",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
     },
     {
-      "nome": "q25_d_1",
+      "nome": "q25_diurno_1",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
     },
     {
-      "nome": "q25_d_2",
+      "nome": "q25_diurno_2",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
     },
     {
-      "nome": "q25_d_3",
+      "nome": "q25_diurno_3",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
     },
     {
-      "nome": "q25_d_4",
+      "nome": "q25_diurno_4",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -673,7 +673,7 @@
     {
       "nome": "q28",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -737,7 +737,7 @@
     {
       "nome": "q34_a",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -745,7 +745,7 @@
     {
       "nome": "q34_b",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -753,7 +753,7 @@
     {
       "nome": "q35_a",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -761,7 +761,7 @@
     {
       "nome": "q35_b",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -785,7 +785,7 @@
     {
       "nome": "q38",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -793,7 +793,7 @@
     {
       "nome": "q39",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -801,7 +801,7 @@
     {
       "nome": "q40",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -809,7 +809,7 @@
     {
       "nome": "q41",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -817,7 +817,7 @@
     {
       "nome": "q42",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -825,7 +825,7 @@
     {
       "nome": "q43_a_1",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -833,7 +833,7 @@
     {
       "nome": "q43_a_2",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -841,7 +841,7 @@
     {
       "nome": "q43_b_1",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -849,7 +849,7 @@
     {
       "nome": "q43_b_2",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -857,7 +857,7 @@
     {
       "nome": "q44_1",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -865,7 +865,7 @@
     {
       "nome": "q44_2",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -873,7 +873,7 @@
     {
       "nome": "q45",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -881,7 +881,7 @@
     {
       "nome": "q46_1",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -889,7 +889,7 @@
     {
       "nome": "q46_2",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -897,7 +897,7 @@
     {
       "nome": "q46_3",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -905,7 +905,7 @@
     {
       "nome": "q46_4",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -913,7 +913,7 @@
     {
       "nome": "q47",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -929,7 +929,7 @@
     {
       "nome": "q49_1",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -937,7 +937,7 @@
     {
       "nome": "q49_2",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -945,7 +945,7 @@
     {
       "nome": "q49_3",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -953,7 +953,7 @@
     {
       "nome": "q50_1",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -961,7 +961,7 @@
     {
       "nome": "q50_2",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -969,7 +969,7 @@
     {
       "nome": "q50_3",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -977,7 +977,7 @@
     {
       "nome": "q51_1",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -985,7 +985,7 @@
     {
       "nome": "q51_2",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -993,7 +993,7 @@
     {
       "nome": "q51_3",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1001,7 +1001,7 @@
     {
       "nome": "q51_4",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1009,7 +1009,7 @@
     {
       "nome": "q51_5",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1017,7 +1017,7 @@
     {
       "nome": "q51_6",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1025,7 +1025,7 @@
     {
       "nome": "q51_7",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1033,7 +1033,7 @@
     {
       "nome": "q51_8",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1041,7 +1041,7 @@
     {
       "nome": "q52",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1049,7 +1049,7 @@
     {
       "nome": "q53",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1057,7 +1057,7 @@
     {
       "nome": "q54_1",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1065,7 +1065,7 @@
     {
       "nome": "q54_2",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1073,7 +1073,7 @@
     {
       "nome": "q54_3",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1081,7 +1081,7 @@
     {
       "nome": "q54_4",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1089,7 +1089,7 @@
     {
       "nome": "q54_5",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1097,7 +1097,7 @@
     {
       "nome": "q54_6",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1105,7 +1105,7 @@
     {
       "nome": "q54_7",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1113,7 +1113,7 @@
     {
       "nome": "q54_8",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1121,7 +1121,7 @@
     {
       "nome": "q54_9",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1129,7 +1129,7 @@
     {
       "nome": "q54_10",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1137,7 +1137,7 @@
     {
       "nome": "q54_11",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1145,7 +1145,7 @@
     {
       "nome": "q55_a",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1153,7 +1153,7 @@
     {
       "nome": "q55_b",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1161,15 +1161,15 @@
     {
       "nome": "q55_c",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
     },
     {
-      "nome": "q55_d",
+      "nome": "q55_diurno",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1177,7 +1177,7 @@
     {
       "nome": "q56_a",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1185,7 +1185,7 @@
     {
       "nome": "q56_b",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1193,15 +1193,15 @@
     {
       "nome": "q56_c",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
     },
     {
-      "nome": "q56_d",
+      "nome": "q56_diurno",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1209,7 +1209,7 @@
     {
       "nome": "q56_e",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1217,7 +1217,7 @@
     {
       "nome": "q56_f",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1225,7 +1225,7 @@
     {
       "nome": "q56_g",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1233,7 +1233,7 @@
     {
       "nome": "q56_h",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1241,7 +1241,7 @@
     {
       "nome": "q56_i",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1249,7 +1249,7 @@
     {
       "nome": "q56_j",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1257,7 +1257,7 @@
     {
       "nome": "q56_k",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1265,7 +1265,7 @@
     {
       "nome": "q56_l",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1273,15 +1273,15 @@
     {
       "nome": "q56_m",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
     },
     {
-      "nome": "q56_n",
+      "nome": "q56_noturno",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1289,7 +1289,7 @@
     {
       "nome": "q56_o",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1297,7 +1297,7 @@
     {
       "nome": "q56_p",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1305,7 +1305,7 @@
     {
       "nome": "q56_q",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1313,7 +1313,7 @@
     {
       "nome": "q57_1",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1321,7 +1321,7 @@
     {
       "nome": "q57_2",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1329,7 +1329,7 @@
     {
       "nome": "q57_3",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1337,7 +1337,7 @@
     {
       "nome": "q57_4",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1345,7 +1345,7 @@
     {
       "nome": "q57_5",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1353,7 +1353,7 @@
     {
       "nome": "q57_6",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1361,7 +1361,7 @@
     {
       "nome": "q57_7",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1369,7 +1369,7 @@
     {
       "nome": "q57_8",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1377,7 +1377,7 @@
     {
       "nome": "q58_a",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1385,7 +1385,7 @@
     {
       "nome": "q58_b",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1393,15 +1393,15 @@
     {
       "nome": "q58_c",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
     },
     {
-      "nome": "q58_d",
+      "nome": "q58_diurno",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1409,7 +1409,7 @@
     {
       "nome": "q58_e",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1417,7 +1417,7 @@
     {
       "nome": "q58_f",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1425,7 +1425,7 @@
     {
       "nome": "q58_g",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1433,7 +1433,7 @@
     {
       "nome": "q58_h",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1441,7 +1441,7 @@
     {
       "nome": "q58_i",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1449,7 +1449,7 @@
     {
       "nome": "q58_j",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1457,7 +1457,7 @@
     {
       "nome": "q58_k",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1465,7 +1465,7 @@
     {
       "nome": "q58_l",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1473,15 +1473,15 @@
     {
       "nome": "q58_m",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
     },
     {
-      "nome": "q58_n",
+      "nome": "q58_noturno",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1489,7 +1489,7 @@
     {
       "nome": "q58_o",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1497,7 +1497,7 @@
     {
       "nome": "q58_p",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1505,7 +1505,7 @@
     {
       "nome": "q58_q",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1513,7 +1513,7 @@
     {
       "nome": "q58_r",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1521,7 +1521,7 @@
     {
       "nome": "q58_s",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1529,7 +1529,7 @@
     {
       "nome": "q58_t",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1537,7 +1537,7 @@
     {
       "nome": "q58_u",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1545,7 +1545,7 @@
     {
       "nome": "q58_v",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1553,7 +1553,7 @@
     {
       "nome": "q59",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1561,7 +1561,7 @@
     {
       "nome": "q60_1",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1569,7 +1569,7 @@
     {
       "nome": "q60_2",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1577,7 +1577,7 @@
     {
       "nome": "q60_3",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1585,7 +1585,7 @@
     {
       "nome": "q60_4",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1593,7 +1593,7 @@
     {
       "nome": "q60_5",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1601,7 +1601,7 @@
     {
       "nome": "q60_6",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1609,7 +1609,7 @@
     {
       "nome": "q60_7",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1617,7 +1617,7 @@
     {
       "nome": "q60_8",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1625,7 +1625,7 @@
     {
       "nome": "q60_9",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1633,7 +1633,7 @@
     {
       "nome": "q60_10",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1641,7 +1641,7 @@
     {
       "nome": "q60_11",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1649,7 +1649,7 @@
     {
       "nome": "q60_12",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1657,7 +1657,7 @@
     {
       "nome": "q60_13",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1665,7 +1665,7 @@
     {
       "nome": "q60_14",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1673,7 +1673,7 @@
     {
       "nome": "q60_15",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1681,7 +1681,7 @@
     {
       "nome": "q60_16",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1689,7 +1689,7 @@
     {
       "nome": "q60_17",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1697,7 +1697,7 @@
     {
       "nome": "q61_a",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1705,7 +1705,7 @@
     {
       "nome": "q61_b",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1713,15 +1713,15 @@
     {
       "nome": "q61_c",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
     },
     {
-      "nome": "q61_d",
+      "nome": "q61_diurno",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1729,7 +1729,7 @@
     {
       "nome": "q61_e",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1737,7 +1737,7 @@
     {
       "nome": "q61_f",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1745,7 +1745,7 @@
     {
       "nome": "q61_g",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1753,7 +1753,7 @@
     {
       "nome": "q61_h",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1761,7 +1761,7 @@
     {
       "nome": "q61_i",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1769,7 +1769,7 @@
     {
       "nome": "q61_j",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1777,7 +1777,7 @@
     {
       "nome": "q61_k",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1785,7 +1785,7 @@
     {
       "nome": "q61_l",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1793,15 +1793,15 @@
     {
       "nome": "q61_m",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
     },
     {
-      "nome": "q61_n",
+      "nome": "q61_noturno",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1809,7 +1809,7 @@
     {
       "nome": "q61_o",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1817,7 +1817,7 @@
     {
       "nome": "q61_p",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1825,7 +1825,7 @@
     {
       "nome": "q61_q",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1833,7 +1833,7 @@
     {
       "nome": "q61_r",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1841,7 +1841,7 @@
     {
       "nome": "q61_s",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1849,7 +1849,7 @@
     {
       "nome": "q61_t",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1857,7 +1857,7 @@
     {
       "nome": "q61_u",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1865,7 +1865,7 @@
     {
       "nome": "q62",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1873,7 +1873,7 @@
     {
       "nome": "q63",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1881,7 +1881,7 @@
     {
       "nome": "q64",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1889,7 +1889,7 @@
     {
       "nome": "q65",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
@@ -1911,17 +1911,17 @@
       "periodo_fim": "2003"
     },
     {
-      "nome": "c_h_total",
+      "nome": "carga_horaria_total",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"
     },
     {
-      "nome": "s_b_total",
+      "nome": "salario_bruto_total",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2003",
       "periodo_fim": "2003"

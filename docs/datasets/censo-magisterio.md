@@ -21,20 +21,20 @@ dataset:
     particoes:
     - ano
     chave:
-    - campo_chave
+    - codigo_profissional
     colunas: 240
   unidades_de_medida:
-    s_b_total: valor monetário bruto de setembro de 2003 (a fonte não informa a unidade monetária)
-    c_h_total: horas (carga horária total do professor)
+    salario_bruto_total: valor monetário bruto de setembro de 2003 (a fonte não informa a unidade monetária)
+    carga_horaria_total: horas (carga horária total do professor)
     q19: filhos (número)
     q25_a_2: valor monetário bruto de setembro de 2003 por fonte pagadora (a fonte não informa a unidade monetária)
     q25_b_2: valor monetário bruto de setembro de 2003 por fonte pagadora (a fonte não informa a unidade monetária)
     q25_c_2: valor monetário bruto de setembro de 2003 por fonte pagadora (a fonte não informa a unidade monetária)
-    q25_d_2: valor monetário bruto de setembro de 2003 por fonte pagadora (a fonte não informa a unidade monetária)
+    q25_diurno_2: valor monetário bruto de setembro de 2003 por fonte pagadora (a fonte não informa a unidade monetária)
     q35_a_3: horas semanais por fonte pagadora
     q25_b_3: horas semanais por fonte pagadora
     q25_c_3: horas semanais por fonte pagadora
-    q25_d_3: horas semanais por fonte pagadora
+    q25_diurno_3: horas semanais por fonte pagadora
     q3_dia: data de nascimento (dia, mês ou ano)
     q3_mes: data de nascimento (dia, mês ou ano)
     q3_ano: data de nascimento (dia, mês ou ano)
@@ -45,7 +45,7 @@ dataset:
     q44_1: tempo (anos ou meses, conforme a descrição)
     q44_2: tempo (anos ou meses, conforme a descrição)
   dados_pessoais:
-  - coluna: campo_chave
+  - coluna: codigo_profissional
     categoria: identificador do profissional na base
   - coluna: q3_dia
     categoria: data de nascimento
@@ -79,13 +79,13 @@ dataset:
     categoria: salário bruto e carga horária individuais
   - coluna: q25_c_3
     categoria: salário bruto e carga horária individuais
-  - coluna: q25_d_2
+  - coluna: q25_diurno_2
     categoria: salário bruto e carga horária individuais
-  - coluna: q25_d_3
+  - coluna: q25_diurno_3
     categoria: salário bruto e carga horária individuais
-  - coluna: c_h_total
+  - coluna: carga_horaria_total
     categoria: salário bruto e carga horária individuais
-  - coluna: s_b_total
+  - coluna: salario_bruto_total
     categoria: salário bruto e carga horária individuais
   - coluna: q62
     categoria: moradia, número de moradores e renda familiar
@@ -123,10 +123,10 @@ Microdados do Censo dos Profissionais do Magistério da Educação Básica de 20
 | Formato bruto | ZIP com uma pasta de dados (um CSV com ponto e vírgula, não em UTF-8, lido como latin-1) e o Leia-me em PDF, que traz a nota técnica, o dicionário de variáveis e o questionário |
 | Estado no lake | convertido |
 | Partições | `ano` |
-| Chave | `campo_chave` |
+| Chave | `codigo_profissional` |
 | Colunas | 240 |
-| Unidades de medida | `s_b_total`: valor monetário bruto de setembro de 2003 (a fonte não informa a unidade monetária); `c_h_total`: horas (carga horária total do professor); `q19`: filhos (número); `q25_a_2`: valor monetário bruto de setembro de 2003 por fonte pagadora (a fonte não informa a unidade monetária); `q25_b_2`: valor monetário bruto de setembro de 2003 por fonte pagadora (a fonte não informa a unidade monetária); `q25_c_2`: valor monetário bruto de setembro de 2003 por fonte pagadora (a fonte não informa a unidade monetária); `q25_d_2`: valor monetário bruto de setembro de 2003 por fonte pagadora (a fonte não informa a unidade monetária); `q35_a_3`: horas semanais por fonte pagadora; `q25_b_3`: horas semanais por fonte pagadora; `q25_c_3`: horas semanais por fonte pagadora; `q25_d_3`: horas semanais por fonte pagadora; `q3_dia`: data de nascimento (dia, mês ou ano); `q3_mes`: data de nascimento (dia, mês ou ano); `q3_ano`: data de nascimento (dia, mês ou ano); `q43_a_1`: tempo (anos ou meses, conforme a descrição); `q43_a_2`: tempo (anos ou meses, conforme a descrição); `q43_b_1`: tempo (anos ou meses, conforme a descrição); `q43_b_2`: tempo (anos ou meses, conforme a descrição); `q44_1`: tempo (anos ou meses, conforme a descrição); `q44_2`: tempo (anos ou meses, conforme a descrição) |
-| Dados pessoais | `campo_chave` (identificador do profissional na base); `q3_dia` (data de nascimento); `q3_mes` (data de nascimento); `q3_ano` (data de nascimento); `q11` (município e UF do endereço do profissional); `q12` (município e UF do endereço do profissional); `q16` (sexo); `q17` (cor ou raça declarada); `q18` (estado civil e número de filhos); `q19` (estado civil e número de filhos); `q66` (endereço eletrônico do profissional); `q25_a_2` (salário bruto e carga horária individuais); `q35_a_3` (salário bruto e carga horária individuais); `q25_b_2` (salário bruto e carga horária individuais); `q25_b_3` (salário bruto e carga horária individuais); `q25_c_2` (salário bruto e carga horária individuais); `q25_c_3` (salário bruto e carga horária individuais); `q25_d_2` (salário bruto e carga horária individuais); `q25_d_3` (salário bruto e carga horária individuais); `c_h_total` (salário bruto e carga horária individuais); `s_b_total` (salário bruto e carga horária individuais); `q62` (moradia, número de moradores e renda familiar); `q63` (moradia, número de moradores e renda familiar); `q64` (moradia, número de moradores e renda familiar) |
+| Unidades de medida | `salario_bruto_total`: valor monetário bruto de setembro de 2003 (a fonte não informa a unidade monetária); `carga_horaria_total`: horas (carga horária total do professor); `q19`: filhos (número); `q25_a_2`: valor monetário bruto de setembro de 2003 por fonte pagadora (a fonte não informa a unidade monetária); `q25_b_2`: valor monetário bruto de setembro de 2003 por fonte pagadora (a fonte não informa a unidade monetária); `q25_c_2`: valor monetário bruto de setembro de 2003 por fonte pagadora (a fonte não informa a unidade monetária); `q25_diurno_2`: valor monetário bruto de setembro de 2003 por fonte pagadora (a fonte não informa a unidade monetária); `q35_a_3`: horas semanais por fonte pagadora; `q25_b_3`: horas semanais por fonte pagadora; `q25_c_3`: horas semanais por fonte pagadora; `q25_diurno_3`: horas semanais por fonte pagadora; `q3_dia`: data de nascimento (dia, mês ou ano); `q3_mes`: data de nascimento (dia, mês ou ano); `q3_ano`: data de nascimento (dia, mês ou ano); `q43_a_1`: tempo (anos ou meses, conforme a descrição); `q43_a_2`: tempo (anos ou meses, conforme a descrição); `q43_b_1`: tempo (anos ou meses, conforme a descrição); `q43_b_2`: tempo (anos ou meses, conforme a descrição); `q44_1`: tempo (anos ou meses, conforme a descrição); `q44_2`: tempo (anos ou meses, conforme a descrição) |
+| Dados pessoais | `codigo_profissional` (identificador do profissional na base); `q3_dia` (data de nascimento); `q3_mes` (data de nascimento); `q3_ano` (data de nascimento); `q11` (município e UF do endereço do profissional); `q12` (município e UF do endereço do profissional); `q16` (sexo); `q17` (cor ou raça declarada); `q18` (estado civil e número de filhos); `q19` (estado civil e número de filhos); `q66` (endereço eletrônico do profissional); `q25_a_2` (salário bruto e carga horária individuais); `q35_a_3` (salário bruto e carga horária individuais); `q25_b_2` (salário bruto e carga horária individuais); `q25_b_3` (salário bruto e carga horária individuais); `q25_c_2` (salário bruto e carga horária individuais); `q25_c_3` (salário bruto e carga horária individuais); `q25_diurno_2` (salário bruto e carga horária individuais); `q25_diurno_3` (salário bruto e carga horária individuais); `carga_horaria_total` (salário bruto e carga horária individuais); `salario_bruto_total` (salário bruto e carga horária individuais); `q62` (moradia, número de moradores e renda familiar); `q63` (moradia, número de moradores e renda familiar); `q64` (moradia, número de moradores e renda familiar) |
 | Eras | 2003: edição única; o Leia-me tem a data de 2006 e a anotação de versão revisada em 2025 |
 | Revisado em | 2026-11-15 |
 | Versão do fetcher | 0.7.1 |
@@ -141,12 +141,12 @@ Microdados do Censo dos Profissionais do Magistério da Educação Básica de 20
 ## Conteúdo
 
 - Um único arquivo (`microdados_censo_professor_2003`), com uma linha por profissional respondente e 241 colunas (incluída a partição `ano`).
-- **Controle da escola:** `campo_chave`, `mascara_esc`, `ano_mascara`, `codmunic_esc`, `uf_esc`, `sigla`, `mun_esc`, `reg`, `rede`, `dep`, `loc1`, `loc2`. A combinação `ano_mascara` + `mascara_esc`, informa o Leia-me, permite obter os dados da escola nos microdados do Censo Escolar.
+- **Controle da escola:** `codigo_profissional`, `codigo_mascara_escola`, `ano_mascara_escola`, `codigo_municipio_escola`, `nome_uf_escola`, `sigla_uf_escola`, `municipal_escola`, `codigo_regiao`, `codigo_rede`, `codigo_dependencia_administrativa`, `loc1`, `loc2`. A combinação `ano_mascara_escola` + `codigo_mascara_escola`, informa o Leia-me, permite obter os dados da escola nos microdados do Censo Escolar.
 - **Bloco I, identificação:** data de nascimento (quesito 3), município e UF do endereço (11 e 12), sexo, cor ou raça, estado civil e número de filhos (16 a 19); os demais quesitos do bloco não estão no CSV.
 - **Bloco II, situação contratual, vencimentos e níveis de atuação:** regência de sala de aula, função, níveis e modalidades em que atua, disciplinas que ministra, vencimentos, fonte pagadora, carga horária semanal e situação contratual por rede (quesitos 20 a 27).
 - **Bloco III do dicionário, formação acadêmica e experiência profissional (quesitos 28 a 58):** formação, cursos que frequenta, pós-graduação, tempo de magistério e na escola, turnos, capacitação continuada (quem promoveu, carga horária, avaliação, conteúdos), uso de recursos com os alunos e ocorrências na escola.
 - **Bloco VI do dicionário, condições socioeconômicas (quesitos 59 a 66):** situação socioeconômica dos alunos, atividades fora do trabalho, objetos e moradia, número de moradores, renda familiar, satisfação profissional e endereço eletrônico.
-- **Bloco VII, variáveis agregadas:** `c_h_total` (carga horária total do professor) e `s_b_total` (salário bruto total do professor); `autorizacao` registra a autorização para inscrição no Sistema Nacional de Certificação e Formação Continuada de Professores da Educação Básica.
+- **Bloco VII, variáveis agregadas:** `carga_horaria_total` (carga horária total do professor) e `salario_bruto_total` (salário bruto total do professor); `autorizacao` registra a autorização para inscrição no Sistema Nacional de Certificação e Formação Continuada de Professores da Educação Básica.
 - O CSV não traz nome, número de identidade, órgão expedidor, endereço (rua, número, complemento e bairro), CEP, DDD nem telefone, que constam do questionário (quesitos 2, 4 a 10 e 13 a 15); a fonte não os lista no dicionário.
 
 Arquivos do lake por ano (conferido em amostra convertida pelo conversor atual, 2026-11-15):
@@ -162,263 +162,265 @@ Nos quesitos de marcação múltipla (`q23_*`, `q24_*`), o dicionário lista 1 =
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `campo_chave` | `CAMPO_CHAVE` | texto | Identifica o profissional do magistério da educação básica | — | todo |
-| `mascara_esc` | `MASCARA_ESC` | texto | possível obter os dados estatísticos da escola a partir dos microdados do Censo da | — | todo |
-| `ano_mascara` | `ANO_MASCARA` | texto | Ano da máscara da escola em que o profissional leciona | — | todo |
-| `codmunic_esc` | `CODMUNIC_ESC` | texto | 3º e 4º dígitos: mesoregião; | — | todo |
-| `uf_esc` | `UF_ESC` | texto | Nome da Unidade da Federação da escola | — | todo |
-| `sigla` | `SIGLA` | texto | Sigla da UF da escola | — | todo |
-| `mun_esc` | `MUN_ESC` | texto | Nome do município da escola em que leciona | — | todo |
-| `reg` | `REG` | texto | Região da escola leciona | — | todo |
-| `rede` | `REDE` | texto | Rede (1 = pública; 2 = privada) | — | todo |
-| `dep` | `DEP` | texto | Dependencia administrativa da escola em que leciona (1 = federal; 2 = estadual; 3 = municipal; 4 = privada) | — | todo |
-| `loc1` | `LOC1` | texto | Localização da escola em que leciona(Rural e Urbana) (1 = rural; 2 = urbana) | — | todo |
-| `loc2` | `LOC2` | texto | Localização da escola em que leciona (Capital e Interior) (1 = capital; 2 = interior) | — | todo |
-| `q3_dia` | `Q3_DIA` | texto | Data de nascimento - dia | — | todo |
-| `q3_mes` | `Q3_MES` | texto | Data de nascimento - mês | — | todo |
-| `q3_ano` | `Q3_ANO` | texto | Data de nascimento - ano | — | todo |
-| `q11` | `Q11` | texto | Município (quesito 11 do questionário, logo após o endereço do profissional) | — | todo |
-| `q12` | `Q12` | texto | UF (quesito 12 do questionário, logo após o município do endereço do profissional) | — | todo |
-| `q16` | `Q16` | texto | Sexo (M = masculino; F = feminino) | — | todo |
-| `q17` | `Q17` | texto | Em relação à cor ou à raça, como você se considera (0 = não marcou; 1 = branco(a); 2 = pardo(a); 3 = preto(a); 4 = amarelo(a); 5 = indígena) | — | todo |
-| `q18` | `Q18` | texto | Estado Civil (0 = não marcou; 1 = solteiro; 2 = casado ou com companheiro(a); 3 = divorciado, desquitado ou separado; 4 = viúvo(a)) | — | todo |
-| `q19` | `Q19` | texto | Número de Filhos | — | todo |
-| `q20` | `Q20` | texto | Está em regência de sala de aula (S = sim; N = não) | — | todo |
-| `q21` | `Q21` | texto | Está readaptado (S = sim; N = não) | — | todo |
-| `q22` | `Q22` | texto | Função principal que exerce nesta escola (0 = não marcou; 1 = coordenador(a) pedagógico; 2 = diretor(a); 3 = outra função pedagógica; 4 = função administrativa; 5 = especialista; 6 = outra função na escola) | — | todo |
-| `q23_a_1` | `Q23_A_1` | texto | Níveis e/ou modalidades de ensino em que atua nesta escola - Regular - Creche (1 = atua; 0 = não marcou) | — | todo |
-| `q23_a_2` | `Q23_A_2` | texto | Níveis e/ou modalidades de ensino em que atua nesta escola - Regular - Pré-escola (1 = atua; 0 = não marcou) | — | todo |
-| `q23_a_3` | `Q23_A_3` | texto | Níveis e/ou modalidades de ensino em que atua nesta escola - Regular - Classe de Alfabetização (1 = atua; 0 = não marcou) | — | todo |
-| `q23_a_4` | `Q23_A_4` | texto | Níveis e/ou modalidades de ensino em que atua nesta escola - Regular - Fundamental 1ª a 4ª série (1 = atua; 0 = não marcou) | — | todo |
-| `q23_a_5` | `Q23_A_5` | texto | Níveis e/ou modalidades de ensino em que atua nesta escola - Regular - Fundamental 5ª a 8ª série (1 = atua; 0 = não marcou) | — | todo |
-| `q23_a_6` | `Q23_A_6` | texto | Níveis e/ou modalidades de ensino em que atua nesta escola - Regular - Médio (1 = atua; 0 = não marcou) | — | todo |
-| `q23_b_1` | `Q23_B_1` | texto | Níveis e/ou modalidades de ensino em que atua nesta escola - Educação Especial - Creche (1 = atua; 0 = não marcou) | — | todo |
-| `q23_b_2` | `Q23_B_2` | texto | Níveis e/ou modalidades de ensino em que atua nesta escola - Educação Especial - Pré- escola (1 = atua; 0 = não marcou) | — | todo |
-| `q23_b_3` | `Q23_B_3` | texto | Níveis e/ou modalidades de ensino em que atua nesta escola - Educação Especial - Classe de Alfabetização (1 = atua; 0 = não marcou) | — | todo |
-| `q23_b_4` | `Q23_B_4` | texto | Níveis e/ou modalidades de ensino em que atua nesta escola - Educação Especial - Fundamental 1ª a 4ª série (1 = atua; 0 = não marcou) | — | todo |
-| `q23_b_5` | `Q23_B_5` | texto | Níveis e/ou modalidades de ensino em que atua nesta escola - Educação Especial - Fundamental 5ª a 8ª série (1 = atua; 0 = não marcou) | — | todo |
-| `q23_b_6` | `Q23_B_6` | texto | Níveis e/ou modalidades de ensino em que atua nesta escola - Educação Especial - Médio (1 = atua; 0 = não marcou) | — | todo |
-| `q23_c_1` | `Q23_C_1` | texto | Níveis e/ou modalidades de ensino em que atua nesta escola - Educação de Jovens e Adultos - Alfabetização (1 = atua; 0 = não marcou) | — | todo |
-| `q23_c_2` | `Q23_C_2` | texto | Níveis e/ou modalidades de ensino em que atua nesta escola - Educação de Jovens e Adultos - Fundamental 1ª a 4ª série (1 = atua; 0 = não marcou) | — | todo |
-| `q23_c_3` | `Q23_C_3` | texto | Níveis e/ou modalidades de ensino em que atua nesta escola - Educação de Jovens e Adultos - Fundamental 5ª a 8ª série (1 = atua; 0 = não marcou) | — | todo |
-| `q23_c_4` | `Q23_C_4` | texto | Níveis e/ou modalidades de ensino em que atua nesta escola - Educação de Jovens e Adultos - Médio (1 = atua; 0 = não marcou) | — | todo |
-| `q23_d_1` | `Q23_D_1` | texto | Níveis e/ou modalidades de ensino em que atua nesta escola - Educação Profissional - Nível básico (1 = atua; 0 = não marcou) | — | todo |
-| `q23_d_2` | `Q23_D_2` | texto | Níveis e/ou modalidades de ensino em que atua nesta escola - Educação Profissional - Nível técnico (1 = atua; 0 = não marcou) | — | todo |
-| `q24_1` | `Q24_1` | texto | Informe as disciplinas que ministra - Química (1 = ministra; 0 = não marcou) | — | todo |
-| `q24_2` | `Q24_2` | texto | Informe as disciplinas que ministra - Física (1 = ministra; 0 = não marcou) | — | todo |
-| `q24_3` | `Q24_3` | texto | Informe as disciplinas que ministra - Biologia (1 = ministra; 0 = não marcou) | — | todo |
-| `q24_4` | `Q24_4` | texto | Informe as disciplinas que ministra - Matemática (1 = ministra; 0 = não marcou) | — | todo |
-| `q24_5` | `Q24_5` | texto | Informe as disciplinas que ministra - Ciências (1 = ministra; 0 = não marcou) | — | todo |
-| `q24_6` | `Q24_6` | texto | Informe as disciplinas que ministra - Língua Inglesa (1 = ministra; 0 = não marcou) | — | todo |
-| `q24_7` | `Q24_7` | texto | Informe as disciplinas que ministra - Língua Espanhola (1 = ministra; 0 = não marcou) | — | todo |
-| `q24_8` | `Q24_8` | texto | Informe as disciplinas que ministra - Língua Francesa (1 = ministra; 0 = não marcou) | — | todo |
-| `q24_9` | `Q24_9` | texto | Informe as disciplinas que ministra - Outra língua estrangeira (1 = ministra; 0 = não marcou) | — | todo |
-| `q24_10` | `Q24_10` | texto | Informe as disciplinas que ministra - Artes (1 = ministra; 0 = não marcou) | — | todo |
-| `q24_11` | `Q24_11` | texto | Informe as disciplinas que ministra - Psicologia (1 = ministra; 0 = não marcou) | — | todo |
-| `q24_12` | `Q24_12` | texto | Informe as disciplinas que ministra - Didática (1 = ministra; 0 = não marcou) | — | todo |
-| `q24_13` | `Q24_13` | texto | Informe as disciplinas que ministra - Educação Física (1 = ministra; 0 = não marcou) | — | todo |
-| `q24_14` | `Q24_14` | texto | Informe as disciplinas que ministra - História (1 = ministra; 0 = não marcou) | — | todo |
-| `q24_15` | `Q24_15` | texto | Informe as disciplinas que ministra - Geografia (1 = ministra; 0 = não marcou) | — | todo |
-| `q24_16` | `Q24_16` | texto | Informe as disciplinas que ministra - Filosofia (1 = ministra; 0 = não marcou) | — | todo |
-| `q24_17` | `Q24_17` | texto | Informe as disciplinas que ministra - Educação Religiosa (1 = ministra; 0 = não marcou) | — | todo |
-| `q24_18` | `Q24_18` | texto | Informe as disciplinas que ministra - Sociologia (1 = ministra; 0 = não marcou) | — | todo |
-| `q24_19` | `Q24_19` | texto | Informe as disciplinas que ministra - Estudos Sociais (1 = ministra; 0 = não marcou) | — | todo |
-| `q24_20` | `Q24_20` | texto | Informe as disciplinas que ministra - Língua Indígena (1 = ministra; 0 = não marcou) | — | todo |
-| `q24_21` | `Q24_21` | texto | Informe as disciplinas que ministra - Outra disciplina (1 = ministra; 0 = não marcou) | — | todo |
-| `q24_22` | `Q24_22` | texto | Informe as disciplinas que ministra - Língua Portuguesa ou Literatura de Língua Portuguesa (1 = ministra; 0 = não marcou) | — | todo |
-| `q24_23` | `Q24_23` | texto | Informe as disciplinas que ministra - Outras (1 = ministra; 0 = não marcou) | — | todo |
-| `q25_a_1` | `Q25_A_1` | texto | Fonte pagadora (Rede Federal) | — | todo |
-| `q25_a_2` | `Q25_A_2` | texto | Salário Bruto (Rede Federal) | — | todo |
-| `q35_a_3` | `Q35_A_3` | texto | Carga Horária Semanal (Rede Federal) (nome como aparece no cabeçalho do CSV e no dicionário, na posição de Q25_a_3) | — | todo |
-| `q25_a_4` | `Q25_A_4` | texto | Situação contratual ou de vínculo (Rede Federal) | — | todo |
-| `q25_b_1` | `Q25_B_1` | texto | Fonte pagadora (Rede Estadual) | — | todo |
-| `q25_b_2` | `Q25_B_2` | texto | Salário Bruto (Rede Estadual) | — | todo |
-| `q25_b_3` | `Q25_B_3` | texto | Carga Horária Semanal (Rede Estadual) | — | todo |
-| `q25_b_4` | `Q25_B_4` | texto | Situação contratual ou de vínculo (Rede Estadual) | — | todo |
-| `q25_c_1` | `Q25_C_1` | texto | Fonte pagadora (Rede Municipal) | — | todo |
-| `q25_c_2` | `Q25_C_2` | texto | Salário Bruto (Rede Municipal) | — | todo |
-| `q25_c_3` | `Q25_C_3` | texto | Carga Horária Semanal (Rede Municipal) | — | todo |
-| `q25_c_4` | `Q25_C_4` | texto | Situação contratual ou de vínculo (Rede Municipal) | — | todo |
-| `q25_d_1` | `Q25_D_1` | texto | Fonte pagadora (Rede Privada) | — | todo |
-| `q25_d_2` | `Q25_D_2` | texto | Salário Bruto (Rede Privada) | — | todo |
-| `q25_d_3` | `Q25_D_3` | texto | Carga Horária Semanal (Rede Privada) | — | todo |
-| `q25_d_4` | `Q25_D_4` | texto | Situação contratual ou de vínculo (Rede Privada) | — | todo |
-| `q26` | `Q26` | texto | Você tem outra atividade assalariada fora do magistério (quesito 26 do questionário) | — | todo |
-| `q27` | `Q27` | texto | A atividade assalariada fora do magistério é mais rendosa | — | todo |
-| `q28` | `Q28` | texto | Qual o grau de formação abaixo representa o seu nível de escolaridade | — | todo |
-| `q29_a` | `Q29_A` | texto | Possui formação de conteúdo de Educação Especial - em Nível Médio | — | todo |
-| `q29_b` | `Q29_B` | texto | Possui formação de conteúdo de Educação Especial - em Nível Superior | — | todo |
-| `q30` | `Q30` | texto | Atualmente freqüenta algum curso de Nível Médio | — | todo |
-| `q31` | `Q31` | texto | O curso que freqüenta é na Modalidade Normal | — | todo |
-| `q32` | `Q32` | texto | O curso que freqüenta é em escola indígena | — | todo |
-| `q33_a_1` | `Q33_A_1` | texto | Código do Curso de formação acadêmica | — | todo |
-| `q33_b_1` | `Q33_B_1` | texto | Código do Curso de formação acadêmica | — | todo |
-| `q34_a` | `Q34_A` | texto | Ano de Conclusão do Curso de formação acadêmica | — | todo |
-| `q34_b` | `Q34_B` | texto | Ano de Conclusão do Curso de formação acadêmica | — | todo |
-| `q35_a` | `Q35_A` | texto | Dependência Administrativa da Instituição de formação acadêmica | — | todo |
-| `q35_b` | `Q35_B` | texto | Dependência Administrativa da Instituição de formação acadêmica | — | todo |
-| `q36` | `Q36` | texto | Atualmente freqüenta algum curso superior de graduação | — | todo |
-| `q37` | `Q37` | texto | O curso de graduação que freqüenta é de licenciatura | — | todo |
-| `q38` | `Q38` | texto | Qual a dependência administrativa da instituição em que freqüenta o curso de graduação | — | todo |
-| `q39` | `Q39` | texto | Código do Curso de graduação que freqüenta | — | todo |
-| `q40` | `Q40` | texto | Entre as modalidades de cursos de pós-graduação abaixo, marque a opção que corresponde ao curso de mais alta titulação que você possui | — | todo |
-| `q41` | `Q41` | texto | Qual o ano de conclusão do curso de pós-graduação | — | todo |
-| `q42` | `Q42` | texto | Qual a dependência administrativa da instituição em que fez o curso de pós-graduação | — | todo |
-| `q43_a_1` | `Q43_A_1` | texto | Alguma função do magistério da Educação Básica - Anos | — | todo |
-| `q43_a_2` | `Q43_A_2` | texto | Alguma função do magistério da Educação Básica - Meses | — | todo |
-| `q43_b_1` | `Q43_B_1` | texto | A função atual - Anos | — | todo |
-| `q43_b_2` | `Q43_B_2` | texto | A função atual - Meses | — | todo |
-| `q44_1` | `Q44_1` | texto | Há quantos anos você trabalha nesta escola - Anos | — | todo |
-| `q44_2` | `Q44_2` | texto | Há quantos anos você trabalha nesta escola - Meses | — | todo |
-| `q45` | `Q45` | texto | Em quantas escolas você trabalha | — | todo |
-| `q46_1` | `Q46_1` | texto | Em quais turnos você trabalha no exercício da atividade docente - Manhã | — | todo |
-| `q46_2` | `Q46_2` | texto | Em quais turnos você trabalha no exercício da atividade docente - Tarde | — | todo |
-| `q46_3` | `Q46_3` | texto | Em quais turnos você trabalha no exercício da atividade docente - Noite | — | todo |
-| `q46_4` | `Q46_4` | texto | Em quais turnos você trabalha no exercício da atividade docente - Intermediário | — | todo |
-| `q47` | `Q47` | texto | Considerando sua jornada de trabalho semanal nesta escola, quantas horas são dedicadas exclusivamente a atividades em sala de aula | — | todo |
-| `q48` | `Q48` | texto | Você participa ou participou de alguma atividade ou curso de formação continuada nos últimos 2 anos | — | todo |
-| `q49_1` | `Q49_1` | texto | Esta capacitação foi - Presencial | — | todo |
-| `q49_2` | `Q49_2` | texto | Esta capacitação foi - A Distância | — | todo |
-| `q49_3` | `Q49_3` | texto | Esta capacitação foi - Semipresencial | — | todo |
-| `q50_1` | `Q50_1` | texto | Qual a carga horária total dessa capacitação - horas (Presencial) | — | todo |
-| `q50_2` | `Q50_2` | texto | Qual a carga horária total dessa capacitação - horas (à distancia) | — | todo |
-| `q50_3` | `Q50_3` | texto | Qual a carga horária total dessa capacitação - horas (semipresencial) | — | todo |
-| `q51_1` | `Q51_1` | texto | Quem promoveu a capacitação - MEC | — | todo |
-| `q51_2` | `Q51_2` | texto | Quem promoveu a capacitação - Secretaria Municipal de Educação | — | todo |
-| `q51_3` | `Q51_3` | texto | Quem promoveu a capacitação - Secretaria Estadual de Educação | — | todo |
-| `q51_4` | `Q51_4` | texto | Quem promoveu a capacitação - A própria escola | — | todo |
-| `q51_5` | `Q51_5` | texto | Quem promoveu a capacitação - Instituição de Ensino Superior Privada | — | todo |
-| `q51_6` | `Q51_6` | texto | Quem promoveu a capacitação - Instituição de Ensino Superior Pública | — | todo |
-| `q51_7` | `Q51_7` | texto | Quem promoveu a capacitação - ONG | — | todo |
-| `q51_8` | `Q51_8` | texto | Quem promoveu a capacitação - Sindicatos | — | todo |
-| `q52` | `Q52` | texto | Qual a sua avaliação sobre a qualidade dessa capacitação | — | todo |
-| `q53` | `Q53` | texto | Qual a sua avaliação dessa formação para melhoria da sua prática pedagógica | — | todo |
-| `q54_1` | `Q54_1` | texto | Esse conteúdo relacionado foi o que melhor representou o curso de capacitação que você participou: Sexualidade, direitos reprodutivos, gênero, prevenção DST/AIDS | — | todo |
-| `q54_2` | `Q54_2` | texto | Esse conteúdo relacionado foi o que melhor representou o curso de capacitação que você participou: Língua Indígena | — | todo |
-| `q54_3` | `Q54_3` | texto | você participou: Educação para a paz e não-discriminatória, prevenção da violência e do | — | todo |
-| `q54_4` | `Q54_4` | texto | Esse conteúdo relacionado foi o que melhor representou o curso de capacitação que você participou: Princípios da Avaliação | — | todo |
-| `q54_5` | `Q54_5` | texto | Esse conteúdo relacionado foi o que melhor representou o curso de capacitação que você participou: Nova metodologias de ensino | — | todo |
-| `q54_6` | `Q54_6` | texto | Esse conteúdo relacionado foi o que melhor representou o curso de capacitação que você participou: Conteúdo das disciplinas que você leciona | — | todo |
-| `q54_7` | `Q54_7` | texto | Esse conteúdo relacionado foi o que melhor representou o curso de capacitação que você participou: Planejamento/Projeto de trabalho | — | todo |
-| `q54_8` | `Q54_8` | texto | Esse conteúdo relacionado foi o que melhor representou o curso de capacitação que você participou: Mediação de conflitos | — | todo |
-| `q54_9` | `Q54_9` | texto | Esse conteúdo relacionado foi o que melhor representou o curso de capacitação que você participou: Aspectos da Gestão Escolar | — | todo |
-| `q54_10` | `Q54_10` | texto | Esse conteúdo relacionado foi o que melhor representou o curso de capacitação que você participou: E.C.A | — | todo |
-| `q54_11` | `Q54_11` | texto | Esse conteúdo relacionado foi o que melhor representou o curso de capacitação que você participou: Alfabetização | — | todo |
-| `q55_a` | `Q55_A` | texto | Você participou de capacitação para o uso das seguintes tecnologias - TV e Vídeo | — | todo |
-| `q55_b` | `Q55_B` | texto | Você participou de capacitação para o uso das seguintes tecnologias - Computador | — | todo |
-| `q55_c` | `Q55_C` | texto | Você participou de capacitação para o uso das seguintes tecnologias - Internet | — | todo |
-| `q55_d` | `Q55_D` | texto | Você participou de capacitação para o uso das seguintes tecnologias - Rádio | — | todo |
-| `q56_a` | `Q56_A` | texto | Com que freqüência você usa os seguintes recursos com seus alunos - Quadro magnético/quadro branco | — | todo |
-| `q56_b` | `Q56_B` | texto | Com que freqüência você usa os seguintes recursos com seus alunos - Livro didático | — | todo |
-| `q56_c` | `Q56_C` | texto | Com que freqüência você usa os seguintes recursos com seus alunos - Biblioteca | — | todo |
-| `q56_d` | `Q56_D` | texto | Com que freqüência você usa os seguintes recursos com seus alunos - Jornais e/ou Revistas | — | todo |
-| `q56_e` | `Q56_E` | texto | Com que freqüência você usa os seguintes recursos com seus alunos - TV/Vídeo | — | todo |
-| `q56_f` | `Q56_F` | texto | Com que freqüência você usa os seguintes recursos com seus alunos - Retroprojetor | — | todo |
-| `q56_g` | `Q56_G` | texto | Com que freqüência você usa os seguintes recursos com seus alunos - DataShow | — | todo |
-| `q56_h` | `Q56_H` | texto | Com que freqüência você usa os seguintes recursos com seus alunos - Computador | — | todo |
-| `q56_i` | `Q56_I` | texto | Com que freqüência você usa os seguintes recursos com seus alunos - Internet | — | todo |
-| `q56_j` | `Q56_J` | texto | Com que freqüência você usa os seguintes recursos com seus alunos - Laboratório de Informática | — | todo |
-| `q56_k` | `Q56_K` | texto | Com que freqüência você usa os seguintes recursos com seus alunos - Laboratório de Ciências/Física/Química/Biologia | — | todo |
-| `q56_l` | `Q56_L` | texto | Com que freqüência você usa os seguintes recursos com seus alunos - Material esportivo | — | todo |
-| `q56_m` | `Q56_M` | texto | Com que freqüência você usa os seguintes recursos com seus alunos - Instrumentos musicais | — | todo |
-| `q56_n` | `Q56_N` | texto | Com que freqüência você usa os seguintes recursos com seus alunos - Copiadora/Mimeógrafo | — | todo |
-| `q56_o` | `Q56_O` | texto | Com que freqüência você usa os seguintes recursos com seus alunos - Brinquedos | — | todo |
-| `q56_p` | `Q56_P` | texto | Com que freqüência você usa os seguintes recursos com seus alunos - Materiais para artes | — | todo |
-| `q56_q` | `Q56_Q` | texto | Com que freqüência você usa os seguintes recursos com seus alunos - Plataforma PROINFO de Ensino a Distância | — | todo |
-| `q57_1` | `Q57_1` | texto | Quais os programas de TV/Vídeo que mais utiliza - Programas da TV Escola | — | todo |
-| `q57_2` | `Q57_2` | texto | Quais os programas de TV/Vídeo que mais utiliza - Programas do Salto para o Futuro | — | todo |
-| `q57_3` | `Q57_3` | texto | Quais os programas de TV/Vídeo que mais utiliza - Programas da TV Educativa | — | todo |
-| `q57_4` | `Q57_4` | texto | Quais os programas de TV/Vídeo que mais utiliza - Programas do canal Futura | — | todo |
-| `q57_5` | `Q57_5` | texto | Quais os programas de TV/Vídeo que mais utiliza - Programas de TV comercial | — | todo |
-| `q57_6` | `Q57_6` | texto | Quais os programas de TV/Vídeo que mais utiliza - Fitas alugadas ou cedidas | — | todo |
-| `q57_7` | `Q57_7` | texto | Quais os programas de TV/Vídeo que mais utiliza - Não utilizo | — | todo |
-| `q57_8` | `Q57_8` | texto | Quais os programas de TV/Vídeo que mais utiliza - Outros | — | todo |
-| `q58_a` | `Q58_A` | texto | Ocorreu na Escola - Insuficiência de recursos financeiros e materiais | — | todo |
-| `q58_b` | `Q58_B` | texto | Ocorreu na Escola - Falta de professores para alguma disciplina | — | todo |
-| `q58_c` | `Q58_C` | texto | Ocorreu na Escola - Carência de pessoal de apoio pedagógico | — | todo |
-| `q58_d` | `Q58_D` | texto | Ocorreu na Escola - Falta de recursos pedagógicos | — | todo |
-| `q58_e` | `Q58_E` | texto | Ocorreu na Escola - Interrupção das atividades escolares | — | todo |
-| `q58_f` | `Q58_F` | texto | Ocorreu na Escola - Muitas faltas por parte dos alunos | — | todo |
-| `q58_g` | `Q58_G` | texto | Ocorreu na Escola - Muitas faltas por parte dos professores | — | todo |
-| `q58_h` | `Q58_H` | texto | Ocorreu na Escola - Rotatividade do corpo docente | — | todo |
-| `q58_i` | `Q58_I` | texto | Ocorreu na Escola - Agressão física de professores/funcionários contra alunos | — | todo |
-| `q58_j` | `Q58_J` | texto | Ocorreu na Escola - Agressão física entre alunos | — | todo |
-| `q58_k` | `Q58_K` | texto | Ocorreu na Escola - Agressão física de alunos contra professores/funcionários | — | todo |
-| `q58_l` | `Q58_L` | texto | Ocorreu na Escola - Agressão física contra alunos/professores/funcionários por pessoas de fora | — | todo |
-| `q58_m` | `Q58_M` | texto | Ocorreu na Escola - Depredação da escola por pessoas de dentro da escola | — | todo |
-| `q58_n` | `Q58_N` | texto | Ocorreu na Escola - Depredação da escola por estranhos | — | todo |
-| `q58_o` | `Q58_O` | texto | Ocorreu na Escola - Roubos/furtos por pessoas de dentro da escola | — | todo |
-| `q58_p` | `Q58_P` | texto | Ocorreu na Escola - Roubos/furtos por pessoas de fora | — | todo |
-| `q58_q` | `Q58_Q` | texto | Ocorreu na Escola - Alunos sobre efeitos de drogas ilícitas | — | todo |
-| `q58_r` | `Q58_R` | texto | Ocorreu na Escola - Tráfico de drogas nas dependências da escola | — | todo |
-| `q58_s` | `Q58_S` | texto | Ocorreu na Escola - Situações de preconceitos/discriminação de gênero/raça | — | todo |
-| `q58_t` | `Q58_T` | texto | Ocorreu na Escola - Porte de armas de fogo por alunos nas dependências da escola | — | todo |
-| `q58_u` | `Q58_U` | texto | Ocorreu na Escola - Porte de armas brancas por alunos nas dependências da escola | — | todo |
-| `q58_v` | `Q58_V` | texto | Ocorreu na Escola - Alunos alcoolizados | — | todo |
-| `q59` | `Q59` | texto | É possível, na sua avaliação, caracterizar a situação socioeconômica da maioria dos alunos desta escola | — | todo |
-| `q60_1` | `Q60_1` | texto | Atividades que freqüenta fora do ambiente de trabalho - Leitura de livros | — | todo |
-| `q60_2` | `Q60_2` | texto | Atividades que freqüenta fora do ambiente de trabalho - Leitura de jornais e/ou revistas | — | todo |
-| `q60_3` | `Q60_3` | texto | Atividades que freqüenta fora do ambiente de trabalho - Participa de atividades religiosas/Igreja | — | todo |
-| `q60_4` | `Q60_4` | texto | Atividades que freqüenta fora do ambiente de trabalho - Vai a shows/festas | — | todo |
-| `q60_5` | `Q60_5` | texto | Atividades que freqüenta fora do ambiente de trabalho - Assiste a filmes em cinema | — | todo |
-| `q60_6` | `Q60_6` | texto | Atividades que freqüenta fora do ambiente de trabalho - Navega na Internet | — | todo |
-| `q60_7` | `Q60_7` | texto | Atividades que freqüenta fora do ambiente de trabalho - Pratica atividades físicas, desportiva ou recreativa | — | todo |
-| `q60_8` | `Q60_8` | texto | Atividades que freqüenta fora do ambiente de trabalho - Assiste a programas em TV comercial | — | todo |
-| `q60_9` | `Q60_9` | texto | Atividades que freqüenta fora do ambiente de trabalho - Assiste a peças teatrais | — | todo |
-| `q60_10` | `Q60_10` | texto | Atividades que freqüenta fora do ambiente de trabalho - Assiste a filmes e/ou programas de TV a cabo | — | todo |
-| `q60_11` | `Q60_11` | texto | Atividades que freqüenta fora do ambiente de trabalho - Assiste a filmes em casa | — | todo |
-| `q60_12` | `Q60_12` | texto | Atividades que freqüenta fora do ambiente de trabalho - Participa de atividades político e partidárias | — | todo |
-| `q60_13` | `Q60_13` | texto | Atividades que freqüenta fora do ambiente de trabalho - Freqüenta clube | — | todo |
-| `q60_14` | `Q60_14` | texto | Atividades que freqüenta fora do ambiente de trabalho - Participa de atividades comunitárias | — | todo |
-| `q60_15` | `Q60_15` | texto | Atividades que freqüenta fora do ambiente de trabalho - Participa de atividades sindicais | — | todo |
-| `q60_16` | `Q60_16` | texto | Atividades que freqüenta fora do ambiente de trabalho - Atua em ONG's | — | todo |
-| `q60_17` | `Q60_17` | texto | Atividades que freqüenta fora do ambiente de trabalho - Participa de outras atividades | — | todo |
-| `q61_a` | `Q61_A` | texto | Na sua casa existem estes objetos - Aparelho de TV | — | todo |
-| `q61_b` | `Q61_B` | texto | Na sua casa existem estes objetos - Aparelho de DVD | — | todo |
-| `q61_c` | `Q61_C` | texto | Na sua casa existem estes objetos - Secadora de roupa | — | todo |
-| `q61_d` | `Q61_D` | texto | Na sua casa existem estes objetos - Máquina de lavar roupa | — | todo |
-| `q61_e` | `Q61_E` | texto | Na sua casa existem estes objetos - Telefone celular | — | todo |
-| `q61_f` | `Q61_F` | texto | Na sua casa existem estes objetos - Videocassete | — | todo |
-| `q61_g` | `Q61_G` | texto | Na sua casa existem estes objetos - Fogão a gás | — | todo |
-| `q61_h` | `Q61_H` | texto | Na sua casa existem estes objetos - Rádio | — | todo |
-| `q61_i` | `Q61_I` | texto | Na sua casa existem estes objetos - Forno de microondas | — | todo |
-| `q61_j` | `Q61_J` | texto | Na sua casa existem estes objetos - Microcomputador | — | todo |
-| `q61_k` | `Q61_K` | texto | Na sua casa existem estes objetos - Motocicleta | — | todo |
-| `q61_l` | `Q61_L` | texto | Na sua casa existem estes objetos - Automóvel | — | todo |
-| `q61_m` | `Q61_M` | texto | Na sua casa existem estes objetos - Máquina de lavar louça | — | todo |
-| `q61_n` | `Q61_N` | texto | Na sua casa existem estes objetos - Aspirador de pó | — | todo |
-| `q61_o` | `Q61_O` | texto | Na sua casa existem estes objetos - Geladeira | — | todo |
-| `q61_p` | `Q61_P` | texto | Na sua casa existem estes objetos - Freezer | — | todo |
-| `q61_q` | `Q61_Q` | texto | Na sua casa existem estes objetos - Telefone fixo | — | todo |
-| `q61_r` | `Q61_R` | texto | Na sua casa existem estes objetos - Aparelho de som | — | todo |
-| `q61_s` | `Q61_S` | texto | Na sua casa existem estes objetos - Bicicleta | — | todo |
-| `q61_t` | `Q61_T` | texto | Na sua casa existem estes objetos - Ar-condicionado | — | todo |
-| `q61_u` | `Q61_U` | texto | Na sua casa existem estes objetos - Aquecedor | — | todo |
-| `q62` | `Q62` | texto | Você mora em casa | — | todo |
-| `q63` | `Q63` | texto | Quantas pessoas moram com você | — | todo |
-| `q64` | `Q64` | texto | aproximadamente a renda familiar da casa | — | todo |
-| `q65` | `Q65` | texto | Considerando sua situação atual, como você se considerea no exercício profissional | — | todo |
-| `q66` | `Q66` | texto | Endereço eletrônico | — | todo |
-| `autorizacao` | `AUTORIZACAO` | texto | Autoriza a inscrição no Sistema Nacional de Certificação e Formação Continuada de Professores da Educação Básica (S = sim; N = não) | — | todo |
-| `c_h_total` | `C_H_TOTAL` | texto | Carga horária total do professor (variável agregada) | — | todo |
-| `s_b_total` | `S_B_TOTAL` | texto | Salário bruto total do professor (variável agregada) | — | todo |
+| `codigo_profissional` | `CAMPO_CHAVE` | texto | Identifica o profissional do magistério da educação básica. | — | 2003 |
+| `codigo_mascara_escola` | `MASCARA_ESC` | texto | Possível obter os dados estatísticos da escola a partir dos microdados do Censo da. | — | 2003 |
+| `ano_mascara_escola` | `ANO_MASCARA` | inteiro | Ano da máscara da escola em que o profissional leciona. | — | 2003 |
+| `codigo_municipio_escola` | `CODMUNIC_ESC` | texto | 3º e 4º dígitos: mesoregião;. | — | 2003 |
+| `nome_uf_escola` | `UF_ESC` | texto | Nome da Unidade da Federação da escola. | — | 2003 |
+| `sigla_uf_escola` | `SIGLA` | texto | Sigla da UF da escola. | — | 2003 |
+| `municipal_escola` | `MUN_ESC` | texto | Nome do município da escola em que leciona. | — | 2003 |
+| `codigo_regiao` | `REG` | texto | Região da escola leciona. | — | 2003 |
+| `codigo_rede` | `REDE` | texto | Rede (1 = pública; 2 = privada). | — | 2003 |
+| `codigo_dependencia_administrativa` | `DEP` | texto | Dependencia administrativa da escola em que leciona (1 = federal; 2 = estadual; 3 = municipal; 4 = privada). | — | 2003 |
+| `loc1` | `LOC1` | texto | Localização da escola em que leciona(Rural e Urbana) (1 = rural; 2 = urbana). | — | 2003 |
+| `loc2` | `LOC2` | texto | Localização da escola em que leciona (Capital e Interior) (1 = capital; 2 = interior). | — | 2003 |
+| `q3_dia` | `Q3_DIA` | inteiro | Data de nascimento - dia. | — | 2003 |
+| `q3_mes` | `Q3_MES` | inteiro | Data de nascimento - mês. | — | 2003 |
+| `q3_ano` | `Q3_ANO` | inteiro | Data de nascimento - ano. | — | 2003 |
+| `q11` | `Q11` | texto | Município (quesito 11 do questionário, logo após o endereço do profissional). | — | 2003 |
+| `q12` | `Q12` | texto | UF (quesito 12 do questionário, logo após o município do endereço do profissional). | — | 2003 |
+| `q16` | `Q16` | texto | Sexo (M = masculino; F = feminino). | — | 2003 |
+| `q17` | `Q17` | inteiro | Em relação à cor ou à raça, como você se considera (0 = não marcou; 1 = branco(a); 2 = pardo(a); 3 = preto(a); 4 = amarelo(a); 5 = indígena). | — | 2003 |
+| `q18` | `Q18` | inteiro | Estado Civil (0 = não marcou; 1 = solteiro; 2 = casado ou com companheiro(a); 3 = divorciado, desquitado ou separado; 4 = viúvo(a)). | — | 2003 |
+| `q19` | `Q19` | inteiro | Número de Filhos. | — | 2003 |
+| `q20` | `Q20` | texto | Está em regência de sala de aula (S = sim; N = não). | — | 2003 |
+| `q21` | `Q21` | texto | Está readaptado (S = sim; N = não). | — | 2003 |
+| `q22` | `Q22` | inteiro | Função principal que exerce nesta escola (0 = não marcou; 1 = coordenador(a) pedagógico; 2 = diretor(a); 3 = outra função pedagógica; 4 = função administrativa; 5 = especialista; 6 = outra função na escola). | — | 2003 |
+| `q23_a_1` | `Q23_A_1` | inteiro | Níveis e/ou modalidades de ensino em que atua nesta escola - Regular - Creche (1 = atua; 0 = não marcou). | — | 2003 |
+| `q23_a_2` | `Q23_A_2` | inteiro | Níveis e/ou modalidades de ensino em que atua nesta escola - Regular - Pré-escola (1 = atua; 0 = não marcou). | — | 2003 |
+| `q23_a_3` | `Q23_A_3` | inteiro | Níveis e/ou modalidades de ensino em que atua nesta escola - Regular - Classe de Alfabetização (1 = atua; 0 = não marcou). | — | 2003 |
+| `q23_a_4` | `Q23_A_4` | inteiro | Níveis e/ou modalidades de ensino em que atua nesta escola - Regular - Fundamental 1ª a 4ª série (1 = atua; 0 = não marcou). | — | 2003 |
+| `q23_a_5` | `Q23_A_5` | inteiro | Níveis e/ou modalidades de ensino em que atua nesta escola - Regular - Fundamental 5ª a 8ª série (1 = atua; 0 = não marcou). | — | 2003 |
+| `q23_a_6` | `Q23_A_6` | inteiro | Níveis e/ou modalidades de ensino em que atua nesta escola - Regular - Médio (1 = atua; 0 = não marcou). | — | 2003 |
+| `q23_b_1` | `Q23_B_1` | inteiro | Níveis e/ou modalidades de ensino em que atua nesta escola - Educação Especial - Creche (1 = atua; 0 = não marcou). | — | 2003 |
+| `q23_b_2` | `Q23_B_2` | inteiro | Níveis e/ou modalidades de ensino em que atua nesta escola - Educação Especial - Pré- escola (1 = atua; 0 = não marcou). | — | 2003 |
+| `q23_b_3` | `Q23_B_3` | inteiro | Níveis e/ou modalidades de ensino em que atua nesta escola - Educação Especial - Classe de Alfabetização (1 = atua; 0 = não marcou). | — | 2003 |
+| `q23_b_4` | `Q23_B_4` | inteiro | Níveis e/ou modalidades de ensino em que atua nesta escola - Educação Especial - Fundamental 1ª a 4ª série (1 = atua; 0 = não marcou). | — | 2003 |
+| `q23_b_5` | `Q23_B_5` | inteiro | Níveis e/ou modalidades de ensino em que atua nesta escola - Educação Especial - Fundamental 5ª a 8ª série (1 = atua; 0 = não marcou). | — | 2003 |
+| `q23_b_6` | `Q23_B_6` | inteiro | Níveis e/ou modalidades de ensino em que atua nesta escola - Educação Especial - Médio (1 = atua; 0 = não marcou). | — | 2003 |
+| `q23_c_1` | `Q23_C_1` | inteiro | Níveis e/ou modalidades de ensino em que atua nesta escola - Educação de Jovens e Adultos - Alfabetização (1 = atua; 0 = não marcou). | — | 2003 |
+| `q23_c_2` | `Q23_C_2` | inteiro | Níveis e/ou modalidades de ensino em que atua nesta escola - Educação de Jovens e Adultos - Fundamental 1ª a 4ª série (1 = atua; 0 = não marcou). | — | 2003 |
+| `q23_c_3` | `Q23_C_3` | inteiro | Níveis e/ou modalidades de ensino em que atua nesta escola - Educação de Jovens e Adultos - Fundamental 5ª a 8ª série (1 = atua; 0 = não marcou). | — | 2003 |
+| `q23_c_4` | `Q23_C_4` | inteiro | Níveis e/ou modalidades de ensino em que atua nesta escola - Educação de Jovens e Adultos - Médio (1 = atua; 0 = não marcou). | — | 2003 |
+| `q23_diurno_1` | `Q23_D_1` | inteiro | Níveis e/ou modalidades de ensino em que atua nesta escola - Educação Profissional - Nível básico (1 = atua; 0 = não marcou). | — | 2003 |
+| `q23_diurno_2` | `Q23_D_2` | inteiro | Níveis e/ou modalidades de ensino em que atua nesta escola - Educação Profissional - Nível técnico (1 = atua; 0 = não marcou). | — | 2003 |
+| `q24_1` | `Q24_1` | inteiro | Informe as disciplinas que ministra - Química (1 = ministra; 0 = não marcou). | — | 2003 |
+| `q24_2` | `Q24_2` | inteiro | Informe as disciplinas que ministra - Física (1 = ministra; 0 = não marcou). | — | 2003 |
+| `q24_3` | `Q24_3` | inteiro | Informe as disciplinas que ministra - Biologia (1 = ministra; 0 = não marcou). | — | 2003 |
+| `q24_4` | `Q24_4` | inteiro | Informe as disciplinas que ministra - Matemática (1 = ministra; 0 = não marcou). | — | 2003 |
+| `q24_5` | `Q24_5` | inteiro | Informe as disciplinas que ministra - Ciências (1 = ministra; 0 = não marcou). | — | 2003 |
+| `q24_6` | `Q24_6` | inteiro | Informe as disciplinas que ministra - Língua Inglesa (1 = ministra; 0 = não marcou). | — | 2003 |
+| `q24_7` | `Q24_7` | inteiro | Informe as disciplinas que ministra - Língua Espanhola (1 = ministra; 0 = não marcou). | — | 2003 |
+| `q24_8` | `Q24_8` | inteiro | Informe as disciplinas que ministra - Língua Francesa (1 = ministra; 0 = não marcou). | — | 2003 |
+| `q24_9` | `Q24_9` | inteiro | Informe as disciplinas que ministra - Outra língua estrangeira (1 = ministra; 0 = não marcou). | — | 2003 |
+| `q24_10` | `Q24_10` | inteiro | Informe as disciplinas que ministra - Artes (1 = ministra; 0 = não marcou). | — | 2003 |
+| `q24_11` | `Q24_11` | inteiro | Informe as disciplinas que ministra - Psicologia (1 = ministra; 0 = não marcou). | — | 2003 |
+| `q24_12` | `Q24_12` | inteiro | Informe as disciplinas que ministra - Didática (1 = ministra; 0 = não marcou). | — | 2003 |
+| `q24_13` | `Q24_13` | inteiro | Informe as disciplinas que ministra - Educação Física (1 = ministra; 0 = não marcou). | — | 2003 |
+| `q24_14` | `Q24_14` | inteiro | Informe as disciplinas que ministra - História (1 = ministra; 0 = não marcou). | — | 2003 |
+| `q24_15` | `Q24_15` | inteiro | Informe as disciplinas que ministra - Geografia (1 = ministra; 0 = não marcou). | — | 2003 |
+| `q24_16` | `Q24_16` | inteiro | Informe as disciplinas que ministra - Filosofia (1 = ministra; 0 = não marcou). | — | 2003 |
+| `q24_17` | `Q24_17` | inteiro | Informe as disciplinas que ministra - Educação Religiosa (1 = ministra; 0 = não marcou). | — | 2003 |
+| `q24_18` | `Q24_18` | inteiro | Informe as disciplinas que ministra - Sociologia (1 = ministra; 0 = não marcou). | — | 2003 |
+| `q24_19` | `Q24_19` | inteiro | Informe as disciplinas que ministra - Estudos Sociais (1 = ministra; 0 = não marcou). | — | 2003 |
+| `q24_20` | `Q24_20` | inteiro | Informe as disciplinas que ministra - Língua Indígena (1 = ministra; 0 = não marcou). | — | 2003 |
+| `q24_21` | `Q24_21` | inteiro | Informe as disciplinas que ministra - Outra disciplina (1 = ministra; 0 = não marcou). | — | 2003 |
+| `q24_22` | `Q24_22` | inteiro | Informe as disciplinas que ministra - Língua Portuguesa ou Literatura de Língua Portuguesa (1 = ministra; 0 = não marcou). | — | 2003 |
+| `q24_23` | `Q24_23` | texto | Informe as disciplinas que ministra - Outras (1 = ministra; 0 = não marcou). | — | 2003 |
+| `q25_a_1` | `Q25_A_1` | inteiro | Fonte pagadora (Rede Federal). | — | 2003 |
+| `q25_a_2` | `Q25_A_2` | número | Salário Bruto (Rede Federal). | — | 2003 |
+| `q35_a_3` | `Q35_A_3` | inteiro | Carga Horária Semanal (Rede Federal) (nome como aparece no cabeçalho do CSV e no dicionário, na posição de Q25_a_3). | — | 2003 |
+| `q25_a_4` | `Q25_A_4` | inteiro | Situação contratual ou de vínculo (Rede Federal). | — | 2003 |
+| `q25_b_1` | `Q25_B_1` | inteiro | Fonte pagadora (Rede Estadual). | — | 2003 |
+| `q25_b_2` | `Q25_B_2` | número | Salário Bruto (Rede Estadual). | — | 2003 |
+| `q25_b_3` | `Q25_B_3` | inteiro | Carga Horária Semanal (Rede Estadual). | — | 2003 |
+| `q25_b_4` | `Q25_B_4` | inteiro | Situação contratual ou de vínculo (Rede Estadual). | — | 2003 |
+| `q25_c_1` | `Q25_C_1` | inteiro | Fonte pagadora (Rede Municipal). | — | 2003 |
+| `q25_c_2` | `Q25_C_2` | número | Salário Bruto (Rede Municipal). | — | 2003 |
+| `q25_c_3` | `Q25_C_3` | inteiro | Carga Horária Semanal (Rede Municipal). | — | 2003 |
+| `q25_c_4` | `Q25_C_4` | inteiro | Situação contratual ou de vínculo (Rede Municipal). | — | 2003 |
+| `q25_diurno_1` | `Q25_D_1` | inteiro | Fonte pagadora (Rede Privada). | — | 2003 |
+| `q25_diurno_2` | `Q25_D_2` | número | Salário Bruto (Rede Privada). | — | 2003 |
+| `q25_diurno_3` | `Q25_D_3` | inteiro | Carga Horária Semanal (Rede Privada). | — | 2003 |
+| `q25_diurno_4` | `Q25_D_4` | inteiro | Situação contratual ou de vínculo (Rede Privada). | — | 2003 |
+| `q26` | `Q26` | texto | Você tem outra atividade assalariada fora do magistério (quesito 26 do questionário). | — | 2003 |
+| `q27` | `Q27` | texto | A atividade assalariada fora do magistério é mais rendosa. | — | 2003 |
+| `q28` | `Q28` | inteiro | Qual o grau de formação abaixo representa o seu nível de escolaridade. | — | 2003 |
+| `q29_a` | `Q29_A` | texto | Possui formação de conteúdo de Educação Especial - em Nível Médio. | — | 2003 |
+| `q29_b` | `Q29_B` | texto | Possui formação de conteúdo de Educação Especial - em Nível Superior. | — | 2003 |
+| `q30` | `Q30` | texto | Atualmente freqüenta algum curso de Nível Médio. | — | 2003 |
+| `q31` | `Q31` | texto | O curso que freqüenta é na Modalidade Normal. | — | 2003 |
+| `q32` | `Q32` | texto | O curso que freqüenta é em escola indígena. | — | 2003 |
+| `q33_a_1` | `Q33_A_1` | texto | Código do Curso de formação acadêmica. | — | 2003 |
+| `q33_b_1` | `Q33_B_1` | texto | Código do Curso de formação acadêmica. | — | 2003 |
+| `q34_a` | `Q34_A` | inteiro | Ano de Conclusão do Curso de formação acadêmica. | — | 2003 |
+| `q34_b` | `Q34_B` | inteiro | Ano de Conclusão do Curso de formação acadêmica. | — | 2003 |
+| `q35_a` | `Q35_A` | inteiro | Dependência Administrativa da Instituição de formação acadêmica. | — | 2003 |
+| `q35_b` | `Q35_B` | inteiro | Dependência Administrativa da Instituição de formação acadêmica. | — | 2003 |
+| `q36` | `Q36` | texto | Atualmente freqüenta algum curso superior de graduação. | — | 2003 |
+| `q37` | `Q37` | texto | O curso de graduação que freqüenta é de licenciatura. | — | 2003 |
+| `q38` | `Q38` | inteiro | Qual a dependência administrativa da instituição em que freqüenta o curso de graduação. | — | 2003 |
+| `q39` | `Q39` | inteiro | Código do Curso de graduação que freqüenta. | — | 2003 |
+| `q40` | `Q40` | inteiro | Entre as modalidades de cursos de pós-graduação abaixo, marque a opção que corresponde ao curso de mais alta titulação que você possui. | — | 2003 |
+| `q41` | `Q41` | inteiro | Qual o ano de conclusão do curso de pós-graduação. | — | 2003 |
+| `q42` | `Q42` | inteiro | Qual a dependência administrativa da instituição em que fez o curso de pós-graduação. | — | 2003 |
+| `q43_a_1` | `Q43_A_1` | inteiro | Alguma função do magistério da Educação Básica - Anos. | — | 2003 |
+| `q43_a_2` | `Q43_A_2` | inteiro | Alguma função do magistério da Educação Básica - Meses. | — | 2003 |
+| `q43_b_1` | `Q43_B_1` | inteiro | A função atual - Anos. | — | 2003 |
+| `q43_b_2` | `Q43_B_2` | inteiro | A função atual - Meses. | — | 2003 |
+| `q44_1` | `Q44_1` | inteiro | Há quantos anos você trabalha nesta escola - Anos. | — | 2003 |
+| `q44_2` | `Q44_2` | inteiro | Há quantos anos você trabalha nesta escola - Meses. | — | 2003 |
+| `q45` | `Q45` | inteiro | Em quantas escolas você trabalha. | — | 2003 |
+| `q46_1` | `Q46_1` | inteiro | Em quais turnos você trabalha no exercício da atividade docente - Manhã. | — | 2003 |
+| `q46_2` | `Q46_2` | inteiro | Em quais turnos você trabalha no exercício da atividade docente - Tarde. | — | 2003 |
+| `q46_3` | `Q46_3` | inteiro | Em quais turnos você trabalha no exercício da atividade docente - Noite. | — | 2003 |
+| `q46_4` | `Q46_4` | inteiro | Em quais turnos você trabalha no exercício da atividade docente - Intermediário. | — | 2003 |
+| `q47` | `Q47` | inteiro | Considerando sua jornada de trabalho semanal nesta escola, quantas horas são dedicadas exclusivamente a atividades em sala de aula. | — | 2003 |
+| `q48` | `Q48` | texto | Você participa ou participou de alguma atividade ou curso de formação continuada nos últimos 2 anos. | — | 2003 |
+| `q49_1` | `Q49_1` | inteiro | Esta capacitação foi - Presencial. | — | 2003 |
+| `q49_2` | `Q49_2` | inteiro | Esta capacitação foi - A Distância. | — | 2003 |
+| `q49_3` | `Q49_3` | inteiro | Esta capacitação foi - Semipresencial. | — | 2003 |
+| `q50_1` | `Q50_1` | inteiro | Qual a carga horária total dessa capacitação - horas (Presencial). | — | 2003 |
+| `q50_2` | `Q50_2` | inteiro | Qual a carga horária total dessa capacitação - horas (à distancia). | — | 2003 |
+| `q50_3` | `Q50_3` | inteiro | Qual a carga horária total dessa capacitação - horas (semipresencial). | — | 2003 |
+| `q51_1` | `Q51_1` | inteiro | Quem promoveu a capacitação - MEC. | — | 2003 |
+| `q51_2` | `Q51_2` | inteiro | Quem promoveu a capacitação - Secretaria Municipal de Educação. | — | 2003 |
+| `q51_3` | `Q51_3` | inteiro | Quem promoveu a capacitação - Secretaria Estadual de Educação. | — | 2003 |
+| `q51_4` | `Q51_4` | inteiro | Quem promoveu a capacitação - A própria escola. | — | 2003 |
+| `q51_5` | `Q51_5` | inteiro | Quem promoveu a capacitação - Instituição de Ensino Superior Privada. | — | 2003 |
+| `q51_6` | `Q51_6` | inteiro | Quem promoveu a capacitação - Instituição de Ensino Superior Pública. | — | 2003 |
+| `q51_7` | `Q51_7` | inteiro | Quem promoveu a capacitação - ONG. | — | 2003 |
+| `q51_8` | `Q51_8` | inteiro | Quem promoveu a capacitação - Sindicatos. | — | 2003 |
+| `q52` | `Q52` | inteiro | Qual a sua avaliação sobre a qualidade dessa capacitação. | — | 2003 |
+| `q53` | `Q53` | inteiro | Qual a sua avaliação dessa formação para melhoria da sua prática pedagógica. | — | 2003 |
+| `q54_1` | `Q54_1` | inteiro | Esse conteúdo relacionado foi o que melhor representou o curso de capacitação que você participou: Sexualidade, direitos reprodutivos, gênero, prevenção DST/AIDS. | — | 2003 |
+| `q54_2` | `Q54_2` | inteiro | Esse conteúdo relacionado foi o que melhor representou o curso de capacitação que você participou: Língua Indígena. | — | 2003 |
+| `q54_3` | `Q54_3` | inteiro | Você participou: Educação para a paz e não-discriminatória, prevenção da violência e do. | — | 2003 |
+| `q54_4` | `Q54_4` | inteiro | Esse conteúdo relacionado foi o que melhor representou o curso de capacitação que você participou: Princípios da Avaliação. | — | 2003 |
+| `q54_5` | `Q54_5` | inteiro | Esse conteúdo relacionado foi o que melhor representou o curso de capacitação que você participou: Nova metodologias de ensino. | — | 2003 |
+| `q54_6` | `Q54_6` | inteiro | Esse conteúdo relacionado foi o que melhor representou o curso de capacitação que você participou: Conteúdo das disciplinas que você leciona. | — | 2003 |
+| `q54_7` | `Q54_7` | inteiro | Esse conteúdo relacionado foi o que melhor representou o curso de capacitação que você participou: Planejamento/Projeto de trabalho. | — | 2003 |
+| `q54_8` | `Q54_8` | inteiro | Esse conteúdo relacionado foi o que melhor representou o curso de capacitação que você participou: Mediação de conflitos. | — | 2003 |
+| `q54_9` | `Q54_9` | inteiro | Esse conteúdo relacionado foi o que melhor representou o curso de capacitação que você participou: Aspectos da Gestão Escolar. | — | 2003 |
+| `q54_10` | `Q54_10` | inteiro | Esse conteúdo relacionado foi o que melhor representou o curso de capacitação que você participou: E.C.A. | — | 2003 |
+| `q54_11` | `Q54_11` | inteiro | Esse conteúdo relacionado foi o que melhor representou o curso de capacitação que você participou: Alfabetização. | — | 2003 |
+| `q55_a` | `Q55_A` | inteiro | Você participou de capacitação para o uso das seguintes tecnologias - TV e Vídeo. | — | 2003 |
+| `q55_b` | `Q55_B` | inteiro | Você participou de capacitação para o uso das seguintes tecnologias - Computador. | — | 2003 |
+| `q55_c` | `Q55_C` | inteiro | Você participou de capacitação para o uso das seguintes tecnologias - Internet. | — | 2003 |
+| `q55_diurno` | `Q55_D` | inteiro | Você participou de capacitação para o uso das seguintes tecnologias - Rádio. | — | 2003 |
+| `q56_a` | `Q56_A` | inteiro | Com que freqüência você usa os seguintes recursos com seus alunos - Quadro magnético/quadro branco. | — | 2003 |
+| `q56_b` | `Q56_B` | inteiro | Com que freqüência você usa os seguintes recursos com seus alunos - Livro didático. | — | 2003 |
+| `q56_c` | `Q56_C` | inteiro | Com que freqüência você usa os seguintes recursos com seus alunos - Biblioteca. | — | 2003 |
+| `q56_diurno` | `Q56_D` | inteiro | Com que freqüência você usa os seguintes recursos com seus alunos - Jornais e/ou Revistas. | — | 2003 |
+| `q56_e` | `Q56_E` | inteiro | Com que freqüência você usa os seguintes recursos com seus alunos - TV/Vídeo. | — | 2003 |
+| `q56_f` | `Q56_F` | inteiro | Com que freqüência você usa os seguintes recursos com seus alunos - Retroprojetor. | — | 2003 |
+| `q56_g` | `Q56_G` | inteiro | Com que freqüência você usa os seguintes recursos com seus alunos - DataShow. | — | 2003 |
+| `q56_h` | `Q56_H` | inteiro | Com que freqüência você usa os seguintes recursos com seus alunos - Computador. | — | 2003 |
+| `q56_i` | `Q56_I` | inteiro | Com que freqüência você usa os seguintes recursos com seus alunos - Internet. | — | 2003 |
+| `q56_j` | `Q56_J` | inteiro | Com que freqüência você usa os seguintes recursos com seus alunos - Laboratório de Informática. | — | 2003 |
+| `q56_k` | `Q56_K` | inteiro | Com que freqüência você usa os seguintes recursos com seus alunos - Laboratório de Ciências/Física/Química/Biologia. | — | 2003 |
+| `q56_l` | `Q56_L` | inteiro | Com que freqüência você usa os seguintes recursos com seus alunos - Material esportivo. | — | 2003 |
+| `q56_m` | `Q56_M` | inteiro | Com que freqüência você usa os seguintes recursos com seus alunos - Instrumentos musicais. | — | 2003 |
+| `q56_noturno` | `Q56_N` | inteiro | Com que freqüência você usa os seguintes recursos com seus alunos - Copiadora/Mimeógrafo. | — | 2003 |
+| `q56_o` | `Q56_O` | inteiro | Com que freqüência você usa os seguintes recursos com seus alunos - Brinquedos. | — | 2003 |
+| `q56_p` | `Q56_P` | inteiro | Com que freqüência você usa os seguintes recursos com seus alunos - Materiais para artes. | — | 2003 |
+| `q56_q` | `Q56_Q` | inteiro | Com que freqüência você usa os seguintes recursos com seus alunos - Plataforma PROINFO de Ensino a Distância. | — | 2003 |
+| `q57_1` | `Q57_1` | inteiro | Quais os programas de TV/Vídeo que mais utiliza - Programas da TV Escola. | — | 2003 |
+| `q57_2` | `Q57_2` | inteiro | Quais os programas de TV/Vídeo que mais utiliza - Programas do Salto para o Futuro. | — | 2003 |
+| `q57_3` | `Q57_3` | inteiro | Quais os programas de TV/Vídeo que mais utiliza - Programas da TV Educativa. | — | 2003 |
+| `q57_4` | `Q57_4` | inteiro | Quais os programas de TV/Vídeo que mais utiliza - Programas do canal Futura. | — | 2003 |
+| `q57_5` | `Q57_5` | inteiro | Quais os programas de TV/Vídeo que mais utiliza - Programas de TV comercial. | — | 2003 |
+| `q57_6` | `Q57_6` | inteiro | Quais os programas de TV/Vídeo que mais utiliza - Fitas alugadas ou cedidas. | — | 2003 |
+| `q57_7` | `Q57_7` | inteiro | Quais os programas de TV/Vídeo que mais utiliza - Não utilizo. | — | 2003 |
+| `q57_8` | `Q57_8` | inteiro | Quais os programas de TV/Vídeo que mais utiliza - Outros. | — | 2003 |
+| `q58_a` | `Q58_A` | inteiro | Ocorreu na Escola - Insuficiência de recursos financeiros e materiais. | — | 2003 |
+| `q58_b` | `Q58_B` | inteiro | Ocorreu na Escola - Falta de professores para alguma disciplina. | — | 2003 |
+| `q58_c` | `Q58_C` | inteiro | Ocorreu na Escola - Carência de pessoal de apoio pedagógico. | — | 2003 |
+| `q58_diurno` | `Q58_D` | inteiro | Ocorreu na Escola - Falta de recursos pedagógicos. | — | 2003 |
+| `q58_e` | `Q58_E` | inteiro | Ocorreu na Escola - Interrupção das atividades escolares. | — | 2003 |
+| `q58_f` | `Q58_F` | inteiro | Ocorreu na Escola - Muitas faltas por parte dos alunos. | — | 2003 |
+| `q58_g` | `Q58_G` | inteiro | Ocorreu na Escola - Muitas faltas por parte dos professores. | — | 2003 |
+| `q58_h` | `Q58_H` | inteiro | Ocorreu na Escola - Rotatividade do corpo docente. | — | 2003 |
+| `q58_i` | `Q58_I` | inteiro | Ocorreu na Escola - Agressão física de professores/funcionários contra alunos. | — | 2003 |
+| `q58_j` | `Q58_J` | inteiro | Ocorreu na Escola - Agressão física entre alunos. | — | 2003 |
+| `q58_k` | `Q58_K` | inteiro | Ocorreu na Escola - Agressão física de alunos contra professores/funcionários. | — | 2003 |
+| `q58_l` | `Q58_L` | inteiro | Ocorreu na Escola - Agressão física contra alunos/professores/funcionários por pessoas de fora. | — | 2003 |
+| `q58_m` | `Q58_M` | inteiro | Ocorreu na Escola - Depredação da escola por pessoas de dentro da escola. | — | 2003 |
+| `q58_noturno` | `Q58_N` | inteiro | Ocorreu na Escola - Depredação da escola por estranhos. | — | 2003 |
+| `q58_o` | `Q58_O` | inteiro | Ocorreu na Escola - Roubos/furtos por pessoas de dentro da escola. | — | 2003 |
+| `q58_p` | `Q58_P` | inteiro | Ocorreu na Escola - Roubos/furtos por pessoas de fora. | — | 2003 |
+| `q58_q` | `Q58_Q` | inteiro | Ocorreu na Escola - Alunos sobre efeitos de drogas ilícitas. | — | 2003 |
+| `q58_r` | `Q58_R` | inteiro | Ocorreu na Escola - Tráfico de drogas nas dependências da escola. | — | 2003 |
+| `q58_s` | `Q58_S` | inteiro | Ocorreu na Escola - Situações de preconceitos/discriminação de gênero/raça. | — | 2003 |
+| `q58_t` | `Q58_T` | inteiro | Ocorreu na Escola - Porte de armas de fogo por alunos nas dependências da escola. | — | 2003 |
+| `q58_u` | `Q58_U` | inteiro | Ocorreu na Escola - Porte de armas brancas por alunos nas dependências da escola. | — | 2003 |
+| `q58_v` | `Q58_V` | inteiro | Ocorreu na Escola - Alunos alcoolizados. | — | 2003 |
+| `q59` | `Q59` | inteiro | É possível, na sua avaliação, caracterizar a situação socioeconômica da maioria dos alunos desta escola. | — | 2003 |
+| `q60_1` | `Q60_1` | inteiro | Atividades que freqüenta fora do ambiente de trabalho - Leitura de livros. | — | 2003 |
+| `q60_2` | `Q60_2` | inteiro | Atividades que freqüenta fora do ambiente de trabalho - Leitura de jornais e/ou revistas. | — | 2003 |
+| `q60_3` | `Q60_3` | inteiro | Atividades que freqüenta fora do ambiente de trabalho - Participa de atividades religiosas/Igreja. | — | 2003 |
+| `q60_4` | `Q60_4` | inteiro | Atividades que freqüenta fora do ambiente de trabalho - Vai a shows/festas. | — | 2003 |
+| `q60_5` | `Q60_5` | inteiro | Atividades que freqüenta fora do ambiente de trabalho - Assiste a filmes em cinema. | — | 2003 |
+| `q60_6` | `Q60_6` | inteiro | Atividades que freqüenta fora do ambiente de trabalho - Navega na Internet. | — | 2003 |
+| `q60_7` | `Q60_7` | inteiro | Atividades que freqüenta fora do ambiente de trabalho - Pratica atividades físicas, desportiva ou recreativa. | — | 2003 |
+| `q60_8` | `Q60_8` | inteiro | Atividades que freqüenta fora do ambiente de trabalho - Assiste a programas em TV comercial. | — | 2003 |
+| `q60_9` | `Q60_9` | inteiro | Atividades que freqüenta fora do ambiente de trabalho - Assiste a peças teatrais. | — | 2003 |
+| `q60_10` | `Q60_10` | inteiro | Atividades que freqüenta fora do ambiente de trabalho - Assiste a filmes e/ou programas de TV a cabo. | — | 2003 |
+| `q60_11` | `Q60_11` | inteiro | Atividades que freqüenta fora do ambiente de trabalho - Assiste a filmes em casa. | — | 2003 |
+| `q60_12` | `Q60_12` | inteiro | Atividades que freqüenta fora do ambiente de trabalho - Participa de atividades político e partidárias. | — | 2003 |
+| `q60_13` | `Q60_13` | inteiro | Atividades que freqüenta fora do ambiente de trabalho - Freqüenta clube. | — | 2003 |
+| `q60_14` | `Q60_14` | inteiro | Atividades que freqüenta fora do ambiente de trabalho - Participa de atividades comunitárias. | — | 2003 |
+| `q60_15` | `Q60_15` | inteiro | Atividades que freqüenta fora do ambiente de trabalho - Participa de atividades sindicais. | — | 2003 |
+| `q60_16` | `Q60_16` | inteiro | Atividades que freqüenta fora do ambiente de trabalho - Atua em ONG's. | — | 2003 |
+| `q60_17` | `Q60_17` | inteiro | Atividades que freqüenta fora do ambiente de trabalho - Participa de outras atividades. | — | 2003 |
+| `q61_a` | `Q61_A` | inteiro | Na sua casa existem estes objetos - Aparelho de TV. | — | 2003 |
+| `q61_b` | `Q61_B` | inteiro | Na sua casa existem estes objetos - Aparelho de DVD. | — | 2003 |
+| `q61_c` | `Q61_C` | inteiro | Na sua casa existem estes objetos - Secadora de roupa. | — | 2003 |
+| `q61_diurno` | `Q61_D` | inteiro | Na sua casa existem estes objetos - Máquina de lavar roupa. | — | 2003 |
+| `q61_e` | `Q61_E` | inteiro | Na sua casa existem estes objetos - Telefone celular. | — | 2003 |
+| `q61_f` | `Q61_F` | inteiro | Na sua casa existem estes objetos - Videocassete. | — | 2003 |
+| `q61_g` | `Q61_G` | inteiro | Na sua casa existem estes objetos - Fogão a gás. | — | 2003 |
+| `q61_h` | `Q61_H` | inteiro | Na sua casa existem estes objetos - Rádio. | — | 2003 |
+| `q61_i` | `Q61_I` | inteiro | Na sua casa existem estes objetos - Forno de microondas. | — | 2003 |
+| `q61_j` | `Q61_J` | inteiro | Na sua casa existem estes objetos - Microcomputador. | — | 2003 |
+| `q61_k` | `Q61_K` | inteiro | Na sua casa existem estes objetos - Motocicleta. | — | 2003 |
+| `q61_l` | `Q61_L` | inteiro | Na sua casa existem estes objetos - Automóvel. | — | 2003 |
+| `q61_m` | `Q61_M` | inteiro | Na sua casa existem estes objetos - Máquina de lavar louça. | — | 2003 |
+| `q61_noturno` | `Q61_N` | inteiro | Na sua casa existem estes objetos - Aspirador de pó. | — | 2003 |
+| `q61_o` | `Q61_O` | inteiro | Na sua casa existem estes objetos - Geladeira. | — | 2003 |
+| `q61_p` | `Q61_P` | inteiro | Na sua casa existem estes objetos - Freezer. | — | 2003 |
+| `q61_q` | `Q61_Q` | inteiro | Na sua casa existem estes objetos - Telefone fixo. | — | 2003 |
+| `q61_r` | `Q61_R` | inteiro | Na sua casa existem estes objetos - Aparelho de som. | — | 2003 |
+| `q61_s` | `Q61_S` | inteiro | Na sua casa existem estes objetos - Bicicleta. | — | 2003 |
+| `q61_t` | `Q61_T` | inteiro | Na sua casa existem estes objetos - Ar-condicionado. | — | 2003 |
+| `q61_u` | `Q61_U` | inteiro | Na sua casa existem estes objetos - Aquecedor. | — | 2003 |
+| `q62` | `Q62` | inteiro | Você mora em casa. | — | 2003 |
+| `q63` | `Q63` | inteiro | Quantas pessoas moram com você. | — | 2003 |
+| `q64` | `Q64` | número | Aproximadamente a renda familiar da casa. | — | 2003 |
+| `q65` | `Q65` | inteiro | Considerando sua situação atual, como você se considerea no exercício profissional. | — | 2003 |
+| `q66` | `Q66` | texto | Endereço eletrônico. | — | 2003 |
+| `autorizacao` | `AUTORIZACAO` | texto | Autoriza a inscrição no Sistema Nacional de Certificação e Formação Continuada de Professores da Educação Básica (S = sim; N = não). | — | 2003 |
+| `carga_horaria_total` | `C_H_TOTAL` | número | Carga horária total do professor (variável agregada). | — | 2003 |
+| `salario_bruto_total` | `S_B_TOTAL` | número | Salário bruto total do professor (variável agregada). | — | 2003 |
 
 ## No lake
 
+- **Parquet tipado, com nomes descritivos.** O conversor grava cada coluna com o tipo do contrato de colunas do dataset (`quantilica.schema_version` 2; texto, inteiros, decimais, datas e lógicos, sem coluna nula) e com o nome descritivo da primeira coluna da tabela *Variáveis*; a coluna *Na fonte* lista os nomes que a fonte usa (e o lake anterior, em texto, gravava em minúsculas). Códigos e identificadores seguem como texto, com os zeros à esquerda.
+- **Parquet tipado, com nomes descritivos.** O conversor grava cada coluna com o tipo do contrato de colunas do dataset (`quantilica.schema_version` 2; texto, inteiros, decimais, datas e lógicos, sem coluna nula) e com o nome descritivo da primeira coluna da tabela *Variáveis*; a coluna *Na fonte* lista os nomes que a fonte usa (e o lake anterior, em texto, gravava em minúsculas). Códigos e identificadores seguem como texto, com os zeros à esquerda.
 - Dataset `inep/censo-magisterio`, particionado por `ano` (só `ano=2003`); um Parquet, `censo-magisterio-microdados_2003__microdados_censo_professor_2003.parquet`.
-- Todas as colunas são texto: o DuckDB lê o CSV sem inferir tipos, e os nomes saem normalizados (minúsculas). Valores decimais usam ponto (por exemplo, `935.00`).
-- A coluna `ano` é a edição, tirada do nome do arquivo; `ano_mascara` é o ano da máscara da escola.
+- Os tipos vêm do contrato de colunas: contagens e códigos numéricos de resposta como inteiros ou texto (códigos), e os valores decimais da fonte (ponto, como `935.00`) como número. Em 23 linhas da fonte o campo da carga horária traz `S` ou `N` (linha deslocada no CSV); esses valores não convertem e viram nulos, e a contagem fica em `quantilica.cast_nulls` no rodapé.
+- A coluna `ano` é a edição, tirada do nome do arquivo; `ano_mascara_escola` é o ano da máscara da escola.
 - O arquivo de checksum (`md5_*.txt`) é ignorado.
 
 ## Cuidados de uso
 
 - **Não é um censo completo nem uma amostra planejada.** A Nota Técnica do Leia-me informa que o levantamento, planejado como censitário, não alcançou esse objetivo por problemas operacionais: responderam 164.780 dos 211.933 estabelecimentos do Censo Escolar 2003 (77,8%) e 1.542.878 profissionais, 61,8% das 2.497.918 funções docentes do Censo Escolar (36,1% na rede federal, 64,8% na estadual, 71,7% na municipal e 36,7% na particular). Distrito Federal (41%) e Rio de Janeiro (48,8%) têm as menores taxas entre as UF; Tocantins (87,4%) e Rio Grande do Norte (80,1%), as maiores.
 - **Respondentes voluntários.** O Inep adverte que, sem delineamento amostral prévio, não é possível calcular o erro das estimativas, que médias salariais e de carga horária podem estar super ou subestimadas e que, quanto mais desagregados os dados, menos confiáveis; por isso prefere medianas.
-- **Salário respondido por 89,9% dos profissionais.** O quesito de salário teve 1.386.418 respostas entre 1.542.878 respondentes (Tabela 4 da Nota Técnica); `s_b_total` fica vazio para os demais. Na amostra convertida, 1.329 das 1.500 linhas têm `s_b_total`.
+- **Salário respondido por 89,9% dos profissionais.** O quesito de salário teve 1.386.418 respostas entre 1.542.878 respondentes (Tabela 4 da Nota Técnica); `salario_bruto_total` fica vazio para os demais. Na amostra convertida, 1.329 das 1.500 linhas têm `salario_bruto_total`.
 - **Duplicidade possível.** O questionário (quesito 1) pergunta se o profissional já respondeu em outra escola; o Leia-me não informa como respostas repetidas de um mesmo profissional foram tratadas.
 - **Dados pessoais publicados.** O arquivo traz data de nascimento, sexo, cor ou raça, estado civil, número de filhos, município e UF do endereço, remuneração, renda familiar e, em `q66`, endereço eletrônico informado pelo profissional (preenchido em 502 das 1.500 primeiras linhas). Trate o conjunto como dado pessoal, não o republique linha a linha e não use `q66` para contato.
 - **Nome de coluna fora do padrão.** Entre `q25_a_2` e `q25_a_4` o cabeçalho do CSV traz `q35_a_3` (carga horária semanal na rede federal, descrita no dicionário com esse nome) onde se esperaria `q25_a_3`; não há coluna `q25_a_3`. Existem também `q35_a` e `q35_b` (dependência administrativa da instituição de formação), que são outros quesitos.
-- **A máscara da escola vale só para 2003.** O Leia-me informa que a mesma `mascara_esc` em anos diferentes não identifica a mesma escola; ligue com o Censo Escolar usando `ano_mascara` e `mascara_esc` e só com os microdados de 2003.
+- **A máscara da escola vale só para 2003.** O Leia-me informa que a mesma `codigo_mascara_escola` em anos diferentes não identifica a mesma escola; ligue com o Censo Escolar usando `ano_mascara_escola` e `codigo_mascara_escola` e só com os microdados de 2003.
 - **Descrições com a pergunta, sem as categorias.** Muitos quesitos de escala (por exemplo `q56_*`, frequência de uso de recursos, ou `q58_*`, ocorrências na escola) têm listas de resposta que estão apenas no Leia-me.
 - **Quesitos que não se aplicam a todos.** Segundo o questionário, `q22` não precisa ser respondido por regentes de sala de aula, `q23_*` vale só para professores regentes e `q24_*` só para regentes do ensino fundamental, médio e educação profissional; a ausência de marcação nesses quesitos não é, por si, um zero informativo.
 
@@ -432,8 +434,8 @@ import duckdb
 duckdb.sql("""
     SELECT q16 AS sexo,
            count(*) AS profissionais,
-           count(try_cast(s_b_total AS DOUBLE)) AS com_salario,
-           round(median(try_cast(s_b_total AS DOUBLE)), 2) AS mediana_salario_bruto
+           count(try_cast(salario_bruto_total AS DOUBLE)) AS com_salario,
+           round(median(try_cast(salario_bruto_total AS DOUBLE)), 2) AS mediana_salario_bruto
     FROM read_parquet('lake/inep/censo-magisterio/ano=2003/*.parquet')
     GROUP BY ALL
     ORDER BY sexo

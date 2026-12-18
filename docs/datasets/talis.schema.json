@@ -1,13 +1,13 @@
 {
   "fonte": "inep",
   "dataset": "talis",
-  "gerado_em": "2026-11-16T00:45:20+00:00",
+  "gerado_em": "2026-12-17T21:06:56+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "cntry",
+      "nome": "sigla_pais",
       "tipos": [
         "string"
       ],
@@ -15,7 +15,7 @@
       "periodo_fim": "2024"
     },
     {
-      "nome": "idcntry",
+      "nome": "codigo_pais",
       "tipos": [
         "string"
       ],
@@ -23,7 +23,7 @@
       "periodo_fim": "2024"
     },
     {
-      "nome": "idcntpop",
+      "nome": "codigo_populacao_pais_isced",
       "tipos": [
         "string"
       ],
@@ -31,7 +31,7 @@
       "periodo_fim": "2024"
     },
     {
-      "nome": "idschool",
+      "nome": "codigo_escola",
       "tipos": [
         "string"
       ],
@@ -39,7 +39,7 @@
       "periodo_fim": "2024"
     },
     {
-      "nome": "idlang_cq",
+      "nome": "codigo_idioma_questionario",
       "tipos": [
         "string"
       ],
@@ -249,7 +249,7 @@
     {
       "nome": "tc4g12a",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -265,7 +265,7 @@
     {
       "nome": "tc4g12c",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -2377,7 +2377,7 @@
     {
       "nome": "tc4g49",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -2935,7 +2935,7 @@
       "periodo_fim": "2024"
     },
     {
-      "nome": "idpop",
+      "nome": "codigo_populacao",
       "tipos": [
         "string"
       ],
@@ -3753,7 +3753,7 @@
     {
       "nome": "version",
       "tipos": [
-        "string"
+        "double"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3825,7 +3825,7 @@
     {
       "nome": "idteach",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3985,7 +3985,7 @@
     {
       "nome": "tt4g14",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -3993,7 +3993,7 @@
     {
       "nome": "tt4g15",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -4001,7 +4001,7 @@
     {
       "nome": "tt4g16a",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -4009,7 +4009,7 @@
     {
       "nome": "tt4g16b",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -4017,7 +4017,7 @@
     {
       "nome": "tt4g16c",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -4025,7 +4025,7 @@
     {
       "nome": "tt4g16d",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -4033,7 +4033,7 @@
     {
       "nome": "tt4g16e",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -4041,7 +4041,7 @@
     {
       "nome": "tt4g16f",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -4049,7 +4049,7 @@
     {
       "nome": "tt4g16g",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -4057,7 +4057,7 @@
     {
       "nome": "tt4g16h",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -4065,7 +4065,7 @@
     {
       "nome": "tt4g16i",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -4073,7 +4073,7 @@
     {
       "nome": "tt4g16j",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -5465,7 +5465,7 @@
     {
       "nome": "tt4g48a",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -5481,7 +5481,7 @@
     {
       "nome": "tt4g50a",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -5489,7 +5489,7 @@
     {
       "nome": "tt4g50b",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -5497,7 +5497,7 @@
     {
       "nome": "tt4g50c",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -6857,7 +6857,7 @@
     {
       "nome": "tt4g74",
       "tipos": [
-        "string"
+        "int32"
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
@@ -8773,6 +8773,6734 @@
       ],
       "periodo_inicio": "2024",
       "periodo_fim": "2024"
+    },
+    {
+      "nome": "idschool_scr",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "pisaschoolid",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "idlang",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "idcntryr",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g01",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g02",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g03",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g04a",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g04b",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g04c",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g04d",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g04e",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g05",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g06a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g06b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g06c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g07a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g07b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g07c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g07d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g07e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g07f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g07g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g07h",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g07i",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g07j",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g08a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g08b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g08c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g08d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g08e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g08f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g08g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g08h",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g08i",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g08j",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g08k",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g09a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g09b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g09c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g09d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g09e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g09f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g09g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g10",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g11a",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g11b",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g11c",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g11d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g12",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g13a",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g13b",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g13c",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g13d",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g13e",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g14a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g14b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g14c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g15a1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g15a2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g15b1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g15b2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g15c1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g15c2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g15d1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g15d2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g15e1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g15e2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g16",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g17a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g17b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g17c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g17d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g17e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g18",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g19a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g19b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g19c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g19d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g19e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g19f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g19g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g19h",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g19i",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20a1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20a2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20a3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20a4",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20a5",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20b1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20b2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20b3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20b4",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20b5",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20c1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20c2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20c3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20c4",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20c5",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20d1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20d2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20d3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20d4",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20d5",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20e1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20e2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20e3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20e4",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20e5",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20f1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20f2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20f3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20f4",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20f5",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20g1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20g2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20g3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20g4",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20g5",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20h1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20h2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20h3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20h4",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20h5",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20i1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20i2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20i3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20i4",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20i5",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20j1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20j2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20j3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20j4",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20j5",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20k1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20k2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20k3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20k4",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g20k5",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g21a",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g21b",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g21c",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g21d",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g21e",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g21f",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g21g",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g22a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g22b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g22c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g22d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g22e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g22f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g22g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g22h",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g22i",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g22j",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g22k",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g23a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g23b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g23c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g23d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g23e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24a1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24a2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24a3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24a4",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24a5",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24a6",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24b1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24b2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24b3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24b4",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24b5",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24b6",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24c1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24c2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24c3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24c4",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24c5",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24c6",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24d1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24d2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24d3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24d4",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24d5",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24d6",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24e1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24e2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24e3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24e4",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24e5",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24e6",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24f1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24f2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24f3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24f4",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24f5",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g24f6",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g25a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g25b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g25c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g25d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g25e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g25f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g25g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g25h",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g26a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g26b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g26c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g26d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g26e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g26f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g26g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g26h",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g26i",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g26j",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g26k",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g27a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g27b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g27c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g27d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g27e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g27f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g27g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g28a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g28b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g28c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g28d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g29a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g29b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g29c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g29d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g29e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g29f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g29g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g29h",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g29i",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g29j",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g29k",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g29l",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g29m",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g29n",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g29o",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g30a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g30b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g30c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g30d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g30e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g30f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g30g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g31a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g31b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g32",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g33a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g33b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g33c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g33d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g33e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g33f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g33g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g33h",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g33i",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g33j",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g34",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g35",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g36a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g36b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g36c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g36d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g36e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g36f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g37",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g38a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g38b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g38c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g38d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g39a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g39b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g39c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g39d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g40a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g40b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g40c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g40d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g41a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g41b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g41c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g41d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g42",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g43a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g43b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g43c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g43d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g43e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g43f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g43g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g43h",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g43i",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g44a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g44b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g44c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g44d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g44e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g44f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g44g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g44h",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g44i",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g44j",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g45a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g45b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g45c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g45d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g45e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "cpart",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "firstlogin_oprq",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "lastlogin_oprq",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "modea_prq",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "talis13pop",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "intal18",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "idstrate",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "idstrati",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "schwgt",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt4",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt5",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt6",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt7",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt8",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt9",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt10",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt11",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt12",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt13",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt14",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt15",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt16",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt17",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt18",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt19",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt20",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt21",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt22",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt23",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt24",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt25",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt26",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt27",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt28",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt29",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt30",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt31",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt32",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt33",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt34",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt35",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt36",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt37",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt38",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt39",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt40",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt41",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt42",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt43",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt44",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt45",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt46",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt47",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt48",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt49",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt50",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt51",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt52",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt53",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt54",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt55",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt56",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt57",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt58",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt59",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt60",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt61",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt62",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt63",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt64",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt65",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt66",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt67",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt68",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt69",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt70",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt71",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt72",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt73",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt74",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt75",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt76",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt77",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt78",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt79",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt80",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt81",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt82",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt83",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt84",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt85",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt86",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt87",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt88",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt89",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt90",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt91",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt92",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt93",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt94",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt95",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt96",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt97",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt98",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt99",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "srwgt100",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "stratio",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tpratio",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "taratio",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "schloc",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "pragegr",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "nenrstud",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3pauts",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3pautb",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3pautp",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3pauti",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3placre",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3placma",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3pacad",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3pcom",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3pdeli",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3pdivb",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3pleads",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3placsn",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3porgin",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3pjsenv",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3pjspro",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3pleadp",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3pjobsa",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3pautc",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3placpe",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3pwload",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tc3g03_bra23",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g03_bra23",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g04_bra23",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g62a_brax23",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g62b_brax23",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g62c_brax23",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g62d_brax23",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g62e_brax23",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g62f_brax23",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g62g_brax23",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g62h_brax23",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "idteach_scr",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g01",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g02",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g03",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g04",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g05",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g06a1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g06a2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g06b1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g06b2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g06c1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g06c2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g06d1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g06d2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g06e1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g06e2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g06f1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g06f2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g06g1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g06g2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g06h1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g06h2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g06i1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g06i2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g06j1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g06j2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g06k1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g06k2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g06l1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g06l2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g07a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g07b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g07c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g07d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g07e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g07f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g07g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g08",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g09",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g10a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g10b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g11a",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g11b",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g11c",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g11d",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g12",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g13",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g14",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g15a1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g15a2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g15b1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g15b2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g15c1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g15c2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g15d1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g15d2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g15e1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g15e2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g15f1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g15f2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g15g1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g15g2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g15h1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g15h2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g15i1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g15i2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g15j1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g15j2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g15k1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g15k2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g15l1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g15l2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g16",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g17",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g18a",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g18b",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g18c",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g18d",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g18e",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g18f",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g18g",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g18h",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g18i",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g18j",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g19a1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g19a2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g19a3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g19b1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g19b2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g19b3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g20a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g20b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g20c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g20d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g20e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g20f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g20g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g20h",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g20i",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g20j",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g21a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g21b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g22a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g22b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g22c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g22d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g22e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g22f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g22g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g22h",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g22i",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g22j",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g23a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g23b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g23c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g23d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g23e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g23f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g23g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g23h",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g23i",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g23j",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g23k",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g23l",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g23m",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g23n",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g23o",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g24a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g24b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g24c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g24d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g24e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g24f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g24g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g24h",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g25",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g26a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g26b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g26c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g26d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g26e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g26f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g26g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g26h",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g26i",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g26j",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g26k",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g26l",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g27a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g27b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g27c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g27d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g27e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g27f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g27g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g27h",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g27i",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g27j",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g27k",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g27l",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g27m",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g27n",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g28a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g28b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g28c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g28d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g28e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g28f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g28g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g29a1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g29a2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g29a3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g29a4",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g29b1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g29b2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g29b3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g29b4",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g29c1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g29c2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g29c3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g29c4",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g29d1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g29d2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g29d3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g29d4",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g29e1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g29e2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g29e3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g29e4",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g29f1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g29f2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g29f3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g29f4",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g30",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g31a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g31b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g31c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g31d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g31e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g31f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g32a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g32b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g32c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g32d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g33a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g33b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g33c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g33d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g33e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g33f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g33g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g33h",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g34a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g34b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g34c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g34d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g34e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g34f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g34g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g34h",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g34i",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g34j",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g34k",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g34l",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g34m",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g35a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g35b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g35c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g35d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g35e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g35f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g35g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g35h",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g36",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g37",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g38",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g39a",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g39b",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g39c",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g40a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g40b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g40c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g40d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g40e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g41a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g41b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g41c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g41d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g42a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g42b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g42c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g42d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g42e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g42f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g42g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g42h",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g42i",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g42j",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g42k",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g42l",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g42m",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g42n",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g42o",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g42p",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g43a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g43b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g43c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g43d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g44",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g45a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g45b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g45c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g45d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g45e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g46",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g47a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g47b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g47c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g47d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g48a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g48b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g48c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g48d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g48e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g48f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g48g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g48h",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g49a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g49b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g49c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g49d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g49e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g50",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g51a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g51b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g51c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g51d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g52a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g52b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g52c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g52d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g52e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g52f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g52g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g52h",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g52i",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g52j",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g52k",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g53a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g53b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g53c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g53d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g53e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g53f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g53g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g53h",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g53i",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g53j",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g54a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g54b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g54c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g54d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g54e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g55a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g55b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g55c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g55d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g55e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g55f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g55g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g55h",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g55i",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g56a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g56b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g56c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g56d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g56e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g57a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g57b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g57c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g57d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g57e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g57f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g57g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tt3g58",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tpart",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "firstlogin_tcq",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "lastlogin_tcq",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "modea_tcq",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "talis08pop",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "tchagegr",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3stbeh",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3clain",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3clasm",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3cogac",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3coles",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3effpd",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3exch",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3pdbar",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3disc",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3perut",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3pdiv",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3pdped",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3valp",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3satat",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3jsenv",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3jspro",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3secls",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3seins",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3seeng",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3sefe",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3socut",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3stake",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3team",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3stud",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3wels",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3wload",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3tpra",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3coop",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3jobsa",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3self",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "t3divp",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2018",
+      "periodo_fim": "2018"
     }
   ],
   "arquivos": 6

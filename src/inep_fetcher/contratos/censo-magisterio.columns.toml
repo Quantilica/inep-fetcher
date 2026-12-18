@@ -1,0 +1,1454 @@
+# Contrato de colunas do dataset inep/censo-magisterio.
+# Lido por inep_fetcher.lake.contrato(); descreve o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "censo-magisterio"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_profissional"
+nome_na_fonte = ["CAMPO_CHAVE"]
+tipo = "string"
+descricao = "Identifica o profissional do magistério da educação básica."
+
+[[coluna]]
+nome = "codigo_mascara_escola"
+nome_na_fonte = ["MASCARA_ESC"]
+tipo = "string"
+descricao = "Possível obter os dados estatísticos da escola a partir dos microdados do Censo da."
+
+[[coluna]]
+nome = "ano_mascara_escola"
+nome_na_fonte = ["ANO_MASCARA"]
+tipo = "int32"
+descricao = "Ano da máscara da escola em que o profissional leciona."
+
+[[coluna]]
+nome = "codigo_municipio_escola"
+nome_na_fonte = ["CODMUNIC_ESC"]
+tipo = "string"
+descricao = "3º e 4º dígitos: mesoregião;."
+
+[[coluna]]
+nome = "nome_uf_escola"
+nome_na_fonte = ["UF_ESC"]
+tipo = "string"
+descricao = "Nome da Unidade da Federação da escola."
+
+[[coluna]]
+nome = "sigla_uf_escola"
+nome_na_fonte = ["SIGLA"]
+tipo = "string"
+descricao = "Sigla da UF da escola."
+
+[[coluna]]
+nome = "municipal_escola"
+nome_na_fonte = ["MUN_ESC"]
+tipo = "string"
+descricao = "Nome do município da escola em que leciona."
+
+[[coluna]]
+nome = "codigo_regiao"
+nome_na_fonte = ["REG"]
+tipo = "string"
+descricao = "Região da escola leciona."
+
+[[coluna]]
+nome = "codigo_rede"
+nome_na_fonte = ["REDE"]
+tipo = "string"
+descricao = "Rede (1 = pública; 2 = privada)."
+
+[[coluna]]
+nome = "codigo_dependencia_administrativa"
+nome_na_fonte = ["DEP"]
+tipo = "string"
+descricao = "Dependencia administrativa da escola em que leciona (1 = federal; 2 = estadual; 3 = municipal; 4 = privada)."
+
+[[coluna]]
+nome = "loc1"
+nome_na_fonte = ["LOC1"]
+tipo = "string"
+descricao = "Localização da escola em que leciona(Rural e Urbana) (1 = rural; 2 = urbana)."
+
+[[coluna]]
+nome = "loc2"
+nome_na_fonte = ["LOC2"]
+tipo = "string"
+descricao = "Localização da escola em que leciona (Capital e Interior) (1 = capital; 2 = interior)."
+
+[[coluna]]
+nome = "q3_dia"
+nome_na_fonte = ["Q3_DIA"]
+tipo = "int32"
+descricao = "Data de nascimento - dia."
+
+[[coluna]]
+nome = "q3_mes"
+nome_na_fonte = ["Q3_MES"]
+tipo = "int32"
+descricao = "Data de nascimento - mês."
+
+[[coluna]]
+nome = "q3_ano"
+nome_na_fonte = ["Q3_ANO"]
+tipo = "int32"
+descricao = "Data de nascimento - ano."
+
+[[coluna]]
+nome = "q11"
+nome_na_fonte = ["Q11"]
+tipo = "string"
+descricao = "Município (quesito 11 do questionário, logo após o endereço do profissional)."
+
+[[coluna]]
+nome = "q12"
+nome_na_fonte = ["Q12"]
+tipo = "string"
+descricao = "UF (quesito 12 do questionário, logo após o município do endereço do profissional)."
+
+[[coluna]]
+nome = "q16"
+nome_na_fonte = ["Q16"]
+tipo = "string"
+descricao = "Sexo (M = masculino; F = feminino)."
+
+[[coluna]]
+nome = "q17"
+nome_na_fonte = ["Q17"]
+tipo = "int32"
+descricao = "Em relação à cor ou à raça, como você se considera (0 = não marcou; 1 = branco(a); 2 = pardo(a); 3 = preto(a); 4 = amarelo(a); 5 = indígena)."
+
+[[coluna]]
+nome = "q18"
+nome_na_fonte = ["Q18"]
+tipo = "int32"
+descricao = "Estado Civil (0 = não marcou; 1 = solteiro; 2 = casado ou com companheiro(a); 3 = divorciado, desquitado ou separado; 4 = viúvo(a))."
+
+[[coluna]]
+nome = "q19"
+nome_na_fonte = ["Q19"]
+tipo = "int32"
+descricao = "Número de Filhos."
+
+[[coluna]]
+nome = "q20"
+nome_na_fonte = ["Q20"]
+tipo = "string"
+descricao = "Está em regência de sala de aula (S = sim; N = não)."
+
+[[coluna]]
+nome = "q21"
+nome_na_fonte = ["Q21"]
+tipo = "string"
+descricao = "Está readaptado (S = sim; N = não)."
+
+[[coluna]]
+nome = "q22"
+nome_na_fonte = ["Q22"]
+tipo = "int32"
+descricao = "Função principal que exerce nesta escola (0 = não marcou; 1 = coordenador(a) pedagógico; 2 = diretor(a); 3 = outra função pedagógica; 4 = função administrativa; 5 = especialista; 6 = outra função na escola)."
+
+[[coluna]]
+nome = "q23_a_1"
+nome_na_fonte = ["Q23_A_1"]
+tipo = "int32"
+descricao = "Níveis e/ou modalidades de ensino em que atua nesta escola - Regular - Creche (1 = atua; 0 = não marcou)."
+
+[[coluna]]
+nome = "q23_a_2"
+nome_na_fonte = ["Q23_A_2"]
+tipo = "int32"
+descricao = "Níveis e/ou modalidades de ensino em que atua nesta escola - Regular - Pré-escola (1 = atua; 0 = não marcou)."
+
+[[coluna]]
+nome = "q23_a_3"
+nome_na_fonte = ["Q23_A_3"]
+tipo = "int32"
+descricao = "Níveis e/ou modalidades de ensino em que atua nesta escola - Regular - Classe de Alfabetização (1 = atua; 0 = não marcou)."
+
+[[coluna]]
+nome = "q23_a_4"
+nome_na_fonte = ["Q23_A_4"]
+tipo = "int32"
+descricao = "Níveis e/ou modalidades de ensino em que atua nesta escola - Regular - Fundamental 1ª a 4ª série (1 = atua; 0 = não marcou)."
+
+[[coluna]]
+nome = "q23_a_5"
+nome_na_fonte = ["Q23_A_5"]
+tipo = "int32"
+descricao = "Níveis e/ou modalidades de ensino em que atua nesta escola - Regular - Fundamental 5ª a 8ª série (1 = atua; 0 = não marcou)."
+
+[[coluna]]
+nome = "q23_a_6"
+nome_na_fonte = ["Q23_A_6"]
+tipo = "int32"
+descricao = "Níveis e/ou modalidades de ensino em que atua nesta escola - Regular - Médio (1 = atua; 0 = não marcou)."
+
+[[coluna]]
+nome = "q23_b_1"
+nome_na_fonte = ["Q23_B_1"]
+tipo = "int32"
+descricao = "Níveis e/ou modalidades de ensino em que atua nesta escola - Educação Especial - Creche (1 = atua; 0 = não marcou)."
+
+[[coluna]]
+nome = "q23_b_2"
+nome_na_fonte = ["Q23_B_2"]
+tipo = "int32"
+descricao = "Níveis e/ou modalidades de ensino em que atua nesta escola - Educação Especial - Pré- escola (1 = atua; 0 = não marcou)."
+
+[[coluna]]
+nome = "q23_b_3"
+nome_na_fonte = ["Q23_B_3"]
+tipo = "int32"
+descricao = "Níveis e/ou modalidades de ensino em que atua nesta escola - Educação Especial - Classe de Alfabetização (1 = atua; 0 = não marcou)."
+
+[[coluna]]
+nome = "q23_b_4"
+nome_na_fonte = ["Q23_B_4"]
+tipo = "int32"
+descricao = "Níveis e/ou modalidades de ensino em que atua nesta escola - Educação Especial - Fundamental 1ª a 4ª série (1 = atua; 0 = não marcou)."
+
+[[coluna]]
+nome = "q23_b_5"
+nome_na_fonte = ["Q23_B_5"]
+tipo = "int32"
+descricao = "Níveis e/ou modalidades de ensino em que atua nesta escola - Educação Especial - Fundamental 5ª a 8ª série (1 = atua; 0 = não marcou)."
+
+[[coluna]]
+nome = "q23_b_6"
+nome_na_fonte = ["Q23_B_6"]
+tipo = "int32"
+descricao = "Níveis e/ou modalidades de ensino em que atua nesta escola - Educação Especial - Médio (1 = atua; 0 = não marcou)."
+
+[[coluna]]
+nome = "q23_c_1"
+nome_na_fonte = ["Q23_C_1"]
+tipo = "int32"
+descricao = "Níveis e/ou modalidades de ensino em que atua nesta escola - Educação de Jovens e Adultos - Alfabetização (1 = atua; 0 = não marcou)."
+
+[[coluna]]
+nome = "q23_c_2"
+nome_na_fonte = ["Q23_C_2"]
+tipo = "int32"
+descricao = "Níveis e/ou modalidades de ensino em que atua nesta escola - Educação de Jovens e Adultos - Fundamental 1ª a 4ª série (1 = atua; 0 = não marcou)."
+
+[[coluna]]
+nome = "q23_c_3"
+nome_na_fonte = ["Q23_C_3"]
+tipo = "int32"
+descricao = "Níveis e/ou modalidades de ensino em que atua nesta escola - Educação de Jovens e Adultos - Fundamental 5ª a 8ª série (1 = atua; 0 = não marcou)."
+
+[[coluna]]
+nome = "q23_c_4"
+nome_na_fonte = ["Q23_C_4"]
+tipo = "int32"
+descricao = "Níveis e/ou modalidades de ensino em que atua nesta escola - Educação de Jovens e Adultos - Médio (1 = atua; 0 = não marcou)."
+
+[[coluna]]
+nome = "q23_diurno_1"
+nome_na_fonte = ["Q23_D_1"]
+tipo = "int32"
+descricao = "Níveis e/ou modalidades de ensino em que atua nesta escola - Educação Profissional - Nível básico (1 = atua; 0 = não marcou)."
+
+[[coluna]]
+nome = "q23_diurno_2"
+nome_na_fonte = ["Q23_D_2"]
+tipo = "int32"
+descricao = "Níveis e/ou modalidades de ensino em que atua nesta escola - Educação Profissional - Nível técnico (1 = atua; 0 = não marcou)."
+
+[[coluna]]
+nome = "q24_1"
+nome_na_fonte = ["Q24_1"]
+tipo = "int32"
+descricao = "Informe as disciplinas que ministra - Química (1 = ministra; 0 = não marcou)."
+
+[[coluna]]
+nome = "q24_2"
+nome_na_fonte = ["Q24_2"]
+tipo = "int32"
+descricao = "Informe as disciplinas que ministra - Física (1 = ministra; 0 = não marcou)."
+
+[[coluna]]
+nome = "q24_3"
+nome_na_fonte = ["Q24_3"]
+tipo = "int32"
+descricao = "Informe as disciplinas que ministra - Biologia (1 = ministra; 0 = não marcou)."
+
+[[coluna]]
+nome = "q24_4"
+nome_na_fonte = ["Q24_4"]
+tipo = "int32"
+descricao = "Informe as disciplinas que ministra - Matemática (1 = ministra; 0 = não marcou)."
+
+[[coluna]]
+nome = "q24_5"
+nome_na_fonte = ["Q24_5"]
+tipo = "int32"
+descricao = "Informe as disciplinas que ministra - Ciências (1 = ministra; 0 = não marcou)."
+
+[[coluna]]
+nome = "q24_6"
+nome_na_fonte = ["Q24_6"]
+tipo = "int32"
+descricao = "Informe as disciplinas que ministra - Língua Inglesa (1 = ministra; 0 = não marcou)."
+
+[[coluna]]
+nome = "q24_7"
+nome_na_fonte = ["Q24_7"]
+tipo = "int32"
+descricao = "Informe as disciplinas que ministra - Língua Espanhola (1 = ministra; 0 = não marcou)."
+
+[[coluna]]
+nome = "q24_8"
+nome_na_fonte = ["Q24_8"]
+tipo = "int32"
+descricao = "Informe as disciplinas que ministra - Língua Francesa (1 = ministra; 0 = não marcou)."
+
+[[coluna]]
+nome = "q24_9"
+nome_na_fonte = ["Q24_9"]
+tipo = "int32"
+descricao = "Informe as disciplinas que ministra - Outra língua estrangeira (1 = ministra; 0 = não marcou)."
+
+[[coluna]]
+nome = "q24_10"
+nome_na_fonte = ["Q24_10"]
+tipo = "int32"
+descricao = "Informe as disciplinas que ministra - Artes (1 = ministra; 0 = não marcou)."
+
+[[coluna]]
+nome = "q24_11"
+nome_na_fonte = ["Q24_11"]
+tipo = "int32"
+descricao = "Informe as disciplinas que ministra - Psicologia (1 = ministra; 0 = não marcou)."
+
+[[coluna]]
+nome = "q24_12"
+nome_na_fonte = ["Q24_12"]
+tipo = "int32"
+descricao = "Informe as disciplinas que ministra - Didática (1 = ministra; 0 = não marcou)."
+
+[[coluna]]
+nome = "q24_13"
+nome_na_fonte = ["Q24_13"]
+tipo = "int32"
+descricao = "Informe as disciplinas que ministra - Educação Física (1 = ministra; 0 = não marcou)."
+
+[[coluna]]
+nome = "q24_14"
+nome_na_fonte = ["Q24_14"]
+tipo = "int32"
+descricao = "Informe as disciplinas que ministra - História (1 = ministra; 0 = não marcou)."
+
+[[coluna]]
+nome = "q24_15"
+nome_na_fonte = ["Q24_15"]
+tipo = "int32"
+descricao = "Informe as disciplinas que ministra - Geografia (1 = ministra; 0 = não marcou)."
+
+[[coluna]]
+nome = "q24_16"
+nome_na_fonte = ["Q24_16"]
+tipo = "int32"
+descricao = "Informe as disciplinas que ministra - Filosofia (1 = ministra; 0 = não marcou)."
+
+[[coluna]]
+nome = "q24_17"
+nome_na_fonte = ["Q24_17"]
+tipo = "int32"
+descricao = "Informe as disciplinas que ministra - Educação Religiosa (1 = ministra; 0 = não marcou)."
+
+[[coluna]]
+nome = "q24_18"
+nome_na_fonte = ["Q24_18"]
+tipo = "int32"
+descricao = "Informe as disciplinas que ministra - Sociologia (1 = ministra; 0 = não marcou)."
+
+[[coluna]]
+nome = "q24_19"
+nome_na_fonte = ["Q24_19"]
+tipo = "int32"
+descricao = "Informe as disciplinas que ministra - Estudos Sociais (1 = ministra; 0 = não marcou)."
+
+[[coluna]]
+nome = "q24_20"
+nome_na_fonte = ["Q24_20"]
+tipo = "int32"
+descricao = "Informe as disciplinas que ministra - Língua Indígena (1 = ministra; 0 = não marcou)."
+
+[[coluna]]
+nome = "q24_21"
+nome_na_fonte = ["Q24_21"]
+tipo = "int32"
+descricao = "Informe as disciplinas que ministra - Outra disciplina (1 = ministra; 0 = não marcou)."
+
+[[coluna]]
+nome = "q24_22"
+nome_na_fonte = ["Q24_22"]
+tipo = "int32"
+descricao = "Informe as disciplinas que ministra - Língua Portuguesa ou Literatura de Língua Portuguesa (1 = ministra; 0 = não marcou)."
+
+[[coluna]]
+nome = "q24_23"
+nome_na_fonte = ["Q24_23"]
+tipo = "string"
+descricao = "Informe as disciplinas que ministra - Outras (1 = ministra; 0 = não marcou)."
+
+[[coluna]]
+nome = "q25_a_1"
+nome_na_fonte = ["Q25_A_1"]
+tipo = "int32"
+descricao = "Fonte pagadora (Rede Federal)."
+
+[[coluna]]
+nome = "q25_a_2"
+nome_na_fonte = ["Q25_A_2"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Salário Bruto (Rede Federal)."
+
+[[coluna]]
+nome = "q35_a_3"
+nome_na_fonte = ["Q35_A_3"]
+tipo = "int32"
+descricao = "Carga Horária Semanal (Rede Federal) (nome como aparece no cabeçalho do CSV e no dicionário, na posição de Q25_a_3)."
+
+[[coluna]]
+nome = "q25_a_4"
+nome_na_fonte = ["Q25_A_4"]
+tipo = "int32"
+descricao = "Situação contratual ou de vínculo (Rede Federal)."
+
+[[coluna]]
+nome = "q25_b_1"
+nome_na_fonte = ["Q25_B_1"]
+tipo = "int32"
+descricao = "Fonte pagadora (Rede Estadual)."
+
+[[coluna]]
+nome = "q25_b_2"
+nome_na_fonte = ["Q25_B_2"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Salário Bruto (Rede Estadual)."
+
+[[coluna]]
+nome = "q25_b_3"
+nome_na_fonte = ["Q25_B_3"]
+tipo = "int32"
+descricao = "Carga Horária Semanal (Rede Estadual)."
+
+[[coluna]]
+nome = "q25_b_4"
+nome_na_fonte = ["Q25_B_4"]
+tipo = "int32"
+descricao = "Situação contratual ou de vínculo (Rede Estadual)."
+
+[[coluna]]
+nome = "q25_c_1"
+nome_na_fonte = ["Q25_C_1"]
+tipo = "int32"
+descricao = "Fonte pagadora (Rede Municipal)."
+
+[[coluna]]
+nome = "q25_c_2"
+nome_na_fonte = ["Q25_C_2"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Salário Bruto (Rede Municipal)."
+
+[[coluna]]
+nome = "q25_c_3"
+nome_na_fonte = ["Q25_C_3"]
+tipo = "int32"
+descricao = "Carga Horária Semanal (Rede Municipal)."
+
+[[coluna]]
+nome = "q25_c_4"
+nome_na_fonte = ["Q25_C_4"]
+tipo = "int32"
+descricao = "Situação contratual ou de vínculo (Rede Municipal)."
+
+[[coluna]]
+nome = "q25_diurno_1"
+nome_na_fonte = ["Q25_D_1"]
+tipo = "int32"
+descricao = "Fonte pagadora (Rede Privada)."
+
+[[coluna]]
+nome = "q25_diurno_2"
+nome_na_fonte = ["Q25_D_2"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Salário Bruto (Rede Privada)."
+
+[[coluna]]
+nome = "q25_diurno_3"
+nome_na_fonte = ["Q25_D_3"]
+tipo = "int32"
+descricao = "Carga Horária Semanal (Rede Privada)."
+
+[[coluna]]
+nome = "q25_diurno_4"
+nome_na_fonte = ["Q25_D_4"]
+tipo = "int32"
+descricao = "Situação contratual ou de vínculo (Rede Privada)."
+
+[[coluna]]
+nome = "q26"
+nome_na_fonte = ["Q26"]
+tipo = "string"
+descricao = "Você tem outra atividade assalariada fora do magistério (quesito 26 do questionário)."
+
+[[coluna]]
+nome = "q27"
+nome_na_fonte = ["Q27"]
+tipo = "string"
+descricao = "A atividade assalariada fora do magistério é mais rendosa."
+
+[[coluna]]
+nome = "q28"
+nome_na_fonte = ["Q28"]
+tipo = "int32"
+descricao = "Qual o grau de formação abaixo representa o seu nível de escolaridade."
+
+[[coluna]]
+nome = "q29_a"
+nome_na_fonte = ["Q29_A"]
+tipo = "string"
+descricao = "Possui formação de conteúdo de Educação Especial - em Nível Médio."
+
+[[coluna]]
+nome = "q29_b"
+nome_na_fonte = ["Q29_B"]
+tipo = "string"
+descricao = "Possui formação de conteúdo de Educação Especial - em Nível Superior."
+
+[[coluna]]
+nome = "q30"
+nome_na_fonte = ["Q30"]
+tipo = "string"
+descricao = "Atualmente freqüenta algum curso de Nível Médio."
+
+[[coluna]]
+nome = "q31"
+nome_na_fonte = ["Q31"]
+tipo = "string"
+descricao = "O curso que freqüenta é na Modalidade Normal."
+
+[[coluna]]
+nome = "q32"
+nome_na_fonte = ["Q32"]
+tipo = "string"
+descricao = "O curso que freqüenta é em escola indígena."
+
+[[coluna]]
+nome = "q33_a_1"
+nome_na_fonte = ["Q33_A_1"]
+tipo = "string"
+descricao = "Código do Curso de formação acadêmica."
+
+[[coluna]]
+nome = "q33_b_1"
+nome_na_fonte = ["Q33_B_1"]
+tipo = "string"
+descricao = "Código do Curso de formação acadêmica."
+
+[[coluna]]
+nome = "q34_a"
+nome_na_fonte = ["Q34_A"]
+tipo = "int32"
+descricao = "Ano de Conclusão do Curso de formação acadêmica."
+
+[[coluna]]
+nome = "q34_b"
+nome_na_fonte = ["Q34_B"]
+tipo = "int32"
+descricao = "Ano de Conclusão do Curso de formação acadêmica."
+
+[[coluna]]
+nome = "q35_a"
+nome_na_fonte = ["Q35_A"]
+tipo = "int32"
+descricao = "Dependência Administrativa da Instituição de formação acadêmica."
+
+[[coluna]]
+nome = "q35_b"
+nome_na_fonte = ["Q35_B"]
+tipo = "int32"
+descricao = "Dependência Administrativa da Instituição de formação acadêmica."
+
+[[coluna]]
+nome = "q36"
+nome_na_fonte = ["Q36"]
+tipo = "string"
+descricao = "Atualmente freqüenta algum curso superior de graduação."
+
+[[coluna]]
+nome = "q37"
+nome_na_fonte = ["Q37"]
+tipo = "string"
+descricao = "O curso de graduação que freqüenta é de licenciatura."
+
+[[coluna]]
+nome = "q38"
+nome_na_fonte = ["Q38"]
+tipo = "int32"
+descricao = "Qual a dependência administrativa da instituição em que freqüenta o curso de graduação."
+
+[[coluna]]
+nome = "q39"
+nome_na_fonte = ["Q39"]
+tipo = "int32"
+descricao = "Código do Curso de graduação que freqüenta."
+
+[[coluna]]
+nome = "q40"
+nome_na_fonte = ["Q40"]
+tipo = "int32"
+descricao = "Entre as modalidades de cursos de pós-graduação abaixo, marque a opção que corresponde ao curso de mais alta titulação que você possui."
+
+[[coluna]]
+nome = "q41"
+nome_na_fonte = ["Q41"]
+tipo = "int32"
+descricao = "Qual o ano de conclusão do curso de pós-graduação."
+
+[[coluna]]
+nome = "q42"
+nome_na_fonte = ["Q42"]
+tipo = "int32"
+descricao = "Qual a dependência administrativa da instituição em que fez o curso de pós-graduação."
+
+[[coluna]]
+nome = "q43_a_1"
+nome_na_fonte = ["Q43_A_1"]
+tipo = "int32"
+descricao = "Alguma função do magistério da Educação Básica - Anos."
+
+[[coluna]]
+nome = "q43_a_2"
+nome_na_fonte = ["Q43_A_2"]
+tipo = "int32"
+descricao = "Alguma função do magistério da Educação Básica - Meses."
+
+[[coluna]]
+nome = "q43_b_1"
+nome_na_fonte = ["Q43_B_1"]
+tipo = "int32"
+descricao = "A função atual - Anos."
+
+[[coluna]]
+nome = "q43_b_2"
+nome_na_fonte = ["Q43_B_2"]
+tipo = "int32"
+descricao = "A função atual - Meses."
+
+[[coluna]]
+nome = "q44_1"
+nome_na_fonte = ["Q44_1"]
+tipo = "int32"
+descricao = "Há quantos anos você trabalha nesta escola - Anos."
+
+[[coluna]]
+nome = "q44_2"
+nome_na_fonte = ["Q44_2"]
+tipo = "int32"
+descricao = "Há quantos anos você trabalha nesta escola - Meses."
+
+[[coluna]]
+nome = "q45"
+nome_na_fonte = ["Q45"]
+tipo = "int32"
+descricao = "Em quantas escolas você trabalha."
+
+[[coluna]]
+nome = "q46_1"
+nome_na_fonte = ["Q46_1"]
+tipo = "int32"
+descricao = "Em quais turnos você trabalha no exercício da atividade docente - Manhã."
+
+[[coluna]]
+nome = "q46_2"
+nome_na_fonte = ["Q46_2"]
+tipo = "int32"
+descricao = "Em quais turnos você trabalha no exercício da atividade docente - Tarde."
+
+[[coluna]]
+nome = "q46_3"
+nome_na_fonte = ["Q46_3"]
+tipo = "int32"
+descricao = "Em quais turnos você trabalha no exercício da atividade docente - Noite."
+
+[[coluna]]
+nome = "q46_4"
+nome_na_fonte = ["Q46_4"]
+tipo = "int32"
+descricao = "Em quais turnos você trabalha no exercício da atividade docente - Intermediário."
+
+[[coluna]]
+nome = "q47"
+nome_na_fonte = ["Q47"]
+tipo = "int32"
+descricao = "Considerando sua jornada de trabalho semanal nesta escola, quantas horas são dedicadas exclusivamente a atividades em sala de aula."
+
+[[coluna]]
+nome = "q48"
+nome_na_fonte = ["Q48"]
+tipo = "string"
+descricao = "Você participa ou participou de alguma atividade ou curso de formação continuada nos últimos 2 anos."
+
+[[coluna]]
+nome = "q49_1"
+nome_na_fonte = ["Q49_1"]
+tipo = "int32"
+descricao = "Esta capacitação foi - Presencial."
+
+[[coluna]]
+nome = "q49_2"
+nome_na_fonte = ["Q49_2"]
+tipo = "int32"
+descricao = "Esta capacitação foi - A Distância."
+
+[[coluna]]
+nome = "q49_3"
+nome_na_fonte = ["Q49_3"]
+tipo = "int32"
+descricao = "Esta capacitação foi - Semipresencial."
+
+[[coluna]]
+nome = "q50_1"
+nome_na_fonte = ["Q50_1"]
+tipo = "int32"
+descricao = "Qual a carga horária total dessa capacitação - horas (Presencial)."
+
+[[coluna]]
+nome = "q50_2"
+nome_na_fonte = ["Q50_2"]
+tipo = "int32"
+descricao = "Qual a carga horária total dessa capacitação - horas (à distancia)."
+
+[[coluna]]
+nome = "q50_3"
+nome_na_fonte = ["Q50_3"]
+tipo = "int32"
+descricao = "Qual a carga horária total dessa capacitação - horas (semipresencial)."
+
+[[coluna]]
+nome = "q51_1"
+nome_na_fonte = ["Q51_1"]
+tipo = "int32"
+descricao = "Quem promoveu a capacitação - MEC."
+
+[[coluna]]
+nome = "q51_2"
+nome_na_fonte = ["Q51_2"]
+tipo = "int32"
+descricao = "Quem promoveu a capacitação - Secretaria Municipal de Educação."
+
+[[coluna]]
+nome = "q51_3"
+nome_na_fonte = ["Q51_3"]
+tipo = "int32"
+descricao = "Quem promoveu a capacitação - Secretaria Estadual de Educação."
+
+[[coluna]]
+nome = "q51_4"
+nome_na_fonte = ["Q51_4"]
+tipo = "int32"
+descricao = "Quem promoveu a capacitação - A própria escola."
+
+[[coluna]]
+nome = "q51_5"
+nome_na_fonte = ["Q51_5"]
+tipo = "int32"
+descricao = "Quem promoveu a capacitação - Instituição de Ensino Superior Privada."
+
+[[coluna]]
+nome = "q51_6"
+nome_na_fonte = ["Q51_6"]
+tipo = "int32"
+descricao = "Quem promoveu a capacitação - Instituição de Ensino Superior Pública."
+
+[[coluna]]
+nome = "q51_7"
+nome_na_fonte = ["Q51_7"]
+tipo = "int32"
+descricao = "Quem promoveu a capacitação - ONG."
+
+[[coluna]]
+nome = "q51_8"
+nome_na_fonte = ["Q51_8"]
+tipo = "int32"
+descricao = "Quem promoveu a capacitação - Sindicatos."
+
+[[coluna]]
+nome = "q52"
+nome_na_fonte = ["Q52"]
+tipo = "int32"
+descricao = "Qual a sua avaliação sobre a qualidade dessa capacitação."
+
+[[coluna]]
+nome = "q53"
+nome_na_fonte = ["Q53"]
+tipo = "int32"
+descricao = "Qual a sua avaliação dessa formação para melhoria da sua prática pedagógica."
+
+[[coluna]]
+nome = "q54_1"
+nome_na_fonte = ["Q54_1"]
+tipo = "int32"
+descricao = "Esse conteúdo relacionado foi o que melhor representou o curso de capacitação que você participou: Sexualidade, direitos reprodutivos, gênero, prevenção DST/AIDS."
+
+[[coluna]]
+nome = "q54_2"
+nome_na_fonte = ["Q54_2"]
+tipo = "int32"
+descricao = "Esse conteúdo relacionado foi o que melhor representou o curso de capacitação que você participou: Língua Indígena."
+
+[[coluna]]
+nome = "q54_3"
+nome_na_fonte = ["Q54_3"]
+tipo = "int32"
+descricao = "Você participou: Educação para a paz e não-discriminatória, prevenção da violência e do."
+
+[[coluna]]
+nome = "q54_4"
+nome_na_fonte = ["Q54_4"]
+tipo = "int32"
+descricao = "Esse conteúdo relacionado foi o que melhor representou o curso de capacitação que você participou: Princípios da Avaliação."
+
+[[coluna]]
+nome = "q54_5"
+nome_na_fonte = ["Q54_5"]
+tipo = "int32"
+descricao = "Esse conteúdo relacionado foi o que melhor representou o curso de capacitação que você participou: Nova metodologias de ensino."
+
+[[coluna]]
+nome = "q54_6"
+nome_na_fonte = ["Q54_6"]
+tipo = "int32"
+descricao = "Esse conteúdo relacionado foi o que melhor representou o curso de capacitação que você participou: Conteúdo das disciplinas que você leciona."
+
+[[coluna]]
+nome = "q54_7"
+nome_na_fonte = ["Q54_7"]
+tipo = "int32"
+descricao = "Esse conteúdo relacionado foi o que melhor representou o curso de capacitação que você participou: Planejamento/Projeto de trabalho."
+
+[[coluna]]
+nome = "q54_8"
+nome_na_fonte = ["Q54_8"]
+tipo = "int32"
+descricao = "Esse conteúdo relacionado foi o que melhor representou o curso de capacitação que você participou: Mediação de conflitos."
+
+[[coluna]]
+nome = "q54_9"
+nome_na_fonte = ["Q54_9"]
+tipo = "int32"
+descricao = "Esse conteúdo relacionado foi o que melhor representou o curso de capacitação que você participou: Aspectos da Gestão Escolar."
+
+[[coluna]]
+nome = "q54_10"
+nome_na_fonte = ["Q54_10"]
+tipo = "int32"
+descricao = "Esse conteúdo relacionado foi o que melhor representou o curso de capacitação que você participou: E.C.A."
+
+[[coluna]]
+nome = "q54_11"
+nome_na_fonte = ["Q54_11"]
+tipo = "int32"
+descricao = "Esse conteúdo relacionado foi o que melhor representou o curso de capacitação que você participou: Alfabetização."
+
+[[coluna]]
+nome = "q55_a"
+nome_na_fonte = ["Q55_A"]
+tipo = "int32"
+descricao = "Você participou de capacitação para o uso das seguintes tecnologias - TV e Vídeo."
+
+[[coluna]]
+nome = "q55_b"
+nome_na_fonte = ["Q55_B"]
+tipo = "int32"
+descricao = "Você participou de capacitação para o uso das seguintes tecnologias - Computador."
+
+[[coluna]]
+nome = "q55_c"
+nome_na_fonte = ["Q55_C"]
+tipo = "int32"
+descricao = "Você participou de capacitação para o uso das seguintes tecnologias - Internet."
+
+[[coluna]]
+nome = "q55_diurno"
+nome_na_fonte = ["Q55_D"]
+tipo = "int32"
+descricao = "Você participou de capacitação para o uso das seguintes tecnologias - Rádio."
+
+[[coluna]]
+nome = "q56_a"
+nome_na_fonte = ["Q56_A"]
+tipo = "int32"
+descricao = "Com que freqüência você usa os seguintes recursos com seus alunos - Quadro magnético/quadro branco."
+
+[[coluna]]
+nome = "q56_b"
+nome_na_fonte = ["Q56_B"]
+tipo = "int32"
+descricao = "Com que freqüência você usa os seguintes recursos com seus alunos - Livro didático."
+
+[[coluna]]
+nome = "q56_c"
+nome_na_fonte = ["Q56_C"]
+tipo = "int32"
+descricao = "Com que freqüência você usa os seguintes recursos com seus alunos - Biblioteca."
+
+[[coluna]]
+nome = "q56_diurno"
+nome_na_fonte = ["Q56_D"]
+tipo = "int32"
+descricao = "Com que freqüência você usa os seguintes recursos com seus alunos - Jornais e/ou Revistas."
+
+[[coluna]]
+nome = "q56_e"
+nome_na_fonte = ["Q56_E"]
+tipo = "int32"
+descricao = "Com que freqüência você usa os seguintes recursos com seus alunos - TV/Vídeo."
+
+[[coluna]]
+nome = "q56_f"
+nome_na_fonte = ["Q56_F"]
+tipo = "int32"
+descricao = "Com que freqüência você usa os seguintes recursos com seus alunos - Retroprojetor."
+
+[[coluna]]
+nome = "q56_g"
+nome_na_fonte = ["Q56_G"]
+tipo = "int32"
+descricao = "Com que freqüência você usa os seguintes recursos com seus alunos - DataShow."
+
+[[coluna]]
+nome = "q56_h"
+nome_na_fonte = ["Q56_H"]
+tipo = "int32"
+descricao = "Com que freqüência você usa os seguintes recursos com seus alunos - Computador."
+
+[[coluna]]
+nome = "q56_i"
+nome_na_fonte = ["Q56_I"]
+tipo = "int32"
+descricao = "Com que freqüência você usa os seguintes recursos com seus alunos - Internet."
+
+[[coluna]]
+nome = "q56_j"
+nome_na_fonte = ["Q56_J"]
+tipo = "int32"
+descricao = "Com que freqüência você usa os seguintes recursos com seus alunos - Laboratório de Informática."
+
+[[coluna]]
+nome = "q56_k"
+nome_na_fonte = ["Q56_K"]
+tipo = "int32"
+descricao = "Com que freqüência você usa os seguintes recursos com seus alunos - Laboratório de Ciências/Física/Química/Biologia."
+
+[[coluna]]
+nome = "q56_l"
+nome_na_fonte = ["Q56_L"]
+tipo = "int32"
+descricao = "Com que freqüência você usa os seguintes recursos com seus alunos - Material esportivo."
+
+[[coluna]]
+nome = "q56_m"
+nome_na_fonte = ["Q56_M"]
+tipo = "int32"
+descricao = "Com que freqüência você usa os seguintes recursos com seus alunos - Instrumentos musicais."
+
+[[coluna]]
+nome = "q56_noturno"
+nome_na_fonte = ["Q56_N"]
+tipo = "int32"
+descricao = "Com que freqüência você usa os seguintes recursos com seus alunos - Copiadora/Mimeógrafo."
+
+[[coluna]]
+nome = "q56_o"
+nome_na_fonte = ["Q56_O"]
+tipo = "int32"
+descricao = "Com que freqüência você usa os seguintes recursos com seus alunos - Brinquedos."
+
+[[coluna]]
+nome = "q56_p"
+nome_na_fonte = ["Q56_P"]
+tipo = "int32"
+descricao = "Com que freqüência você usa os seguintes recursos com seus alunos - Materiais para artes."
+
+[[coluna]]
+nome = "q56_q"
+nome_na_fonte = ["Q56_Q"]
+tipo = "int32"
+descricao = "Com que freqüência você usa os seguintes recursos com seus alunos - Plataforma PROINFO de Ensino a Distância."
+
+[[coluna]]
+nome = "q57_1"
+nome_na_fonte = ["Q57_1"]
+tipo = "int32"
+descricao = "Quais os programas de TV/Vídeo que mais utiliza - Programas da TV Escola."
+
+[[coluna]]
+nome = "q57_2"
+nome_na_fonte = ["Q57_2"]
+tipo = "int32"
+descricao = "Quais os programas de TV/Vídeo que mais utiliza - Programas do Salto para o Futuro."
+
+[[coluna]]
+nome = "q57_3"
+nome_na_fonte = ["Q57_3"]
+tipo = "int32"
+descricao = "Quais os programas de TV/Vídeo que mais utiliza - Programas da TV Educativa."
+
+[[coluna]]
+nome = "q57_4"
+nome_na_fonte = ["Q57_4"]
+tipo = "int32"
+descricao = "Quais os programas de TV/Vídeo que mais utiliza - Programas do canal Futura."
+
+[[coluna]]
+nome = "q57_5"
+nome_na_fonte = ["Q57_5"]
+tipo = "int32"
+descricao = "Quais os programas de TV/Vídeo que mais utiliza - Programas de TV comercial."
+
+[[coluna]]
+nome = "q57_6"
+nome_na_fonte = ["Q57_6"]
+tipo = "int32"
+descricao = "Quais os programas de TV/Vídeo que mais utiliza - Fitas alugadas ou cedidas."
+
+[[coluna]]
+nome = "q57_7"
+nome_na_fonte = ["Q57_7"]
+tipo = "int32"
+descricao = "Quais os programas de TV/Vídeo que mais utiliza - Não utilizo."
+
+[[coluna]]
+nome = "q57_8"
+nome_na_fonte = ["Q57_8"]
+tipo = "int32"
+descricao = "Quais os programas de TV/Vídeo que mais utiliza - Outros."
+
+[[coluna]]
+nome = "q58_a"
+nome_na_fonte = ["Q58_A"]
+tipo = "int32"
+descricao = "Ocorreu na Escola - Insuficiência de recursos financeiros e materiais."
+
+[[coluna]]
+nome = "q58_b"
+nome_na_fonte = ["Q58_B"]
+tipo = "int32"
+descricao = "Ocorreu na Escola - Falta de professores para alguma disciplina."
+
+[[coluna]]
+nome = "q58_c"
+nome_na_fonte = ["Q58_C"]
+tipo = "int32"
+descricao = "Ocorreu na Escola - Carência de pessoal de apoio pedagógico."
+
+[[coluna]]
+nome = "q58_diurno"
+nome_na_fonte = ["Q58_D"]
+tipo = "int32"
+descricao = "Ocorreu na Escola - Falta de recursos pedagógicos."
+
+[[coluna]]
+nome = "q58_e"
+nome_na_fonte = ["Q58_E"]
+tipo = "int32"
+descricao = "Ocorreu na Escola - Interrupção das atividades escolares."
+
+[[coluna]]
+nome = "q58_f"
+nome_na_fonte = ["Q58_F"]
+tipo = "int32"
+descricao = "Ocorreu na Escola - Muitas faltas por parte dos alunos."
+
+[[coluna]]
+nome = "q58_g"
+nome_na_fonte = ["Q58_G"]
+tipo = "int32"
+descricao = "Ocorreu na Escola - Muitas faltas por parte dos professores."
+
+[[coluna]]
+nome = "q58_h"
+nome_na_fonte = ["Q58_H"]
+tipo = "int32"
+descricao = "Ocorreu na Escola - Rotatividade do corpo docente."
+
+[[coluna]]
+nome = "q58_i"
+nome_na_fonte = ["Q58_I"]
+tipo = "int32"
+descricao = "Ocorreu na Escola - Agressão física de professores/funcionários contra alunos."
+
+[[coluna]]
+nome = "q58_j"
+nome_na_fonte = ["Q58_J"]
+tipo = "int32"
+descricao = "Ocorreu na Escola - Agressão física entre alunos."
+
+[[coluna]]
+nome = "q58_k"
+nome_na_fonte = ["Q58_K"]
+tipo = "int32"
+descricao = "Ocorreu na Escola - Agressão física de alunos contra professores/funcionários."
+
+[[coluna]]
+nome = "q58_l"
+nome_na_fonte = ["Q58_L"]
+tipo = "int32"
+descricao = "Ocorreu na Escola - Agressão física contra alunos/professores/funcionários por pessoas de fora."
+
+[[coluna]]
+nome = "q58_m"
+nome_na_fonte = ["Q58_M"]
+tipo = "int32"
+descricao = "Ocorreu na Escola - Depredação da escola por pessoas de dentro da escola."
+
+[[coluna]]
+nome = "q58_noturno"
+nome_na_fonte = ["Q58_N"]
+tipo = "int32"
+descricao = "Ocorreu na Escola - Depredação da escola por estranhos."
+
+[[coluna]]
+nome = "q58_o"
+nome_na_fonte = ["Q58_O"]
+tipo = "int32"
+descricao = "Ocorreu na Escola - Roubos/furtos por pessoas de dentro da escola."
+
+[[coluna]]
+nome = "q58_p"
+nome_na_fonte = ["Q58_P"]
+tipo = "int32"
+descricao = "Ocorreu na Escola - Roubos/furtos por pessoas de fora."
+
+[[coluna]]
+nome = "q58_q"
+nome_na_fonte = ["Q58_Q"]
+tipo = "int32"
+descricao = "Ocorreu na Escola - Alunos sobre efeitos de drogas ilícitas."
+
+[[coluna]]
+nome = "q58_r"
+nome_na_fonte = ["Q58_R"]
+tipo = "int32"
+descricao = "Ocorreu na Escola - Tráfico de drogas nas dependências da escola."
+
+[[coluna]]
+nome = "q58_s"
+nome_na_fonte = ["Q58_S"]
+tipo = "int32"
+descricao = "Ocorreu na Escola - Situações de preconceitos/discriminação de gênero/raça."
+
+[[coluna]]
+nome = "q58_t"
+nome_na_fonte = ["Q58_T"]
+tipo = "int32"
+descricao = "Ocorreu na Escola - Porte de armas de fogo por alunos nas dependências da escola."
+
+[[coluna]]
+nome = "q58_u"
+nome_na_fonte = ["Q58_U"]
+tipo = "int32"
+descricao = "Ocorreu na Escola - Porte de armas brancas por alunos nas dependências da escola."
+
+[[coluna]]
+nome = "q58_v"
+nome_na_fonte = ["Q58_V"]
+tipo = "int32"
+descricao = "Ocorreu na Escola - Alunos alcoolizados."
+
+[[coluna]]
+nome = "q59"
+nome_na_fonte = ["Q59"]
+tipo = "int32"
+descricao = "É possível, na sua avaliação, caracterizar a situação socioeconômica da maioria dos alunos desta escola."
+
+[[coluna]]
+nome = "q60_1"
+nome_na_fonte = ["Q60_1"]
+tipo = "int32"
+descricao = "Atividades que freqüenta fora do ambiente de trabalho - Leitura de livros."
+
+[[coluna]]
+nome = "q60_2"
+nome_na_fonte = ["Q60_2"]
+tipo = "int32"
+descricao = "Atividades que freqüenta fora do ambiente de trabalho - Leitura de jornais e/ou revistas."
+
+[[coluna]]
+nome = "q60_3"
+nome_na_fonte = ["Q60_3"]
+tipo = "int32"
+descricao = "Atividades que freqüenta fora do ambiente de trabalho - Participa de atividades religiosas/Igreja."
+
+[[coluna]]
+nome = "q60_4"
+nome_na_fonte = ["Q60_4"]
+tipo = "int32"
+descricao = "Atividades que freqüenta fora do ambiente de trabalho - Vai a shows/festas."
+
+[[coluna]]
+nome = "q60_5"
+nome_na_fonte = ["Q60_5"]
+tipo = "int32"
+descricao = "Atividades que freqüenta fora do ambiente de trabalho - Assiste a filmes em cinema."
+
+[[coluna]]
+nome = "q60_6"
+nome_na_fonte = ["Q60_6"]
+tipo = "int32"
+descricao = "Atividades que freqüenta fora do ambiente de trabalho - Navega na Internet."
+
+[[coluna]]
+nome = "q60_7"
+nome_na_fonte = ["Q60_7"]
+tipo = "int32"
+descricao = "Atividades que freqüenta fora do ambiente de trabalho - Pratica atividades físicas, desportiva ou recreativa."
+
+[[coluna]]
+nome = "q60_8"
+nome_na_fonte = ["Q60_8"]
+tipo = "int32"
+descricao = "Atividades que freqüenta fora do ambiente de trabalho - Assiste a programas em TV comercial."
+
+[[coluna]]
+nome = "q60_9"
+nome_na_fonte = ["Q60_9"]
+tipo = "int32"
+descricao = "Atividades que freqüenta fora do ambiente de trabalho - Assiste a peças teatrais."
+
+[[coluna]]
+nome = "q60_10"
+nome_na_fonte = ["Q60_10"]
+tipo = "int32"
+descricao = "Atividades que freqüenta fora do ambiente de trabalho - Assiste a filmes e/ou programas de TV a cabo."
+
+[[coluna]]
+nome = "q60_11"
+nome_na_fonte = ["Q60_11"]
+tipo = "int32"
+descricao = "Atividades que freqüenta fora do ambiente de trabalho - Assiste a filmes em casa."
+
+[[coluna]]
+nome = "q60_12"
+nome_na_fonte = ["Q60_12"]
+tipo = "int32"
+descricao = "Atividades que freqüenta fora do ambiente de trabalho - Participa de atividades político e partidárias."
+
+[[coluna]]
+nome = "q60_13"
+nome_na_fonte = ["Q60_13"]
+tipo = "int32"
+descricao = "Atividades que freqüenta fora do ambiente de trabalho - Freqüenta clube."
+
+[[coluna]]
+nome = "q60_14"
+nome_na_fonte = ["Q60_14"]
+tipo = "int32"
+descricao = "Atividades que freqüenta fora do ambiente de trabalho - Participa de atividades comunitárias."
+
+[[coluna]]
+nome = "q60_15"
+nome_na_fonte = ["Q60_15"]
+tipo = "int32"
+descricao = "Atividades que freqüenta fora do ambiente de trabalho - Participa de atividades sindicais."
+
+[[coluna]]
+nome = "q60_16"
+nome_na_fonte = ["Q60_16"]
+tipo = "int32"
+descricao = "Atividades que freqüenta fora do ambiente de trabalho - Atua em ONG's."
+
+[[coluna]]
+nome = "q60_17"
+nome_na_fonte = ["Q60_17"]
+tipo = "int32"
+descricao = "Atividades que freqüenta fora do ambiente de trabalho - Participa de outras atividades."
+
+[[coluna]]
+nome = "q61_a"
+nome_na_fonte = ["Q61_A"]
+tipo = "int32"
+descricao = "Na sua casa existem estes objetos - Aparelho de TV."
+
+[[coluna]]
+nome = "q61_b"
+nome_na_fonte = ["Q61_B"]
+tipo = "int32"
+descricao = "Na sua casa existem estes objetos - Aparelho de DVD."
+
+[[coluna]]
+nome = "q61_c"
+nome_na_fonte = ["Q61_C"]
+tipo = "int32"
+descricao = "Na sua casa existem estes objetos - Secadora de roupa."
+
+[[coluna]]
+nome = "q61_diurno"
+nome_na_fonte = ["Q61_D"]
+tipo = "int32"
+descricao = "Na sua casa existem estes objetos - Máquina de lavar roupa."
+
+[[coluna]]
+nome = "q61_e"
+nome_na_fonte = ["Q61_E"]
+tipo = "int32"
+descricao = "Na sua casa existem estes objetos - Telefone celular."
+
+[[coluna]]
+nome = "q61_f"
+nome_na_fonte = ["Q61_F"]
+tipo = "int32"
+descricao = "Na sua casa existem estes objetos - Videocassete."
+
+[[coluna]]
+nome = "q61_g"
+nome_na_fonte = ["Q61_G"]
+tipo = "int32"
+descricao = "Na sua casa existem estes objetos - Fogão a gás."
+
+[[coluna]]
+nome = "q61_h"
+nome_na_fonte = ["Q61_H"]
+tipo = "int32"
+descricao = "Na sua casa existem estes objetos - Rádio."
+
+[[coluna]]
+nome = "q61_i"
+nome_na_fonte = ["Q61_I"]
+tipo = "int32"
+descricao = "Na sua casa existem estes objetos - Forno de microondas."
+
+[[coluna]]
+nome = "q61_j"
+nome_na_fonte = ["Q61_J"]
+tipo = "int32"
+descricao = "Na sua casa existem estes objetos - Microcomputador."
+
+[[coluna]]
+nome = "q61_k"
+nome_na_fonte = ["Q61_K"]
+tipo = "int32"
+descricao = "Na sua casa existem estes objetos - Motocicleta."
+
+[[coluna]]
+nome = "q61_l"
+nome_na_fonte = ["Q61_L"]
+tipo = "int32"
+descricao = "Na sua casa existem estes objetos - Automóvel."
+
+[[coluna]]
+nome = "q61_m"
+nome_na_fonte = ["Q61_M"]
+tipo = "int32"
+descricao = "Na sua casa existem estes objetos - Máquina de lavar louça."
+
+[[coluna]]
+nome = "q61_noturno"
+nome_na_fonte = ["Q61_N"]
+tipo = "int32"
+descricao = "Na sua casa existem estes objetos - Aspirador de pó."
+
+[[coluna]]
+nome = "q61_o"
+nome_na_fonte = ["Q61_O"]
+tipo = "int32"
+descricao = "Na sua casa existem estes objetos - Geladeira."
+
+[[coluna]]
+nome = "q61_p"
+nome_na_fonte = ["Q61_P"]
+tipo = "int32"
+descricao = "Na sua casa existem estes objetos - Freezer."
+
+[[coluna]]
+nome = "q61_q"
+nome_na_fonte = ["Q61_Q"]
+tipo = "int32"
+descricao = "Na sua casa existem estes objetos - Telefone fixo."
+
+[[coluna]]
+nome = "q61_r"
+nome_na_fonte = ["Q61_R"]
+tipo = "int32"
+descricao = "Na sua casa existem estes objetos - Aparelho de som."
+
+[[coluna]]
+nome = "q61_s"
+nome_na_fonte = ["Q61_S"]
+tipo = "int32"
+descricao = "Na sua casa existem estes objetos - Bicicleta."
+
+[[coluna]]
+nome = "q61_t"
+nome_na_fonte = ["Q61_T"]
+tipo = "int32"
+descricao = "Na sua casa existem estes objetos - Ar-condicionado."
+
+[[coluna]]
+nome = "q61_u"
+nome_na_fonte = ["Q61_U"]
+tipo = "int32"
+descricao = "Na sua casa existem estes objetos - Aquecedor."
+
+[[coluna]]
+nome = "q62"
+nome_na_fonte = ["Q62"]
+tipo = "int32"
+descricao = "Você mora em casa."
+
+[[coluna]]
+nome = "q63"
+nome_na_fonte = ["Q63"]
+tipo = "int32"
+descricao = "Quantas pessoas moram com você."
+
+[[coluna]]
+nome = "q64"
+nome_na_fonte = ["Q64"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Aproximadamente a renda familiar da casa."
+
+[[coluna]]
+nome = "q65"
+nome_na_fonte = ["Q65"]
+tipo = "int32"
+descricao = "Considerando sua situação atual, como você se considerea no exercício profissional."
+
+[[coluna]]
+nome = "q66"
+nome_na_fonte = ["Q66"]
+tipo = "string"
+descricao = "Endereço eletrônico."
+
+[[coluna]]
+nome = "autorizacao"
+nome_na_fonte = ["AUTORIZACAO"]
+tipo = "string"
+descricao = "Autoriza a inscrição no Sistema Nacional de Certificação e Formação Continuada de Professores da Educação Básica (S = sim; N = não)."
+
+[[coluna]]
+nome = "carga_horaria_total"
+nome_na_fonte = ["C_H_TOTAL"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Carga horária total do professor (variável agregada)."
+
+[[coluna]]
+nome = "salario_bruto_total"
+nome_na_fonte = ["S_B_TOTAL"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Salário bruto total do professor (variável agregada)."

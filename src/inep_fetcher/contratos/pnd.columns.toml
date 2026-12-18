@@ -1,0 +1,315 @@
+# Contrato de colunas do dataset inep/pnd.
+# Lido por inep_fetcher.lake.contrato(); descreve o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "pnd"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_grupo"
+nome_na_fonte = ["CO_GRUPO", "CO_GRUPO"]
+tipo = "string"
+descricao = "Código da área de enquadramento na PND, na tabela de parâmetros dos itens (coluna em maiúsculas, distinta de `co_grupo`); não consta do dicionário desta edição."
+
+[[coluna]]
+nome = "numero_item_prova_1"
+nome_na_fonte = ["NU_ITEM_PROVA_1"]
+tipo = "int32"
+descricao = "Número do item na prova 1 (caderno 1) (descrição do dicionário do Enamed para a coluna de mesmo nome; o dicionário da PND não descreve a tabela de parâmetros)."
+
+[[coluna]]
+nome = "numero_item_prova_2"
+nome_na_fonte = ["NU_ITEM_PROVA_2"]
+tipo = "int32"
+descricao = "Número do item na prova 2 (caderno 2) (descrição do dicionário do Enamed para a coluna de mesmo nome; o dicionário da PND não descreve a tabela de parâmetros)."
+
+[[coluna]]
+nome = "numero_item_prova_3"
+nome_na_fonte = ["NU_ITEM_PROVA_3"]
+tipo = "int32"
+descricao = "Número do item na prova 3 (caderno 3); a numeração dos cadernos segue a coluna de mesmo nome (descrição do dicionário do Enamed para a coluna de mesmo nome; o dicionário da PND não descreve a tabela de parâmetros)."
+
+[[coluna]]
+nome = "numero_item_prova_4"
+nome_na_fonte = ["NU_ITEM_PROVA_4"]
+tipo = "int32"
+descricao = "Número do item na prova 4 (caderno 4); a numeração dos cadernos segue a coluna de mesmo nome (descrição do dicionário do Enamed para a coluna de mesmo nome; o dicionário da PND não descreve a tabela de parâmetros)."
+
+[[coluna]]
+nome = "item_mantido"
+nome_na_fonte = ["ITEM_MANTIDO"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indica se o item foi mantido no cálculo (1 = sim, 0 = não) (descrição do dicionário do Enamed para a coluna de mesmo nome; o dicionário da PND não descreve a tabela de parâmetros). Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "correlacao_bisserial"
+nome_na_fonte = ["COR_BISSERIAL"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Correlação bisserial do item (de -1 a 1) (descrição do dicionário do Enamed para a coluna de mesmo nome; o dicionário da PND não descreve a tabela de parâmetros)."
+
+[[coluna]]
+nome = "parametro_dificuldade_b"
+nome_na_fonte = ["PARAMETRO_B"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Parâmetro de dificuldade do item na TRI (descrição do dicionário do Enamed para a coluna de mesmo nome; o dicionário da PND não descreve a tabela de parâmetros)."
+
+[[coluna]]
+nome = "infit"
+nome_na_fonte = ["INFIT"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Estatística de ajuste INFIT na TRI (descrição do dicionário do Enamed para a coluna de mesmo nome; o dicionário da PND não descreve a tabela de parâmetros)."
+
+[[coluna]]
+nome = "outfit"
+nome_na_fonte = ["OUTFIT"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Estatística de ajuste OUTFIT na TRI (descrição do dicionário do Enamed para a coluna de mesmo nome; o dicionário da PND não descreve a tabela de parâmetros)."
+
+[[coluna]]
+nome = "numero_item_prova_5"
+nome_na_fonte = ["NU_ITEM_PROVA_5"]
+tipo = "int32"
+descricao = "Número do item na prova 5 (caderno 5, o da reaplicação); a numeração dos cadernos segue a coluna de mesmo nome (descrição do dicionário do Enamed para a coluna de mesmo nome; o dicionário da PND não descreve a tabela de parâmetros)."
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["NU_ANO"]
+tipo = "int32"
+descricao = "Ano de realização do exame (2025)."
+
+[[coluna]]
+nome = "codigo_municipio_prova"
+nome_na_fonte = ["CO_MUNICIPIO_PROVA"]
+tipo = "string"
+descricao = "Código do município do local de prova (Entre 1100015 e 5300108 (Identificação do Município conforme IBGE - Ir para Planilha MUNICÍPIOS))."
+
+[[coluna]]
+nome = "sigla_uf_municipio_prova"
+nome_na_fonte = ["SG_UF_MUNICIPIO_PROVA"]
+tipo = "string"
+descricao = "Sigla da UF do município do local de prova (Conforme código do IBGE; Rondônia (RO); Acre (AC); Amazonas (AM); Roraima (RR); Pará (PA); Amapa (AP); Tocantins (TO); Maranhão (MA); Piauí (PI); Ceará (CE); Rio Grande do Norte (RN); Paraíba (PB); Pernambuco (PE); Alagoas (AL); Sergipe (SE); Bahia (BA); Minas gerais (MG); Espírito Santo (ES); Rio de Janeiro (RJ); São Paulo (SP); Paraná (PR); Santa Catarina (SC); Rio Grande do Sul (RS); Mato Grosso do Sul (MS); Mato Grosso (MT); Goiás (GO); Distrito federal (DF))."
+
+[[coluna]]
+nome = "codigo_tipo_inscricao"
+nome_na_fonte = ["TP_INSCRICAO_PND"]
+tipo = "string"
+descricao = "Perfil de participante na PND (Identifica a origem da inscrição do estudante no PROVA_DOCENTE.Valores possíveis:)."
+
+[[coluna]]
+nome = "prova_reaplicacao"
+nome_na_fonte = ["IN_REAPLICACAO"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicação da prova válida para o inscrito: aplicação ou reaplicação. Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
+
+[[coluna]]
+nome = "codigo_caderno"
+nome_na_fonte = ["CO_CADERNO"]
+tipo = "string"
+descricao = "Código do caderno (Códigos dos cadernos 1 a 4 referentes a aplicação e código do caderno 5 à reaplicação)."
+
+[[coluna]]
+nome = "vetor_gabarito_objetiva"
+nome_na_fonte = ["DS_VT_GAB_OBJ"]
+tipo = "string"
+descricao = "Vetor que representa o gabarito final da prova. (1 letra por item (intervalo de A a D))."
+
+[[coluna]]
+nome = "vetor_respostas_objetiva"
+nome_na_fonte = ["DS_VT_ESC_OBJ"]
+tipo = "string"
+descricao = "Vetor que representa a escolha de resposta da prova. A ordem das questões está de acordo ordem de caderno, consultar variável CO_CADERNO. (1 letra por item (intervalo de A a D))."
+
+[[coluna]]
+nome = "vetor_acertos_objetiva"
+nome_na_fonte = ["DS_VT_ACE_OBJ"]
+tipo = "string"
+descricao = "Vetor que representa os acertos da prova, a variável representa o vetor de acertos rotacionados, tendo como base a sequência das questões do Caderno 1."
+
+[[coluna]]
+nome = "codigo_presenca"
+nome_na_fonte = ["TP_PRES"]
+tipo = "string"
+descricao = "Tipo de presença na prova."
+
+[[coluna]]
+nome = "codigo_situacao_prova_discursiva"
+nome_na_fonte = ["TP_SIT_DISC"]
+tipo = "string"
+descricao = "Tipo de situação na parte discursiva (Nota: (*) resultado considerado para o cálculo da nota do estudante;; (**) resultado desconsiderado para o cálculo da nota do estudante.)."
+
+[[coluna]]
+nome = "proficiencia"
+nome_na_fonte = ["PROFICIENCIA"]
+tipo = "float64"
+separador_decimal = ","
+sentinelas = ["NA"]
+descricao = "Proficiência da TRI na prova objetiva (valor de theta) (Min = -9,999; Max = 9,999; Se TP_PRES = 222 ou 334, então = .)."
+
+[[coluna]]
+nome = "nota_objetiva"
+nome_na_fonte = ["NT_OBJ"]
+tipo = "float64"
+separador_decimal = ","
+sentinelas = ["NA"]
+unidade = "pontos"
+descricao = "Nota da prova objetiva (Min = 0,00; Max = 100,00; Se TP_PRES = 222 ou 334, então = .)."
+
+[[coluna]]
+nome = "nota_discursiva"
+nome_na_fonte = ["NT_DIS"]
+tipo = "float64"
+separador_decimal = ","
+sentinelas = ["NA"]
+unidade = "pontos (0 a 10)"
+descricao = "Nota final da questão discursiva (Min = 0,00; Max = 10,00; Se TP_PRES = 222 ou 334, então = .)."
+
+[[coluna]]
+nome = "nota_geral"
+nome_na_fonte = ["NT_GER"]
+tipo = "float64"
+separador_decimal = ","
+sentinelas = ["NA"]
+unidade = "pontos"
+descricao = "Nota Geral na PND (objetiva x 0,8 + 2x discursiva) (Min = 0,0; Max = 100,0; Se TP_PRES = 222 ou 334, então = .)."
+
+[[coluna]]
+nome = "quantidade_acertos"
+nome_na_fonte = ["QT_ACERTOS"]
+tipo = "int32"
+sentinelas = ["NA"]
+descricao = "Quatidade de acertos na prova objetiva (Min = 0; Max = 80)."
+
+[[coluna]]
+nome = "resposta_percepcao_prova_1"
+nome_na_fonte = ["CO_RS_I1"]
+tipo = "string"
+descricao = "Qual o grau de dificuldade das questões? (. = Sem resposta)."
+
+[[coluna]]
+nome = "resposta_percepcao_prova_2"
+nome_na_fonte = ["CO_RS_I2"]
+tipo = "string"
+descricao = "Qual foi o tempo gasto por você para concluir a prova? (. = Sem resposta)."
+
+[[coluna]]
+nome = "resposta_percepcao_prova_3"
+nome_na_fonte = ["CO_RS_I3"]
+tipo = "string"
+descricao = "Em relação ao tempo total de aplicação, você considera que a prova foi (. = Sem resposta)."
+
+[[coluna]]
+nome = "resposta_percepcao_prova_4"
+nome_na_fonte = ["CO_RS_I4"]
+tipo = "string"
+descricao = "Os enunciados das questões estavam claros e objetivos? (. = Sem resposta)."
+
+[[coluna]]
+nome = "resposta_percepcao_prova_5"
+nome_na_fonte = ["CO_RS_I5"]
+tipo = "string"
+descricao = "As informações/instruções fornecidas para a resolução das questões foram suficientes para resolvê-las? (. = Sem resposta)."
+
+[[coluna]]
+nome = "resposta_percepcao_prova_6"
+nome_na_fonte = ["CO_RS_I6"]
+tipo = "string"
+descricao = "Você se deparou com alguma dificuldade ao responder à prova? Qual? (. = Sem resposta)."
+
+[[coluna]]
+nome = "resposta_percepcao_prova_7"
+nome_na_fonte = ["CO_RS_I7"]
+tipo = "string"
+descricao = "Considerando as questões da prova, você percebeu que (. = Sem resposta)."
+
+[[coluna]]
+nome = "resposta_percepcao_prova_8"
+nome_na_fonte = ["CO_RS_I8"]
+tipo = "string"
+descricao = "Como você avalia a sequência das questões na prova? (. = Sem resposta)."
+
+[[coluna]]
+nome = "resposta_percepcao_prova_9"
+nome_na_fonte = ["CO_RS_I9"]
+tipo = "string"
+descricao = "As atividades práticas desenvolvidas ao longo do seu curso contribuíram para a resolução das questões dessa prova? (. = Sem resposta)."
+
+[[coluna]]
+nome = "resposta_questionario_07"
+nome_na_fonte = ["NU_QUESTAO_07"]
+tipo = "string"
+descricao = "Você está trabalhando atualmente? (. = Sem resposta)."
+
+[[coluna]]
+nome = "resposta_questionario_08"
+nome_na_fonte = ["NU_QUESTAO_08"]
+tipo = "string"
+descricao = "Quanto tempo de experiência como professor(a) você possui? (. = Sem resposta)."
+
+[[coluna]]
+nome = "resposta_questionario_09"
+nome_na_fonte = ["NU_QUESTAO_09"]
+tipo = "string"
+descricao = "Qual sua carga horária de trabalho semanal atualmente? (. = Sem resposta)."
+
+[[coluna]]
+nome = "resposta_questionario_10"
+nome_na_fonte = ["NU_QUESTAO_10"]
+tipo = "string"
+descricao = "Qual o seu interesse em participar da PND - 2025? (. = Sem resposta)."
+
+[[coluna]]
+nome = "sexo"
+nome_na_fonte = ["TP_SEXO"]
+tipo = "string"
+descricao = "Sexo."
+
+[[coluna]]
+nome = "idade"
+nome_na_fonte = ["NU_IDADE"]
+tipo = "int32"
+descricao = "Idade do inscrito em 26/10/2025 ( aplicação) Idade do inscrito em 30/11/2025 (reaplicação) (Dados provenientes da base da Receita Federal)."
+
+[[coluna]]
+nome = "resposta_questionario_01"
+nome_na_fonte = ["NU_QUESTAO_01"]
+tipo = "string"
+descricao = "Qual o seu estado civil? (. = Sem resposta)."
+
+[[coluna]]
+nome = "resposta_questionario_02"
+nome_na_fonte = ["NU_QUESTAO_02"]
+tipo = "string"
+descricao = "Qual é a sua cor ou raça? (. = Sem resposta)."
+
+[[coluna]]
+nome = "resposta_questionario_03"
+nome_na_fonte = ["NU_QUESTAO_03"]
+tipo = "string"
+descricao = "Você tem alguma deficiência, transtorno global do desenvolvimento ou altas habilidades? (Você pode marcar quantas alternativas considerar necessárias). (. = Sem resposta)."
+
+[[coluna]]
+nome = "resposta_questionario_04"
+nome_na_fonte = ["NU_QUESTAO_04"]
+tipo = "string"
+descricao = "Qual a renda total de sua família, incluindo seus rendimentos? (considere como família a sua unidade de origem composta por pessoas que possuem vínculos consanguíneos e/ou de parentesco, todas moradoras do mesmo domicílio). (. = Sem resposta)."
+
+[[coluna]]
+nome = "resposta_questionario_05"
+nome_na_fonte = ["NU_QUESTAO_05"]
+tipo = "string"
+descricao = "Há quanto tempo você concluiu o curso de licenciatura? (. = Sem resposta)."
+
+[[coluna]]
+nome = "resposta_questionario_06"
+nome_na_fonte = ["NU_QUESTAO_06"]
+tipo = "string"
+descricao = "Qual é o mais alto nível de escolaridade que você concluiu? (. = Sem resposta)."
