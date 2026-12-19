@@ -1,7 +1,7 @@
 {
   "fonte": "inep",
   "dataset": "qualidade-educacao-superior",
-  "gerado_em": "2026-12-18T23:09:07+00:00",
+  "gerado_em": "2026-12-19T01:45:54+00:00",
   "particoes": [
     "ano"
   ],
@@ -253,22 +253,6 @@
       ],
       "periodo_inicio": "2007",
       "periodo_fim": "2023"
-    },
-    {
-      "nome": "percentual_avaliam_bem_plano_ensino_texto",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2008"
-    },
-    {
-      "nome": "percentual_equipamentos_suficientes_texto",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2008"
     },
     {
       "nome": "numero_docentes",

@@ -3,7 +3,7 @@
 
 [dataset]
 id = "qualidade-educacao-superior"
-contract_version = 2
+contract_version = 3
 colunas_extras = "erro"
 
 [[coluna]]
@@ -213,18 +213,6 @@ nome = "cpc_faixa"
 nome_na_fonte = ["conceito_preliminar_curso", "cpc_faixa"]
 tipo = "string"
 descricao = "Conceito Preliminar de Curso (CPC) em faixa, de 1 a 5, ou SC (sem conceito). Na tabela de 2012 a fonte escreve nesta coluna também situações por extenso (por exemplo, unidade com cursos não reconhecidos, descredenciada, sob supervisão), mantidas como estão."
-
-[[coluna]]
-nome = "percentual_avaliam_bem_plano_ensino_texto"
-nome_na_fonte = ["avaliam_bem_o_plano_de_ensino_resp_a", "% avaliam bem o plano de ensino (resp. A)"]
-tipo = "string"
-descricao = "Percentual de respostas que avaliam bem o plano de ensino, escrito como texto com sinal de porcentagem (por exemplo 50,00%), nas tabelas de 2007 e 2008; fica em texto porque o sinal de porcentagem não é lido como número."
-
-[[coluna]]
-nome = "percentual_equipamentos_suficientes_texto"
-nome_na_fonte = ["equipamentos_disponiveis_sao_suficientes_resp_a_b", "% equipamentos disponíveis são suficientes (resp. A/B)"]
-tipo = "string"
-descricao = "Percentual de respostas que avaliam suficientes os equipamentos disponíveis (respostas A e B), escrito como texto com sinal de porcentagem (por exemplo 100,00%), nas tabelas de 2007 e 2008; fica em texto porque o sinal de porcentagem não é lido como número."
 
 [[coluna]]
 nome = "numero_docentes"
@@ -453,11 +441,11 @@ descricao = "Número de alunos que responderam à pergunta do questionário sobr
 
 [[coluna]]
 nome = "proporcao_avaliam_infraestrutura_adequada"
-nome_na_fonte = ["proporcao_que_avalia_que_os_equipamentos_disponiveis_sao_suficientes_resp_a_b", "proporcao_de_respostas_sobre_infraestrutura"]
+nome_na_fonte = ["proporcao_que_avalia_que_os_equipamentos_disponiveis_sao_suficientes_resp_a_b", "proporcao_de_respostas_sobre_infraestrutura", "equipamentos_disponiveis_sao_suficientes_resp_a_b", "% equipamentos disponíveis são suficientes (resp. A/B)"]
 tipo = "float64"
 separador_decimal = ","
 unidade = "proporção (0 a 1)"
-descricao = "Proporção de respostas dos estudantes que avaliam como suficientes os equipamentos e a infraestrutura, de 0 a 1, nas tabelas de 2009 a 2011."
+descricao = "Proporção de respostas dos estudantes que avaliam como suficientes os equipamentos e a infraestrutura (respostas A e B), de 0 a 1, nas tabelas de 2007 a 2011. Nas de 2007 e 2008 a planilha traz a fração (o CSV da edição de 2008 a escreve como percentual com o sinal, por exemplo 100,00%, e não é lido porque a planilha gêmea tem prioridade)."
 
 [[coluna]]
 nome = "numero_alunos_resposta_plano_ensino"
@@ -468,11 +456,11 @@ descricao = "Número de alunos que responderam à pergunta do questionário sobr
 
 [[coluna]]
 nome = "proporcao_avaliam_bem_plano_ensino"
-nome_na_fonte = ["proporcao_que_avalia_bem_o_plano_de_ensino_resp_a", "proporcao_de_respostas_sobre_plano_ensino"]
+nome_na_fonte = ["proporcao_que_avalia_bem_o_plano_de_ensino_resp_a", "proporcao_de_respostas_sobre_plano_ensino", "avaliam_bem_o_plano_de_ensino_resp_a", "% avaliam bem o plano de ensino (resp. A)"]
 tipo = "float64"
 separador_decimal = ","
 unidade = "proporção (0 a 1)"
-descricao = "Proporção de respostas dos estudantes que avaliam bem o plano de ensino, de 0 a 1, nas tabelas de 2009 a 2011."
+descricao = "Proporção de respostas dos estudantes que avaliam bem o plano de ensino (resposta A), de 0 a 1, nas tabelas de 2007 a 2011. Nas de 2007 e 2008 a planilha traz a fração (o CSV da edição de 2008 a escreve como percentual com o sinal, por exemplo 50,00%, e não é lido porque a planilha gêmea tem prioridade)."
 
 [[coluna]]
 nome = "sigla_uf_cabecalho_codigo_uf"
