@@ -1089,6 +1089,11 @@ def _write_csv(
             contract = _contract(dataset_id, columns)
             if contract is not None:
                 kwargs["contract"] = contract
+            if not indicator:
+                # Aspas explícitas: o detector do DuckDB só vê as primeiras linhas e,
+                # se nelas nenhum campo tem aspas, parte depois um campo como "S;N".
+                kwargs["quote"] = '"'
+                kwargs["escape"] = '"'
             if skip:
                 kwargs["skip"] = skip
             if file_key_name is not None:

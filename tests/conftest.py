@@ -15,6 +15,7 @@ import pytest
 CONTRATO = {
     "test_lake_tipado",
     "test_lake_cabecalhos_e_formatos",
+    "test_lake_aspas",
     "test_docs",
     "test_registry_info",
 }
