@@ -3,7 +3,7 @@
 Os testes do mecanismo do conversor (arquivos compactados, pulo, revisão, sessão,
 codificação, planilhas) usam arquivos sintéticos com colunas inventadas. Os datasets
 reais têm contrato de colunas com ``colunas_extras = "erro"``, que recusaria essas
-colunas; por isso, fora dos testes do contrato (``test_lake_tipado`` e ``test_docs``), o
+colunas; por isso, fora dos testes do contrato (``CONTRATO``, abaixo), o
 conversor roda pelo caminho dos datasets sem contrato, que continua existindo para
 um dataset novo ainda sem contrato empacotado.
 """
@@ -12,7 +12,12 @@ from __future__ import annotations
 
 import pytest
 
-CONTRATO = {"test_lake_tipado", "test_docs", "test_registry_info"}
+CONTRATO = {
+    "test_lake_tipado",
+    "test_lake_cabecalhos_e_formatos",
+    "test_docs",
+    "test_registry_info",
+}
 
 
 @pytest.fixture(autouse=True)

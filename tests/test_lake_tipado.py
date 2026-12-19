@@ -50,10 +50,12 @@ FORMATOS_INSTANTE = {
     "iso": "2020-03-15T10:20:30",
     "dmy_hms": "15/03/2020 10:20:30",
     "sas": "15MAR2020:10:20:30",
+    "sas2": "15MAR20:10:20:30",
     "dmy_opt_hms": "15/03/2020 10:20:30",
     "sas_opt": "15MAR2020:10:20:30",
     "ymd_opt_hms": "2020-03-15 10:20:30",
 }
+FORMATOS_HORA = {"hhmm": "0730", "hh": "13", "hms": "13:45:30", "hm": "13:45"}
 ARROW = {
     "string": "string",
     "int32": "int32",
@@ -89,6 +91,8 @@ def valor_sintetico(f: Field) -> str:
         return FORMATOS_DATA[_formato(f)]
     if tipo in ("timestamp", "timestamp_utc"):
         return FORMATOS_INSTANTE[_formato(f)]
+    if tipo == "time":
+        return FORMATOS_HORA[_formato(f)]
     raise AssertionError(f"tipo sem valor sintético: {tipo}")
 
 
@@ -170,8 +174,12 @@ def test_codigos_sao_texto_e_contagens_sao_inteiras(dataset_id: str) -> None:
             assert f.tipo == "string", f.name
         if partes[0] == "quantidade":
             assert f.tipo in {"int32", "int64", "float64"}, f.name
-        if partes[0] == "data":
+        if f.name.startswith("data_hora_"):
+            assert f.tipo in ("timestamp", "timestamp_utc"), f.name
+        elif partes[0] == "data":
             assert f.tipo == "date", f.name
+        if partes[0] == "hora":
+            assert f.tipo == "time", f.name
         if partes[0] == "valor":
             assert f.tipo.startswith("decimal") or f.tipo == "float64", f.name
 
@@ -289,8 +297,12 @@ def test_datas_de_formato_declarado_viram_date() -> None:
         f
         for d in DATASETS
         for f in contrato(d).fields
-        if f.tipo in ("date", "timestamp", "timestamp_utc")
+        if f.tipo in ("date", "timestamp", "timestamp_utc", "time")
     ]
     for f in campos:
-        assert _formato(f) in {**FORMATOS_DATA, **FORMATOS_INSTANTE}, f.name
+        assert _formato(f) in {
+            **FORMATOS_DATA,
+            **FORMATOS_INSTANTE,
+            **FORMATOS_HORA,
+        }, f.name
     assert dt.date(2020, 3, 15)

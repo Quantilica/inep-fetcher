@@ -45,6 +45,8 @@ analysis = [
     # (DataContract.from_toml e write_polars/write_duckdb(contract=)), que ainda não está
     # numa versão publicada do quantilica-analytics; subir este piso (e o do
     # quantilica-core, por SCHEMA_VERSION) para a versão que o trouxer.
+    # Os contratos usam ainda os formatos novos do motor (nome exato antes do dobrado,
+    # hhmm/hh, sas2 com pivo_ano): o piso é o analytics que os trouxer.
     "quantilica-analytics>=0.17.0",
     "libarchive-c>=5.1",
 ]
