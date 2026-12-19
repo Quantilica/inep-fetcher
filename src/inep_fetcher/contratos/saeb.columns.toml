@@ -3,7 +3,7 @@
 
 [dataset]
 id = "saeb"
-contract_version = 2
+contract_version = 3
 colunas_extras = "erro"
 
 [[coluna]]
@@ -4309,16 +4309,19 @@ tipo = "string"
 descricao = "Resposta ao item E_6_0 do questionário da escola (1999): Em relaçao a infra-estrutura e funcionamento, como voce avalia esta escola, de maneira geral?"
 
 [[coluna]]
-nome = "horario_inicio_funcionamento_turma"
+nome = "hora_inicio_funcionamento_turma"
 nome_na_fonte = ["HOR_INI", "HO_INICIO"]
-tipo = "string"
-descricao = "Horário de início do funcionamento da turma, em 4 dígitos (HHMM), como texto."
+tipo = "time"
+formato = ["hhmm", "hh"]
+descricao = "Hora de início do funcionamento da turma (HOR_INI em 2001, HO_INICIO em 2003; sem fuso). A fonte grava quatro dígitos, HHMM (por exemplo 0730), ou só a hora cheia seguida de espaços (14, lida como 14:00:00); um valor corrompido na fonte (como 18**) não é hora e fica nulo, contado em `cast_nulls`."
 
 [[coluna]]
-nome = "horario_fim_funcionamento_turma"
+nome = "hora_fim_funcionamento_turma"
 nome_na_fonte = ["HOR_FIM", "HO_FINAL"]
-tipo = "string"
-descricao = "Horário de término do funcionamento da turma, em 4 dígitos (HHMM), como texto."
+tipo = "time"
+formato = ["hhmm", "hh"]
+max_invalid_frac = 0.003
+descricao = "Hora de término do funcionamento da turma (HOR_FIM em 2001, HO_FINAL em 2003; sem fuso). A fonte grava quatro dígitos, HHMM (por exemplo 1220), ou só a hora cheia seguida de espaços (12, lida como 12:00:00); na edição de 2003, 21 dos 8.846 valores (0,24%) não são hora (`**`, `17**` e números de 25 a 45 no campo da hora, que parecem minutos) e ficam nulos, contados em `cast_nulls`; por isso a coluna tolera até 0,3% de falhas."
 
 [[coluna]]
 nome = "quantidade_alunos_lista_chamada"
@@ -7796,58 +7799,112 @@ tipo = "string"
 descricao = "Resposta ao item Q10 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre edições e questionários: 2005 (escola): Os professores realizam trabalhos na biblioteca, fazendo uso de materiais disponíveis? / 2005 (professor): Você participou de alguma atividade de formação continuada nos 2 últimos anos? / 2005 (diretor): Indique a área temática que melhor corresponde ao curso de pós-graduação de mais alta titulação que você possuiu."
 
 [[coluna]]
-nome = "resposta_questionario_2005_q1_1"
-nome_na_fonte = ["Q11", "Q1_1"]
+nome = "resposta_questionario_2005_escola_q1_1"
+nome_na_fonte = ["Q1_1"]
 tipo = "string"
-descricao = "Resposta ao item Q1_1 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (escola): Estado de conservação do TELHADO / 2005 (professor): As atividade de formação continuada, contribuiram para a melhoria de sua prática em sala de aula. / 2005 (diretor): Você promoveu alguma atividade de formação continuada (atualização, treinamento, capacitação etc.) nesta escola? / 2005: Estado de conservação do TELHADO."
+descricao = "Resposta ao item Q1_1 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Estado de conservação do TELHADO."
 
 [[coluna]]
-nome = "resposta_questionario_2005_q1_2"
-nome_na_fonte = ["Q12", "Q1_2"]
+nome = "resposta_questionario_2005_q11"
+nome_na_fonte = ["Q11"]
 tipo = "string"
-descricao = "Resposta ao item Q1_2 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (escola): Estado de conservação das PAREDES / 2005 (professor): Qual o seu salário bruto (com adicionais se houver) como professor(a)? / 2005 (diretor): Qual foi a proporção de docentes da sua escola que participou das atividades de formação continuada promovidas por você nos últimos dois… / 2005: Estado de conservação das PAREDES."
+descricao = "Resposta ao item Q11 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (escola): Os alunos levam livros para casa? / 2005 (professor): As atividade de formação continuada, contribuiram para a melhoria de sua prática em sala de aula. / 2005 (diretor): Você promoveu alguma atividade de formação continuada (atualização, treinamento, capacitação etc.) nesta escola?"
 
 [[coluna]]
-nome = "resposta_questionario_2005_q1_3"
-nome_na_fonte = ["Q13", "Q1_3"]
+nome = "resposta_questionario_2005_escola_q1_2"
+nome_na_fonte = ["Q1_2"]
 tipo = "string"
-descricao = "Resposta ao item Q1_3 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (escola): Estado de conservação do PISO / 2005 (professor): Nesta escola qual o seu salário bruto (com adicionais, se houver) como professor(a)? / 2005 (diretor): Qual foi a carga horária da atividade mais relevante promovida por você? / 2005: Estado de conservação do PISO."
+descricao = "Resposta ao item Q1_2 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Estado de conservação das PAREDES."
 
 [[coluna]]
-nome = "resposta_questionario_2005_q1_4"
-nome_na_fonte = ["Q14", "Q1_4"]
+nome = "resposta_questionario_2005_q12"
+nome_na_fonte = ["Q12"]
 tipo = "string"
-descricao = "Resposta ao item Q1_4 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): Além do magistério, você exerce outra atividade que contribui para sua renda pessoal? / 2005 (diretor): Quantos professores utilizam em sala de aula os conhecimentos adquiridos nas atividades de formação continuada promovidas por você? / 2005: Estado de conservação das PORTAS."
+descricao = "Resposta ao item Q12 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (escola): Os professores levam livros para casa? / 2005 (professor): Qual o seu salário bruto (com adicionais se houver) como professor(a)? / 2005 (diretor): Qual foi a proporção de docentes da sua escola que participou das atividades de formação continuada promovidas por você nos últimos dois anos?"
 
 [[coluna]]
-nome = "resposta_questionario_2005_q1_5"
-nome_na_fonte = ["Q15", "Q1_5"]
+nome = "resposta_questionario_2005_escola_q1_3"
+nome_na_fonte = ["Q1_3"]
 tipo = "string"
-descricao = "Resposta ao item Q1_5 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (escola): Estado de conservação das JANELAS / 2005 (professor): Há quantos anos você está lecionando? / 2005 (diretor): Você participou de alguma atividade de formação continuada (atualização, treinamento, capacitação etc.) nos últimos 2 anos? / 2005: Estado de conservação das JANELAS."
+descricao = "Resposta ao item Q1_3 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Estado de conservação do PISO."
 
 [[coluna]]
-nome = "resposta_questionario_2005_q1_6"
-nome_na_fonte = ["Q16", "Q1_6"]
+nome = "resposta_questionario_2005_q13"
+nome_na_fonte = ["Q13"]
 tipo = "string"
-descricao = "Resposta ao item Q1_6 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (escola): Estado de conservação dos BANHEIROS / 2005 (professor): Há quantos anos você trabalha nesta escola? / 2005 (diretor): Qual a carga horária da atividade mais relevante de que você participou? / 2005: Estado de conservação dos BANHEIROS."
+descricao = "Resposta ao item Q13 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (escola): Membros da comunidade levam livros para casa? / 2005 (professor): Nesta escola qual o seu salário bruto (com adicionais, se houver) como professor(a)? / 2005 (diretor): Qual foi a carga horária da atividade mais relevante promovida por você?"
 
 [[coluna]]
-nome = "resposta_questionario_2005_q1_7"
-nome_na_fonte = ["Q17", "Q1_7"]
+nome = "resposta_questionario_2005_escola_q1_4"
+nome_na_fonte = ["Q1_4"]
 tipo = "string"
-descricao = "Resposta ao item Q1_7 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): Há quanto tempo você é professor(a) desta turma? / 2005 (diretor): Você utiliza os conhecimentos adquiridos nas atividades de formação continuada de que você participou? / 2005: Estado de conservação da COZINHA."
+descricao = "Resposta ao item Q1_4 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Estado de conservação das PORTAS."
 
 [[coluna]]
-nome = "resposta_questionario_2005_q1_8"
-nome_na_fonte = ["Q18", "Q1_8"]
+nome = "resposta_questionario_2005_q14"
+nome_na_fonte = ["Q14"]
 tipo = "string"
-descricao = "Resposta ao item Q1_8 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): Em quantas escolas você trabalha? / 2005 (diretor): Qual o seu salário bruto (com adicionais, se houver) como diretor(a)? / 2005: Estado de conservação das INSTALAÇÕES HIDRÁULICAS."
+descricao = "Resposta ao item Q14 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): Além do magistério, você exerce outra atividade que contribui para sua renda pessoal? / 2005 (diretor): Quantos professores utilizam em sala de aula os conhecimentos adquiridos nas atividades de formação continuada promovidas por você?"
 
 [[coluna]]
-nome = "resposta_questionario_2005_q1_9"
-nome_na_fonte = ["Q19", "Q1_9"]
+nome = "resposta_questionario_2005_escola_q1_5"
+nome_na_fonte = ["Q1_5"]
 tipo = "string"
-descricao = "Resposta ao item Q1_9 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005: Qual a sua renda familiar bruta? / 2005: Estado de conservação das INSTALAÇÕES ELÉTRICAS."
+descricao = "Resposta ao item Q1_5 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Estado de conservação das JANELAS."
+
+[[coluna]]
+nome = "resposta_questionario_2005_q15"
+nome_na_fonte = ["Q15"]
+tipo = "string"
+descricao = "Resposta ao item Q15 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (escola): Como você avalia esta escola, considerando as infra-estrutura e condições gerais? / 2005 (professor): Há quantos anos você está lecionando? / 2005 (diretor): Você participou de alguma atividade de formação continuada (atualização, treinamento, capacitação etc.) nos últimos 2 anos?"
+
+[[coluna]]
+nome = "resposta_questionario_2005_escola_q1_6"
+nome_na_fonte = ["Q1_6"]
+tipo = "string"
+descricao = "Resposta ao item Q1_6 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Estado de conservação dos BANHEIROS."
+
+[[coluna]]
+nome = "resposta_questionario_2005_q16"
+nome_na_fonte = ["Q16"]
+tipo = "string"
+descricao = "Resposta ao item Q16 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (escola): Como você avalia esta escola, considerando as dependências externas? / 2005 (professor): Há quantos anos você trabalha nesta escola? / 2005 (diretor): Qual a carga horária da atividade mais relevante de que você participou?"
+
+[[coluna]]
+nome = "resposta_questionario_2005_escola_q1_7"
+nome_na_fonte = ["Q1_7"]
+tipo = "string"
+descricao = "Resposta ao item Q1_7 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Estado de conservação da COZINHA."
+
+[[coluna]]
+nome = "resposta_questionario_2005_q17"
+nome_na_fonte = ["Q17"]
+tipo = "string"
+descricao = "Resposta ao item Q17 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): Há quanto tempo você é professor(a) desta turma? / 2005 (diretor): Você utiliza os conhecimentos adquiridos nas atividades de formação continuada de que você participou?"
+
+[[coluna]]
+nome = "resposta_questionario_2005_escola_q1_8"
+nome_na_fonte = ["Q1_8"]
+tipo = "string"
+descricao = "Resposta ao item Q1_8 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Estado de conservação das INSTALAÇÕES HIDRÁULICAS."
+
+[[coluna]]
+nome = "resposta_questionario_2005_q18"
+nome_na_fonte = ["Q18"]
+tipo = "string"
+descricao = "Resposta ao item Q18 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): Em quantas escolas você trabalha? / 2005 (diretor): Qual o seu salário bruto (com adicionais, se houver) como diretor(a)?"
+
+[[coluna]]
+nome = "resposta_questionario_2005_escola_q1_9"
+nome_na_fonte = ["Q1_9"]
+tipo = "string"
+descricao = "Resposta ao item Q1_9 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Estado de conservação das INSTALAÇÕES ELÉTRICAS."
+
+[[coluna]]
+nome = "resposta_questionario_2005_q19"
+nome_na_fonte = ["Q19"]
+tipo = "string"
+descricao = "Resposta ao item Q19 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, diretor): Qual a sua renda familiar bruta?"
 
 [[coluna]]
 nome = "resposta_questionario_2005_q20"
@@ -7856,16 +7913,28 @@ tipo = "string"
 descricao = "Resposta ao item Q20 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre edições e questionários: 2005 (professor): Nesta escola qual a sua caga horária semanal? (Considere a carga horária contratual: horas-aula mais hotas para atividades, se houver) / 2005 (diretor): Além da direção desta escola, você exerce outra atividade que contribui para sua renda pessoal?"
 
 [[coluna]]
-nome = "resposta_questionario_2005_q2_1"
-nome_na_fonte = ["Q21", "Q2_1"]
+nome = "resposta_questionario_2005_escola_q2_1"
+nome_na_fonte = ["Q2_1"]
 tipo = "string"
-descricao = "Resposta ao item Q2_1 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): Ao todo, quantas horas-aula você ministra por semana?(Não considere aulas particulares) / 2005 (diretor): Há quantos anos você exerce funções de direção? / 2005: As salas de aula são iluminadas?"
+descricao = "Resposta ao item Q2_1 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): As salas de aula são iluminadas?"
 
 [[coluna]]
-nome = "resposta_questionario_2005_q2_2"
-nome_na_fonte = ["Q22", "Q2_2"]
+nome = "resposta_questionario_2005_q21"
+nome_na_fonte = ["Q21"]
 tipo = "string"
-descricao = "Resposta ao item Q2_2 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): Considerando toda a sua experiência profissional, há quantos anos você é professor(a) nesta série? / 2005 (diretor): Há quantos anos você é diretor(a) desta escola? / 2005: As salas de aula são arejadas?"
+descricao = "Resposta ao item Q21 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): Ao todo, quantas horas-aula você ministra por semana?(Não considere aulas particulares) / 2005 (diretor): Há quantos anos você exerce funções de direção?"
+
+[[coluna]]
+nome = "resposta_questionario_2005_escola_q2_2"
+nome_na_fonte = ["Q2_2"]
+tipo = "string"
+descricao = "Resposta ao item Q2_2 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): As salas de aula são arejadas?"
+
+[[coluna]]
+nome = "resposta_questionario_2005_q22"
+nome_na_fonte = ["Q22"]
+tipo = "string"
+descricao = "Resposta ao item Q22 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): Considerando toda a sua experiência profissional, há quantos anos você é professor(a) nesta série? / 2005 (diretor): Há quantos anos você é diretor(a) desta escola?"
 
 [[coluna]]
 nome = "resposta_questionario_2005_q23"
@@ -7916,58 +7985,112 @@ tipo = "string"
 descricao = "Resposta ao item Q30 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre edições e questionários: 2005 (professor): As atividades (de Língua Portuguesa) propostas em sala de aula têm possibilitado aos alunos desta turma: conversar sobre contos, crônicas… / 2005 (diretor): O Conselho de Escola está composto por pais."
 
 [[coluna]]
-nome = "resposta_questionario_2005_q3_1"
-nome_na_fonte = ["Q31", "Q3_1"]
+nome = "resposta_questionario_2005_escola_q3_1"
+nome_na_fonte = ["Q3_1"]
 tipo = "string"
-descricao = "Resposta ao item Q3_1 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): As atividades (de Língua Portuguesa) propostas em sala de aula têm possibilitado aos alunos desta turma: usar contos, crônicas, poesias ou… / 2005 (diretor): Conselho de Classe é um órgão formado por todos os professores que lecionam em cada turma/série. Neste ano, quantas vezes se reuniram os… / 2005: Limpeza da ENTRADA DO PRÉDIO."
+descricao = "Resposta ao item Q3_1 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Limpeza da ENTRADA DO PRÉDIO."
 
 [[coluna]]
-nome = "resposta_questionario_2005_q3_2"
-nome_na_fonte = ["Q32", "Q3_2"]
+nome = "resposta_questionario_2005_q31"
+nome_na_fonte = ["Q31"]
 tipo = "string"
-descricao = "Resposta ao item Q3_2 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): As atividades (de Língua Portuguesa) propostas em sala de aula têm possibilitado aos alunos desta turma: fixar os nomes de conseitos… / 2005 (diretor): Como foi elaborado/desenvolvido o Projeto Pedagógico desta escola? / 2005: Limpeza das PAREDES EXTERNAS."
+descricao = "Resposta ao item Q31 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): As atividades (de Língua Portuguesa) propostas em sala de aula têm possibilitado aos alunos desta turma: usar contos, crônicas, poesias ou romances para exercitar aspectos da gramática. / 2005 (diretor): Conselho de Classe é um órgão formado por todos os professores que lecionam em cada turma/série. Neste ano, quantas vezes se reuniram os conselhos de classe desta escola?"
 
 [[coluna]]
-nome = "resposta_questionario_2005_q3_3"
-nome_na_fonte = ["Q33", "Q3_3"]
+nome = "resposta_questionario_2005_escola_q3_2"
+nome_na_fonte = ["Q3_2"]
 tipo = "string"
-descricao = "Resposta ao item Q3_3 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): As atividades (de Língua Portuguesa) propostas em sala de aula têm possibilitado aos alunos desta turma: discutir um texto, explorando as… / 2005 (diretor): Qual é o critério para a admissão de alunos nesta escola? / 2005: Limpeza das PORTAS."
+descricao = "Resposta ao item Q3_2 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Limpeza das PAREDES EXTERNAS."
 
 [[coluna]]
-nome = "resposta_questionario_2005_q3_4"
-nome_na_fonte = ["Q34", "Q3_4"]
+nome = "resposta_questionario_2005_q32"
+nome_na_fonte = ["Q32"]
 tipo = "string"
-descricao = "Resposta ao item Q3_4 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): As atividades (de Matemática) propostas em sala de aula têm possibilitado aos alunos desta turma: fazer exercícios para autorizar… / 2005 (diretor): Qual o critério utilizado para formação das turmas nesta escola? / 2005: Limpeza das JANELAS."
+descricao = "Resposta ao item Q32 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): As atividades (de Língua Portuguesa) propostas em sala de aula têm possibilitado aos alunos desta turma: fixar os nomes de conseitos gramaticais e lingüísticos. / 2005 (diretor): Como foi elaborado/desenvolvido o Projeto Pedagógico desta escola?"
 
 [[coluna]]
-nome = "resposta_questionario_2005_q3_5"
-nome_na_fonte = ["Q35", "Q3_5"]
+nome = "resposta_questionario_2005_escola_q3_3"
+nome_na_fonte = ["Q3_3"]
 tipo = "string"
-descricao = "Resposta ao item Q3_5 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): As atividades (de Matemática) propostas em sala de aula têm possibilitado aos alunos desta turma: lidar com problemas que exigem… / 2005 (diretor): Nste ano, qual foi o critério mais importante para a atribuição das turmas de 1ª a 4ª do Ensino Fundamental aos professores? / 2005: Limpeza do PÁTIO."
+descricao = "Resposta ao item Q3_3 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Limpeza das PORTAS."
 
 [[coluna]]
-nome = "resposta_questionario_2005_q3_6"
-nome_na_fonte = ["Q36", "Q3_6"]
+nome = "resposta_questionario_2005_q33"
+nome_na_fonte = ["Q33"]
 tipo = "string"
-descricao = "Resposta ao item Q3_6 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): As atividades (de Matemática) propostas em sala de aula têm possibilitado aos alunos desta turma: falar sobre soluções discutindo os… / 2005 (diretor): Nesta escola, qual é o percentual de professores com vínculo estável? / 2005: Limpeza dos CORREDORES."
+descricao = "Resposta ao item Q33 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): As atividades (de Língua Portuguesa) propostas em sala de aula têm possibilitado aos alunos desta turma: discutir um texto, explorando as diferenças entre fatos e opiniões. / 2005 (diretor): Qual é o critério para a admissão de alunos nesta escola?"
 
 [[coluna]]
-nome = "resposta_questionario_2005_q3_7"
-nome_na_fonte = ["Q37", "Q3_7"]
+nome = "resposta_questionario_2005_escola_q3_4"
+nome_na_fonte = ["Q3_4"]
 tipo = "string"
-descricao = "Resposta ao item Q3_7 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): As atividades (de matemática) propostas em sala de aula têm possibilitado aos alunos desta turma: gravar as regras que permitem obter as… / 2005 (diretor): Na sua escola há algum programa de redução das taxas de abandono escolar? / 2005: Limpeza das SALAS DE AULA."
+descricao = "Resposta ao item Q3_4 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Limpeza das JANELAS."
 
 [[coluna]]
-nome = "resposta_questionario_2005_q3_8"
-nome_na_fonte = ["Q38", "Q3_8"]
+nome = "resposta_questionario_2005_q34"
+nome_na_fonte = ["Q34"]
 tipo = "string"
-descricao = "Resposta ao item Q3_8 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): As atividades (de matemática) propostas em sala de aula têm possibilitado aos alunos desta turma: lidar com temas que aparecem em jornais… / 2005 (diretor): Na sua escola, há algum programa de redução das taxas de reprovação? / 2005: Limpeza dos BANHEIROS."
+descricao = "Resposta ao item Q34 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): As atividades (de Matemática) propostas em sala de aula têm possibilitado aos alunos desta turma: fazer exercícios para autorizar procedimentos. / 2005 (diretor): Qual o critério utilizado para formação das turmas nesta escola?"
 
 [[coluna]]
-nome = "resposta_questionario_2005_q3_9"
-nome_na_fonte = ["Q39", "Q3_9"]
+nome = "resposta_questionario_2005_escola_q3_5"
+nome_na_fonte = ["Q3_5"]
 tipo = "string"
-descricao = "Resposta ao item Q3_9 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): As atividades (de matemática) propostas em sala de aula têm possibilitado aos alunos desta turma: interpretar resultados numéricos obtidos… / 2005 (diretor): Para evitar que os alunos faltem às aulas, os professores falam com os alunos / 2005: Limpeza da COZINHA."
+descricao = "Resposta ao item Q3_5 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Limpeza do PÁTIO."
+
+[[coluna]]
+nome = "resposta_questionario_2005_q35"
+nome_na_fonte = ["Q35"]
+tipo = "string"
+descricao = "Resposta ao item Q35 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): As atividades (de Matemática) propostas em sala de aula têm possibilitado aos alunos desta turma: lidar com problemas que exigem raciocínios diferentes e mais complexos que a maioria dos exemplos usuais. / 2005 (diretor): Nste ano, qual foi o critério mais importante para a atribuição das turmas de 1ª a 4ª do Ensino Fundamental aos professores?"
+
+[[coluna]]
+nome = "resposta_questionario_2005_escola_q3_6"
+nome_na_fonte = ["Q3_6"]
+tipo = "string"
+descricao = "Resposta ao item Q3_6 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Limpeza dos CORREDORES."
+
+[[coluna]]
+nome = "resposta_questionario_2005_q36"
+nome_na_fonte = ["Q36"]
+tipo = "string"
+descricao = "Resposta ao item Q36 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): As atividades (de Matemática) propostas em sala de aula têm possibilitado aos alunos desta turma: falar sobre soluções discutindo os caminhos usados para encontrá-las / 2005 (diretor): Nesta escola, qual é o percentual de professores com vínculo estável?"
+
+[[coluna]]
+nome = "resposta_questionario_2005_escola_q3_7"
+nome_na_fonte = ["Q3_7"]
+tipo = "string"
+descricao = "Resposta ao item Q3_7 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Limpeza das SALAS DE AULA."
+
+[[coluna]]
+nome = "resposta_questionario_2005_q37"
+nome_na_fonte = ["Q37"]
+tipo = "string"
+descricao = "Resposta ao item Q37 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): As atividades (de matemática) propostas em sala de aula têm possibilitado aos alunos desta turma: gravar as regras que permitem obter as respostas certas dos cálculos e problemas. / 2005 (diretor): Na sua escola há algum programa de redução das taxas de abandono escolar?"
+
+[[coluna]]
+nome = "resposta_questionario_2005_escola_q3_8"
+nome_na_fonte = ["Q3_8"]
+tipo = "string"
+descricao = "Resposta ao item Q3_8 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Limpeza dos BANHEIROS."
+
+[[coluna]]
+nome = "resposta_questionario_2005_q38"
+nome_na_fonte = ["Q38"]
+tipo = "string"
+descricao = "Resposta ao item Q38 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): As atividades (de matemática) propostas em sala de aula têm possibilitado aos alunos desta turma: lidar com temas que aparecem em jornais e/ou revistas, discutindo a relação dos temas com a Matemática. / 2005 (diretor): Na sua escola, há algum programa de redução das taxas de reprovação?"
+
+[[coluna]]
+nome = "resposta_questionario_2005_escola_q3_9"
+nome_na_fonte = ["Q3_9"]
+tipo = "string"
+descricao = "Resposta ao item Q3_9 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Limpeza da COZINHA."
+
+[[coluna]]
+nome = "resposta_questionario_2005_q39"
+nome_na_fonte = ["Q39"]
+tipo = "string"
+descricao = "Resposta ao item Q39 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): As atividades (de matemática) propostas em sala de aula têm possibilitado aos alunos desta turma: interpretar resultados numéricos obtidos para dar uma resposta adequada ao problema. / 2005 (diretor): Para evitar que os alunos faltem às aulas, os professores falam com os alunos."
 
 [[coluna]]
 nome = "resposta_questionario_2005_q40"
@@ -7976,58 +8099,112 @@ tipo = "string"
 descricao = "Resposta ao item Q40 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre edições e questionários: 2005 (professor): As atividades (de matemática) propostas em sala de aula têm possibilitado aos alunos desta turma: lidar com situações que lhes sejam… / 2005 (diretor): Para evitar que os alunos faltem às aulas, os pais/responsáveis são avisados por comunicação escrita."
 
 [[coluna]]
-nome = "resposta_questionario_2005_q4_1"
-nome_na_fonte = ["Q41", "Q4_1"]
+nome = "resposta_questionario_2005_escola_q4_1"
+nome_na_fonte = ["Q4_1"]
 tipo = "string"
-descricao = "Resposta ao item Q4_1 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): As atividades (de matemática) propostas em sala de aula têm possibilitado aos alunos desta turma: experimentar diferentes modos de resolver… / 2005 (diretor): Para evitar que os alunos faltem às aulas, os pais/responsáveis são chamados à escola para conversar sobre o assunto em reunião de pais / 2005: Existem muros, grades ou cercas em condições de garantir segurança do alunos?"
+descricao = "Resposta ao item Q4_1 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Existem muros, grades ou cercas em condições de garantir segurança do alunos?"
 
 [[coluna]]
-nome = "resposta_questionario_2005_q4_2"
-nome_na_fonte = ["Q42", "Q4_2"]
+nome = "resposta_questionario_2005_q41"
+nome_na_fonte = ["Q41"]
 tipo = "string"
-descricao = "Resposta ao item Q4_2 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): As atividades (de matemática) propostas em sala de aula têm possibilitado aos alunos desta turma: aprimorar a precisão e a velocidade de… / 2005 (diretor): Para evitar que os alunos faltem às aulas, os pais/responsáveis são chamados à escola para conversar sobre o assunto individualmente / 2005: Existe controle de entrada e saída de alunos?"
+descricao = "Resposta ao item Q41 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): As atividades (de matemática) propostas em sala de aula têm possibilitado aos alunos desta turma: experimentar diferentes modos de resolver um problema ou de efetuar um cálculo. / 2005 (diretor): Para evitar que os alunos faltem às aulas, os pais/responsáveis são chamados à escola para conversar sobre o assunto em reunião de pais."
 
 [[coluna]]
-nome = "resposta_questionario_2005_q4_3"
-nome_na_fonte = ["Q43", "Q4_3"]
+nome = "resposta_questionario_2005_escola_q4_2"
+nome_na_fonte = ["Q4_2"]
 tipo = "string"
-descricao = "Resposta ao item Q4_3 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): As atividades (de matemática) propostas em sala de aula têm possibilitado aos alunos desta turma: experimentar diferentes ações (coletar… / 2005 (diretor): Para evitar que os alunos faltem às aulas, a escola envia alguém à casa do aluno / 2005: Existe controle de entrada de pessoas estranhas na escola?"
+descricao = "Resposta ao item Q4_2 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Existe controle de entrada e saída de alunos?"
 
 [[coluna]]
-nome = "resposta_questionario_2005_q4_4"
-nome_na_fonte = ["Q44", "Q4_4"]
+nome = "resposta_questionario_2005_q42"
+nome_na_fonte = ["Q42"]
 tipo = "string"
-descricao = "Resposta ao item Q4_4 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): Utiliza computadores / 2005 (diretor): Esta escola desenvolve, regularmente, algum programa de apoio ou reforço de aprendizagem para os alunos (monitoria, aula de reforço etc.)? / 2005: Os portões permanecem trancados durante o funcionamento da escola?"
+descricao = "Resposta ao item Q42 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): As atividades (de matemática) propostas em sala de aula têm possibilitado aos alunos desta turma: aprimorar a precisão e a velocidade de execução de cálculos. / 2005 (diretor): Para evitar que os alunos faltem às aulas, os pais/responsáveis são chamados à escola para conversar sobre o assunto individualmente."
 
 [[coluna]]
-nome = "resposta_questionario_2005_q4_5"
-nome_na_fonte = ["Q45", "Q4_5"]
+nome = "resposta_questionario_2005_escola_q4_3"
+nome_na_fonte = ["Q4_3"]
 tipo = "string"
-descricao = "Resposta ao item Q4_5 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): Utiliza Internet / 2005 (diretor): No início deste ano letivo, qual das opções abaixo melhor caracteriza a procura por vagas nesta escola? / 2005: Existe algum tipo de vigilância para o período diurno?"
+descricao = "Resposta ao item Q4_3 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Existe controle de entrada de pessoas estranhas na escola?"
 
 [[coluna]]
-nome = "resposta_questionario_2005_q4_6"
-nome_na_fonte = ["Q46", "Q4_6"]
+nome = "resposta_questionario_2005_q43"
+nome_na_fonte = ["Q43"]
 tipo = "string"
-descricao = "Resposta ao item Q4_6 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): Utiliza fitas de vídeo / 2005 (diretor): Ocorreu na escola, insuficiência de recursos financeiros? / 2005: Existe algum tipo de vigilância para o período noturno?"
+descricao = "Resposta ao item Q43 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): As atividades (de matemática) propostas em sala de aula têm possibilitado aos alunos desta turma: experimentar diferentes ações (coletar informações, recortar, analisar, explorar, discutir, manipular etc.) para resolver o problema. / 2005 (diretor): Para evitar que os alunos faltem às aulas, a escola envia alguém à casa do aluno."
 
 [[coluna]]
-nome = "resposta_questionario_2005_q4_7"
-nome_na_fonte = ["Q47", "Q4_7"]
+nome = "resposta_questionario_2005_escola_q4_4"
+nome_na_fonte = ["Q4_4"]
 tipo = "string"
-descricao = "Resposta ao item Q4_7 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): Utiliza jornais e revistas informativas / 2005 (diretor): Ocorreu na escola, inexistência de professores para algumas disciplinas ou séries? / 2005: Existe algum tipo de vigilância para os finais de semana e feriados?"
+descricao = "Resposta ao item Q4_4 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Os portões permanecem trancados durante o funcionamento da escola?"
 
 [[coluna]]
-nome = "resposta_questionario_2005_q4_8"
-nome_na_fonte = ["Q48", "Q4_8"]
+nome = "resposta_questionario_2005_q44"
+nome_na_fonte = ["Q44"]
 tipo = "string"
-descricao = "Resposta ao item Q4_8 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): Utiliza livros de consulta para os professores / 2005 (diretor): Ocorreu na escola, carência de pessoal administrativo / 2005: Há algum tipo de policiamento para inibir furtos, etc?"
+descricao = "Resposta ao item Q44 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): Utiliza computadores / 2005 (diretor): Esta escola desenvolve, regularmente, algum programa de apoio ou reforço de aprendizagem para os alunos (monitoria, aula de reforço etc.)?"
 
 [[coluna]]
-nome = "resposta_questionario_2005_q4_9"
-nome_na_fonte = ["Q49", "Q4_9"]
+nome = "resposta_questionario_2005_escola_q4_5"
+nome_na_fonte = ["Q4_5"]
 tipo = "string"
-descricao = "Resposta ao item Q4_9 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): Utiliza livros de leitura / 2005 (diretor): Ocorreu na escola, carência de pessoal de apoio pedagógico (coordenador, supervisor, orientador educacional)? / 2005: Há algum tipo de policiamento para inibir tráfico, etc dentro da escola?"
+descricao = "Resposta ao item Q4_5 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Existe algum tipo de vigilância para o período diurno?"
+
+[[coluna]]
+nome = "resposta_questionario_2005_q45"
+nome_na_fonte = ["Q45"]
+tipo = "string"
+descricao = "Resposta ao item Q45 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): Utiliza Internet / 2005 (diretor): No início deste ano letivo, qual das opções abaixo melhor caracteriza a procura por vagas nesta escola?"
+
+[[coluna]]
+nome = "resposta_questionario_2005_escola_q4_6"
+nome_na_fonte = ["Q4_6"]
+tipo = "string"
+descricao = "Resposta ao item Q4_6 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Existe algum tipo de vigilância para o período noturno?"
+
+[[coluna]]
+nome = "resposta_questionario_2005_q46"
+nome_na_fonte = ["Q46"]
+tipo = "string"
+descricao = "Resposta ao item Q46 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): Utiliza fitas de vídeo / 2005 (diretor): Ocorreu na escola, insuficiência de recursos financeiros?"
+
+[[coluna]]
+nome = "resposta_questionario_2005_escola_q4_7"
+nome_na_fonte = ["Q4_7"]
+tipo = "string"
+descricao = "Resposta ao item Q4_7 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Existe algum tipo de vigilância para os finais de semana e feriados?"
+
+[[coluna]]
+nome = "resposta_questionario_2005_q47"
+nome_na_fonte = ["Q47"]
+tipo = "string"
+descricao = "Resposta ao item Q47 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): Utiliza jornais e revistas informativas / 2005 (diretor): Ocorreu na escola, inexistência de professores para algumas disciplinas ou séries?"
+
+[[coluna]]
+nome = "resposta_questionario_2005_escola_q4_8"
+nome_na_fonte = ["Q4_8"]
+tipo = "string"
+descricao = "Resposta ao item Q4_8 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Há algum tipo de policiamento para inibir furtos, etc?"
+
+[[coluna]]
+nome = "resposta_questionario_2005_q48"
+nome_na_fonte = ["Q48"]
+tipo = "string"
+descricao = "Resposta ao item Q48 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): Utiliza livros de consulta para os professores / 2005 (diretor): Ocorreu na escola, carência de pessoal administrativo."
+
+[[coluna]]
+nome = "resposta_questionario_2005_escola_q4_9"
+nome_na_fonte = ["Q4_9"]
+tipo = "string"
+descricao = "Resposta ao item Q4_9 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Há algum tipo de policiamento para inibir tráfico, etc dentro da escola?"
+
+[[coluna]]
+nome = "resposta_questionario_2005_q49"
+nome_na_fonte = ["Q49"]
+tipo = "string"
+descricao = "Resposta ao item Q49 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): Utiliza livros de leitura / 2005 (diretor): Ocorreu na escola, carência de pessoal de apoio pedagógico (coordenador, supervisor, orientador educacional)?"
 
 [[coluna]]
 nome = "resposta_questionario_2005_q50"
@@ -8036,40 +8213,76 @@ tipo = "string"
 descricao = "Resposta ao item Q50 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre edições e questionários: 2005 (professor): Utiliza livro didáticos / 2005 (diretor): Ocorreu na escola, falta de recursos pedagógicos?"
 
 [[coluna]]
-nome = "resposta_questionario_2005_q5_1"
-nome_na_fonte = ["Q51", "Q5_1"]
+nome = "resposta_questionario_2005_escola_q5_1"
+nome_na_fonte = ["Q5_1"]
 tipo = "string"
-descricao = "Resposta ao item Q5_1 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): Utiliza retroprojetor / 2005 (diretor): Ocorreu na escola, interrupção das atividades escolares? / 2005: Total de computadores na escola."
+descricao = "Resposta ao item Q5_1 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Total de computadores na escola."
 
 [[coluna]]
-nome = "resposta_questionario_2005_q5_2"
-nome_na_fonte = ["Q52", "Q5_2"]
+nome = "resposta_questionario_2005_q51"
+nome_na_fonte = ["Q51"]
 tipo = "string"
-descricao = "Resposta ao item Q5_2 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): Utiliza mimeógrafo / 2005 (diretor): Ocorreu na escola, alto índice de faltas por parte dos professores? / 2005: Computadores para uso dos alunos."
+descricao = "Resposta ao item Q51 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): Utiliza retroprojetor / 2005 (diretor): Ocorreu na escola, interrupção das atividades escolares?"
 
 [[coluna]]
-nome = "resposta_questionario_2005_q5_3"
-nome_na_fonte = ["Q53", "Q5_3"]
+nome = "resposta_questionario_2005_escola_q5_2"
+nome_na_fonte = ["Q5_2"]
 tipo = "string"
-descricao = "Resposta ao item Q5_3 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): Utiliza máquina copiadora / 2005 (diretor): Ocorreu na escola, alto índice de faltas por parte dos alunos? / 2005: Computadores com acesso à Internet para uso dos alunos."
+descricao = "Resposta ao item Q5_2 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Computadores para uso dos alunos."
 
 [[coluna]]
-nome = "resposta_questionario_2005_q5_4"
-nome_na_fonte = ["Q54", "Q5_4"]
+nome = "resposta_questionario_2005_q52"
+nome_na_fonte = ["Q52"]
 tipo = "string"
-descricao = "Resposta ao item Q5_4 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): Neste ano, como foi desenvolvido o projeto pedagógico desta escola? / 2005 (diretor): Ocorreu na escola, rotatividade do corpo docente? / 2005: Computadores para uso dos professores."
+descricao = "Resposta ao item Q52 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): Utiliza mimeógrafo / 2005 (diretor): Ocorreu na escola, alto índice de faltas por parte dos professores?"
 
 [[coluna]]
-nome = "resposta_questionario_2005_q5_5"
-nome_na_fonte = ["Q55", "Q5_5"]
+nome = "resposta_questionario_2005_escola_q5_3"
+nome_na_fonte = ["Q5_3"]
 tipo = "string"
-descricao = "Resposta ao item Q5_5 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): Quanto dos conteúdos previstos você conseguiu desenvolver nesta turma, neste ano? / 2005 (diretor): Ocorreu na escola, problema disciplinar causados por alunos? / 2005: Computadores com acesso à Internet para uso dos professores."
+descricao = "Resposta ao item Q5_3 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Computadores com acesso à Internet para uso dos alunos."
 
 [[coluna]]
-nome = "resposta_questionario_2005_q5_6"
-nome_na_fonte = ["Q56", "Q5_6"]
+nome = "resposta_questionario_2005_q53"
+nome_na_fonte = ["Q53"]
 tipo = "string"
-descricao = "Resposta ao item Q5_6 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): Indique até que ponto você concorda com cada uma delas: o(a) diretor(a) me anima e motiva para o trabalho / 2005 (diretor): Considere as condições existentes para o exercício do cargo de diretor: há interferências externas em sua gestão / 2005: Computadores exclusivamente para uso administrativo."
+descricao = "Resposta ao item Q53 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): Utiliza máquina copiadora / 2005 (diretor): Ocorreu na escola, alto índice de faltas por parte dos alunos?"
+
+[[coluna]]
+nome = "resposta_questionario_2005_escola_q5_4"
+nome_na_fonte = ["Q5_4"]
+tipo = "string"
+descricao = "Resposta ao item Q5_4 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Computadores para uso dos professores."
+
+[[coluna]]
+nome = "resposta_questionario_2005_q54"
+nome_na_fonte = ["Q54"]
+tipo = "string"
+descricao = "Resposta ao item Q54 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): Neste ano, como foi desenvolvido o projeto pedagógico desta escola? / 2005 (diretor): Ocorreu na escola, rotatividade do corpo docente?"
+
+[[coluna]]
+nome = "resposta_questionario_2005_escola_q5_5"
+nome_na_fonte = ["Q5_5"]
+tipo = "string"
+descricao = "Resposta ao item Q5_5 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Computadores com acesso à Internet para uso dos professores."
+
+[[coluna]]
+nome = "resposta_questionario_2005_q55"
+nome_na_fonte = ["Q55"]
+tipo = "string"
+descricao = "Resposta ao item Q55 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): Quanto dos conteúdos previstos você conseguiu desenvolver nesta turma, neste ano? / 2005 (diretor): Ocorreu na escola, problema disciplinar causados por alunos?"
+
+[[coluna]]
+nome = "resposta_questionario_2005_escola_q5_6"
+nome_na_fonte = ["Q5_6"]
+tipo = "string"
+descricao = "Resposta ao item Q5_6 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Computadores exclusivamente para uso administrativo."
+
+[[coluna]]
+nome = "resposta_questionario_2005_q56"
+nome_na_fonte = ["Q56"]
+tipo = "string"
+descricao = "Resposta ao item Q56 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): Indique até que ponto você concorda com cada uma delas: o(a) diretor(a) me anima e motiva para o trabalho / 2005 (diretor): Considere as condições existentes para o exercício do cargo de diretor: há interferências externas em sua gestão."
 
 [[coluna]]
 nome = "resposta_questionario_2005_q57"
@@ -8096,58 +8309,112 @@ tipo = "string"
 descricao = "Resposta ao item Q60 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre edições e questionários: 2005 (professor): Indique até que ponto você concorda com cada uma delas: o(a) diretor(a) dá atenção especial a aspectos relacionados com a aprendizagem dos… / 2005 (diretor): Indique se nesta escola existem (ou não) os seguintes recursos e qual o estado de suas condições de uso: computadores para uso dos alunos."
 
 [[coluna]]
-nome = "resposta_questionario_2005_q6_1"
-nome_na_fonte = ["Q61", "Q6_1"]
+nome = "resposta_questionario_2005_escola_q6_1"
+nome_na_fonte = ["Q6_1"]
 tipo = "string"
-descricao = "Resposta ao item Q6_1 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): Indique até que ponto você concorda com cada uma delas: o(a) diretor(a) dá atenção especial aos aspectos realacionados com as normas… / 2005 (diretor): Indique se nesta escola existem (ou não) os seguintes recursos e qual o estado de suas condições de uso: acesso à internet para uso dos… / 2005: Conservação da TELEVISÃO."
+descricao = "Resposta ao item Q6_1 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Conservação da TELEVISÃO."
 
 [[coluna]]
-nome = "resposta_questionario_2005_q6_2"
-nome_na_fonte = ["Q62", "Q6_2"]
+nome = "resposta_questionario_2005_q61"
+nome_na_fonte = ["Q61"]
 tipo = "string"
-descricao = "Resposta ao item Q6_2 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): Indique até que ponto você concorda com cada uma delas: o(a) diretor(a) dá atenção especial a aspectos relacionados com a manutenção da… / 2005 (diretor): Indique se nesta escola existem (ou não) os seguintes recursos e qual o estado de suas condições de uso: computadores para uso dos… / 2005: Conservação da ANTENA PARABÓLICA."
+descricao = "Resposta ao item Q61 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): Indique até que ponto você concorda com cada uma delas: o(a) diretor(a) dá atenção especial aos aspectos realacionados com as normas administrativas. / 2005 (diretor): Indique se nesta escola existem (ou não) os seguintes recursos e qual o estado de suas condições de uso: acesso à internet para uso dos alunos."
 
 [[coluna]]
-nome = "resposta_questionario_2005_q6_3"
-nome_na_fonte = ["Q63", "Q6_3"]
+nome = "resposta_questionario_2005_escola_q6_2"
+nome_na_fonte = ["Q6_2"]
 tipo = "string"
-descricao = "Resposta ao item Q6_3 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): Indique até que ponto você concorda com cada uma delas: sinto-me respeitado(a) pelo(a) diretor(a). / 2005 (diretor): Indique se nesta escola existem (ou não) os seguintes recursos e qual o estado de suas condições de uso: acesso à internet para uso dos… / 2005: Conservação do VIDEOCASSETE."
+descricao = "Resposta ao item Q6_2 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Conservação da ANTENA PARABÓLICA."
 
 [[coluna]]
-nome = "resposta_questionario_2005_q6_4"
-nome_na_fonte = ["Q64", "Q6_4"]
+nome = "resposta_questionario_2005_q62"
+nome_na_fonte = ["Q62"]
 tipo = "string"
-descricao = "Resposta ao item Q6_4 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): Indique até que ponto você concorda com cada uma delas: repeito o(a) diretor(a). / 2005 (diretor): Indique se nesta escola existem (ou não) os seguintes recursos e qual o estado de suas condições de uso: computadores exclusivamente para… / 2005: Conservação da MÁQUINA FOTOCOPIADORA (XEROX)."
+descricao = "Resposta ao item Q62 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): Indique até que ponto você concorda com cada uma delas: o(a) diretor(a) dá atenção especial a aspectos relacionados com a manutenção da escola. / 2005 (diretor): Indique se nesta escola existem (ou não) os seguintes recursos e qual o estado de suas condições de uso: computadores para uso dos professores."
 
 [[coluna]]
-nome = "resposta_questionario_2005_q6_5"
-nome_na_fonte = ["Q65", "Q6_5"]
+nome = "resposta_questionario_2005_escola_q6_3"
+nome_na_fonte = ["Q6_3"]
 tipo = "string"
-descricao = "Resposta ao item Q6_5 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): Indique até que ponto você concorda com cada uma delas: pariticipo das decisões tomadas com o meu trabalho. / 2005 (diretor): Indique se nesta escola existem (ou não) os seguintes recursos e qual o estado de suas condições de uso: fitas de vídeo (educativas) / 2005: Conservação do MIMEÓGRAFO."
+descricao = "Resposta ao item Q6_3 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Conservação do VIDEOCASSETE."
 
 [[coluna]]
-nome = "resposta_questionario_2005_q6_6"
-nome_na_fonte = ["Q66", "Q6_6"]
+nome = "resposta_questionario_2005_q63"
+nome_na_fonte = ["Q63"]
 tipo = "string"
-descricao = "Resposta ao item Q6_6 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): Indique até que ponto você concorda com cada uma delas: a equipe de professores leva em consideração minhas idéias. / 2005 (diretor): Indique se nesta escola existem (ou não) os seguintes recursos e qual o estado de suas condições de uso: fitas de vídeo (lazer) / 2005: Conservação do PROJETOR DE SLIDES."
+descricao = "Resposta ao item Q63 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): Indique até que ponto você concorda com cada uma delas: sinto-me respeitado(a) pelo(a) diretor(a). / 2005 (diretor): Indique se nesta escola existem (ou não) os seguintes recursos e qual o estado de suas condições de uso: acesso à internet para uso dos professores."
 
 [[coluna]]
-nome = "resposta_questionario_2005_q6_7"
-nome_na_fonte = ["Q67", "Q6_7"]
+nome = "resposta_questionario_2005_escola_q6_4"
+nome_na_fonte = ["Q6_4"]
 tipo = "string"
-descricao = "Resposta ao item Q6_7 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): Indique até que ponto você concorda com cada uma delas: eu levo em consideração as idéias de outros colegas. / 2005 (diretor): Indique se nesta escola existem (ou não) os seguintes recursos e qual o estado de suas condições de uso: jornais e revistas informativas / 2005: Conservação do RETROPROJETOR."
+descricao = "Resposta ao item Q6_4 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Conservação da MÁQUINA FOTOCOPIADORA (XEROX)."
 
 [[coluna]]
-nome = "resposta_questionario_2005_q6_8"
-nome_na_fonte = ["Q68", "Q6_8"]
+nome = "resposta_questionario_2005_q64"
+nome_na_fonte = ["Q64"]
 tipo = "string"
-descricao = "Resposta ao item Q6_8 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): Indique até que ponto você concorda com cada uma delas: o ensino que a escola oferece aos alunos é muito influenciado pela troca de idéias… / 2005 (diretor): Indique se nesta escola existem (ou não) os seguintes recursos e qual o estado de suas condições de uso: livros ou publicações de consulta… / 2005: Conservação da MÁQUINA DE DATILOGRAFIA."
+descricao = "Resposta ao item Q64 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): Indique até que ponto você concorda com cada uma delas: repeito o(a) diretor(a). / 2005 (diretor): Indique se nesta escola existem (ou não) os seguintes recursos e qual o estado de suas condições de uso: computadores exclusivamente para uso administrativo."
 
 [[coluna]]
-nome = "resposta_questionario_2005_q6_9"
-nome_na_fonte = ["Q69", "Q6_9"]
+nome = "resposta_questionario_2005_escola_q6_5"
+nome_na_fonte = ["Q6_5"]
 tipo = "string"
-descricao = "Resposta ao item Q6_9 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): Indique até que ponto você concorda com cada uma delas: os professores dessa escola se esforçam para coordenar o conteúdo da matéria entre… / 2005 (diretor): Indique se nesta escola existem (ou não) os seguintes recursos e qual o estado de suas condições de uso: máquina copiadora / 2005: Conservação da IMPRESSORA."
+descricao = "Resposta ao item Q6_5 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Conservação do MIMEÓGRAFO."
+
+[[coluna]]
+nome = "resposta_questionario_2005_q65"
+nome_na_fonte = ["Q65"]
+tipo = "string"
+descricao = "Resposta ao item Q65 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): Indique até que ponto você concorda com cada uma delas: pariticipo das decisões tomadas com o meu trabalho. / 2005 (diretor): Indique se nesta escola existem (ou não) os seguintes recursos e qual o estado de suas condições de uso: fitas de vídeo (educativas)."
+
+[[coluna]]
+nome = "resposta_questionario_2005_escola_q6_6"
+nome_na_fonte = ["Q6_6"]
+tipo = "string"
+descricao = "Resposta ao item Q6_6 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Conservação do PROJETOR DE SLIDES."
+
+[[coluna]]
+nome = "resposta_questionario_2005_q66"
+nome_na_fonte = ["Q66"]
+tipo = "string"
+descricao = "Resposta ao item Q66 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): Indique até que ponto você concorda com cada uma delas: a equipe de professores leva em consideração minhas idéias. / 2005 (diretor): Indique se nesta escola existem (ou não) os seguintes recursos e qual o estado de suas condições de uso: fitas de vídeo (lazer)."
+
+[[coluna]]
+nome = "resposta_questionario_2005_escola_q6_7"
+nome_na_fonte = ["Q6_7"]
+tipo = "string"
+descricao = "Resposta ao item Q6_7 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Conservação do RETROPROJETOR."
+
+[[coluna]]
+nome = "resposta_questionario_2005_q67"
+nome_na_fonte = ["Q67"]
+tipo = "string"
+descricao = "Resposta ao item Q67 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): Indique até que ponto você concorda com cada uma delas: eu levo em consideração as idéias de outros colegas. / 2005 (diretor): Indique se nesta escola existem (ou não) os seguintes recursos e qual o estado de suas condições de uso: jornais e revistas informativas."
+
+[[coluna]]
+nome = "resposta_questionario_2005_escola_q6_8"
+nome_na_fonte = ["Q6_8"]
+tipo = "string"
+descricao = "Resposta ao item Q6_8 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Conservação da MÁQUINA DE DATILOGRAFIA."
+
+[[coluna]]
+nome = "resposta_questionario_2005_q68"
+nome_na_fonte = ["Q68"]
+tipo = "string"
+descricao = "Resposta ao item Q68 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): Indique até que ponto você concorda com cada uma delas: o ensino que a escola oferece aos alunos é muito influenciado pela troca de idéias entre os professores. / 2005 (diretor): Indique se nesta escola existem (ou não) os seguintes recursos e qual o estado de suas condições de uso: livros ou publicações de consulta para os professores."
+
+[[coluna]]
+nome = "resposta_questionario_2005_escola_q6_9"
+nome_na_fonte = ["Q6_9"]
+tipo = "string"
+descricao = "Resposta ao item Q6_9 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Conservação da IMPRESSORA."
+
+[[coluna]]
+nome = "resposta_questionario_2005_q69"
+nome_na_fonte = ["Q69"]
+tipo = "string"
+descricao = "Resposta ao item Q69 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): Indique até que ponto você concorda com cada uma delas: os professores dessa escola se esforçam para coordenar o conteúdo da matéria entre as diferentes séries. / 2005 (diretor): Indique se nesta escola existem (ou não) os seguintes recursos e qual o estado de suas condições de uso: máquina copiadora."
 
 [[coluna]]
 nome = "resposta_questionario_2005_q70"
@@ -8156,34 +8423,64 @@ tipo = "string"
 descricao = "Resposta ao item Q70 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre edições e questionários: 2005 (professor): Indique até que ponto você concorda com cada uma delas: os diretores, professores e os demais membros da equipe da escola colaboram para… / 2005 (diretor): Indique se nesta escola existem (ou não) os seguintes recursos e qual o estado de suas condições de uso: máquina de datilografia."
 
 [[coluna]]
-nome = "resposta_questionario_2005_q7_1"
-nome_na_fonte = ["Q71", "Q7_1"]
+nome = "resposta_questionario_2005_escola_q7_1"
+nome_na_fonte = ["Q7_1"]
 tipo = "string"
-descricao = "Resposta ao item Q7_1 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): Indique a quantos de seus colegas professores desta escola elas são adequadas: estão comprometidos com a aprendizagem de todos os alunos. / 2005 (diretor): Indique se nesta escola existem (ou não) os seguintes recursos e qual o estado de suas condições de uso: impressora / 2005: Pichação de muros ou paredes das dependências internas da escola."
+descricao = "Resposta ao item Q7_1 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Pichação de muros ou paredes das dependências internas da escola."
 
 [[coluna]]
-nome = "resposta_questionario_2005_q7_2"
-nome_na_fonte = ["Q72", "Q7_2"]
+nome = "resposta_questionario_2005_q71"
+nome_na_fonte = ["Q71"]
 tipo = "string"
-descricao = "Resposta ao item Q7_2 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): Indique a quantos de seus colegas professores desta escola elas são adequadas: assumem a responsabilidade de melhorar a esco.la. / 2005 (diretor): Indique se nesta escola existem (ou não) os seguintes recursos e qual o estado de suas condições de uso: retroprojetor / 2005: Pichação de muros ou paredes das dependências externas da escola."
+descricao = "Resposta ao item Q71 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): Indique a quantos de seus colegas professores desta escola elas são adequadas: estão comprometidos com a aprendizagem de todos os alunos. / 2005 (diretor): Indique se nesta escola existem (ou não) os seguintes recursos e qual o estado de suas condições de uso: impressora."
 
 [[coluna]]
-nome = "resposta_questionario_2005_q7_3"
-nome_na_fonte = ["Q73", "Q7_3"]
+nome = "resposta_questionario_2005_escola_q7_2"
+nome_na_fonte = ["Q7_2"]
 tipo = "string"
-descricao = "Resposta ao item Q7_3 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): Indique a quantos de seus colegas professores desta escola elas são adequadas: estão dispostos a assumir riscos para que a escola melhore. / 2005 (diretor): Indique se nesta escola existem (ou não) os seguintes recursos e qual o estado de suas condições de uso: projetor de slides / 2005: Depredação de banheiros."
+descricao = "Resposta ao item Q7_2 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Pichação de muros ou paredes das dependências externas da escola."
 
 [[coluna]]
-nome = "resposta_questionario_2005_q7_4"
-nome_na_fonte = ["Q74", "Q7_4"]
+nome = "resposta_questionario_2005_q72"
+nome_na_fonte = ["Q72"]
 tipo = "string"
-descricao = "Resposta ao item Q7_4 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): Indique a quantos de seus colegas professores desta escola elas são adequadas: sentem-se responsáveis pelos resultados dos alunos. / 2005 (diretor): Indique se nesta escola existem (ou não) os seguintes recursos e qual o estado de suas condições de uso: videocassete / 2005: Depredação de dependências internas da escola."
+descricao = "Resposta ao item Q72 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): Indique a quantos de seus colegas professores desta escola elas são adequadas: assumem a responsabilidade de melhorar a esco.la. / 2005 (diretor): Indique se nesta escola existem (ou não) os seguintes recursos e qual o estado de suas condições de uso: retroprojetor."
 
 [[coluna]]
-nome = "resposta_questionario_2005_q7_5"
-nome_na_fonte = ["Q75", "Q7_5"]
+nome = "resposta_questionario_2005_escola_q7_3"
+nome_na_fonte = ["Q7_3"]
 tipo = "string"
-descricao = "Resposta ao item Q7_5 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre as edições. 2005 (professor): Indique a quantos de seus colegas professores desta escola elas são adequadas: estão realmente comprometidos com a melhoria de suas aulas. / 2005 (diretor): Indique se nesta escola existem (ou não) os seguintes recursos e qual o estado de suas condições de uso: televisão / 2005: Depredação de dependências externas da escola."
+descricao = "Resposta ao item Q7_3 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Depredação de banheiros."
+
+[[coluna]]
+nome = "resposta_questionario_2005_q73"
+nome_na_fonte = ["Q73"]
+tipo = "string"
+descricao = "Resposta ao item Q73 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): Indique a quantos de seus colegas professores desta escola elas são adequadas: estão dispostos a assumir riscos para que a escola melhore. / 2005 (diretor): Indique se nesta escola existem (ou não) os seguintes recursos e qual o estado de suas condições de uso: projetor de slides."
+
+[[coluna]]
+nome = "resposta_questionario_2005_escola_q7_4"
+nome_na_fonte = ["Q7_4"]
+tipo = "string"
+descricao = "Resposta ao item Q7_4 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Depredação de dependências internas da escola."
+
+[[coluna]]
+nome = "resposta_questionario_2005_q74"
+nome_na_fonte = ["Q74"]
+tipo = "string"
+descricao = "Resposta ao item Q74 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): Indique a quantos de seus colegas professores desta escola elas são adequadas: sentem-se responsáveis pelos resultados dos alunos. / 2005 (diretor): Indique se nesta escola existem (ou não) os seguintes recursos e qual o estado de suas condições de uso: videocassete."
+
+[[coluna]]
+nome = "resposta_questionario_2005_escola_q7_5"
+nome_na_fonte = ["Q7_5"]
+tipo = "string"
+descricao = "Resposta ao item Q7_5 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005, escola): Depredação de dependências externas da escola."
+
+[[coluna]]
+nome = "resposta_questionario_2005_q75"
+nome_na_fonte = ["Q75"]
+tipo = "string"
+descricao = "Resposta ao item Q75 dos questionários de 2005 (aluno, diretor, professor, escola ou turma, conforme a tabela) (2005); o enunciado muda entre os questionários: 2005 (professor): Indique a quantos de seus colegas professores desta escola elas são adequadas: estão realmente comprometidos com a melhoria de suas aulas. / 2005 (diretor): Indique se nesta escola existem (ou não) os seguintes recursos e qual o estado de suas condições de uso: televisão."
 
 [[coluna]]
 nome = "resposta_questionario_2005_q76"
@@ -15295,10 +15592,12 @@ falso = ["0"]
 descricao = "Indicador de resposta válida para o questionário de professor. Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
 
 [[coluna]]
-nome = "momento_preenchimento_questionario_professor"
+nome = "data_hora_preenchimento_questionario_professor"
 nome_na_fonte = ["DT_PREENCHIMENTO_P"]
-tipo = "string"
-descricao = "Instante de preenchimento do questionário do professor, no formato SAS DDMMMAA:HH:MM:SS com ano de dois dígitos (edição de 2021, horário de Brasília sem conversão); fica em texto porque o motor ainda não lê ano de dois dígitos com hora."
+tipo = "timestamp"
+formato = "sas2"
+pivo_ano = 50
+descricao = "Instante de preenchimento do questionário do professor, lido do formato SAS DDMMMAA:HH:MM:SS (edição de 2021; ano de dois dígitos, sempre 20aa com o pivô 50; mês em português ou inglês; horário de Brasília, sem conversão)."
 
 [[coluna]]
 nome = "resposta_valida_diretor"
@@ -15309,10 +15608,12 @@ falso = ["0"]
 descricao = "Indicador de resposta válida para o questionário de diretor. Verdadeiro quando o valor na fonte é 1 (sim) e falso quando é 0 (não)."
 
 [[coluna]]
-nome = "momento_preenchimento_questionario_diretor"
+nome = "data_hora_preenchimento_questionario_diretor"
 nome_na_fonte = ["DT_PREENCHIMENTO_D"]
-tipo = "string"
-descricao = "Instante de preenchimento do questionário do diretor, no formato SAS DDMMMAA:HH:MM:SS com ano de dois dígitos (edição de 2021, horário de Brasília sem conversão); fica em texto porque o motor ainda não lê ano de dois dígitos com hora."
+tipo = "timestamp"
+formato = "sas2"
+pivo_ano = 50
+descricao = "Instante de preenchimento do questionário do diretor, lido do formato SAS DDMMMAA:HH:MM:SS (edição de 2021; ano de dois dígitos, sempre 20aa com o pivô 50; mês em português ou inglês; horário de Brasília, sem conversão)."
 
 [[coluna]]
 nome = "duplicidade_tratada_turma"

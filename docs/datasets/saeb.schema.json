@@ -1,7 +1,7 @@
 {
   "fonte": "inep",
   "dataset": "saeb",
-  "gerado_em": "2026-12-18T18:44:30+00:00",
+  "gerado_em": "2026-12-19T01:45:53+00:00",
   "particoes": [
     "ano"
   ],
@@ -5735,17 +5735,17 @@
       "periodo_fim": "1999"
     },
     {
-      "nome": "horario_inicio_funcionamento_turma",
+      "nome": "hora_inicio_funcionamento_turma",
       "tipos": [
-        "string"
+        "time64[us]"
       ],
       "periodo_inicio": "1999",
       "periodo_fim": "2003"
     },
     {
-      "nome": "horario_fim_funcionamento_turma",
+      "nome": "hora_fim_funcionamento_turma",
       "tipos": [
-        "string"
+        "time64[us]"
       ],
       "periodo_inicio": "1999",
       "periodo_fim": "2003"
@@ -10375,7 +10375,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q1_1",
+      "nome": "resposta_questionario_2005_escola_q1_1",
       "tipos": [
         "string"
       ],
@@ -10383,7 +10383,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q1_2",
+      "nome": "resposta_questionario_2005_q11",
       "tipos": [
         "string"
       ],
@@ -10391,7 +10391,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q1_3",
+      "nome": "resposta_questionario_2005_escola_q1_2",
       "tipos": [
         "string"
       ],
@@ -10399,7 +10399,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q1_4",
+      "nome": "resposta_questionario_2005_q12",
       "tipos": [
         "string"
       ],
@@ -10407,7 +10407,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q1_5",
+      "nome": "resposta_questionario_2005_escola_q1_3",
       "tipos": [
         "string"
       ],
@@ -10415,7 +10415,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q1_6",
+      "nome": "resposta_questionario_2005_q13",
       "tipos": [
         "string"
       ],
@@ -10423,7 +10423,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q1_7",
+      "nome": "resposta_questionario_2005_escola_q1_4",
       "tipos": [
         "string"
       ],
@@ -10431,7 +10431,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q1_8",
+      "nome": "resposta_questionario_2005_q14",
       "tipos": [
         "string"
       ],
@@ -10439,7 +10439,79 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q1_9",
+      "nome": "resposta_questionario_2005_escola_q1_5",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_q15",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_escola_q1_6",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_q16",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_escola_q1_7",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_q17",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_escola_q1_8",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_q18",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_escola_q1_9",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_q19",
       "tipos": [
         "string"
       ],
@@ -10455,7 +10527,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q2_1",
+      "nome": "resposta_questionario_2005_escola_q2_1",
       "tipos": [
         "string"
       ],
@@ -10463,7 +10535,23 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q2_2",
+      "nome": "resposta_questionario_2005_q21",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_escola_q2_2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_q22",
       "tipos": [
         "string"
       ],
@@ -10535,7 +10623,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q3_1",
+      "nome": "resposta_questionario_2005_escola_q3_1",
       "tipos": [
         "string"
       ],
@@ -10543,7 +10631,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q3_2",
+      "nome": "resposta_questionario_2005_q31",
       "tipos": [
         "string"
       ],
@@ -10551,7 +10639,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q3_3",
+      "nome": "resposta_questionario_2005_escola_q3_2",
       "tipos": [
         "string"
       ],
@@ -10559,7 +10647,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q3_4",
+      "nome": "resposta_questionario_2005_q32",
       "tipos": [
         "string"
       ],
@@ -10567,7 +10655,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q3_5",
+      "nome": "resposta_questionario_2005_escola_q3_3",
       "tipos": [
         "string"
       ],
@@ -10575,7 +10663,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q3_6",
+      "nome": "resposta_questionario_2005_q33",
       "tipos": [
         "string"
       ],
@@ -10583,7 +10671,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q3_7",
+      "nome": "resposta_questionario_2005_escola_q3_4",
       "tipos": [
         "string"
       ],
@@ -10591,7 +10679,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q3_8",
+      "nome": "resposta_questionario_2005_q34",
       "tipos": [
         "string"
       ],
@@ -10599,7 +10687,79 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q3_9",
+      "nome": "resposta_questionario_2005_escola_q3_5",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_q35",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_escola_q3_6",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_q36",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_escola_q3_7",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_q37",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_escola_q3_8",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_q38",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_escola_q3_9",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_q39",
       "tipos": [
         "string"
       ],
@@ -10615,7 +10775,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q4_1",
+      "nome": "resposta_questionario_2005_escola_q4_1",
       "tipos": [
         "string"
       ],
@@ -10623,7 +10783,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q4_2",
+      "nome": "resposta_questionario_2005_q41",
       "tipos": [
         "string"
       ],
@@ -10631,7 +10791,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q4_3",
+      "nome": "resposta_questionario_2005_escola_q4_2",
       "tipos": [
         "string"
       ],
@@ -10639,7 +10799,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q4_4",
+      "nome": "resposta_questionario_2005_q42",
       "tipos": [
         "string"
       ],
@@ -10647,7 +10807,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q4_5",
+      "nome": "resposta_questionario_2005_escola_q4_3",
       "tipos": [
         "string"
       ],
@@ -10655,7 +10815,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q4_6",
+      "nome": "resposta_questionario_2005_q43",
       "tipos": [
         "string"
       ],
@@ -10663,7 +10823,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q4_7",
+      "nome": "resposta_questionario_2005_escola_q4_4",
       "tipos": [
         "string"
       ],
@@ -10671,7 +10831,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q4_8",
+      "nome": "resposta_questionario_2005_q44",
       "tipos": [
         "string"
       ],
@@ -10679,7 +10839,79 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q4_9",
+      "nome": "resposta_questionario_2005_escola_q4_5",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_q45",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_escola_q4_6",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_q46",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_escola_q4_7",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_q47",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_escola_q4_8",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_q48",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_escola_q4_9",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_q49",
       "tipos": [
         "string"
       ],
@@ -10695,7 +10927,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q5_1",
+      "nome": "resposta_questionario_2005_escola_q5_1",
       "tipos": [
         "string"
       ],
@@ -10703,7 +10935,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q5_2",
+      "nome": "resposta_questionario_2005_q51",
       "tipos": [
         "string"
       ],
@@ -10711,7 +10943,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q5_3",
+      "nome": "resposta_questionario_2005_escola_q5_2",
       "tipos": [
         "string"
       ],
@@ -10719,7 +10951,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q5_4",
+      "nome": "resposta_questionario_2005_q52",
       "tipos": [
         "string"
       ],
@@ -10727,7 +10959,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q5_5",
+      "nome": "resposta_questionario_2005_escola_q5_3",
       "tipos": [
         "string"
       ],
@@ -10735,7 +10967,55 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q5_6",
+      "nome": "resposta_questionario_2005_q53",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_escola_q5_4",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_q54",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_escola_q5_5",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_q55",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_escola_q5_6",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_q56",
       "tipos": [
         "string"
       ],
@@ -10775,7 +11055,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q6_1",
+      "nome": "resposta_questionario_2005_escola_q6_1",
       "tipos": [
         "string"
       ],
@@ -10783,7 +11063,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q6_2",
+      "nome": "resposta_questionario_2005_q61",
       "tipos": [
         "string"
       ],
@@ -10791,7 +11071,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q6_3",
+      "nome": "resposta_questionario_2005_escola_q6_2",
       "tipos": [
         "string"
       ],
@@ -10799,7 +11079,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q6_4",
+      "nome": "resposta_questionario_2005_q62",
       "tipos": [
         "string"
       ],
@@ -10807,7 +11087,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q6_5",
+      "nome": "resposta_questionario_2005_escola_q6_3",
       "tipos": [
         "string"
       ],
@@ -10815,7 +11095,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q6_6",
+      "nome": "resposta_questionario_2005_q63",
       "tipos": [
         "string"
       ],
@@ -10823,7 +11103,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q6_7",
+      "nome": "resposta_questionario_2005_escola_q6_4",
       "tipos": [
         "string"
       ],
@@ -10831,7 +11111,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q6_8",
+      "nome": "resposta_questionario_2005_q64",
       "tipos": [
         "string"
       ],
@@ -10839,7 +11119,79 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q6_9",
+      "nome": "resposta_questionario_2005_escola_q6_5",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_q65",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_escola_q6_6",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_q66",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_escola_q6_7",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_q67",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_escola_q6_8",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_q68",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_escola_q6_9",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_q69",
       "tipos": [
         "string"
       ],
@@ -10855,7 +11207,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q7_1",
+      "nome": "resposta_questionario_2005_escola_q7_1",
       "tipos": [
         "string"
       ],
@@ -10863,7 +11215,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q7_2",
+      "nome": "resposta_questionario_2005_q71",
       "tipos": [
         "string"
       ],
@@ -10871,7 +11223,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q7_3",
+      "nome": "resposta_questionario_2005_escola_q7_2",
       "tipos": [
         "string"
       ],
@@ -10879,7 +11231,7 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q7_4",
+      "nome": "resposta_questionario_2005_q72",
       "tipos": [
         "string"
       ],
@@ -10887,7 +11239,47 @@
       "periodo_fim": "2005"
     },
     {
-      "nome": "resposta_questionario_2005_q7_5",
+      "nome": "resposta_questionario_2005_escola_q7_3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_q73",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_escola_q7_4",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_q74",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_escola_q7_5",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2005",
+      "periodo_fim": "2005"
+    },
+    {
+      "nome": "resposta_questionario_2005_q75",
       "tipos": [
         "string"
       ],
@@ -19663,9 +20055,9 @@
       "periodo_fim": "2023"
     },
     {
-      "nome": "momento_preenchimento_questionario_professor",
+      "nome": "data_hora_preenchimento_questionario_professor",
       "tipos": [
-        "string"
+        "timestamp[us]"
       ],
       "periodo_inicio": "2021",
       "periodo_fim": "2021"
@@ -19679,9 +20071,9 @@
       "periodo_fim": "2023"
     },
     {
-      "nome": "momento_preenchimento_questionario_diretor",
+      "nome": "data_hora_preenchimento_questionario_diretor",
       "tipos": [
-        "string"
+        "timestamp[us]"
       ],
       "periodo_inicio": "2021",
       "periodo_fim": "2021"
