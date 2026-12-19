@@ -3,7 +3,7 @@
 
 [dataset]
 id = "enem"
-contract_version = 2
+contract_version = 3
 colunas_extras = "erro"
 
 [[coluna]]
@@ -2507,6 +2507,138 @@ tipo = "string"
 descricao = "Outro curso fez mais falta para minha vida, depois que terminei o ensino médio. Códigos: A = Sim; B = Não."
 
 [[coluna]]
+nome = "resposta_questao_2001_2002_6_1"
+nome_na_fonte = ["Q6_1"]
+tipo = "string"
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q6_1 da fonte): Mora sozinho(a). Códigos: A = Sim; B = Não."
+
+[[coluna]]
+nome = "resposta_questao_2001_2002_6_2"
+nome_na_fonte = ["Q6_2"]
+tipo = "string"
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q6_2 da fonte): Mora com o pai. Códigos: A = Sim; B = Não."
+
+[[coluna]]
+nome = "resposta_questao_2001_2002_6_3"
+nome_na_fonte = ["Q6_3"]
+tipo = "string"
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q6_3 da fonte): Mora com a mãe. Códigos: A = Sim; B = Não."
+
+[[coluna]]
+nome = "resposta_questao_2001_2002_6_4"
+nome_na_fonte = ["Q6_4"]
+tipo = "string"
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q6_4 da fonte): Mora com esposa / marido / companheiro(a). Códigos: A = Sim; B = Não."
+
+[[coluna]]
+nome = "resposta_questao_2001_2002_6_5"
+nome_na_fonte = ["Q6_5"]
+tipo = "string"
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q6_5 da fonte): Mora com filhos (2001) e Mora com filho(s) (2002). Códigos: A = Sim; B = Não."
+
+[[coluna]]
+nome = "resposta_questao_2001_2002_6_6"
+nome_na_fonte = ["Q6_6"]
+tipo = "string"
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q6_6 da fonte): Mora com irmãos (2001) e Mora com irmão(s) (2002). Códigos: A = Sim; B = Não."
+
+[[coluna]]
+nome = "resposta_questao_2001_2002_6_7"
+nome_na_fonte = ["Q6_7"]
+tipo = "string"
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q6_7 da fonte): Mora com outros parentes (2001) e Mora com outro(s) parente(s) (2002). Códigos: A = Sim; B = Não."
+
+[[coluna]]
+nome = "resposta_questao_2001_2002_6_8"
+nome_na_fonte = ["Q6_8"]
+tipo = "string"
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q6_8 da fonte): Mora com amigos ou colegas (2001) e Mora com amigo(s) ou colega(s) (2002). Códigos: A = Sim; B = Não."
+
+[[coluna]]
+nome = "resposta_questao_2001_2002_16_1"
+nome_na_fonte = ["Q16_1"]
+tipo = "string"
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q16_1 da fonte): Tem TV em cores e quantas. Códigos em 2001: 0 = Não há; 1 = 1; 2 = 2; 3 = 3; 4 = 4; 5 = 5 ou +; códigos em 2002: A = 1; B = 2; C = 3; D = 4; E = 5 ou +; F = Não há."
+
+[[coluna]]
+nome = "resposta_questao_2001_2002_16_2"
+nome_na_fonte = ["Q16_2"]
+tipo = "string"
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q16_2 da fonte): Tem Videocassete e/ou DVD e quantos. Códigos em 2001: 0 = Não há; 1 = 1; 2 = 2; 3 = 3; 4 = 4; 5 = 5 ou +; códigos em 2002: A = 1; B = 2; C = 3; D = 4; E = 5 ou +; F = Não há."
+
+[[coluna]]
+nome = "resposta_questao_2001_2002_16_3"
+nome_na_fonte = ["Q16_3"]
+tipo = "string"
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q16_3 da fonte): Tem Rádio e quantos. Códigos em 2001: 0 = Não há; 1 = 1; 2 = 2; 3 = 3; 4 = 4; 5 = 5 ou +; códigos em 2002: A = 1; B = 2; C = 3; D = 4; E = 5 ou +; F = Não há."
+
+[[coluna]]
+nome = "resposta_questao_2001_2002_16_4"
+nome_na_fonte = ["Q16_4"]
+tipo = "string"
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q16_4 da fonte): Tem Microcomputador e quantos. Códigos em 2001: 0 = Não há; 1 = 1; 2 = 2; 3 = 3; 4 = 4; 5 = 5 ou +; códigos em 2002: A = 1; B = 2; C = 3; D = 4; E = 5 ou +; F = Não há."
+
+[[coluna]]
+nome = "resposta_questao_2001_2002_16_5"
+nome_na_fonte = ["Q16_5"]
+tipo = "string"
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q16_5 da fonte): Tem Automóvel e quantos. Códigos em 2001: 0 = Não há; 1 = 1; 2 = 2; 3 = 3; 4 = 4; 5 = 5 ou +; códigos em 2002: A = 1; B = 2; C = 3; D = 4; E = 5 ou +; F = Não há."
+
+[[coluna]]
+nome = "resposta_questao_2001_2002_16_6"
+nome_na_fonte = ["Q16_6"]
+tipo = "string"
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q16_6 da fonte): Tem Máquina de lavar roupa e quantos. Códigos em 2001: 0 = Não há; 1 = 1; 2 = 2; 3 = 3; 4 = 4; 5 = 5 ou +; códigos em 2002: A = 1; B = 2; C = 3; D = 4; E = 5 ou +; F = Não há."
+
+[[coluna]]
+nome = "resposta_questao_2001_2002_16_7"
+nome_na_fonte = ["Q16_7"]
+tipo = "string"
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q16_7 da fonte): Aspirador de pó. Códigos em 2001: 0 = Não há; 1 = 1; 2 = 2; 3 = 3; 4 = 4; 5 = 5 ou +; códigos em 2002: A = 1; B = 2; C = 3; D = 4; E = 5 ou +; F = Não há."
+
+[[coluna]]
+nome = "resposta_questao_2001_2002_16_8"
+nome_na_fonte = ["Q16_8"]
+tipo = "string"
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q16_8 da fonte): Geladeira. Códigos em 2001: 0 = Não há; 1 = 1; 2 = 2; 3 = 3; 4 = 4; 5 = 5 ou +; códigos em 2002: A = 1; B = 2; C = 3; D = 4; E = 5 ou +; F = Não há."
+
+[[coluna]]
+nome = "resposta_questao_2001_2002_16_9"
+nome_na_fonte = ["Q16_9"]
+tipo = "string"
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q16_9 da fonte): Freezer. Códigos em 2001: 0 = Não há; 1 = 1; 2 = 2; 3 = 3; 4 = 4; 5 = 5 ou +; códigos em 2002: A = 1; B = 2; C = 3; D = 4; E = 5 ou +; F = Não há. O dicionário de 2001 lista duas vezes Q16_9 (Freezer e Telefone fixo); a ordem das colunas do arquivo e o dicionário de 2002 dão Q16_9 = Freezer e Q16_10 = Telefone fixo."
+
+[[coluna]]
+nome = "resposta_questao_2001_2002_17_1"
+nome_na_fonte = ["Q17_1"]
+tipo = "string"
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q17_1 da fonte): Tem casa própria. Códigos: A = Sim; B = Não."
+
+[[coluna]]
+nome = "resposta_questao_2001_2002_17_2"
+nome_na_fonte = ["Q17_2"]
+tipo = "string"
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q17_2 da fonte): Se a casa é em rua calçada ou asfaltada. Códigos: A = Sim; B = Não."
+
+[[coluna]]
+nome = "resposta_questao_2001_2002_17_3"
+nome_na_fonte = ["Q17_3"]
+tipo = "string"
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q17_3 da fonte): Se a casa tem água corrente de torneira. Códigos: A = Sim; B = Não."
+
+[[coluna]]
+nome = "resposta_questao_2001_2002_17_4"
+nome_na_fonte = ["Q17_4"]
+tipo = "string"
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q17_4 da fonte): Se a casa tem eletricidade. Códigos: A = Sim; B = Não."
+
+[[coluna]]
+nome = "resposta_questao_2001_2002_17_5"
+nome_na_fonte = ["Q17_5"]
+tipo = "string"
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q17_5 da fonte): Tem empregada doméstica. Códigos: A = Sim; B = Não."
+
+[[coluna]]
 nome = "resposta_questao_2002_48_5"
 nome_na_fonte = ["Q48_5"]
 tipo = "string"
@@ -3222,51 +3354,51 @@ descricao = "Indique o que levou você a deixar de cursar o ensino regular: Disc
 
 [[coluna]]
 nome = "resposta_questao_ate_2010_061"
-nome_na_fonte = ["Q61", "Q6_1"]
+nome_na_fonte = ["Q61"]
 tipo = "string"
-descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 1998 a 2009, Indique o que levou você a deixar de cursar o ensino regular: Medo de sofrer violência. Códigos: A = Sim; B = Não; nas edições de 2001 a 2002 (coluna Q6_1 da fonte), Mora sozinho(a). Códigos: A = Sim; B = Não. Como o motor ignora a pontuação ao casar cabeçalhos, os cabeçalhos com e sem sublinhado são a mesma coluna do contrato."
+descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 1998 a 2009, Indique o que levou você a deixar de cursar o ensino regular: Medo de sofrer violência. Códigos: A = Sim; B = Não."
 
 [[coluna]]
 nome = "resposta_questao_ate_2010_062"
-nome_na_fonte = ["Q62", "Q6_2"]
+nome_na_fonte = ["Q62"]
 tipo = "string"
-descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 1998 a 2009, Quantos anos você tinha quando deixou de frequentar o ensino regular? Códigos: A = Menos de 10 anos; B = Entre 10 e 14 anos; C = Entre 15 e 18 anos; D = Entre 19 e 24 anos; E = Entre 25 e 30 anos; F = Mais de 30 anos; G = Não deixei de frequentar; nas edições de 2001 a 2002 (coluna Q6_2 da fonte), Mora com o pai. Códigos: A = Sim; B = Não. Como o motor ignora a pontuação ao casar cabeçalhos, os cabeçalhos com e sem sublinhado são a mesma coluna do contrato."
+descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 1998 a 2009, Quantos anos você tinha quando deixou de frequentar o ensino regular? Códigos: A = Menos de 10 anos; B = Entre 10 e 14 anos; C = Entre 15 e 18 anos; D = Entre 19 e 24 anos; E = Entre 25 e 30 anos; F = Mais de 30 anos; G = Não deixei de frequentar."
 
 [[coluna]]
 nome = "resposta_questao_ate_2010_063"
-nome_na_fonte = ["Q63", "Q6_3"]
+nome_na_fonte = ["Q63"]
 tipo = "string"
-descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 1998 a 2009, Como prova de consideração por parte da escola pelo aluno trabalhar e estudar ao mesmo tempo, a escola tinha fornecimento de refeição aos (às) alunos(as). Códigos: A = Sim; B = Não; nas edições de 2001 a 2002 (coluna Q6_3 da fonte), Mora com a mãe. Códigos: A = Sim; B = Não. Como o motor ignora a pontuação ao casar cabeçalhos, os cabeçalhos com e sem sublinhado são a mesma coluna do contrato."
+descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 1998 a 2009, Como prova de consideração por parte da escola pelo aluno trabalhar e estudar ao mesmo tempo, a escola tinha fornecimento de refeição aos (às) alunos(as). Códigos: A = Sim; B = Não."
 
 [[coluna]]
 nome = "resposta_questao_ate_2010_064"
-nome_na_fonte = ["Q64", "Q6_4"]
+nome_na_fonte = ["Q64"]
 tipo = "string"
-descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 1998 a 2009, A escola deve oferecer horário flexível para o aluno que trabalha. Códigos: A = Sim; B = Não; nas edições de 2001 a 2002 (coluna Q6_4 da fonte), Mora com esposa / marido / companheiro(a). Códigos: A = Sim; B = Não. Como o motor ignora a pontuação ao casar cabeçalhos, os cabeçalhos com e sem sublinhado são a mesma coluna do contrato."
+descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 1998 a 2009, A escola deve oferecer horário flexível para o aluno que trabalha. Códigos: A = Sim; B = Não."
 
 [[coluna]]
 nome = "resposta_questao_ate_2010_065"
-nome_na_fonte = ["Q65", "Q6_5"]
+nome_na_fonte = ["Q65"]
 tipo = "string"
-descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 1998 a 2009, A escola deve oferecer menor carga de trabalho ou de tarefas extraclasse para o aluno que trabalha. Códigos: A = Sim; B = Não; nas edições de 2001 a 2002 (coluna Q6_5 da fonte), Mora com filho(s). Códigos: A = Sim; B = Não. Como o motor ignora a pontuação ao casar cabeçalhos, os cabeçalhos com e sem sublinhado são a mesma coluna do contrato."
+descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 1998 a 2009, A escola deve oferecer menor carga de trabalho ou de tarefas extraclasse para o aluno que trabalha. Códigos: A = Sim; B = Não."
 
 [[coluna]]
 nome = "resposta_questao_ate_2010_066"
-nome_na_fonte = ["Q66", "Q6_6"]
+nome_na_fonte = ["Q66"]
 tipo = "string"
-descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 1998 a 2009, A escola deve oferecer programa de recuperação de notas para o aluno que trabalha. Códigos: A = Sim; B = Não; nas edições de 2001 a 2002 (coluna Q6_6 da fonte), Mora com irmão(s). Códigos: A = Sim; B = Não. Como o motor ignora a pontuação ao casar cabeçalhos, os cabeçalhos com e sem sublinhado são a mesma coluna do contrato."
+descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 1998 a 2009, A escola deve oferecer programa de recuperação de notas para o aluno que trabalha. Códigos: A = Sim; B = Não; na edição de 2002 (coluna Q66 da fonte), A principal decisão que vai tomar quando concluir o ensino médio (2º grau). Códigos: A = Já conclui o ensino médio (2º Grau); B = Prestar vestibular e continuar os estudos no ensino superior; C = Procurar um emprego; D = Prestar vestibular e continuar a trabalhar; E = Fazer curso(s) profissionalizante(s) e me preparar para o trabalho; F = Trabalhar por conta própria / trabalhar em negócio da família; G = Ainda não decidiu; H = Outro plano."
 
 [[coluna]]
 nome = "resposta_questao_ate_2010_067"
-nome_na_fonte = ["Q67", "Q6_7"]
+nome_na_fonte = ["Q67"]
 tipo = "string"
-descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 1998 a 2009, A escola deve oferecer abono de faltas para o aluno que trabalha. Códigos: A = Sim; B = Não; nas edições de 2001 a 2002 (coluna Q6_7 da fonte), Mora com outro(s) parente(s). Códigos: A = Sim; B = Não. Como o motor ignora a pontuação ao casar cabeçalhos, os cabeçalhos com e sem sublinhado são a mesma coluna do contrato."
+descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 1998 a 2009, A escola deve oferecer abono de faltas para o aluno que trabalha. Códigos: A = Sim; B = Não; na edição de 2001 (coluna Q67 da fonte), A principal decisão que vai tomar quando concluir o ensino médio (2º grau). Códigos: A = Já conclui o ensino médio (2º Grau); B = Prestar vestibular e continuar os estudos no ensino superior; C = Procurar um emprego; D = Prestar vestibular e continuar a trabalhar; E = Fazer curso(s) profissionalizante(s) e me preparar para o trabalho; F = Trabalhar por conta própria / trabalhar em negócio da família; G = Outro plano; H = Ainda não decidiu; na edição de 2002 (coluna Q67 da fonte), E a médio prazo, daqui a uns 4 ou 5 anos já planejou o que gostaria que acontecesse. Códigos: A = Gostaria de ter um diploma universitário para conseguir um bom emprego; B = Gostaria de prestar um concurso e trabalhar no setor público; C = Gostaria de ganhar dinheiro em meu próprio negócio; D = Gostaria de ter um emprego; E = Não planejei; F = Outro plano."
 
 [[coluna]]
 nome = "resposta_questao_ate_2010_068"
-nome_na_fonte = ["Q68", "Q6_8"]
+nome_na_fonte = ["Q68"]
 tipo = "string"
-descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 1998 a 2009, A escola deve oferecer aulas mais dinâmicas, com didática diferenciada para o aluno que trabalha. Códigos: A = Sim; B = Não; nas edições de 2001 a 2002 (coluna Q6_8 da fonte), Mora com amigo(s) ou colega(s). Códigos: A = Sim; B = Não. Como o motor ignora a pontuação ao casar cabeçalhos, os cabeçalhos com e sem sublinhado são a mesma coluna do contrato."
+descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 1998 a 2009, A escola deve oferecer aulas mais dinâmicas, com didática diferenciada para o aluno que trabalha. Códigos: A = Sim; B = Não; na edição de 2001 (coluna Q68 da fonte), E a médio prazo, daqui a uns 4 ou 5 anos já planejou o que gostaria que acontecesse. Códigos: A = Gostaria de ter um diploma universitário para conseguir um bom emprego; B = Gostaria de prestar um concurso e trabalhar no setor público; C = Gostaria de ganhar dinheiro em meu próprio negócio; D = Gostaria de ter um emprego; E = Outro plano; F = Não planejei; na edição de 2002 (coluna Q68 da fonte), Que profissão escolheu seguir. Códigos: A = Ainda não escolhi; B = Profissão ligada às Engenharias / Ciências Tecnológicas; C = Profissão ligada às Ciências Humanas; D = Profissão ligada às Artes; E = Profissão ligadas às Ciências Biológicas e de Saúde; F = Professor(a) de Ensino Fundamental e Médio (1º e 2º graus); G = Não vou seguir nenhuma profissão."
 
 [[coluna]]
 nome = "resposta_questao_ate_2010_069"
@@ -3822,57 +3954,57 @@ descricao = "Acredita possuir algum preconceito contra pessoas sem religião. C�
 
 [[coluna]]
 nome = "resposta_questao_ate_2010_161"
-nome_na_fonte = ["Q16_1", "Q161"]
+nome_na_fonte = ["Q161"]
 tipo = "string"
-descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 2003 a 2009, Acredita possuir algum preconceito contra pessoas de outras cidades, do interior, da zona rural ou de outras regiões do país ou do exterior. Códigos: A = Sim; B = Não; nas edições de 2001 a 2002 (coluna Q16_1 da fonte), Tem TV em cores e quantas. Códigos: A = 1; B = 2; C = 3; D = 4; E = 5 ou +; F = Não há. Como o motor ignora a pontuação ao casar cabeçalhos, os cabeçalhos com e sem sublinhado são a mesma coluna do contrato."
+descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 2003 a 2009, Acredita possuir algum preconceito contra pessoas de outras cidades, do interior, da zona rural ou de outras regiões do país ou do exterior. Códigos: A = Sim; B = Não."
 
 [[coluna]]
 nome = "resposta_questao_ate_2010_162"
-nome_na_fonte = ["Q16_2", "Q162"]
+nome_na_fonte = ["Q162"]
 tipo = "string"
-descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 2003 a 2009, Acredita possuir algum preconceito contra pessoas idosas. Códigos: A = Sim; B = Não; nas edições de 2001 a 2002 (coluna Q16_2 da fonte), Tem Videocassete e/ou DVD e quantos. Códigos: A = 1; B = 2; C = 3; D = 4; E = 5 ou +; F = Não há. Como o motor ignora a pontuação ao casar cabeçalhos, os cabeçalhos com e sem sublinhado são a mesma coluna do contrato."
+descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 2003 a 2009, Acredita possuir algum preconceito contra pessoas idosas. Códigos: A = Sim; B = Não."
 
 [[coluna]]
 nome = "resposta_questao_ate_2010_163"
-nome_na_fonte = ["Q16_3", "Q163"]
+nome_na_fonte = ["Q163"]
 tipo = "string"
-descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 2003 a 2009, Acredita possuir algum preconceito contra pessoas com deficiência física ou mental. Códigos: A = Sim; B = Não; nas edições de 2001 a 2002 (coluna Q16_3 da fonte), Tem Rádio e quantos. Códigos: A = 1; B = 2; C = 3; D = 4; E = 5 ou +; F = Não há. Como o motor ignora a pontuação ao casar cabeçalhos, os cabeçalhos com e sem sublinhado são a mesma coluna do contrato."
+descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 2003 a 2009, Acredita possuir algum preconceito contra pessoas com deficiência física ou mental. Códigos: A = Sim; B = Não."
 
 [[coluna]]
 nome = "resposta_questao_ate_2010_164"
-nome_na_fonte = ["Q16_4", "Q164"]
+nome_na_fonte = ["Q164"]
 tipo = "string"
-descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 2003 a 2009, Acredita possuir algum preconceito contra pessoas muito gordas ou muito magras. Códigos: A = Sim; B = Não; nas edições de 2001 a 2002 (coluna Q16_4 da fonte), Tem Microcomputador e quantos. Códigos: A = 1; B = 2; C = 3; D = 4; E = 5 ou +; F = Não há. Como o motor ignora a pontuação ao casar cabeçalhos, os cabeçalhos com e sem sublinhado são a mesma coluna do contrato."
+descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 2003 a 2009, Acredita possuir algum preconceito contra pessoas muito gordas ou muito magras. Códigos: A = Sim; B = Não."
 
 [[coluna]]
 nome = "resposta_questao_ate_2010_165"
-nome_na_fonte = ["Q16_5", "Q165"]
+nome_na_fonte = ["Q165"]
 tipo = "string"
-descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 2003 a 2009, Acredita possuir algum preconceito contra moradores(as) de favela ou de periferia. Códigos: A = Sim; B = Não; nas edições de 2001 a 2002 (coluna Q16_5 da fonte), Tem Automóvel e quantos. Códigos: A = 1; B = 2; C = 3; D = 4; E = 5 ou +; F = Não há. Como o motor ignora a pontuação ao casar cabeçalhos, os cabeçalhos com e sem sublinhado são a mesma coluna do contrato."
+descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 2003 a 2009, Acredita possuir algum preconceito contra moradores(as) de favela ou de periferia. Códigos: A = Sim; B = Não."
 
 [[coluna]]
 nome = "resposta_questao_ate_2010_166"
-nome_na_fonte = ["Q16_6", "Q166"]
+nome_na_fonte = ["Q166"]
 tipo = "string"
-descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 2003 a 2009, Acredita possuir algum preconceito contra meninos(as) em situação de rua. Códigos: A = Sim; B = Não; nas edições de 2001 a 2002 (coluna Q16_6 da fonte), Tem Máquina de lavar roupa e quantos. Códigos: A = 1; B = 2; C = 3; D = 4; E = 5 ou +; F = Não há. Como o motor ignora a pontuação ao casar cabeçalhos, os cabeçalhos com e sem sublinhado são a mesma coluna do contrato."
+descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 2003 a 2009, Acredita possuir algum preconceito contra meninos(as) em situação de rua. Códigos: A = Sim; B = Não."
 
 [[coluna]]
 nome = "resposta_questao_ate_2010_167"
-nome_na_fonte = ["Q16_7", "Q167"]
+nome_na_fonte = ["Q167"]
 tipo = "string"
-descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 2003 a 2009, Acredita possuir algum preconceito contra jovens infratores(as) / jovens em conflito com a lei. Códigos: A = Sim; B = Não; nas edições de 2001 a 2002 (coluna Q16_7 da fonte), Aspirador de pó. Códigos: A = 1; B = 2; C = 3; D = 4; E = 5 ou +; F = Não há. Como o motor ignora a pontuação ao casar cabeçalhos, os cabeçalhos com e sem sublinhado são a mesma coluna do contrato."
+descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 2003 a 2009, Acredita possuir algum preconceito contra jovens infratores(as) / jovens em conflito com a lei. Códigos: A = Sim; B = Não."
 
 [[coluna]]
 nome = "resposta_questao_ate_2010_168"
-nome_na_fonte = ["Q16_8", "Q168"]
+nome_na_fonte = ["Q168"]
 tipo = "string"
-descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 2003 a 2009, Acredita possuir algum preconceito contra usuários(as) de drogas. Códigos: A = Sim; B = Não; nas edições de 2001 a 2002 (coluna Q16_8 da fonte), Geladeira. Códigos: A = 1; B = 2; C = 3; D = 4; E = 5 ou +; F = Não há. Como o motor ignora a pontuação ao casar cabeçalhos, os cabeçalhos com e sem sublinhado são a mesma coluna do contrato."
+descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 2003 a 2009, Acredita possuir algum preconceito contra usuários(as) de drogas. Códigos: A = Sim; B = Não."
 
 [[coluna]]
 nome = "resposta_questao_ate_2010_169"
-nome_na_fonte = ["Q16_9", "Q169"]
+nome_na_fonte = ["Q169"]
 tipo = "string"
-descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 2003 a 2009, Já sofreu discriminação econômica. Códigos: A = Sim; B = Não; nas edições de 2001 a 2002 (coluna Q16_9 da fonte), Freezer. Códigos: A = 1; B = 2; C = 3; D = 4; E = 5 ou +; F = Não há. Como o motor ignora a pontuação ao casar cabeçalhos, os cabeçalhos com e sem sublinhado são a mesma coluna do contrato."
+descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 2003 a 2009, Já sofreu discriminação econômica. Códigos: A = Sim; B = Não."
 
 [[coluna]]
 nome = "resposta_questao_ate_2010_170"
@@ -3882,33 +4014,33 @@ descricao = "Já sofreu discriminação étnica, racial ou de cor. Códigos: A =
 
 [[coluna]]
 nome = "resposta_questao_ate_2010_171"
-nome_na_fonte = ["Q17_1", "Q171"]
+nome_na_fonte = ["Q171"]
 tipo = "string"
-descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 2003 a 2009, Já sofreu discriminação de gênero (ou por ser mulher ou por ser homem). Códigos: A = Sim; B = Não; nas edições de 2001 a 2002 (coluna Q17_1 da fonte), Tem casa própria. Códigos: A = Sim; B = Não. Como o motor ignora a pontuação ao casar cabeçalhos, os cabeçalhos com e sem sublinhado são a mesma coluna do contrato."
+descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 2003 a 2009, Já sofreu discriminação de gênero (ou por ser mulher ou por ser homem). Códigos: A = Sim; B = Não."
 
 [[coluna]]
 nome = "resposta_questao_ate_2010_172"
-nome_na_fonte = ["Q17_2", "Q172"]
+nome_na_fonte = ["Q172"]
 tipo = "string"
-descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 2003 a 2009, Já sofreu discriminação por ser ou ter sido identificado como homossexual (gay, lésbica, bissexual, travesti ou transexual. Códigos: A = Sim; B = Não; nas edições de 2001 a 2002 (coluna Q17_2 da fonte), Se a casa é em rua calçada ou asfaltada. Códigos: A = Sim; B = Não. Como o motor ignora a pontuação ao casar cabeçalhos, os cabeçalhos com e sem sublinhado são a mesma coluna do contrato."
+descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 2003 a 2009, Já sofreu discriminação por ser ou ter sido identificado como homossexual (gay, lésbica, bissexual, travesti ou transexual. Códigos: A = Sim; B = Não."
 
 [[coluna]]
 nome = "resposta_questao_ate_2010_173"
-nome_na_fonte = ["Q17_3", "Q173"]
+nome_na_fonte = ["Q173"]
 tipo = "string"
-descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 2003 a 2009, Já sofreu discriminação religiosa. Códigos: A = Sim; B = Não; nas edições de 2001 a 2002 (coluna Q17_3 da fonte), Se a casa tem água corrente de torneira. Códigos: A = Sim; B = Não. Como o motor ignora a pontuação ao casar cabeçalhos, os cabeçalhos com e sem sublinhado são a mesma coluna do contrato."
+descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 2003 a 2009, Já sofreu discriminação religiosa. Códigos: A = Sim; B = Não."
 
 [[coluna]]
 nome = "resposta_questao_ate_2010_174"
-nome_na_fonte = ["Q17_4", "Q174"]
+nome_na_fonte = ["Q174"]
 tipo = "string"
-descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 2003 a 2009, Já sofreu discriminação por não ter religião. Códigos: A = Sim; B = Não; nas edições de 2001 a 2002 (coluna Q17_4 da fonte), Se a casa tem eletricidade. Códigos: A = Sim; B = Não. Como o motor ignora a pontuação ao casar cabeçalhos, os cabeçalhos com e sem sublinhado são a mesma coluna do contrato."
+descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 2003 a 2009, Já sofreu discriminação por não ter religião. Códigos: A = Sim; B = Não."
 
 [[coluna]]
 nome = "resposta_questao_ate_2010_175"
-nome_na_fonte = ["Q17_5", "Q175"]
+nome_na_fonte = ["Q175"]
 tipo = "string"
-descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 2003 a 2009, Já sofreu discriminação por causa do local de seu nascimento (em outra cidade, no interior, em outra região, no exterior, etc.). Códigos: A = Sim; B = Não; nas edições de 2001 a 2002 (coluna Q17_5 da fonte), Tem empregada doméstica. Códigos: A = Sim; B = Não. Como o motor ignora a pontuação ao casar cabeçalhos, os cabeçalhos com e sem sublinhado são a mesma coluna do contrato."
+descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 2003 a 2009, Já sofreu discriminação por causa do local de seu nascimento (em outra cidade, no interior, em outra região, no exterior, etc.). Códigos: A = Sim; B = Não."
 
 [[coluna]]
 nome = "resposta_questao_ate_2010_176"

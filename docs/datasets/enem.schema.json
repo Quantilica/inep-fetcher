@@ -1,7 +1,7 @@
 {
   "fonte": "inep",
   "dataset": "enem",
-  "gerado_em": "2026-12-18T08:54:37+00:00",
+  "gerado_em": "2026-12-19T01:45:51+00:00",
   "particoes": [
     "ano"
   ],
@@ -3248,6 +3248,182 @@
     },
     {
       "nome": "resposta_questao_2001_2002_73_6",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2001",
+      "periodo_fim": "2002"
+    },
+    {
+      "nome": "resposta_questao_2001_2002_6_1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2001",
+      "periodo_fim": "2002"
+    },
+    {
+      "nome": "resposta_questao_2001_2002_6_2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2001",
+      "periodo_fim": "2002"
+    },
+    {
+      "nome": "resposta_questao_2001_2002_6_3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2001",
+      "periodo_fim": "2002"
+    },
+    {
+      "nome": "resposta_questao_2001_2002_6_4",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2001",
+      "periodo_fim": "2002"
+    },
+    {
+      "nome": "resposta_questao_2001_2002_6_5",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2001",
+      "periodo_fim": "2002"
+    },
+    {
+      "nome": "resposta_questao_2001_2002_6_6",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2001",
+      "periodo_fim": "2002"
+    },
+    {
+      "nome": "resposta_questao_2001_2002_6_7",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2001",
+      "periodo_fim": "2002"
+    },
+    {
+      "nome": "resposta_questao_2001_2002_6_8",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2001",
+      "periodo_fim": "2002"
+    },
+    {
+      "nome": "resposta_questao_2001_2002_16_1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2001",
+      "periodo_fim": "2002"
+    },
+    {
+      "nome": "resposta_questao_2001_2002_16_2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2001",
+      "periodo_fim": "2002"
+    },
+    {
+      "nome": "resposta_questao_2001_2002_16_3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2001",
+      "periodo_fim": "2002"
+    },
+    {
+      "nome": "resposta_questao_2001_2002_16_4",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2001",
+      "periodo_fim": "2002"
+    },
+    {
+      "nome": "resposta_questao_2001_2002_16_5",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2001",
+      "periodo_fim": "2002"
+    },
+    {
+      "nome": "resposta_questao_2001_2002_16_6",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2001",
+      "periodo_fim": "2002"
+    },
+    {
+      "nome": "resposta_questao_2001_2002_16_7",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2001",
+      "periodo_fim": "2002"
+    },
+    {
+      "nome": "resposta_questao_2001_2002_16_8",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2001",
+      "periodo_fim": "2002"
+    },
+    {
+      "nome": "resposta_questao_2001_2002_16_9",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2001",
+      "periodo_fim": "2002"
+    },
+    {
+      "nome": "resposta_questao_2001_2002_17_1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2001",
+      "periodo_fim": "2002"
+    },
+    {
+      "nome": "resposta_questao_2001_2002_17_2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2001",
+      "periodo_fim": "2002"
+    },
+    {
+      "nome": "resposta_questao_2001_2002_17_3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2001",
+      "periodo_fim": "2002"
+    },
+    {
+      "nome": "resposta_questao_2001_2002_17_4",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2001",
+      "periodo_fim": "2002"
+    },
+    {
+      "nome": "resposta_questao_2001_2002_17_5",
       "tipos": [
         "string"
       ],
