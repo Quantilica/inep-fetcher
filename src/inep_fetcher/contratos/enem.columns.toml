@@ -3,7 +3,7 @@
 
 [dataset]
 id = "enem"
-contract_version = 3
+contract_version = 4
 colunas_extras = "erro"
 
 [[coluna]]
@@ -2270,85 +2270,85 @@ descricao = "Os(as) professores(as) são autoritários(as), rígidos(as), abusam
 nome = "resposta_questao_2001_2002_48_1"
 nome_na_fonte = ["Q48_1"]
 tipo = "string"
-descricao = "Avaliação sobre a escola quanto a liberdade de expressar a idéias. Códigos: 1 2 3 4 5 6 7 8 9 10 = Nota."
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q48_1 da fonte); o enunciado muda entre as edições e os códigos de resposta não se comparam. Em 2001: Na escola o candidato do ENEM, viu ao menos uma vez algum aluno usando drogas. Códigos: A = Já viu; B = Nunca viu. Em 2002: Avaliação sobre a escola quanto a liberdade de expressar a idéias. Códigos: 1 2 3 4 5 6 7 8 9 10 = Nota."
 
 [[coluna]]
 nome = "resposta_questao_2001_2002_48_2"
 nome_na_fonte = ["Q48_2"]
 tipo = "string"
-descricao = "Avaliação sobre a escola quanto o respeito aos alunos. Códigos: 1 2 3 4 5 6 7 8 9 10 = Nota."
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q48_2 da fonte); o enunciado muda entre as edições e os códigos de resposta não se comparam. Em 2001: Na escola o candidato do ENEM, viu ao menos uma vez brigas de 'gangs' ou grupos. Códigos: A = Já viu; B = Nunca viu. Em 2002: Avaliação sobre a escola quanto o respeito aos alunos. Códigos: 1 2 3 4 5 6 7 8 9 10 = Nota."
 
 [[coluna]]
 nome = "resposta_questao_2001_2002_48_3"
 nome_na_fonte = ["Q48_3"]
 tipo = "string"
-descricao = "Avaliação sobre a escola quanto a amizade e respeito entre alunos(as) e funcionários(as). Códigos: 1 2 3 4 5 6 7 8 9 10 = Nota."
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q48_3 da fonte); o enunciado muda entre as edições e os códigos de resposta não se comparam. Em 2001: Na escola o candidato do ENEM, viu ao menos uma vez alguém vendendo drogas (maconha, 'crack', etc). Códigos: A = Já viu; B = Nunca viu. Em 2002: Avaliação sobre a escola quanto a amizade e respeito entre alunos(as) e funcionários(as). Códigos: 1 2 3 4 5 6 7 8 9 10 = Nota."
 
 [[coluna]]
 nome = "resposta_questao_2001_2002_48_4"
 nome_na_fonte = ["Q48_4"]
 tipo = "string"
-descricao = "Avaliação sobre a escola quanto a levar em conta suas opiniões. Códigos: 1 2 3 4 5 6 7 8 9 10 = Nota."
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q48_4 da fonte); o enunciado muda entre as edições e os códigos de resposta não se comparam. Em 2001: Na escola o candidato do ENEM, viu ao menos uma vez alunos violento, alunos armados. Códigos: A = Já viu; B = Nunca viu. Em 2002: Avaliação sobre a escola quanto a levar em conta suas opiniões. Códigos: 1 2 3 4 5 6 7 8 9 10 = Nota."
 
 [[coluna]]
 nome = "resposta_questao_2001_2002_59_1"
 nome_na_fonte = ["Q59_1"]
 tipo = "string"
-descricao = "Qual dos pontos o candidato valoriza em 1º lugar no momento. Códigos: A = Amizade; B = Sinceridade; C = Honestidade; D = Igualdade; E = Solidariedade."
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q59_1 da fonte); o enunciado muda entre as edições e os códigos de resposta não se comparam. Em 2001: Participa de um Grêmio estudantil. Códigos: A = Sim; B = Não. Em 2002 essa pergunta está na coluna Q57_1. Em 2002: Qual dos pontos o candidato valoriza em 1º lugar no momento. Códigos: A = Amizade; B = Sinceridade; C = Honestidade; D = Igualdade; E = Solidariedade."
 
 [[coluna]]
 nome = "resposta_questao_2001_2002_59_2"
 nome_na_fonte = ["Q59_2"]
 tipo = "string"
-descricao = "Qual dos pontos o candidato valoriza em 2º lugar no momento. Códigos: A = Amizade; B = Sinceridade; C = Honestidade; D = Igualdade; E = Solidariedade."
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q59_2 da fonte); o enunciado muda entre as edições e os códigos de resposta não se comparam. Em 2001: Participa de um Sindicato ou Associação Profissional. Códigos: A = Sim; B = Não. Em 2002 essa pergunta está na coluna Q57_2. Em 2002: Qual dos pontos o candidato valoriza em 2º lugar no momento. Códigos: A = Amizade; B = Sinceridade; C = Honestidade; D = Igualdade; E = Solidariedade."
 
 [[coluna]]
 nome = "resposta_questao_2001_2002_60_1"
 nome_na_fonte = ["Q60_1"]
 tipo = "string"
-descricao = "Qual dos pontos o candidato valoriza em 1º lugar no momento. Códigos: A = Lealdade; B = Ética; C = Liberdade; D = Independência; E = Justiça; F = Deus/minha religião."
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q60_1 da fonte); o enunciado muda entre as edições e os códigos de resposta não se comparam. Em 2001: O quanto você se interessa pela política nacional, o papel dos(as) deputados(as) e senadores(as), o Presidente da República, etc. Códigos: A = Muito; B = Pouco; C = Não me interesso. Em 2002 essa pergunta está na coluna Q58_1. Em 2002: Qual dos pontos o candidato valoriza em 1º lugar no momento. Códigos: A = Lealdade; B = Ética; C = Liberdade; D = Independência; E = Justiça; F = Deus/minha religião."
 
 [[coluna]]
 nome = "resposta_questao_2001_2002_60_2"
 nome_na_fonte = ["Q60_2"]
 tipo = "string"
-descricao = "Qual dos pontos o candidato valoriza em 2º lugar no momento. Códigos: A = Lealdade; B = Ética; C = Liberdade; D = Independência; E = Justiça; F = Deus/minha religião."
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q60_2 da fonte); o enunciado muda entre as edições e os códigos de resposta não se comparam. Em 2001: O quanto você se interessa pela política dos outros países. Códigos: A = Muito; B = Pouco; C = Não me interesso. Em 2002 essa pergunta está na coluna Q58_2. Em 2002: Qual dos pontos o candidato valoriza em 2º lugar no momento. Códigos: A = Lealdade; B = Ética; C = Liberdade; D = Independência; E = Justiça; F = Deus/minha religião."
 
 [[coluna]]
 nome = "resposta_questao_2001_2002_61_1"
 nome_na_fonte = ["Q61_1"]
 tipo = "string"
-descricao = "Qual dos pontos o candidato valoriza em 1º lugar no momento. Códigos: A = Trabalho / profissão; B = Família; C = Estudos / aprender coisas novas / ter cultura; D = Diversão / tempo livre; E = Namorado(a) / companheiro(a); F = Dinheiro; G = Segurança material."
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q61_1 da fonte); os códigos de resposta mudam entre as edições. Em 2001: Qual dos pontos o candidato valoriza em 1º lugar no momento. Códigos: A = Amizade; B = Sinceridade; C = Liberdade; D = Lealdade; E = Honestidade; F = Igualdade; G = Solidariedade; H = Ética; I = Independência; J = Justiça; K = Deus/minha religião; L = Não valorizo nenhum desses pontos. Em 2002: Qual dos pontos o candidato valoriza em 1º lugar no momento. Códigos: A = Trabalho / profissão; B = Família; C = Estudos / aprender coisas novas / ter cultura; D = Diversão / tempo livre; E = Namorado(a) / companheiro(a); F = Dinheiro; G = Segurança material."
 
 [[coluna]]
 nome = "resposta_questao_2001_2002_61_2"
 nome_na_fonte = ["Q61_2"]
 tipo = "string"
-descricao = "Qual dos pontos o candidato valoriza em 2º lugar no momento. Códigos: A = Trabalho / profissão; B = Família; C = Estudos / aprender coisas novas / ter cultura; D = Diversão / tempo livre; E = Namorado(a) / companheiro(a); F = Dinheiro; G = Segurança material."
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q61_2 da fonte); os códigos de resposta mudam entre as edições. Em 2001: Qual dos pontos o candidato valoriza em 2º lugar no momento. Códigos: A = Amizade; B = Sinceridade; C = Liberdade; D = Lealdade; E = Honestidade; F = Igualdade; G = Solidariedade; H = Ética; I = Independência; J = Justiça; K = Deus/minha religião; L = Não valorizo nenhum desses pontos. Em 2002: Qual dos pontos o candidato valoriza em 2º lugar no momento. Códigos: A = Trabalho / profissão; B = Família; C = Estudos / aprender coisas novas / ter cultura; D = Diversão / tempo livre; E = Namorado(a) / companheiro(a); F = Dinheiro; G = Segurança material."
 
 [[coluna]]
 nome = "resposta_questao_2001_2002_62_1"
 nome_na_fonte = ["Q62_1"]
 tipo = "string"
-descricao = "O que mais preocupa o candidato em 1º lugar no momento. Códigos: A = Conseguir trabalho / emprego; B = Meu futuro em geral; C = Terminar meus estudos / os exames / provas; D = Dinheiro; E = Estar bem com meus amigos; F = Conseguir entrar na faculdade / universidade; G = A falta de liberdade, a dependência de minha família; … (lista completa no dicionário da fonte)."
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q62_1 da fonte); o enunciado muda entre as edições e os códigos de resposta não se comparam. Em 2001: Qual dos pontos o candidato valoriza em 1º lugar no momento. Códigos: A = Trabalho / profissão; B = Família; C = Estudos / aprender coisas novas / ter cultura; D = Diversão / tempo livre; E = Namorado(a) / companheiro(a); F = Dinheiro; G = Segurança material; H = Não valorizo nenhum desses pontos. Em 2002: O que mais preocupa o candidato em 1º lugar no momento. Códigos: A = Conseguir trabalho / emprego; B = Meu futuro em geral; C = Terminar meus estudos / os exames / provas; D = Dinheiro; E = Estar bem com meus amigos; F = Conseguir entrar na faculdade / universidade; G = A falta de liberdade, a dependência de minha família; H = Casar / constituir família / ter filhos."
 
 [[coluna]]
 nome = "resposta_questao_2001_2002_62_2"
 nome_na_fonte = ["Q62_2"]
 tipo = "string"
-descricao = "O que mais preocupa o candidato em 2º lugar no momento. Códigos: A = Conseguir trabalho / emprego; B = Meu futuro em geral; C = Terminar meus estudos / os exames / provas; D = Dinheiro; E = Estar bem com meus amigos; F = Conseguir entrar na faculdade / universidade; G = A falta de liberdade, a dependência de minha família; … (lista completa no dicionário da fonte)."
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q62_2 da fonte); o enunciado muda entre as edições e os códigos de resposta não se comparam. Em 2001: Qual dos pontos o candidato valoriza em 2º lugar no momento. Códigos: A = Trabalho / profissão; B = Família; C = Estudos / aprender coisas novas / ter cultura; D = Diversão / tempo livre; E = Namorado(a) / companheiro(a); F = Dinheiro; G = Segurança material; H = Não valorizo nenhum desses pontos. Em 2002: O que mais preocupa o candidato em 2º lugar no momento. Códigos: A = Conseguir trabalho / emprego; B = Meu futuro em geral; C = Terminar meus estudos / os exames / provas; D = Dinheiro; E = Estar bem com meus amigos; F = Conseguir entrar na faculdade / universidade; G = A falta de liberdade, a dependência de minha família; H = Casar / constituir família / ter filhos."
 
 [[coluna]]
 nome = "resposta_questao_2001_2002_63_1"
 nome_na_fonte = ["Q63_1"]
 tipo = "string"
-descricao = "O que mais preocupa o candidato em 1º lugar no momento. Códigos: A = O meio ambiente; B = A Aids e as doenças perigosas e sem cura; C = O racismo e o desrespeito às pessoas de outra raça ou religião; D = A pobreza, as favelas, os meninos de rua; E = As drogas e a violência; F = A situação do país."
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q63_1 da fonte); os códigos de resposta mudam entre as edições. Em 2001: O que mais preocupa o candidato em 1º lugar no momento. Códigos: A = Conseguir trabalho/ emprego; B = Meu futuro em geral; C = Terminar meus estudos/os exames/provas; D = Dinheiro; E = O meio ambiente; F = Conseguir entrar na faculdade/universidade; G = Estar bem com meus amigos; H = A falta de liberdade, a dependência de minha família; I = A Aids e as doenças perigosas e sem cura; J = O racismo e o desrespeito às pessoas de outra raça ou religião; K = Casar/constituir família/ter filhos; L = A pobreza, as favelas, os meninos de rua; M = A violência urbana; N = A situação do país. Em 2002: O que mais preocupa o candidato em 1º lugar no momento. Códigos: A = O meio ambiente; B = A Aids e as doenças perigosas e sem cura; C = O racismo e o desrespeito às pessoas de outra raça ou religião; D = A pobreza, as favelas, os meninos de rua; E = As drogas e a violência; F = A situação do país."
 
 [[coluna]]
 nome = "resposta_questao_2001_2002_63_2"
 nome_na_fonte = ["Q63_2"]
 tipo = "string"
-descricao = "O que mais preocupa o candidato em 2º lugar no momento. Códigos: A = O meio ambiente; B = A Aids e as doenças perigosas e sem cura; C = O racismo e o desrespeito às pessoas de outra raça ou religião; D = A pobreza, as favelas, os meninos de rua; E = As drogas e a violência; F = A situação do país."
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q63_2 da fonte); os códigos de resposta mudam entre as edições. Em 2001: O que mais preocupa o candidato em 2º lugar no momento. Códigos: A = Conseguir trabalho/ emprego; B = Meu futuro em geral; C = Terminar meus estudos/os exames/provas; D = Dinheiro; E = O meio ambiente; F = Conseguir entrar na faculdade/universidade; G = Estar bem com meus amigos; H = A falta de liberdade, a dependência de minha família; I = A Aids e as doenças perigosas e sem cura; J = O racismo e o desrespeito às pessoas de outra raça ou religião; K = Casar/constituir família/ter filhos; L = A pobreza, as favelas, os meninos de rua; M = A violência urbana; N = A situação do país. Em 2002: O que mais preocupa o candidato em 2º lugar no momento. Códigos: A = O meio ambiente; B = A Aids e as doenças perigosas e sem cura; C = O racismo e o desrespeito às pessoas de outra raça ou religião; D = A pobreza, as favelas, os meninos de rua; E = As drogas e a violência; F = A situação do país."
 
 [[coluna]]
 nome = "resposta_questao_2001_2002_64_1"
@@ -2432,79 +2432,79 @@ descricao = "O uso de drogas e do álcool são duas das piores coisas do mundo d
 nome = "resposta_questao_2001_2002_65_1"
 nome_na_fonte = ["Q65_1"]
 tipo = "string"
-descricao = "É a primeira mais importante contribuição que obteve ao realizar o ensino médio(2º grau). Códigos: A = Obtenção de um certificado de conclusão de curso/ obtenção de um diploma; B = Formação básica necessária para obter um emprego melhor; C = Condições de melhorar minha posição no emprego atual; … (lista completa no dicionário da fonte)."
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q65_1 da fonte); o enunciado muda entre as edições e os códigos de resposta não se comparam. Em 2001: Escala de importância dada pelo candidato do ENEM em relação aos estudos. Códigos: 1 a 12 = Classificação. Em 2002: É a primeira mais importante contribuição que obteve ao realizar o ensino médio(2º grau). Códigos: A = Obtenção de um certificado de conclusão de curso/ obtenção de um diploma; B = Formação básica necessária para obter um emprego melhor; C = Condições de melhorar minha posição no emprego atual; D = Obtenção de cultura geral / ampliação de minha formação pessoal; E = Formação básica necessária para continuar os estudos em uma universidade / faculdade; F = Fazer muitos amigos / conhecer várias pessoas; G = Atender à expectativa de meus pais sobre meus estudos."
 
 [[coluna]]
 nome = "resposta_questao_2001_2002_65_2"
 nome_na_fonte = ["Q65_2"]
 tipo = "string"
-descricao = "É a segunda mais importante contribuição que obteve ao realizar o ensino médio(2º grau). Códigos: A = Obtenção de um certificado de conclusão de curso/ obtenção de um diploma; B = Formação básica necessária para obter um emprego melhor; C = Condições de melhorar minha posição no emprego atual; … (lista completa no dicionário da fonte)."
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q65_2 da fonte); o enunciado muda entre as edições e os códigos de resposta não se comparam. Em 2001: Escala de importância dada pelo candidato do ENEM em relação ao trabalho. Códigos: 1 a 12 = Classificação. Em 2002: É a segunda mais importante contribuição que obteve ao realizar o ensino médio(2º grau). Códigos: A = Obtenção de um certificado de conclusão de curso/ obtenção de um diploma; B = Formação básica necessária para obter um emprego melhor; C = Condições de melhorar minha posição no emprego atual; D = Obtenção de cultura geral / ampliação de minha formação pessoal; E = Formação básica necessária para continuar os estudos em uma universidade / faculdade; F = Fazer muitos amigos / conhecer várias pessoas; G = Atender à expectativa de meus pais sobre meus estudos."
 
 [[coluna]]
 nome = "resposta_questao_2001_2002_65_3"
 nome_na_fonte = ["Q65_3"]
 tipo = "string"
-descricao = "É a terceira mais importante contribuição que obteve ao realizar o ensino médio(2º grau). Códigos: A = Obtenção de um certificado de conclusão de curso/ obtenção de um diploma; B = Formação básica necessária para obter um emprego melhor; C = Condições de melhorar minha posição no emprego atual; … (lista completa no dicionário da fonte)."
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q65_3 da fonte); o enunciado muda entre as edições e os códigos de resposta não se comparam. Em 2001: Escala de importância dada pelo candidato do ENEM em relação a conviver com amigos. Códigos: 1 a 12 = Classificação. Em 2002: É a terceira mais importante contribuição que obteve ao realizar o ensino médio(2º grau). Códigos: A = Obtenção de um certificado de conclusão de curso/ obtenção de um diploma; B = Formação básica necessária para obter um emprego melhor; C = Condições de melhorar minha posição no emprego atual; D = Obtenção de cultura geral / ampliação de minha formação pessoal; E = Formação básica necessária para continuar os estudos em uma universidade / faculdade; F = Fazer muitos amigos / conhecer várias pessoas; G = Atender à expectativa de meus pais sobre meus estudos."
 
 [[coluna]]
 nome = "resposta_questao_2001_2002_71_1"
 nome_na_fonte = ["Q71_1"]
 tipo = "string"
-descricao = "Está freqüentando um curso profissionalizante. Códigos: A = Sim; B = Não."
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q71_1 da fonte); o enunciado muda entre as edições e os códigos de resposta não se comparam. Em 2001: O candidato do ENEM vai prestar vestibular em universidade / faculdade pública federal. Códigos: A = Sim; B = Não. Em 2002: Está freqüentando um curso profissionalizante. Códigos: A = Sim; B = Não. Em 2001 essa pergunta está na coluna Q73_1."
 
 [[coluna]]
 nome = "resposta_questao_2001_2002_71_2"
 nome_na_fonte = ["Q71_2"]
 tipo = "string"
-descricao = "Está freqüentando um curso preparatório para vestibular. Códigos: A = Sim; B = Não."
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q71_2 da fonte); o enunciado muda entre as edições e os códigos de resposta não se comparam. Em 2001: O candidato do ENEM vai prestar vestibular em universidade / faculdade pública estadual?. Códigos: A = Sim; B = Não. Em 2002: Está freqüentando um curso preparatório para vestibular. Códigos: A = Sim; B = Não. Em 2001 essa pergunta está na coluna Q73_2."
 
 [[coluna]]
 nome = "resposta_questao_2001_2002_71_3"
 nome_na_fonte = ["Q71_3"]
 tipo = "string"
-descricao = "Está freqüentando um curso superior. Códigos: A = Sim; B = Não."
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q71_3 da fonte); o enunciado muda entre as edições e os códigos de resposta não se comparam. Em 2001: O candidato do ENEM vai prestar vestibular em universidade / faculdade pública municipal?. Códigos: A = Sim; B = Não. Em 2002: Está freqüentando um curso superior. Códigos: A = Sim; B = Não. Em 2001 essa pergunta está na coluna Q73_3."
 
 [[coluna]]
 nome = "resposta_questao_2001_2002_71_4"
 nome_na_fonte = ["Q71_4"]
 tipo = "string"
-descricao = "Está freqüentando um curso de língua estrangeira. Códigos: A = Sim; B = Não."
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q71_4 da fonte); o enunciado muda entre as edições e os códigos de resposta não se comparam. Em 2001: O candidato do ENEM vai prestar vestibular em universidade / faculdade privada?. Códigos: A = Sim; B = Não. Em 2002: Está freqüentando um curso de língua estrangeira. Códigos: A = Sim; B = Não. Em 2001 essa pergunta está na coluna Q73_4."
 
 [[coluna]]
 nome = "resposta_questao_2001_2002_73_1"
 nome_na_fonte = ["Q73_1"]
 tipo = "string"
-descricao = "O curso profissionalizante fez mais falta para minha vida, depois que terminei o ensino médio. Códigos: A = Sim; B = Não."
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q73_1 da fonte); o enunciado muda entre as edições e os códigos de resposta não se comparam. Em 2001: Está freqüentando um curso profissionalizante. Códigos: A = Sim; B = Não. Em 2002 essa pergunta está na coluna Q71_1. Em 2002: O curso profissionalizante fez mais falta para minha vida, depois que terminei o ensino médio. Códigos: A = Sim; B = Não. Em 2001 essa pergunta está na coluna Q75_1."
 
 [[coluna]]
 nome = "resposta_questao_2001_2002_73_2"
 nome_na_fonte = ["Q73_2"]
 tipo = "string"
-descricao = "O curso preparatório para vestibular fez mais falta para minha vida, depois que terminei o ensino médio. Códigos: A = Sim; B = Não."
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q73_2 da fonte); o enunciado muda entre as edições e os códigos de resposta não se comparam. Em 2001: Está freqüentando um curso preparatório para vestibular. Códigos: A = Sim; B = Não. Em 2002 essa pergunta está na coluna Q71_2. Em 2002: O curso preparatório para vestibular fez mais falta para minha vida, depois que terminei o ensino médio. Códigos: A = Sim; B = Não. Em 2001 essa pergunta está na coluna Q75_2."
 
 [[coluna]]
 nome = "resposta_questao_2001_2002_73_3"
 nome_na_fonte = ["Q73_3"]
 tipo = "string"
-descricao = "O curso superior fez mais falta para minha vida, depois que terminei o ensino médio. Códigos: A = Sim; B = Não."
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q73_3 da fonte); o enunciado muda entre as edições e os códigos de resposta não se comparam. Em 2001: Está freqüentando um curso superior. Códigos: A = Sim; B = Não. Em 2002 essa pergunta está na coluna Q71_3. Em 2002: O curso superior fez mais falta para minha vida, depois que terminei o ensino médio. Códigos: A = Sim; B = Não. Em 2001 essa pergunta está na coluna Q75_3."
 
 [[coluna]]
 nome = "resposta_questao_2001_2002_73_4"
 nome_na_fonte = ["Q73_4"]
 tipo = "string"
-descricao = "O curso de língua estrangeira fez mais falta para minha vida, depois que terminei o ensino médio. Códigos: A = Sim; B = Não."
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q73_4 da fonte); o enunciado muda entre as edições e os códigos de resposta não se comparam. Em 2001: Está freqüentando um curso de língua estrangeira. Códigos: A = Sim; B = Não. Em 2002 essa pergunta está na coluna Q71_4. Em 2002: O curso de língua estrangeira fez mais falta para minha vida, depois que terminei o ensino médio. Códigos: A = Sim; B = Não. Em 2001 essa pergunta está na coluna Q75_4."
 
 [[coluna]]
 nome = "resposta_questao_2001_2002_73_5"
 nome_na_fonte = ["Q73_5"]
 tipo = "string"
-descricao = "O curso de computação ou informática fez mais falta para minha vida, depois que terminei o ensino médio. Códigos: A = Sim; B = Não."
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q73_5 da fonte); o enunciado muda entre as edições e os códigos de resposta não se comparam. Em 2001: Está freqüentando um curso de computação ou informática. Códigos: A = Sim; B = Não. Em 2002 essa pergunta está na coluna Q71_5. Em 2002: O curso de computação ou informática fez mais falta para minha vida, depois que terminei o ensino médio. Códigos: A = Sim; B = Não. Em 2001 essa pergunta está na coluna Q75_5."
 
 [[coluna]]
 nome = "resposta_questao_2001_2002_73_6"
 nome_na_fonte = ["Q73_6"]
 tipo = "string"
-descricao = "Outro curso fez mais falta para minha vida, depois que terminei o ensino médio. Códigos: A = Sim; B = Não."
+descricao = "Item do questionário socioeconômico das edições de 2001 e 2002 (coluna Q73_6 da fonte); o enunciado muda entre as edições e os códigos de resposta não se comparam. Em 2001: Está freqüentando outro curso. Códigos: A = Sim; B = Não. Em 2002 essa pergunta está na coluna Q71_6. Em 2002: Outro curso fez mais falta para minha vida, depois que terminei o ensino médio. Códigos: A = Sim; B = Não. Em 2001 essa pergunta está na coluna Q75_6."
 
 [[coluna]]
 nome = "resposta_questao_2001_2002_6_1"
@@ -3404,13 +3404,13 @@ descricao = "Item do questionário socioeconômico; o enunciado muda entre as ed
 nome = "resposta_questao_ate_2010_069"
 nome_na_fonte = ["Q69"]
 tipo = "string"
-descricao = "A escola deve oferecer aulas de revisão da matéria aos alunos interessados que trabalham. Códigos: A = Sim; B = Não."
+descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Na edição de 2009, A escola deve oferecer aulas de revisão da matéria aos alunos interessados que trabalham. Códigos: A = Sim; B = Não; na edição de 2001 (coluna Q69 da fonte), Que profissão escolheu seguir. Códigos: A = Ainda não escolhi; B = Profissão ligada às Engenharias / Ciências Tecnológicas; C = Profissão ligada às Ciências Humanas; D = Profissão ligada às Artes; E = Profissão ligadas às Ciências Biológicas e de Saúde; F = Professor(a) de Ensino Fundamental e Médio (1º e 2º graus); G = Não vou seguir nenhuma profissão. As demais edições de 1998 a 2008 trazem outras perguntas nesta posição (veja o dicionário de cada edição)."
 
 [[coluna]]
 nome = "resposta_questao_ate_2010_070"
 nome_na_fonte = ["Q70"]
 tipo = "string"
-descricao = "A escola deve oferecer atendimento extraclasse aos alunos que trabalham. Códigos: A = Sim; B = Não."
+descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Na edição de 2009, A escola deve oferecer atendimento extraclasse aos alunos que trabalham. Códigos: A = Sim; B = Não; na edição de 2002 (coluna Q70 da fonte), Continuou os estudos depois de ter concluído o ensino médio (2º grau). Códigos: A = Sim, estou estudando no momento atual; B = Sim, mas não estou estudando no momento atual; C = Não. As demais edições de 1998 a 2008 trazem outras perguntas nesta posição (veja o dicionário de cada edição)."
 
 [[coluna]]
 nome = "resposta_questao_ate_2010_071"
@@ -3422,7 +3422,7 @@ descricao = "A escola deve oferecer fornecimento de refeição para o aluno que 
 nome = "resposta_questao_ate_2010_072"
 nome_na_fonte = ["Q72"]
 tipo = "string"
-descricao = "Anos que levou para concluir o ensino fundamental (1º grau). Códigos: A = Menos de 8 anos; B = 8 anos; C = 9 anos; D = 10 anos; E = 11 anos; F = Mais de 11 anos; G = Não cursei."
+descricao = "Item do questionário socioeconômico; o enunciado muda entre as edições. Nas edições de 2005 a 2009, Anos que levou para concluir o ensino fundamental (1º grau). Códigos: A = Menos de 8 anos; B = 8 anos; C = 9 anos; D = 10 anos; E = 11 anos; F = Mais de 11 anos; G = Não cursei; na edição de 2001 (coluna Q72 da fonte), Continuou os estudos depois de ter concluído o ensino médio (2º grau). Códigos: A = Sim, estou estudando no momento atual; B = Sim, mas não estou estudando no momento atual; C = Não. As edições de 1998 a 2000 e a de 2003 trazem outras perguntas nesta posição (veja o dicionário de cada edição)."
 
 [[coluna]]
 nome = "resposta_questao_ate_2010_073"

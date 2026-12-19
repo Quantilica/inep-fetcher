@@ -117,6 +117,88 @@ def test_enem_contrato_declara_os_22_pares_separados() -> None:
         assert a.description != b.description
 
 
+#: perguntas de 2001 e 2002 que chegam sob o mesmo cabeçalho com enunciado (e códigos)
+#: diferentes: coluna -> (trecho do enunciado de 2001, trecho do enunciado de 2002)
+ENEM_2001_2002_MUDAM = {
+    "Q48_1": (
+        "viu ao menos uma vez algum aluno usando drogas",
+        "liberdade de expressar",
+    ),
+    "Q59_1": ("Participa de um Grêmio estudantil", "valoriza em 1º lugar"),
+    "Q60_1": ("política nacional", "valoriza em 1º lugar"),
+    "Q60_2": ("política dos outros países", "valoriza em 2º lugar"),
+    "Q61_1": (
+        "A = Amizade; B = Sinceridade; C = Liberdade",
+        "A = Trabalho / profissão",
+    ),
+    "Q62_1": ("valoriza em 1º lugar", "O que mais preocupa o candidato em 1º lugar"),
+    "Q63_1": ("I = A Aids", "A = O meio ambiente; B = A Aids"),
+    "Q65_1": ("Escala de importância", "primeira mais importante contribuição"),
+    "Q71_1": ("vai prestar vestibular", "freqüentando um curso profissionalizante"),
+    "Q73_1": ("freqüentando um curso profissionalizante", "fez mais falta"),
+}
+
+
+@pytest.mark.parametrize("cabecalho", sorted(ENEM_2001_2002_MUDAM))
+def test_enem_pergunta_que_muda_entre_2001_e_2002_traz_as_duas_edicoes(
+    cabecalho: str,
+) -> None:
+    campos = {f.name: f for f in contrato("enem").fields}
+    campo = campos[f"resposta_questao_2001_2002_{cabecalho[1:]}"]
+    assert campo.nome_na_fonte == (cabecalho,)
+    em_2001, em_2002 = campo.description.split("Em 2002: ")
+    assert "Em 2001: " in em_2001
+    trecho_2001, trecho_2002 = ENEM_2001_2002_MUDAM[cabecalho]
+    assert trecho_2001 in em_2001
+    assert trecho_2002 in em_2002
+    # a descrição de uma edição não traz o enunciado da outra
+    assert trecho_2002 not in em_2001
+    assert trecho_2001 not in em_2002
+
+
+def test_enem_as_27_colunas_que_mudam_entre_2001_e_2002_trazem_as_duas_edicoes() -> (
+    None
+):
+    campos = {f.name: f for f in contrato("enem").fields}
+    mudam = (
+        [f"48_{i}" for i in range(1, 5)]
+        + [f"{n}_{i}" for n in (59, 60, 61, 62, 63) for i in (1, 2)]
+        + [f"65_{i}" for i in (1, 2, 3)]
+        + [f"71_{i}" for i in range(1, 5)]
+        + [f"73_{i}" for i in range(1, 7)]
+    )
+    assert len(mudam) == 27
+    for sufixo in mudam:
+        descricao = campos[f"resposta_questao_2001_2002_{sufixo}"].description
+        assert "Em 2001: " in descricao and "Em 2002: " in descricao, sufixo
+
+
+def test_enem_q69_q70_e_q72_trazem_as_edicoes_de_2001_e_2002() -> None:
+    campos = {f.name: f for f in contrato("enem").fields}
+    q69 = campos["resposta_questao_ate_2010_069"].description
+    assert "Que profissão escolheu seguir" in q69 and "edição de 2001" in q69
+    assert "aulas de revisão" in q69
+    q70 = campos["resposta_questao_ate_2010_070"].description
+    assert "Continuou os estudos" in q70 and "edição de 2002" in q70
+    q72 = campos["resposta_questao_ate_2010_072"].description
+    assert "Continuou os estudos" in q72 and "edição de 2001" in q72
+    assert "Anos que levou para concluir o ensino fundamental" in q72
+
+
+def test_enem_perguntas_2001_e_2002_de_mesmo_cabecalho_ficam_na_mesma_coluna(
+    tmp_path: Path,
+) -> None:
+    """As duas edições chegam na mesma coluna (o contrato casa pelo cabeçalho)."""
+    _csv(tmp_path / "a", "enem", 2001, ["NU_INSCRICAO", "Q60_1"], ["1", "C"])
+    _csv(tmp_path / "b", "enem", 2002, ["NU_INSCRICAO", "Q60_1"], ["2", "F"])
+    (_, pasta_a), (_, pasta_b) = (
+        _converter(tmp_path / "a", "enem"),
+        _converter(tmp_path / "b", "enem"),
+    )
+    assert _ler(pasta_a)["resposta_questao_2001_2002_60_1"].to_list() == ["C"]
+    assert _ler(pasta_b)["resposta_questao_2001_2002_60_1"].to_list() == ["F"]
+
+
 # --- Saeb: ESCOLA_05.TXT com Q1_1 e Q11 ---------------------------------------------
 
 
