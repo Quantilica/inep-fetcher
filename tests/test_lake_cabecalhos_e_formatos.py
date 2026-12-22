@@ -81,8 +81,8 @@ def test_enem_cabecalhos_que_so_diferem_na_pontuacao_vao_para_colunas_distintas(
     # Q16_1 (posses da casa) e Q17_1 (casa própria) não se misturam com Q161 e Q171
     assert df["resposta_questao_2001_2002_16_1"].to_list() == ["E", "F"]
     assert df["resposta_questao_2001_2002_17_1"].to_list() == ["A", "B"]
-    assert df["resposta_questao_ate_2010_161"].null_count() == 2
-    assert df["resposta_questao_ate_2010_171"].null_count() == 2
+    assert "resposta_questao_ate_2010_161" not in df.columns
+    assert "resposta_questao_ate_2010_171" not in df.columns
 
 
 def test_enem_cada_cabecalho_sozinho_cai_na_sua_coluna(tmp_path: Path) -> None:
