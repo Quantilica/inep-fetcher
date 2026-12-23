@@ -6,7 +6,8 @@ avaliações de edição única (Pnera, Censo do Magistério):
 
 - catalog_enem:                  ENEM (1998-presente, anual, sem exceções)
 - catalog_censo:                 Censo Escolar (1995-presente, 1 exceção em 2025)
-- catalog_censo_superior:        Censo da Educação Superior (1995-2024, sem exceções)
+- catalog_censo_superior:        Censo da Educação Superior (1995-presente, nome
+                                 novo desde 2025)
 - catalog_saeb:                  SAEB (1995-2023, bienal, nomenclatura irregular)
 - catalog_enade:                 ENADE (2004-2023 sem 2020; sufixos LGPD,
                                  2022=.rar)
@@ -34,12 +35,20 @@ import logging
 
 from ._catalog_base import DatasetEntry, GroupInfo
 from .catalog_ana import GROUP_ALIASES_ANA, GROUPS_ANA
-from .catalog_censo import GROUP_ALIASES_CENSO_ESCOLAR, GROUPS_CENSO_ESCOLAR
+from .catalog_censo import (
+    CENSO_ESCOLAR_MES_DE_CORTE,
+    GROUP_ALIASES_CENSO_ESCOLAR,
+    GROUPS_CENSO_ESCOLAR,
+)
 from .catalog_censo_magisterio import (
     GROUP_ALIASES_CENSO_MAGISTERIO,
     GROUPS_CENSO_MAGISTERIO,
 )
-from .catalog_censo_superior import GROUP_ALIASES_CENSO_SUPERIOR, GROUPS_CENSO_SUPERIOR
+from .catalog_censo_superior import (
+    CENSO_SUPERIOR_MES_DE_CORTE,
+    GROUP_ALIASES_CENSO_SUPERIOR,
+    GROUPS_CENSO_SUPERIOR,
+)
 from .catalog_enade import GROUP_ALIASES_ENADE, GROUPS_ENADE
 from .catalog_enade_licenciaturas import (
     GROUP_ALIASES_ENADE_LICENCIATURAS,
@@ -131,9 +140,11 @@ _MACRO_GROUPS: dict[str, list[str]] = {
 }
 
 
-# Catálogo estático: edição nova não aparece sozinha. Para os grupos anuais, a
-# edição do ano anterior costuma estar publicada a partir de um certo mês; passado
-# esse mês sem ela no catálogo, o ``list_datasets`` avisa (uma vez por execução).
+# Os grupos anuais (ENEM, Censo Escolar, Censo Superior) são gerados até o ano
+# corrente e nunca ficam atrás deste calendário; o aviso abaixo vale para um grupo
+# anual de lista fixa que venha a ser acrescentado aqui. A edição do ano anterior
+# costuma estar publicada a partir de um certo mês; passado esse mês sem ela no
+# catálogo, o ``list_datasets`` avisa (uma vez por execução).
 # Os meses são estimativas conservadoras do calendário usual do INEP, não dado da
 # fonte: ENEM e Censo Escolar do ano N saem no primeiro semestre de N+1 (corte em
 # junho); o Censo da Educação Superior do ano N sai no segundo semestre de N+1
@@ -141,8 +152,8 @@ _MACRO_GROUPS: dict[str, list[str]] = {
 # única, lacunas) e não entram.
 EDICAO_ANUAL_MES_DE_CORTE: dict[str, int] = {
     "enem": ENEM_MES_DE_CORTE,
-    "censo_escolar": 6,
-    "censo_educacao_superior": 12,
+    "censo_escolar": CENSO_ESCOLAR_MES_DE_CORTE,
+    "censo_educacao_superior": CENSO_SUPERIOR_MES_DE_CORTE,
 }
 
 _aviso_edicao_emitido = False

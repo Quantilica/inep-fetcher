@@ -14,6 +14,7 @@ e as anteriores, 404 continua sendo erro.
 import datetime as dt
 
 from ._catalog_base import DatasetEntry, GroupInfo
+from ._catalog_base import ultimo_ano_esperado as _ultimo_ano_esperado
 
 _SOURCE = "inep-microdados"
 _BASE = "https://download.inep.gov.br/microdados"
@@ -26,7 +27,7 @@ ENEM_MES_DE_CORTE = 6
 
 def ultimo_ano_esperado(hoje: dt.date) -> int:
     """Último ano cuja edição já deveria estar publicada em ``hoje``."""
-    return hoje.year - 1 if hoje.month >= ENEM_MES_DE_CORTE else hoje.year - 2
+    return _ultimo_ano_esperado(hoje, ENEM_MES_DE_CORTE)
 
 
 def _enem_entry(year: int, *, pending_publication: bool = False) -> DatasetEntry:

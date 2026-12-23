@@ -1,5 +1,6 @@
 """Shared types and helper constructors for INEP dataset catalogs."""
 
+import datetime as dt
 from typing import NotRequired, TypedDict
 
 
@@ -45,3 +46,13 @@ def _static(
         semester=None,
         month=None,
     )
+
+
+def ultimo_ano_esperado(hoje: dt.date, mes_de_corte: int) -> int:
+    """Último ano cuja edição anual já deveria estar publicada em ``hoje``.
+
+    A edição do ano N sai depois do fim de N: a partir do mês de corte de N+1 ela
+    é esperada; antes dele, a esperada é a de N-1. Estimativa do calendário usual
+    do INEP, não dado da fonte.
+    """
+    return hoje.year - 1 if hoje.month >= mes_de_corte else hoje.year - 2

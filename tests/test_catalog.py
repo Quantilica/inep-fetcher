@@ -142,12 +142,13 @@ def test_total_dataset_count():
     """Contagem exata confirmada durante a implementação (regressão).
 
     157 = microdados (16 grupos, com o ENADE 2004-2009 e 2025 e o IDD 2014-2019) +
-    647 = indicadores educacionais (18 grupos). O ENEM cresce um por ano (o
-    catálogo vai até o ano corrente; 157 vale para 2025).
+    647 = indicadores educacionais (18 grupos). O ENEM, o Censo Escolar e o Censo da
+    Educação Superior crescem um por ano cada (o catálogo vai até o ano corrente;
+    157 vale para 2025).
     """
-    extra_enem = dt.date.today().year - 2025
-    assert len(list_datasets()) == 157 + extra_enem + 647
-    assert len(list_datasets()) == 804 + extra_enem
+    extra_anual = 3 * (dt.date.today().year - 2025)
+    assert len(list_datasets()) == 157 + extra_anual + 647
+    assert len(list_datasets()) == 804 + extra_anual
 
 
 # ---------------------------------------------------------------------------
@@ -181,9 +182,9 @@ def test_censo_escolar_other_years_have_no_trailing_underscore():
             assert not e["url"].endswith("_.zip")
 
 
-def test_censo_educacao_superior_covers_1995_to_2025():
+def test_censo_educacao_superior_covers_1995_to_current_year():
     years = {e["year"] for e in GROUPS["censo_educacao_superior"]["entries"]}
-    assert years == set(range(1995, 2026))
+    assert years == set(range(1995, dt.date.today().year + 1))
 
 
 def test_censo_educacao_superior_2025_url_sem_da():
@@ -195,7 +196,7 @@ def test_censo_educacao_superior_2025_url_sem_da():
 
 def test_censo_educacao_superior_anos_anteriores_mantem_da():
     for e in GROUPS["censo_educacao_superior"]["entries"]:
-        if e["year"] != 2025:
+        if e["year"] < 2025:
             assert "microdados_censo_da_educacao_superior_" in e["url"]
 
 

@@ -7,6 +7,10 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Corrigido
+
+- **Censo Escolar e Censo da Educação Superior passam a vir até o ano corrente**, como o ENEM, em vez de terminar em 2025. A edição que o calendário ainda não espera (a do ano anterior até junho, no Censo Escolar, e até dezembro, no Censo da Educação Superior; a do ano corrente sempre) leva `pending_publication`: o 404 nela é "ainda não publicado" e não derruba a coleta. Passado o mês de corte, o 404 volta a ser erro, para que uma troca de nome do arquivo não passe despercebida. Os nomes das edições novas seguem o último padrão conhecido (Censo Escolar `microdados_censo_escolar_AAAA.zip`; Censo da Educação Superior `microdados_censo_educacao_superior_AAAA.zip`). Um teste passa a recusar ano final literal nos módulos `catalog*.py`.
+
 ## [0.15.0] - 2026-12-22
 
 ### Adicionado
