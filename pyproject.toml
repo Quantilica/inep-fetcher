@@ -39,7 +39,7 @@ inep-fetcher = "inep_fetcher.cli:main"
 [project.optional-dependencies]
 analysis = [
     "duckdb>=1.4.2",
-    "polars>=1.30.0",
+    "polars>=1.41.0",
     "fastexcel>=0.12.0",
     "quantilica-analytics>=0.24.0",
     "libarchive-c>=5.1",
