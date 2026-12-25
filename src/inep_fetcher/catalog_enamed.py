@@ -1,7 +1,7 @@
 """Exame Nacional de Avaliação da Formação Médica (ENAMED) catalog.
 
-Primeira edição do ENAMED realizada em 2025, programa novo de avaliação
-de cursos de medicina e formação de profissionais da saúde.
+ENAMED, programa novo de avaliação de cursos de medicina e formação de
+profissionais da saúde: primeira edição em 2025, segunda em 2026.
 """
 
 from ._catalog_base import DatasetEntry, GroupInfo
@@ -21,6 +21,18 @@ GROUPS_ENAMED: dict[str, GroupInfo] = {
                 group="enamed",
                 source=_SOURCE,
                 year=2025,
+                semester=None,
+                month=None,
+            ),
+            DatasetEntry(
+                id="enamed-microdados-2026",
+                base_id="enamed-microdados",
+                name="ENAMED 2026",
+                url="https://download.inep.gov.br/microdados/microdados_enamed_2026.zip",
+                ext="zip",
+                group="enamed",
+                source=_SOURCE,
+                year=2026,
                 semester=None,
                 month=None,
             ),

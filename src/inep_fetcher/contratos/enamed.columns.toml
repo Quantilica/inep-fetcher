@@ -214,7 +214,29 @@ nome = "quantidade_acertos_medicina_familia_saude_coletiva"
 nome_na_fonte = ["QT_ACERTO_AREA_5"]
 tipo = "int32"
 unidade = "acertos"
-descricao = "Número de acertos na Área 5 (Medicina da Família e Comunidade/Saúde Coletiva) (Min = 0; Max = 20)."
+descricao = "Número de acertos na Área 5. Em 2025: Medicina da Família e Comunidade/Saúde Coletiva (Min = 0; Max = 20); em 2026, com sete áreas, só Medicina da Família e Comunidade (Min = 0; Max = 15). A coluna mantém o mesmo nome nas duas edições."
+
+[[coluna]]
+nome = "quantidade_acertos_saude_coletiva"
+nome_na_fonte = ["QT_ACERTO_AREA_6"]
+tipo = "int32"
+unidade = "acertos"
+descricao = "Número de acertos na Área 6 (Saúde Coletiva) (Min = 0; Max = 10). Só existe a partir de 2026, quando as áreas passaram de cinco para sete."
+
+[[coluna]]
+nome = "quantidade_acertos_saude_mental"
+nome_na_fonte = ["QT_ACERTO_AREA_7"]
+tipo = "int32"
+unidade = "acertos"
+descricao = "Número de acertos na Área 7 (Saúde Mental) (Min = 0; Max = 10). Só existe a partir de 2026, quando as áreas passaram de cinco para sete."
+
+[[coluna]]
+nome = "realizou_prova_na_reaplicacao"
+nome_na_fonte = ["IN_REAPLICACAO"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indicação da prova válida para o inscrito: 0 = participante que fez a prova no dia da aplicação (13/09/2026); 1 = participante que fez a prova no dia da reaplicação (18/10/2026). Só existe a partir de 2026; na tabela de parâmetros dos itens indica se o item é da aplicação ou da reaplicação."
 
 [[coluna]]
 nome = "quantidade_acertos_pediatria"
@@ -719,26 +741,26 @@ descricao = "Indica se o item foi mantido no cálculo da proficiência: 1 = sim 
 nome = "parametro_dificuldade"
 nome_na_fonte = ["PARAMETRO_B"]
 tipo = "float64"
-separador_decimal = "."
+separador_decimal = "ambos"
 descricao = "Parâmetro de dificuldade (Min = - 9,9999; Max = 9,9999)."
 
 [[coluna]]
 nome = "correlacao_bisserial"
 nome_na_fonte = ["COR_BISSERIAL"]
 tipo = "float64"
-separador_decimal = "."
+separador_decimal = "ambos"
 descricao = "Correlação Bisserial (Min = - 1; Max = 1)."
 
 [[coluna]]
 nome = "estatistica_infit"
 nome_na_fonte = ["INFIT"]
 tipo = "float64"
-separador_decimal = "."
+separador_decimal = "ambos"
 descricao = "Estatística de Ajuste INFIT na TRI (Min = - 9,9999; Max = 9,9999)."
 
 [[coluna]]
 nome = "estatistica_outfit"
 nome_na_fonte = ["OUTFIT"]
 tipo = "float64"
-separador_decimal = "."
+separador_decimal = "ambos"
 descricao = "Estatística de Ajuste OUTFIT na TRI (Min = - 9,9999; Max = 9,9999)."

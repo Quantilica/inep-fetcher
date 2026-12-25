@@ -1,7 +1,7 @@
 {
   "fonte": "inep",
   "dataset": "enamed",
-  "gerado_em": "2026-12-17T21:03:43+00:00",
+  "gerado_em": "2026-12-25T11:34:29+00:00",
   "particoes": [
     "ano"
   ],
@@ -12,7 +12,7 @@
         "int32"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "codigo_tipo_inscricao",
@@ -20,7 +20,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "codigo_curso",
@@ -28,7 +28,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "codigo_ies",
@@ -36,7 +36,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "codigo_categoria_administrativa",
@@ -44,7 +44,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "codigo_organizacao_academica",
@@ -52,7 +52,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "codigo_area_enquadramento_enade",
@@ -60,7 +60,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "codigo_municipio_ibge",
@@ -68,7 +68,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "codigo_uf",
@@ -76,7 +76,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "codigo_regiao",
@@ -84,7 +84,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "sexo",
@@ -92,7 +92,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "idade",
@@ -100,7 +100,7 @@
         "int32"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "ano_conclusao_curso",
@@ -108,7 +108,7 @@
         "int32"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "ano_conclusao_ensino_medio",
@@ -116,7 +116,7 @@
         "int32"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "ano_inicio_graduacao",
@@ -124,7 +124,7 @@
         "int32"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "codigo_turno_graduacao",
@@ -132,7 +132,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "optou_por_usar_resultado_no_enare",
@@ -140,7 +140,7 @@
         "bool"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "semestre_conclusao_curso",
@@ -148,7 +148,7 @@
         "int32"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "codigo_caderno",
@@ -156,7 +156,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "quantidade_itens_anulados",
@@ -164,7 +164,7 @@
         "int32"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "quantidade_itens_desconsiderados",
@@ -172,7 +172,7 @@
         "int32"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "quantidade_itens_validos",
@@ -180,7 +180,7 @@
         "int32"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "vetor_acerto_prova_objetiva",
@@ -188,7 +188,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "vetor_gabarito_prova_objetiva",
@@ -196,7 +196,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "vetor_resposta_prova_objetiva",
@@ -204,7 +204,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "codigo_tipo_presenca",
@@ -212,7 +212,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "proficiencia",
@@ -220,7 +220,7 @@
         "double"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "nota_bruta_geral",
@@ -228,7 +228,7 @@
         "double"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "quantidade_acertos_cirurgia_geral",
@@ -236,7 +236,7 @@
         "int32"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "quantidade_acertos_clinica_medica",
@@ -244,7 +244,7 @@
         "int32"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "quantidade_acertos_ginecologia_obstetricia",
@@ -252,7 +252,7 @@
         "int32"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "quantidade_acertos_medicina_familia_saude_coletiva",
@@ -260,7 +260,7 @@
         "int32"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "quantidade_acertos_pediatria",
@@ -268,7 +268,7 @@
         "int32"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "percentual_acertos_enare",
@@ -284,7 +284,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_02",
@@ -292,7 +292,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_03",
@@ -300,7 +300,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_04",
@@ -308,7 +308,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_05",
@@ -316,7 +316,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_06",
@@ -324,7 +324,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_07",
@@ -332,7 +332,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_08",
@@ -340,7 +340,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_09",
@@ -348,7 +348,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_10",
@@ -356,7 +356,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_11",
@@ -364,7 +364,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_12",
@@ -372,7 +372,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_13",
@@ -380,7 +380,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_14",
@@ -388,7 +388,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_15",
@@ -396,7 +396,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_16",
@@ -404,7 +404,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_17",
@@ -412,7 +412,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_18",
@@ -420,7 +420,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_19",
@@ -428,7 +428,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_20",
@@ -436,7 +436,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_21",
@@ -444,7 +444,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_22",
@@ -452,7 +452,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_23",
@@ -460,7 +460,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_24",
@@ -468,7 +468,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_25",
@@ -476,7 +476,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_26",
@@ -484,7 +484,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_27",
@@ -492,7 +492,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_28",
@@ -500,7 +500,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_29",
@@ -508,7 +508,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_30",
@@ -516,7 +516,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_31",
@@ -524,7 +524,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_32",
@@ -532,7 +532,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_33",
@@ -540,7 +540,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_34",
@@ -548,7 +548,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_35",
@@ -556,7 +556,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_36",
@@ -564,7 +564,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_37",
@@ -572,7 +572,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_38",
@@ -580,7 +580,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_39",
@@ -588,7 +588,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_40",
@@ -596,7 +596,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_41",
@@ -604,7 +604,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_42",
@@ -612,7 +612,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_43",
@@ -620,7 +620,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_44",
@@ -628,7 +628,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_45",
@@ -636,7 +636,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_46",
@@ -644,7 +644,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_47",
@@ -652,7 +652,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_48",
@@ -660,7 +660,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_49",
@@ -668,7 +668,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_50",
@@ -676,7 +676,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_51",
@@ -684,7 +684,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_52",
@@ -692,7 +692,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_53",
@@ -700,7 +700,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_54",
@@ -708,7 +708,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_55",
@@ -716,7 +716,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_56",
@@ -724,7 +724,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_57",
@@ -732,7 +732,7 @@
         "int32"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_estudante_58",
@@ -740,7 +740,7 @@
         "int32"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_contextual_01",
@@ -748,7 +748,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_contextual_02",
@@ -756,7 +756,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_contextual_03",
@@ -764,7 +764,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_contextual_04",
@@ -772,7 +772,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_contextual_05",
@@ -780,7 +780,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_contextual_06",
@@ -788,7 +788,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_contextual_07",
@@ -796,7 +796,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_contextual_08",
@@ -804,7 +804,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_contextual_09",
@@ -812,7 +812,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_questionario_contextual_10",
@@ -820,7 +820,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_percepcao_prova_01",
@@ -828,7 +828,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_percepcao_prova_02",
@@ -836,7 +836,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_percepcao_prova_03",
@@ -844,7 +844,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_percepcao_prova_04",
@@ -852,7 +852,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_percepcao_prova_05",
@@ -860,7 +860,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_percepcao_prova_06",
@@ -868,7 +868,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_percepcao_prova_07",
@@ -876,7 +876,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_percepcao_prova_08",
@@ -884,7 +884,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "resposta_percepcao_prova_09",
@@ -892,7 +892,7 @@
         "string"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "numero_item_prova_1",
@@ -900,7 +900,7 @@
         "int32"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "numero_item_prova_2",
@@ -908,7 +908,7 @@
         "int32"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "item_foi_mantido",
@@ -916,7 +916,7 @@
         "bool"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "parametro_dificuldade",
@@ -924,7 +924,7 @@
         "double"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "correlacao_bisserial",
@@ -932,7 +932,7 @@
         "double"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "estatistica_infit",
@@ -940,7 +940,7 @@
         "double"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "estatistica_outfit",
@@ -948,8 +948,32 @@
         "double"
       ],
       "periodo_inicio": "2025",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "realizou_prova_na_reaplicacao",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2026",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "quantidade_acertos_saude_coletiva",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2026",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "quantidade_acertos_saude_mental",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2026",
+      "periodo_fim": "2026"
     }
   ],
-  "arquivos": 37
+  "arquivos": 74
 }
