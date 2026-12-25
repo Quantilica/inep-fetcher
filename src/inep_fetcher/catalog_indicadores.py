@@ -1532,6 +1532,30 @@ _INDICADORES_FLUXO_EDUCACAO_SUPERIOR_ENTRIES: list[DatasetEntry] = [
 
 _INDICADORES_QUALIDADE_EDUCACAO_SUPERIOR_ENTRIES: list[DatasetEntry] = [
     DatasetEntry(
+        id="indicadores-qualidade-educacao-superior-conceito-enamed-2026",
+        base_id="indicadores-qualidade-educacao-superior-conceito-enamed-2026",
+        name="Indicadores de Qualidade da Educação Superior — 2026 (conceito_enamed_2026)",
+        url="https://download.inep.gov.br/educacao_superior/indicadores/resultados/2026/conceito_enamed_2026.xlsx",
+        ext="xlsx",
+        group="indicadores_qualidade_educacao_superior",
+        source=_SOURCE,
+        year=None,
+        semester=None,
+        month=None,
+    ),
+    DatasetEntry(
+        id="indicadores-qualidade-educacao-superior-planilha-de-divulgacao-conceito-enade-bacharelados-e-tecnologos-2025",
+        base_id="indicadores-qualidade-educacao-superior-planilha-de-divulgacao-conceito-enade-bacharelados-e-tecnologos-2025",
+        name="Indicadores de Qualidade da Educação Superior — 2025 (planilha_de_divulgacao_conceito_enade_bacharelados_e_tecnologos_2025)",
+        url="https://download.inep.gov.br/educacao_superior/indicadores/resultados/2025/planilha_de_divulgacao_conceito_enade_bacharelados_e_tecnologos_2025.xlsx",
+        ext="xlsx",
+        group="indicadores_qualidade_educacao_superior",
+        source=_SOURCE,
+        year=None,
+        semester=None,
+        month=None,
+    ),
+    DatasetEntry(
         id="indicadores-qualidade-educacao-superior-conceito-enade-licenciaturas",
         base_id="indicadores-qualidade-educacao-superior-conceito-enade-licenciaturas",
         name="Indicadores de Qualidade da Educação Superior — 2025 (conceito_enade_licenciaturas)",

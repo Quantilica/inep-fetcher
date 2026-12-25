@@ -571,7 +571,7 @@ descricao = "Nota padronizada do componente específico do curso no Enade, de 0 
 
 [[coluna]]
 nome = "nota_bruta_geral"
-nome_na_fonte = ["nota_bruta_geral"]
+nome_na_fonte = ["nota_bruta_geral", "Nota Bruta (Média da Nota Geral)"]
 tipo = "float64"
 separador_decimal = ","
 sentinelas = ["."]
@@ -840,6 +840,21 @@ tipo = "float64"
 separador_decimal = "."
 unidade = "proporção (0 a 1)"
 descricao = "Proporção de concluintes iguais ou acima do padrão 1 de proficiência, de 0 a 1, no Enade de licenciaturas (cabeçalho original: percentual)."
+
+[[coluna]]
+nome = "numero_concluintes_igual_acima_padrao"
+nome_na_fonte = ["Total de Concluinte  Igual ou Acima do Padrão"]
+tipo = "int32"
+unidade = "estudantes"
+descricao = "Total de concluintes iguais ou acima do padrão de proficiência, no Conceito Enamed de 2026 (Medicina)."
+
+[[coluna]]
+nome = "proporcao_concluintes_igual_acima_padrao"
+nome_na_fonte = ["Percentual de Concluintes Igual ou Acima do Padrão"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "proporção (0 a 1)"
+descricao = "Proporção de concluintes iguais ou acima do padrão de proficiência, de 0 a 1, no Conceito Enamed de 2026 (cabeçalho original: percentual)."
 
 [[coluna]]
 nome = "numero_matriculas"

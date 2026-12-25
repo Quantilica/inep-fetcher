@@ -1,7 +1,7 @@
 {
   "fonte": "inep",
   "dataset": "qualidade-educacao-superior",
-  "gerado_em": "2026-12-19T01:45:54+00:00",
+  "gerado_em": "2026-12-25T11:49:13+00:00",
   "particoes": [
     "ano"
   ],
@@ -12,7 +12,7 @@
         "string"
       ],
       "periodo_inicio": "2004",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "codigo_ies",
@@ -20,7 +20,7 @@
         "string"
       ],
       "periodo_inicio": "2004",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "codigo_municipio_ibge",
@@ -28,7 +28,7 @@
         "string"
       ],
       "periodo_inicio": "2004",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "ano_enade",
@@ -44,7 +44,7 @@
         "string"
       ],
       "periodo_inicio": "2004",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "nome_ies",
@@ -52,7 +52,7 @@
         "string"
       ],
       "periodo_inicio": "2004",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "sigla_ies",
@@ -60,7 +60,7 @@
         "string"
       ],
       "periodo_inicio": "2004",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "nome_municipio",
@@ -68,7 +68,7 @@
         "string"
       ],
       "periodo_inicio": "2004",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "sigla_uf",
@@ -76,7 +76,7 @@
         "string"
       ],
       "periodo_inicio": "2004",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "media_formacao_geral_ingressantes",
@@ -132,7 +132,7 @@
         "string"
       ],
       "periodo_inicio": "2004",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "conceito_idd_faixa",
@@ -244,7 +244,7 @@
         "int32"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "cpc_faixa",
@@ -340,7 +340,7 @@
         "double"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "nota_padronizada_idd",
@@ -364,7 +364,7 @@
         "string"
       ],
       "periodo_inicio": "2008",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "numero_docentes_mestres",
@@ -420,7 +420,7 @@
         "int32"
       ],
       "periodo_inicio": "2008",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "sigla_uf_ies",
@@ -524,7 +524,7 @@
         "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "numero_cursos_unidade",
@@ -540,7 +540,7 @@
         "int32"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "numero_ingressantes_inscritos",
@@ -628,7 +628,7 @@
         "double"
       ],
       "periodo_inicio": "2012",
-      "periodo_fim": "2015"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_ingressantes_pais_ensino_superior",
@@ -772,7 +772,7 @@
         "string"
       ],
       "periodo_inicio": "2015",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "modalidade_ensino",
@@ -780,7 +780,7 @@
         "string"
       ],
       "periodo_inicio": "2015",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "numero_concluintes_participantes_enem",
@@ -852,7 +852,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "coluna_x",
@@ -868,7 +868,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "numero_concluintes_acima_padrao",
@@ -903,7 +903,23 @@
       "tipos": [
         "int32"
       ]
+    },
+    {
+      "nome": "numero_concluintes_igual_acima_padrao",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2026",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "proporcao_concluintes_igual_acima_padrao",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2026",
+      "periodo_fim": "2026"
     }
   ],
-  "arquivos": 62
+  "arquivos": 64
 }

@@ -148,8 +148,8 @@ def test_total_dataset_count():
     168 vale para 2025).
     """
     extra_anual = 3 * (dt.date.today().year - 2025)
-    assert len(list_datasets()) == 168 + extra_anual + 657
-    assert len(list_datasets()) == 825 + extra_anual
+    assert len(list_datasets()) == 168 + extra_anual + 659
+    assert len(list_datasets()) == 827 + extra_anual
 
 
 # ---------------------------------------------------------------------------
@@ -544,7 +544,7 @@ def test_indicadores_macro_alias_datasets_count():
     entries = [
         e for g in expand_group("indicadores_educacionais") for e in list_datasets(g)
     ]
-    assert len(entries) == 657
+    assert len(entries) == 659
 
 
 def test_indicadores_entries_have_year_none():
