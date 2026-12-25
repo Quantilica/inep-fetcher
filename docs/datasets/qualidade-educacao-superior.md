@@ -136,10 +136,10 @@ Resultados publicados pelo Inep dos indicadores de qualidade da educação super
 
 ## Origem e coleta
 
-- O catálogo do fetcher tem 79 arquivo(s) para este conjunto; exemplo de URL: `https://download.inep.gov.br/educacao_superior/indicadores/resultados/2025/conceito_enade_licenciaturas.xlsx`.
+- O catálogo do fetcher tem 81 arquivo(s) para este conjunto; exemplo de URL: `https://download.inep.gov.br/educacao_superior/indicadores/resultados/2025/conceito_enade_licenciaturas.xlsx`.
 - No bruto, cada arquivo se chama `indicadores/qualidade-educacao-superior/<id do catálogo>@AAAAMMDD.<ext>`, em que o sufixo é a data de modificação na fonte.
 - Os ZIP trazem uma planilha por recorte (por exemplo Brasil, regiões geográficas e UFs; municípios; escolas) e, às vezes, notas técnicas.
-- **Edições de dezembro de 2026 (ramo à parte).** `https://download.inep.gov.br/educacao_superior/indicadores/resultados/2026/conceito_enamed_2026.xlsx` (60.907 bytes; última modificação na fonte em 2026-12-16; Conceito Enamed de Medicina, 352 linhas de dado (duas notas de rodapé ficam de fora), com `numero_concluintes_igual_acima_padrao` e `proporcao_concluintes_igual_acima_padrao`) e `.../2025/planilha_de_divulgacao_conceito_enade_bacharelados_e_tecnologos_2025.xlsx` (999.682 bytes; 2026-12-10; 8.711 linhas de dado, também sem as duas notas de rodapé; o cabeçalho `Nota Bruta (Média da Nota Geral)` cai em `nota_bruta_geral`).
+- **Edições de dezembro de 2026.** `https://download.inep.gov.br/educacao_superior/indicadores/resultados/2026/conceito_enamed_2026.xlsx` (60.907 bytes; última modificação na fonte em 2026-12-16; Conceito Enamed de Medicina, 352 linhas de dado (duas notas de rodapé ficam de fora), com `numero_concluintes_igual_acima_padrao` e `proporcao_concluintes_igual_acima_padrao`) e `.../2025/planilha_de_divulgacao_conceito_enade_bacharelados_e_tecnologos_2025.xlsx` (999.682 bytes; 2026-12-10; 8.711 linhas de dado, também sem as duas notas de rodapé; o cabeçalho `Nota Bruta (Média da Nota Geral)` cai em `nota_bruta_geral`).
 
 ## Conteúdo
 
