@@ -1,7 +1,7 @@
 {
   "fonte": "inep",
   "dataset": "fluxo-educacao-superior",
-  "gerado_em": "2026-12-17T21:09:06+00:00",
+  "gerado_em": "2026-12-25T11:35:43+00:00",
   "particoes": [
     "ano"
   ],
@@ -191,5 +191,5 @@
       "periodo_fim": "2010"
     }
   ],
-  "arquivos": 3
+  "arquivos": 15
 }

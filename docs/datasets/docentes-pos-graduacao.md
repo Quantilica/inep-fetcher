@@ -10,7 +10,7 @@ dataset:
   periodicidade: anual; uma edição por ano do Censo da Educação Superior
   cobertura:
     inicio: '2010'
-    fim: '2024'
+    fim: '2025'
   unidade: um recorte (unidade geográfica ou instituição; categoria, organização, grau, modalidade, área) numa edição, com o percentual de docentes com pós-graduação stricto sensu
   granularidade:
     espacial: Brasil, UF, município e instituição, conforme o arquivo
@@ -31,7 +31,7 @@ dataset:
     percentual_docentes_pos_graduacao_stricto_sensu_doutorado: '%'
   dados_pessoais: nenhum
   eras: []
-  revisado_em: '2026-11-15'
+  revisado_em: '2026-12-25'
   versao_fetcher: 0.7.1
 ---
 
@@ -52,7 +52,7 @@ Indicador do Inep com o percentual de docentes em exercício com pós-graduaçã
 | Página oficial | https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/indicadores-educacionais |
 | Licença | Não informada especificamente para este conjunto; o portal do Inep declara que todo o conteúdo do site está sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada (conferido em 2026-11-15). |
 | Periodicidade | anual; uma edição por ano do Censo da Educação Superior |
-| Cobertura | 2010 a 2024 |
+| Cobertura | 2010 a 2025 |
 | Unidade (uma linha) | um recorte (unidade geográfica ou instituição; categoria, organização, grau, modalidade, área) numa edição, com o percentual de docentes com pós-graduação stricto sensu |
 | Granularidade | espacial: Brasil, UF, município e instituição, conforme o arquivo; temporal: ano |
 | Formato bruto | ZIP (ou XLSX/XLS/CSV avulso) com planilhas com título, notas e fonte acima e abaixo da tabela; cabeçalho de dois a quatro níveis |
@@ -63,7 +63,7 @@ Indicador do Inep com o percentual de docentes em exercício com pós-graduaçã
 | Unidades de medida | `ano`: ano ou código; `codigo_ies`: ano ou código; `codigo_municipio_ibge`: ano ou código; `percentual_docentes_pos_graduacao_stricto_sensu_total`: %; `percentual_docentes_pos_graduacao_stricto_sensu_mestrado`: %; `percentual_docentes_pos_graduacao_stricto_sensu_doutorado`: % |
 | Dados pessoais | nenhum |
 | Eras | nenhuma |
-| Revisado em | 2026-11-15 |
+| Revisado em | 2026-12-25 |
 | Versão do fetcher | 0.7.1 |
 
 ## Origem e coleta
@@ -71,6 +71,7 @@ Indicador do Inep com o percentual de docentes em exercício com pós-graduaçã
 - O catálogo do fetcher tem 15 arquivo(s) para este conjunto; exemplo de URL: `https://download.inep.gov.br/dados_abertos/indicadores_educacionais/percentual_de_docentes_com_pos_graduacao_stricto_sensu/percentual_docente_2024.zip`.
 - No bruto, cada arquivo se chama `indicadores/docentes-pos-graduacao/<id do catálogo>@AAAAMMDD.<ext>`, em que o sufixo é a data de modificação na fonte.
 - Os ZIP trazem uma planilha por recorte (por exemplo Brasil, regiões geográficas e UFs; municípios; escolas) e, às vezes, notas técnicas.
+- **Edição de 2025.** `https://download.inep.gov.br/dados_abertos/indicadores_educacionais/percentual_de_docentes_com_pos_graduacao_stricto_sensu/percentual_docente_2025.zip` (14.279.244 bytes; última modificação na fonte em 2026-11-26, lido em 2026-12-25), no bruto `indicadores/docentes-pos-graduacao/docentes-pos-graduacao-percentual-docente-2025@AAAAMMDD.zip`. Tem os quatro xlsx (`PERC_DOCENTES_BRASIL_2025`, `_IES_`, `_MUNICIPIO_` e `_REGIAO_UF_`, este com as abas REGIAO e UF), cópias em ods e os md5. Linhas de dados conferidas no bruto em 2026-12-25 (linhas com dado menos os 4 de cabeçalho; o Parquet tem as mesmas): Brasil 2.587, IES 2.550, município 93.297, região 3.327 e UF 12.194.
 
 ## Conteúdo
 
@@ -104,23 +105,23 @@ A fonte não publica dicionário de variáveis para estes indicadores: o signifi
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
 | `ano` | `Ano` | inteiro | Ano de referência do indicador (ano do Censo da Educação Superior); é igual à partição `ano` do lake. | — | — |
-| `unidade_geografica` | `Unidade Geográfica` | texto | Unidade geográfica da linha: nos arquivos agregados, sempre Brasil. | — | 2010 a 2024 |
-| `categoria_administrativa` | `Categoria Administrativa` | texto | Categoria administrativa das instituições do recorte (por exemplo Total, Privada, Pública Federal, Pública Estadual), conforme a planilha. | — | 2010 a 2024 |
-| `organizacao_academica` | `Organização Acadêmica` | texto | Organização acadêmica das instituições do recorte (por exemplo Total, Universidade, Centro Universitário, Faculdade, IFs e Cefets), conforme a planilha. | — | 2010 a 2024 |
-| `grau_academico` | `Grau Acadêmico` | texto | Grau acadêmico dos cursos do recorte (por exemplo Total, Bacharelado, Licenciatura, Tecnológico), conforme a planilha. | — | 2010 a 2024 |
-| `modalidade_ensino` | `Modalidade de Ensino` | texto | Modalidade de ensino dos cursos do recorte: total, presencial ou a distância (EaD). | — | 2010 a 2024 |
-| `area_geral_curso_cine_brasil` | `Área Geral do Curso (Cine Brasil)` | texto | Área geral do curso na classificação CINE Brasil (ou Total), por nome. | — | 2010 a 2024 |
-| `percentual_docentes_pos_graduacao_stricto_sensu_total` | `Percentual de Docentes com Pós-Graduação Stricto Sensu - Total` | número | Percentual de docentes com pós-graduação stricto sensu (mestrado ou doutorado) no recorte da linha. | % | 2010 a 2024 |
-| `percentual_docentes_pos_graduacao_stricto_sensu_mestrado` | `Percentual de Docentes com Pós-Graduação Stricto Sensu - Grau de Formação - Mestrado` | número | Percentual de docentes com pós-graduação stricto sensu cujo grau de formação é o mestrado, no recorte da linha. | % | 2010 a 2024 |
-| `percentual_docentes_pos_graduacao_stricto_sensu_doutorado` | `Percentual de Docentes com Pós-Graduação Stricto Sensu - Grau de Formação - Doutorado` | número | Percentual de docentes com pós-graduação stricto sensu cujo grau de formação é o doutorado, no recorte da linha. | % | 2010 a 2024 |
-| `codigo_ies` | `Cógido da Instituição` | texto | Código da instituição de educação superior (IES) no Inep (a planilha grafa o cabeçalho «Cógido da Instituição»). | — | 2010 a 2024 |
-| `nome_ies` | `Nome da Instituição` | texto | Nome da instituição de educação superior (IES), como a planilha publica. | — | 2010 a 2024 |
-| `sigla_ies` | `Sigla da Instituição` | texto | Sigla da instituição de educação superior (IES); vazia quando a instituição não tem sigla. | — | 2010 a 2024 |
-| `nome_regiao` | `Região Geográfica` / `Região` | texto | Nome da grande região (Norte, Nordeste, Sudeste, Sul, Centro-Oeste) da instituição ou do município, como a planilha publica. | — | 2010 a 2024 |
-| `nome_uf` | `Unidade da Federação` / `UF` | texto | Nome por extenso da unidade da federação da instituição ou do município (a planilha usa o cabeçalho «UF», mas traz o nome, não a sigla). | — | 2010 a 2024 |
-| `codigo_municipio_ibge` | `Código do Município` | texto | Código IBGE (7 dígitos) do município. | — | 2010 a 2024 |
-| `nome_municipio` | `Nome do Município` | texto | Nome do município, como a planilha publica. | — | 2010 a 2024 |
-| `codigo_uf` | `Código da Unidade da Federação` | texto | Código IBGE (2 dígitos) da unidade da federação. | — | 2010 a 2024 |
+| `unidade_geografica` | `Unidade Geográfica` | texto | Unidade geográfica da linha: nos arquivos agregados, sempre Brasil. | — | 2010 a 2025 |
+| `categoria_administrativa` | `Categoria Administrativa` | texto | Categoria administrativa das instituições do recorte (por exemplo Total, Privada, Pública Federal, Pública Estadual), conforme a planilha. | — | 2010 a 2025 |
+| `organizacao_academica` | `Organização Acadêmica` | texto | Organização acadêmica das instituições do recorte (por exemplo Total, Universidade, Centro Universitário, Faculdade, IFs e Cefets), conforme a planilha. | — | 2010 a 2025 |
+| `grau_academico` | `Grau Acadêmico` | texto | Grau acadêmico dos cursos do recorte (por exemplo Total, Bacharelado, Licenciatura, Tecnológico), conforme a planilha. | — | 2010 a 2025 |
+| `modalidade_ensino` | `Modalidade de Ensino` / `Formato de Oferta (Modalidade de Ensino)` | texto | Modalidade de ensino (formato de oferta, nome do cabeçalho em 2025) dos cursos do recorte: total, presencial ou a distância (EaD). | — | 2010 a 2025 |
+| `area_geral_curso_cine_brasil` | `Área Geral do Curso (Cine Brasil)` | texto | Área geral do curso na classificação CINE Brasil (ou Total), por nome. | — | 2010 a 2025 |
+| `percentual_docentes_pos_graduacao_stricto_sensu_total` | `Percentual de Docentes com Pós-Graduação Stricto Sensu - Total` | número | Percentual de docentes com pós-graduação stricto sensu (mestrado ou doutorado) no recorte da linha. | % | 2010 a 2025 |
+| `percentual_docentes_pos_graduacao_stricto_sensu_mestrado` | `Percentual de Docentes com Pós-Graduação Stricto Sensu - Grau de Formação - Mestrado` | número | Percentual de docentes com pós-graduação stricto sensu cujo grau de formação é o mestrado, no recorte da linha. | % | 2010 a 2025 |
+| `percentual_docentes_pos_graduacao_stricto_sensu_doutorado` | `Percentual de Docentes com Pós-Graduação Stricto Sensu - Grau de Formação - Doutorado` | número | Percentual de docentes com pós-graduação stricto sensu cujo grau de formação é o doutorado, no recorte da linha. | % | 2010 a 2025 |
+| `codigo_ies` | `Cógido da Instituição` | texto | Código da instituição de educação superior (IES) no Inep (a planilha grafa o cabeçalho «Cógido da Instituição»). | — | 2010 a 2025 |
+| `nome_ies` | `Nome da Instituição` | texto | Nome da instituição de educação superior (IES), como a planilha publica. | — | 2010 a 2025 |
+| `sigla_ies` | `Sigla da Instituição` | texto | Sigla da instituição de educação superior (IES); vazia quando a instituição não tem sigla. | — | 2010 a 2025 |
+| `nome_regiao` | `Região Geográfica` / `Região` | texto | Nome da grande região (Norte, Nordeste, Sudeste, Sul, Centro-Oeste) da instituição ou do município, como a planilha publica. | — | 2010 a 2025 |
+| `nome_uf` | `Unidade da Federação` / `UF` | texto | Nome por extenso da unidade da federação da instituição ou do município (a planilha usa o cabeçalho «UF», mas traz o nome, não a sigla). | — | 2010 a 2025 |
+| `codigo_municipio_ibge` | `Código do Município` | texto | Código IBGE (7 dígitos) do município. | — | 2010 a 2025 |
+| `nome_municipio` | `Nome do Município` | texto | Nome do município, como a planilha publica. | — | 2010 a 2025 |
+| `codigo_uf` | `Código da Unidade da Federação` | texto | Código IBGE (2 dígitos) da unidade da federação. | — | 2010 a 2025 |
 
 ## No lake
 
@@ -136,6 +137,7 @@ A fonte não publica dicionário de variáveis para estes indicadores: o signifi
 - **Tipos fixos.** Cada coluna tem um só tipo em todos os arquivos (contrato de colunas): percentuais e médias em `float64` (unidade na tabela *Variáveis*), contagens em inteiros, códigos e identificadores em texto. Ausência de dado vira nulo; valor que não converte, acima de 0,1% das linhas do arquivo, derruba a conversão.
 - **Colunas de identificação variam por recorte.** Os arquivos de Brasil, regiões e UFs, de municípios e de escolas têm colunas diferentes; as linhas de totais (Brasil, região) convivem com as de UF no mesmo arquivo.
 - **Descrições escritas à mão.** A fonte não traz dicionário; as descrições foram escritas a partir do título e dos cabeçalhos da planilha. Consulte a nota técnica do Inep para a definição exata do indicador.
+- **Cabeçalho da modalidade em 2025.** A fonte renomeou a coluna `Modalidade de Ensino` para `Formato de Oferta (Modalidade de Ensino)` em 2025; as duas vão para `modalidade_ensino`. A edição de 2025 foi convertida em 2026-12-25 num lake de ensaio, sem coluna inteira nula.
 
 ## Exemplos
 

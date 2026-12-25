@@ -7,10 +7,10 @@ dataset:
   orgao: Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (Inep)
   pagina_oficial: https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/indicadores-educacionais
   licenca: Não informada especificamente para este conjunto; o portal do Inep declara que todo o conteúdo do site está sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada (conferido em 2026-11-15).
-  periodicidade: anual; série 2010 a 2024 no arquivo
+  periodicidade: anual; série 2010 a 2025 no arquivo (a edição 2010-2025 aparece na página da fonte no lugar da 2010-2024; as duas estão no catálogo e no lake)
   cobertura:
     inicio: '2010'
-    fim: '2024'
+    fim: '2025'
   unidade: um ano de fluxo (par de anos subsequentes) por recorte geográfico, com a taxa por atributo do aluno
   granularidade:
     espacial: Brasil, grande região e UF
@@ -46,7 +46,7 @@ dataset:
     taxa_ppi_nao: '%'
   dados_pessoais: nenhum
   eras: []
-  revisado_em: '2026-11-15'
+  revisado_em: '2026-12-25'
   versao_fetcher: 0.7.1
 ---
 
@@ -66,8 +66,8 @@ Indicadores de fluxo da educação superior do Inep (taxas de evasão, conclusã
 | Órgão | Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (Inep) |
 | Página oficial | https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/indicadores-educacionais |
 | Licença | Não informada especificamente para este conjunto; o portal do Inep declara que todo o conteúdo do site está sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada (conferido em 2026-11-15). |
-| Periodicidade | anual; série 2010 a 2024 no arquivo |
-| Cobertura | 2010 a 2024 |
+| Periodicidade | anual; série 2010 a 2025 no arquivo (a edição 2010-2025 aparece na página da fonte no lugar da 2010-2024; as duas estão no catálogo e no lake) |
+| Cobertura | 2010 a 2025 |
 | Unidade (uma linha) | um ano de fluxo (par de anos subsequentes) por recorte geográfico, com a taxa por atributo do aluno |
 | Granularidade | espacial: Brasil, grande região e UF; temporal: ano |
 | Formato bruto | ZIP (ou XLSX/XLS/CSV avulso) com planilhas com título, notas e fonte acima e abaixo da tabela; cabeçalho de dois a quatro níveis |
@@ -78,7 +78,7 @@ Indicadores de fluxo da educação superior do Inep (taxas de evasão, conclusã
 | Unidades de medida | `periodo_fluxo`: ano ou código; `taxa_total`: %; `taxa_sexo_feminino`: %; `taxa_sexo_masculino`: %; `taxa_cor_raca_amarela`: %; `taxa_cor_raca_branca`: %; `taxa_cor_raca_indigena`: %; `taxa_cor_raca_parda`: %; `taxa_cor_raca_preta`: %; `taxa_cor_raca_sem_declaracao`: %; `taxa_idade_ate_19_anos`: %; `taxa_idade_20_a_22_anos`: %; `taxa_idade_23_e_24_anos`: %; `taxa_idade_25_a_29_anos`: %; `taxa_idade_30_a_39_anos`: %; `taxa_idade_40_a_49_anos`: %; `taxa_idade_50_anos_ou_mais`: %; `taxa_deficiencia_sim`: %; `taxa_deficiencia_nao`: %; `taxa_ppi_sim`: %; `taxa_ppi_nao`: % |
 | Dados pessoais | nenhum |
 | Eras | nenhuma |
-| Revisado em | 2026-11-15 |
+| Revisado em | 2026-12-25 |
 | Versão do fetcher | 0.7.1 |
 
 ## Origem e coleta
@@ -86,6 +86,7 @@ Indicadores de fluxo da educação superior do Inep (taxas de evasão, conclusã
 - O catálogo do fetcher tem 3 arquivo(s) para este conjunto; exemplo de URL: `https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/indicadores_fluxo_UF_2010_2024.zip`.
 - No bruto, cada arquivo se chama `indicadores/fluxo-educacao-superior/<id do catálogo>@AAAAMMDD.<ext>`, em que o sufixo é a data de modificação na fonte.
 - Os ZIP trazem uma planilha por recorte (por exemplo Brasil, regiões geográficas e UFs; municípios; escolas) e, às vezes, notas técnicas.
+- **Edição 2010-2025.** `indicadores_fluxo_{uf,brasil,regiao}_2010_2025.zip` em `https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/` (315.704, 58.613 e 142.925 bytes; última modificação na fonte em 2026-11-26, lido em 2026-12-25). Cada ZIP traz um xlsx (`INDIC_UF_2010_2025`, `INDIC_BRASIL_2010_2025`, `INDIC_REGIAO_2010_2025`) com as abas `TX_EVASAO`, `TX_CONCLUSAO`, `TX_RETENCAO` e `TX_PERMANENCIA`. A edição anterior (2010-2024) continua baixável e deixou de constar na página. Linhas de dados conferidas no bruto em 2026-12-25 (o Parquet tem as mesmas): Brasil 15 na evasão e 9 nas outras três; regiões, 75 e 45; UFs, 405 e 217.
 
 ## Conteúdo
 
@@ -143,6 +144,7 @@ A fonte não publica dicionário de variáveis para estes indicadores: o signifi
 - **Tipos fixos.** Cada coluna tem um só tipo em todos os arquivos (contrato de colunas): percentuais e médias em `float64` (unidade na tabela *Variáveis*), contagens em inteiros, códigos e identificadores em texto. Ausência de dado vira nulo; valor que não converte, acima de 0,1% das linhas do arquivo, derruba a conversão.
 - **Um arquivo por indicador, mesmas colunas.** A pasta de trabalho de cada recorte tem uma aba por indicador (`TX_EVASAO`, `TX_CONCLUSAO`, `TX_RETENCAO` e `TX_PERMANENCIA`) e o conversor grava um Parquet por aba, com o sufixo `_tx_evasao`, `_tx_conclusao`, `_tx_retencao` ou `_tx_permanencia` no nome do arquivo; as colunas `taxa_*` têm o mesmo nome nos quatro, e só o arquivo diz qual indicador é. A tabela de arquivos acima mostra o arquivo de evasão. Nos arquivos de regiões e de UFs `periodo_fluxo` só vem preenchido na primeira linha de cada bloco (células mescladas da planilha); nas demais fica vazio.
 - **Descrições escritas à mão.** A fonte não traz dicionário; as descrições foram escritas a partir do título e dos cabeçalhos da planilha. Consulte a nota técnica do Inep para a definição exata do indicador.
+- **As edições 2010-2024 e 2010-2025 convivem na partição `ano=2010`.** A edição nova repete os anos de fluxo de 2010-2011 a 2023-2024 (e pode corrigi-los) e acrescenta 2024-2025. Quem lê `ano=2010/*.parquet` junta as duas e vê cada `periodo_fluxo` duas vezes: fique com os arquivos `..._2010_2025_...` (a edição mais nova) ou deduplique por `periodo_fluxo` e recorte geográfico. Os arquivos de 2010-2024 não foram tocados.
 
 ## Exemplos
 

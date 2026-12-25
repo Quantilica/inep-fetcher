@@ -1,7 +1,7 @@
 {
   "fonte": "inep",
   "dataset": "docentes-pos-graduacao",
-  "gerado_em": "2026-12-17T20:49:16+00:00",
+  "gerado_em": "2026-12-25T11:35:42+00:00",
   "particoes": [
     "ano"
   ],
@@ -12,7 +12,7 @@
         "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2024"
+      "periodo_fim": "2025"
     },
     {
       "nome": "categoria_administrativa",
@@ -20,7 +20,7 @@
         "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2024"
+      "periodo_fim": "2025"
     },
     {
       "nome": "organizacao_academica",
@@ -28,7 +28,7 @@
         "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2024"
+      "periodo_fim": "2025"
     },
     {
       "nome": "grau_academico",
@@ -36,7 +36,7 @@
         "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2024"
+      "periodo_fim": "2025"
     },
     {
       "nome": "modalidade_ensino",
@@ -44,7 +44,7 @@
         "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2024"
+      "periodo_fim": "2025"
     },
     {
       "nome": "area_geral_curso_cine_brasil",
@@ -52,7 +52,7 @@
         "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2024"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_docentes_pos_graduacao_stricto_sensu_total",
@@ -60,7 +60,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2024"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_docentes_pos_graduacao_stricto_sensu_mestrado",
@@ -68,7 +68,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2024"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_docentes_pos_graduacao_stricto_sensu_doutorado",
@@ -76,7 +76,7 @@
         "double"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2024"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_ies",
@@ -84,7 +84,7 @@
         "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2024"
+      "periodo_fim": "2025"
     },
     {
       "nome": "nome_ies",
@@ -92,7 +92,7 @@
         "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2024"
+      "periodo_fim": "2025"
     },
     {
       "nome": "sigla_ies",
@@ -100,7 +100,7 @@
         "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2024"
+      "periodo_fim": "2025"
     },
     {
       "nome": "nome_regiao",
@@ -108,7 +108,7 @@
         "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2024"
+      "periodo_fim": "2025"
     },
     {
       "nome": "nome_uf",
@@ -116,7 +116,7 @@
         "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2024"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_municipio_ibge",
@@ -124,7 +124,7 @@
         "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2024"
+      "periodo_fim": "2025"
     },
     {
       "nome": "nome_municipio",
@@ -132,7 +132,7 @@
         "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2024"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_uf",
@@ -140,8 +140,8 @@
         "string"
       ],
       "periodo_inicio": "2010",
-      "periodo_fim": "2024"
+      "periodo_fim": "2025"
     }
   ],
-  "arquivos": 60
+  "arquivos": 65
 }

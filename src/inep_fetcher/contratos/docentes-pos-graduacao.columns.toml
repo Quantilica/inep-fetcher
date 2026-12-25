@@ -39,9 +39,9 @@ descricao = "Grau acadêmico dos cursos do recorte (por exemplo Total, Bacharela
 
 [[coluna]]
 nome = "modalidade_ensino"
-nome_na_fonte = ["Modalidade de Ensino"]
+nome_na_fonte = ["Modalidade de Ensino", "Formato de Oferta (Modalidade de Ensino)"]
 tipo = "string"
-descricao = "Modalidade de ensino dos cursos do recorte: total, presencial ou a distância (EaD)."
+descricao = "Modalidade de ensino (formato de oferta, nome do cabeçalho em 2025) dos cursos do recorte: total, presencial ou a distância (EaD)."
 
 [[coluna]]
 nome = "area_geral_curso_cine_brasil"
