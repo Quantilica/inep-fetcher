@@ -1,7 +1,7 @@
 {
   "fonte": "inep",
   "dataset": "saeb",
-  "gerado_em": "2026-12-19T01:45:53+00:00",
+  "gerado_em": "2026-12-25T11:44:44+00:00",
   "particoes": [
     "ano"
   ],
@@ -20,7 +20,7 @@
         "string"
       ],
       "periodo_inicio": "1995",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_unidade_primaria_amostragem",
@@ -4204,7 +4204,7 @@
         "string"
       ],
       "periodo_inicio": "1997",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_escola_e_001",
@@ -10284,7 +10284,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "capital_ou_interior",
@@ -10292,7 +10292,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q1",
@@ -11484,7 +11484,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q101",
@@ -11492,7 +11492,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q102",
@@ -11500,7 +11500,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q103",
@@ -11508,7 +11508,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q104",
@@ -11516,7 +11516,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q105",
@@ -11524,7 +11524,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q106",
@@ -11532,7 +11532,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q107",
@@ -11540,7 +11540,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q108",
@@ -11548,7 +11548,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q109",
@@ -11556,7 +11556,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q110",
@@ -11564,7 +11564,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q111",
@@ -11572,7 +11572,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q112",
@@ -11580,7 +11580,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q113",
@@ -11588,7 +11588,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q114_1",
@@ -11916,7 +11916,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q135",
@@ -11924,7 +11924,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q136",
@@ -11932,7 +11932,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q137",
@@ -11940,7 +11940,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q138_1",
@@ -12068,7 +12068,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q19_2",
@@ -12076,7 +12076,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q19_3",
@@ -12084,7 +12084,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q114",
@@ -12092,7 +12092,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q115",
@@ -12100,7 +12100,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q116",
@@ -12108,7 +12108,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q117",
@@ -12116,7 +12116,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q118",
@@ -12124,7 +12124,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q119",
@@ -12132,7 +12132,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q120",
@@ -12140,7 +12140,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q121",
@@ -12148,7 +12148,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q122",
@@ -12156,7 +12156,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q123",
@@ -12164,7 +12164,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q124",
@@ -12172,7 +12172,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q4_10",
@@ -12244,7 +12244,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q14_2",
@@ -12252,7 +12252,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q14_3",
@@ -12260,7 +12260,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q14_4",
@@ -12268,7 +12268,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2005_q14_5",
@@ -12276,7 +12276,7 @@
         "string"
       ],
       "periodo_inicio": "2005",
-      "periodo_fim": "2005"
+      "periodo_fim": "2025"
     },
     {
       "nome": "aluno_valido",
@@ -13196,7 +13196,7 @@
         "string"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_municipio_ibge",
@@ -13204,7 +13204,7 @@
         "string"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_escola",
@@ -13212,7 +13212,7 @@
         "string"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "escola_publica",
@@ -13220,7 +13220,7 @@
         "bool"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_localizacao",
@@ -13228,7 +13228,7 @@
         "string"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_turma",
@@ -13236,7 +13236,7 @@
         "string"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_serie",
@@ -13244,7 +13244,7 @@
         "string"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_aluno",
@@ -13252,7 +13252,7 @@
         "string"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "prova_lingua_portuguesa_preenchida",
@@ -13260,7 +13260,7 @@
         "bool"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "prova_matematica_preenchida",
@@ -13268,7 +13268,7 @@
         "bool"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_caderno_prova_lingua_portuguesa",
@@ -13276,7 +13276,7 @@
         "string"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_bloco_1_lingua_portuguesa",
@@ -13284,7 +13284,7 @@
         "string"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_bloco_2_lingua_portuguesa",
@@ -13292,7 +13292,7 @@
         "string"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "respostas_bloco_1_lingua_portuguesa",
@@ -13300,7 +13300,7 @@
         "string"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "respostas_bloco_2_lingua_portuguesa",
@@ -13308,7 +13308,7 @@
         "string"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_caderno_prova_matematica",
@@ -13316,7 +13316,7 @@
         "string"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_bloco_1_matematica",
@@ -13324,7 +13324,7 @@
         "string"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_bloco_2_matematica",
@@ -13332,7 +13332,7 @@
         "string"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "respostas_bloco_1_matematica",
@@ -13340,7 +13340,7 @@
         "string"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "respostas_bloco_2_matematica",
@@ -13348,7 +13348,7 @@
         "string"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "participou_prova_brasil",
@@ -13364,7 +13364,7 @@
         "bool"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "peso_aluno_lingua_portuguesa",
@@ -13372,7 +13372,7 @@
         "double"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "proficiencia_lingua_portuguesa",
@@ -13380,7 +13380,7 @@
         "double"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "erro_padrao_proficiencia_lingua_portuguesa",
@@ -13396,7 +13396,7 @@
         "double"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "peso_aluno_matematica",
@@ -13404,7 +13404,7 @@
         "double"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "proficiencia_matematica",
@@ -13412,7 +13412,7 @@
         "double"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "erro_padrao_proficiencia_matematica",
@@ -13428,7 +13428,7 @@
         "double"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "questionario_preenchido",
@@ -13436,7 +13436,7 @@
         "bool"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_001",
@@ -15164,7 +15164,7 @@
         "string"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_bloco_item",
@@ -15172,7 +15172,7 @@
         "string"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "posicao_item_bloco",
@@ -15180,7 +15180,7 @@
         "int32"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_item",
@@ -15188,7 +15188,7 @@
         "string"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "gabarito_item",
@@ -15196,7 +15196,7 @@
         "string"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "tipo_resposta_item",
@@ -15204,7 +15204,7 @@
         "string"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "modelo_resposta_item",
@@ -15212,7 +15212,7 @@
         "string"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "parametro_discriminacao",
@@ -15220,7 +15220,7 @@
         "double"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "parametro_dificuldade",
@@ -15228,7 +15228,7 @@
         "double"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "parametro_acerto_acaso",
@@ -15236,7 +15236,7 @@
         "double"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_professor",
@@ -15244,7 +15244,7 @@
         "string"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_serie_item",
@@ -15260,7 +15260,7 @@
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_dependencia_administrativa_escola",
@@ -15316,7 +15316,7 @@
         "bool"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_163",
@@ -15868,7 +15868,7 @@
         "string"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_estrato_aneb",
@@ -15884,7 +15884,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "indicador_adequacao_formacao_docente_anos_finais",
@@ -15892,7 +15892,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "nivel_socioeconomico_escola",
@@ -15900,7 +15900,7 @@
         "string"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "quantidade_matriculados_censo_5_ano_fundamental",
@@ -15908,7 +15908,7 @@
         "int32"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "quantidade_presentes_5_ano_fundamental",
@@ -15916,7 +15916,7 @@
         "int32"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_participacao_5_ano_fundamental",
@@ -15924,7 +15924,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_ate_nivel_1_lingua_portuguesa_5_ano_fundamental",
@@ -15940,7 +15940,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_3_lingua_portuguesa_5_ano_fundamental",
@@ -15948,7 +15948,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_4_lingua_portuguesa_5_ano_fundamental",
@@ -15956,7 +15956,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_5_lingua_portuguesa_5_ano_fundamental",
@@ -15964,7 +15964,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_6_lingua_portuguesa_5_ano_fundamental",
@@ -15972,7 +15972,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_7_lingua_portuguesa_5_ano_fundamental",
@@ -15980,7 +15980,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_8_lingua_portuguesa_5_ano_fundamental",
@@ -15988,7 +15988,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_9_lingua_portuguesa_5_ano_fundamental",
@@ -15996,7 +15996,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_0_matematica_5_ano_fundamental",
@@ -16004,7 +16004,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_1_matematica_5_ano_fundamental",
@@ -16012,7 +16012,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_2_matematica_5_ano_fundamental",
@@ -16020,7 +16020,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_3_matematica_5_ano_fundamental",
@@ -16028,7 +16028,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_4_matematica_5_ano_fundamental",
@@ -16036,7 +16036,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_5_matematica_5_ano_fundamental",
@@ -16044,7 +16044,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_6_matematica_5_ano_fundamental",
@@ -16052,7 +16052,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_7_matematica_5_ano_fundamental",
@@ -16060,7 +16060,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_8_matematica_5_ano_fundamental",
@@ -16068,7 +16068,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_9_matematica_5_ano_fundamental",
@@ -16076,7 +16076,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_10_matematica_5_ano_fundamental",
@@ -16084,7 +16084,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "quantidade_matriculados_censo_9_ano_fundamental",
@@ -16092,7 +16092,7 @@
         "int32"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "quantidade_presentes_9_ano_fundamental",
@@ -16100,7 +16100,7 @@
         "int32"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_participacao_9_ano_fundamental",
@@ -16108,7 +16108,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_0_lingua_portuguesa_9_ano_fundamental",
@@ -16116,7 +16116,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_1_lingua_portuguesa_9_ano_fundamental",
@@ -16124,7 +16124,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_2_lingua_portuguesa_9_ano_fundamental",
@@ -16132,7 +16132,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_3_lingua_portuguesa_9_ano_fundamental",
@@ -16140,7 +16140,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_4_lingua_portuguesa_9_ano_fundamental",
@@ -16148,7 +16148,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_5_lingua_portuguesa_9_ano_fundamental",
@@ -16156,7 +16156,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_6_lingua_portuguesa_9_ano_fundamental",
@@ -16164,7 +16164,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_7_lingua_portuguesa_9_ano_fundamental",
@@ -16172,7 +16172,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_8_lingua_portuguesa_9_ano_fundamental",
@@ -16180,7 +16180,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_0_matematica_9_ano_fundamental",
@@ -16188,7 +16188,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_1_matematica_9_ano_fundamental",
@@ -16196,7 +16196,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_2_matematica_9_ano_fundamental",
@@ -16204,7 +16204,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_3_matematica_9_ano_fundamental",
@@ -16212,7 +16212,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_4_matematica_9_ano_fundamental",
@@ -16220,7 +16220,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_5_matematica_9_ano_fundamental",
@@ -16228,7 +16228,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_6_matematica_9_ano_fundamental",
@@ -16236,7 +16236,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_7_matematica_9_ano_fundamental",
@@ -16244,7 +16244,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_8_matematica_9_ano_fundamental",
@@ -16252,7 +16252,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_9_matematica_9_ano_fundamental",
@@ -16260,7 +16260,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "media_proficiencia_lingua_portuguesa_5_ano_fundamental",
@@ -16268,7 +16268,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "media_proficiencia_matematica_5_ano_fundamental",
@@ -16276,7 +16276,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "media_proficiencia_lingua_portuguesa_9_ano_fundamental",
@@ -16284,7 +16284,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "media_proficiencia_matematica_9_ano_fundamental",
@@ -16292,7 +16292,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "parametro_dificuldade_transicao_1",
@@ -16300,7 +16300,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "parametro_dificuldade_transicao_2",
@@ -16308,7 +16308,7 @@
         "double"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_0_lingua_portuguesa_5_ano_fundamental",
@@ -16316,7 +16316,7 @@
         "double"
       ],
       "periodo_inicio": "2015",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_1_lingua_portuguesa_5_ano_fundamental",
@@ -16324,7 +16324,7 @@
         "double"
       ],
       "periodo_inicio": "2015",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "presente_prova",
@@ -16356,7 +16356,7 @@
         "double"
       ],
       "periodo_inicio": "2017",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "quantidade_matriculados_censo_3_serie_medio",
@@ -16564,7 +16564,7 @@
         "bool"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "presente_prova_matematica",
@@ -16572,7 +16572,7 @@
         "bool"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_bloco_1_resposta_construida_lingua_portuguesa",
@@ -16580,7 +16580,7 @@
         "string"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_bloco_2_resposta_construida_lingua_portuguesa",
@@ -16588,7 +16588,7 @@
         "string"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_bloco_1_resposta_construida_matematica",
@@ -16596,7 +16596,7 @@
         "string"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_bloco_2_resposta_construida_matematica",
@@ -16604,7 +16604,7 @@
         "string"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "conceito_questao_1_resposta_construida_lingua_portuguesa",
@@ -16612,7 +16612,7 @@
         "string"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "conceito_questao_2_resposta_construida_lingua_portuguesa",
@@ -16620,7 +16620,7 @@
         "string"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_analise_producao_textual",
@@ -16628,7 +16628,7 @@
         "string"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "conceito_producao_texto_proposito",
@@ -16652,7 +16652,7 @@
         "string"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "conceito_producao_texto_grafia",
@@ -16660,7 +16660,7 @@
         "string"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "conceito_questao_1_resposta_construida_matematica",
@@ -16668,7 +16668,7 @@
         "string"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "conceito_questao_2_resposta_construida_matematica",
@@ -16676,7 +16676,7 @@
         "string"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "possui_proficiencia_lingua_portuguesa",
@@ -16684,7 +16684,7 @@
         "bool"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "possui_proficiencia_matematica",
@@ -16692,7 +16692,7 @@
         "bool"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "pertence_amostra",
@@ -16700,7 +16700,7 @@
         "bool"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_003a",
@@ -17004,7 +17004,7 @@
         "bool"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "prova_ciencias_natureza_preenchida",
@@ -17012,7 +17012,7 @@
         "bool"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "presente_prova_ciencias_humanas",
@@ -17020,7 +17020,7 @@
         "bool"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "presente_prova_ciencias_natureza",
@@ -17028,7 +17028,7 @@
         "bool"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_caderno_prova_ciencias_humanas",
@@ -17036,7 +17036,7 @@
         "string"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_bloco_1_ciencias_humanas",
@@ -17044,7 +17044,7 @@
         "string"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_bloco_2_ciencias_humanas",
@@ -17052,7 +17052,7 @@
         "string"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_bloco_3_ciencias_humanas",
@@ -17068,7 +17068,7 @@
         "string"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_bloco_2_resposta_construida_ciencias_humanas",
@@ -17076,7 +17076,7 @@
         "string"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_caderno_prova_ciencias_natureza",
@@ -17084,7 +17084,7 @@
         "string"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_bloco_1_ciencias_natureza",
@@ -17092,7 +17092,7 @@
         "string"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_bloco_2_ciencias_natureza",
@@ -17100,7 +17100,7 @@
         "string"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_bloco_3_ciencias_natureza",
@@ -17108,7 +17108,7 @@
         "string"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_bloco_1_resposta_construida_ciencias_natureza",
@@ -17116,7 +17116,7 @@
         "string"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_bloco_2_resposta_construida_ciencias_natureza",
@@ -17124,7 +17124,7 @@
         "string"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "respostas_bloco_1_ciencias_humanas",
@@ -17132,7 +17132,7 @@
         "string"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "respostas_bloco_2_ciencias_humanas",
@@ -17140,7 +17140,7 @@
         "string"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "respostas_bloco_3_ciencias_humanas",
@@ -17156,7 +17156,7 @@
         "string"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "conceito_questao_2_resposta_construida_ciencias_humanas",
@@ -17164,7 +17164,7 @@
         "string"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "respostas_bloco_1_ciencias_natureza",
@@ -17172,7 +17172,7 @@
         "string"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "respostas_bloco_2_ciencias_natureza",
@@ -17180,7 +17180,7 @@
         "string"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "respostas_bloco_3_ciencias_natureza",
@@ -17188,7 +17188,7 @@
         "string"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "conceito_questao_1_resposta_construida_ciencias_natureza",
@@ -17196,7 +17196,7 @@
         "string"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "conceito_questao_2_resposta_construida_ciencias_natureza",
@@ -17204,7 +17204,7 @@
         "string"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "possui_proficiencia_ciencias_humanas",
@@ -17212,7 +17212,7 @@
         "bool"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "possui_proficiencia_ciencias_natureza",
@@ -17220,7 +17220,7 @@
         "bool"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_estrato_ciencias",
@@ -17228,7 +17228,7 @@
         "string"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "peso_aluno_ciencias_humanas",
@@ -17236,7 +17236,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "proficiencia_ciencias_humanas",
@@ -17244,7 +17244,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "erro_padrao_proficiencia_ciencias_humanas",
@@ -17260,7 +17260,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "erro_padrao_proficiencia_ciencias_humanas_escala_saeb",
@@ -17276,7 +17276,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "proficiencia_ciencias_natureza",
@@ -17284,7 +17284,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "erro_padrao_proficiencia_ciencias_natureza",
@@ -17300,7 +17300,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "erro_padrao_proficiencia_ciencias_natureza_escala_saeb",
@@ -17644,7 +17644,7 @@
         "int32"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "quantidade_presentes_medio_tradicional",
@@ -17652,7 +17652,7 @@
         "int32"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_participacao_medio_tradicional",
@@ -17660,7 +17660,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_0_lingua_portuguesa_medio_tradicional",
@@ -17668,7 +17668,7 @@
         "double"
       ],
       "periodo_inicio": "2017",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_1_lingua_portuguesa_medio_tradicional",
@@ -17676,7 +17676,7 @@
         "double"
       ],
       "periodo_inicio": "2017",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_2_lingua_portuguesa_medio_tradicional",
@@ -17684,7 +17684,7 @@
         "double"
       ],
       "periodo_inicio": "2017",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_3_lingua_portuguesa_medio_tradicional",
@@ -17692,7 +17692,7 @@
         "double"
       ],
       "periodo_inicio": "2017",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_4_lingua_portuguesa_medio_tradicional",
@@ -17700,7 +17700,7 @@
         "double"
       ],
       "periodo_inicio": "2017",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_5_lingua_portuguesa_medio_tradicional",
@@ -17708,7 +17708,7 @@
         "double"
       ],
       "periodo_inicio": "2017",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_6_lingua_portuguesa_medio_tradicional",
@@ -17716,7 +17716,7 @@
         "double"
       ],
       "periodo_inicio": "2017",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_7_lingua_portuguesa_medio_tradicional",
@@ -17724,7 +17724,7 @@
         "double"
       ],
       "periodo_inicio": "2017",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_8_lingua_portuguesa_medio_tradicional",
@@ -17732,7 +17732,7 @@
         "double"
       ],
       "periodo_inicio": "2017",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_0_matematica_medio_tradicional",
@@ -17740,7 +17740,7 @@
         "double"
       ],
       "periodo_inicio": "2017",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_1_matematica_medio_tradicional",
@@ -17748,7 +17748,7 @@
         "double"
       ],
       "periodo_inicio": "2017",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_2_matematica_medio_tradicional",
@@ -17756,7 +17756,7 @@
         "double"
       ],
       "periodo_inicio": "2017",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_3_matematica_medio_tradicional",
@@ -17764,7 +17764,7 @@
         "double"
       ],
       "periodo_inicio": "2017",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_4_matematica_medio_tradicional",
@@ -17772,7 +17772,7 @@
         "double"
       ],
       "periodo_inicio": "2017",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_5_matematica_medio_tradicional",
@@ -17780,7 +17780,7 @@
         "double"
       ],
       "periodo_inicio": "2017",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_6_matematica_medio_tradicional",
@@ -17788,7 +17788,7 @@
         "double"
       ],
       "periodo_inicio": "2017",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_7_matematica_medio_tradicional",
@@ -17796,7 +17796,7 @@
         "double"
       ],
       "periodo_inicio": "2017",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_8_matematica_medio_tradicional",
@@ -17804,7 +17804,7 @@
         "double"
       ],
       "periodo_inicio": "2017",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_9_matematica_medio_tradicional",
@@ -17812,7 +17812,7 @@
         "double"
       ],
       "periodo_inicio": "2017",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_10_matematica_medio_tradicional",
@@ -17820,7 +17820,7 @@
         "double"
       ],
       "periodo_inicio": "2017",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "quantidade_matriculados_censo_medio_integrado",
@@ -17828,7 +17828,7 @@
         "int32"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "quantidade_presentes_medio_integrado",
@@ -17836,7 +17836,7 @@
         "int32"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_participacao_medio_integrado",
@@ -17844,7 +17844,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_0_lingua_portuguesa_medio_integrado",
@@ -17852,7 +17852,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_1_lingua_portuguesa_medio_integrado",
@@ -17860,7 +17860,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_2_lingua_portuguesa_medio_integrado",
@@ -17868,7 +17868,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_3_lingua_portuguesa_medio_integrado",
@@ -17876,7 +17876,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_4_lingua_portuguesa_medio_integrado",
@@ -17884,7 +17884,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_5_lingua_portuguesa_medio_integrado",
@@ -17892,7 +17892,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_6_lingua_portuguesa_medio_integrado",
@@ -17900,7 +17900,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_7_lingua_portuguesa_medio_integrado",
@@ -17908,7 +17908,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_8_lingua_portuguesa_medio_integrado",
@@ -17916,7 +17916,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_0_matematica_medio_integrado",
@@ -17924,7 +17924,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_1_matematica_medio_integrado",
@@ -17932,7 +17932,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_2_matematica_medio_integrado",
@@ -17940,7 +17940,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_3_matematica_medio_integrado",
@@ -17948,7 +17948,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_4_matematica_medio_integrado",
@@ -17956,7 +17956,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_5_matematica_medio_integrado",
@@ -17964,7 +17964,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_6_matematica_medio_integrado",
@@ -17972,7 +17972,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_7_matematica_medio_integrado",
@@ -17980,7 +17980,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_8_matematica_medio_integrado",
@@ -17988,7 +17988,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_9_matematica_medio_integrado",
@@ -17996,7 +17996,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_10_matematica_medio_integrado",
@@ -18004,7 +18004,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "quantidade_matriculados_censo_medio_total",
@@ -18012,7 +18012,7 @@
         "int32"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "quantidade_presentes_medio_total",
@@ -18020,7 +18020,7 @@
         "int32"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_participacao_medio_total",
@@ -18028,7 +18028,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_0_lingua_portuguesa_medio_total",
@@ -18036,7 +18036,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_1_lingua_portuguesa_medio_total",
@@ -18044,7 +18044,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_2_lingua_portuguesa_medio_total",
@@ -18052,7 +18052,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_3_lingua_portuguesa_medio_total",
@@ -18060,7 +18060,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_4_lingua_portuguesa_medio_total",
@@ -18068,7 +18068,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_5_lingua_portuguesa_medio_total",
@@ -18076,7 +18076,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_6_lingua_portuguesa_medio_total",
@@ -18084,7 +18084,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_7_lingua_portuguesa_medio_total",
@@ -18092,7 +18092,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_8_lingua_portuguesa_medio_total",
@@ -18100,7 +18100,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_0_matematica_medio_total",
@@ -18108,7 +18108,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_1_matematica_medio_total",
@@ -18116,7 +18116,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_2_matematica_medio_total",
@@ -18124,7 +18124,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_3_matematica_medio_total",
@@ -18132,7 +18132,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_4_matematica_medio_total",
@@ -18140,7 +18140,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_5_matematica_medio_total",
@@ -18148,7 +18148,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_6_matematica_medio_total",
@@ -18156,7 +18156,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_7_matematica_medio_total",
@@ -18164,7 +18164,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_8_matematica_medio_total",
@@ -18172,7 +18172,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_9_matematica_medio_total",
@@ -18180,7 +18180,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_10_matematica_medio_total",
@@ -18188,7 +18188,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "media_proficiencia_lingua_portuguesa_medio_tradicional",
@@ -18196,7 +18196,7 @@
         "double"
       ],
       "periodo_inicio": "2017",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "media_proficiencia_matematica_medio_tradicional",
@@ -18204,7 +18204,7 @@
         "double"
       ],
       "periodo_inicio": "2017",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "media_proficiencia_lingua_portuguesa_medio_integrado",
@@ -18212,7 +18212,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "media_proficiencia_matematica_medio_integrado",
@@ -18220,7 +18220,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "media_proficiencia_lingua_portuguesa_medio_total",
@@ -18228,7 +18228,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "media_proficiencia_matematica_medio_total",
@@ -18236,7 +18236,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "possui_inse_valido",
@@ -18244,7 +18244,7 @@
         "bool"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "indicador_nivel_socioeconomico_aluno",
@@ -18252,7 +18252,7 @@
         "double"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_grupo_nivel_socioeconomico_aluno",
@@ -18260,7 +18260,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "peso_aluno_inse",
@@ -18268,7 +18268,7 @@
         "double"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_01",
@@ -18276,7 +18276,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_02",
@@ -18284,7 +18284,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_03",
@@ -18292,7 +18292,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_04",
@@ -18300,7 +18300,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_05",
@@ -18364,7 +18364,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_09a",
@@ -18420,7 +18420,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_10b",
@@ -18428,7 +18428,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_10c",
@@ -18436,7 +18436,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_11a",
@@ -18444,7 +18444,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_11b",
@@ -18452,7 +18452,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_11c",
@@ -18460,7 +18460,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_11d",
@@ -18468,7 +18468,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_11e",
@@ -18508,7 +18508,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_12b",
@@ -18516,7 +18516,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_12c",
@@ -18524,7 +18524,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_12d",
@@ -18532,7 +18532,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_12e",
@@ -18540,7 +18540,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_12f",
@@ -18548,7 +18548,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_12g",
@@ -18556,7 +18556,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_12h",
@@ -18564,7 +18564,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_12i",
@@ -18572,7 +18572,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_13",
@@ -18588,7 +18588,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_15",
@@ -18596,7 +18596,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_16",
@@ -18604,7 +18604,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_17",
@@ -18612,7 +18612,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_18",
@@ -18620,7 +18620,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_19",
@@ -18636,7 +18636,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_20b",
@@ -18644,7 +18644,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_20c",
@@ -18652,7 +18652,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_20d",
@@ -18660,7 +18660,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_20e",
@@ -18668,7 +18668,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_21",
@@ -18692,7 +18692,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_23b",
@@ -18700,7 +18700,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_23c",
@@ -18708,7 +18708,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_23d",
@@ -18716,7 +18716,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_23e",
@@ -18724,7 +18724,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_23f",
@@ -18732,7 +18732,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_23g",
@@ -18764,7 +18764,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_21b",
@@ -18772,7 +18772,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_21c",
@@ -18780,7 +18780,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_21d",
@@ -18788,7 +18788,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_21e",
@@ -18836,7 +18836,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_22b",
@@ -18844,7 +18844,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_22c",
@@ -18852,7 +18852,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_22d",
@@ -18860,7 +18860,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_22e",
@@ -18868,7 +18868,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_22f",
@@ -18876,7 +18876,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_22g",
@@ -18884,7 +18884,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_22h",
@@ -18892,7 +18892,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_22i",
@@ -18900,7 +18900,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_sequencial_questionario_turma",
@@ -18908,7 +18908,7 @@
         "string"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "questionario_preenchido_outra_turma",
@@ -18916,7 +18916,7 @@
         "bool"
       ],
       "periodo_inicio": "2021",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "municipio_capital",
@@ -23500,7 +23500,7 @@
         "string"
       ],
       "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "conceito_producao_texto_coesao",
@@ -23508,7 +23508,7 @@
         "string"
       ],
       "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "conceito_producao_texto_pontuacao",
@@ -23516,7 +23516,7 @@
         "string"
       ],
       "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "alfabetizado",
@@ -23524,7 +23524,7 @@
         "bool"
       ],
       "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_05a",
@@ -23532,7 +23532,7 @@
         "string"
       ],
       "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_05b",
@@ -23540,7 +23540,7 @@
         "string"
       ],
       "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_05c",
@@ -23548,7 +23548,7 @@
         "string"
       ],
       "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_06",
@@ -23556,7 +23556,7 @@
         "string"
       ],
       "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_07a",
@@ -23564,7 +23564,7 @@
         "string"
       ],
       "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_07b",
@@ -23572,7 +23572,7 @@
         "string"
       ],
       "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_07c",
@@ -23580,7 +23580,7 @@
         "string"
       ],
       "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_07d",
@@ -23588,7 +23588,7 @@
         "string"
       ],
       "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_07e",
@@ -23596,7 +23596,7 @@
         "string"
       ],
       "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_09",
@@ -23604,7 +23604,7 @@
         "string"
       ],
       "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_10d",
@@ -23612,7 +23612,7 @@
         "string"
       ],
       "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_10e",
@@ -23620,7 +23620,7 @@
         "string"
       ],
       "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_10f",
@@ -23628,7 +23628,7 @@
         "string"
       ],
       "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_13a",
@@ -23636,7 +23636,7 @@
         "string"
       ],
       "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_13b",
@@ -23644,7 +23644,7 @@
         "string"
       ],
       "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_13c",
@@ -23652,7 +23652,7 @@
         "string"
       ],
       "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_13d",
@@ -23660,7 +23660,7 @@
         "string"
       ],
       "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_13e",
@@ -23668,7 +23668,7 @@
         "string"
       ],
       "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_13f",
@@ -23676,7 +23676,7 @@
         "string"
       ],
       "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_13g",
@@ -23684,7 +23684,7 @@
         "string"
       ],
       "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_13h",
@@ -23692,7 +23692,7 @@
         "string"
       ],
       "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_13i",
@@ -23700,7 +23700,7 @@
         "string"
       ],
       "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_15a",
@@ -23748,7 +23748,7 @@
         "double"
       ],
       "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2023_q001",
@@ -25556,7 +25556,7 @@
         "double"
       ],
       "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questionario_2023_q015",
@@ -28980,7 +28980,7 @@
         "string"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2007"
+      "periodo_fim": "2025"
     },
     {
       "nome": "dependencia_administrativa",
@@ -28988,7 +28988,7 @@
         "string"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2007"
+      "periodo_fim": "2025"
     },
     {
       "nome": "localizacao",
@@ -28996,7 +28996,7 @@
         "string"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2013"
+      "periodo_fim": "2025"
     },
     {
       "nome": "nome_regiao",
@@ -29004,7 +29004,7 @@
         "string"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2007"
+      "periodo_fim": "2025"
     },
     {
       "nome": "nome_uf",
@@ -29012,7 +29012,7 @@
         "string"
       ],
       "periodo_inicio": "2007",
-      "periodo_fim": "2007"
+      "periodo_fim": "2025"
     },
     {
       "nome": "media_proficiencia_lingua_portuguesa_2_ano_fundamental",
@@ -29020,7 +29020,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "media_proficiencia_matematica_2_ano_fundamental",
@@ -29028,7 +29028,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "media_proficiencia_ciencias_humanas_9_ano_fundamental",
@@ -29036,7 +29036,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "media_proficiencia_ciencias_natureza_9_ano_fundamental",
@@ -29044,7 +29044,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_0_lingua_portuguesa_2_ano_fundamental",
@@ -29052,7 +29052,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_1_lingua_portuguesa_2_ano_fundamental",
@@ -29060,7 +29060,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_2_lingua_portuguesa_2_ano_fundamental",
@@ -29068,7 +29068,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_3_lingua_portuguesa_2_ano_fundamental",
@@ -29076,7 +29076,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_4_lingua_portuguesa_2_ano_fundamental",
@@ -29084,7 +29084,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_5_lingua_portuguesa_2_ano_fundamental",
@@ -29092,7 +29092,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_6_lingua_portuguesa_2_ano_fundamental",
@@ -29100,7 +29100,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_7_lingua_portuguesa_2_ano_fundamental",
@@ -29108,7 +29108,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_8_lingua_portuguesa_2_ano_fundamental",
@@ -29116,7 +29116,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_0_matematica_2_ano_fundamental",
@@ -29124,7 +29124,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_1_matematica_2_ano_fundamental",
@@ -29132,7 +29132,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_2_matematica_2_ano_fundamental",
@@ -29140,7 +29140,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_3_matematica_2_ano_fundamental",
@@ -29148,7 +29148,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_4_matematica_2_ano_fundamental",
@@ -29156,7 +29156,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_5_matematica_2_ano_fundamental",
@@ -29164,7 +29164,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_6_matematica_2_ano_fundamental",
@@ -29172,7 +29172,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_7_matematica_2_ano_fundamental",
@@ -29180,7 +29180,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_8_matematica_2_ano_fundamental",
@@ -29188,7 +29188,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_0_ciencias_humanas_9_ano_fundamental",
@@ -29196,7 +29196,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_1_ciencias_humanas_9_ano_fundamental",
@@ -29204,7 +29204,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_2_ciencias_humanas_9_ano_fundamental",
@@ -29212,7 +29212,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_3_ciencias_humanas_9_ano_fundamental",
@@ -29220,7 +29220,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_4_ciencias_humanas_9_ano_fundamental",
@@ -29228,7 +29228,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_5_ciencias_humanas_9_ano_fundamental",
@@ -29236,7 +29236,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_6_ciencias_humanas_9_ano_fundamental",
@@ -29244,7 +29244,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_7_ciencias_humanas_9_ano_fundamental",
@@ -29252,7 +29252,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_8_ciencias_humanas_9_ano_fundamental",
@@ -29260,7 +29260,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_9_ciencias_humanas_9_ano_fundamental",
@@ -29268,7 +29268,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_0_ciencias_natureza_9_ano_fundamental",
@@ -29276,7 +29276,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_1_ciencias_natureza_9_ano_fundamental",
@@ -29284,7 +29284,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_2_ciencias_natureza_9_ano_fundamental",
@@ -29292,7 +29292,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_3_ciencias_natureza_9_ano_fundamental",
@@ -29300,7 +29300,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_4_ciencias_natureza_9_ano_fundamental",
@@ -29308,7 +29308,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_5_ciencias_natureza_9_ano_fundamental",
@@ -29316,7 +29316,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_6_ciencias_natureza_9_ano_fundamental",
@@ -29324,7 +29324,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_7_ciencias_natureza_9_ano_fundamental",
@@ -29332,7 +29332,7 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
     },
     {
       "nome": "percentual_nivel_8_ciencias_natureza_9_ano_fundamental",
@@ -29340,8 +29340,2016 @@
         "double"
       ],
       "periodo_inicio": "2019",
-      "periodo_fim": "2021"
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "conceito_adequacao_genero_texto",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_05d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_05e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_05f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_05g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_05h",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_05i",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_07f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_10g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_10h",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_10i",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_13j",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_13k",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_19a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_19b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_19c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_19d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_19e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_19f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_20f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_22j",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_22k",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_24a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_24b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_24c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_24d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_24e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_24f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_25a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_25b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_25c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_26",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "erro_padrao_media_lingua_portuguesa_2_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "coeficiente_variacao_media_lingua_portuguesa_2_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "erro_padrao_media_matematica_2_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "coeficiente_variacao_media_matematica_2_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "erro_padrao_media_lingua_portuguesa_5_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "coeficiente_variacao_media_lingua_portuguesa_5_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "erro_padrao_media_matematica_5_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "coeficiente_variacao_media_matematica_5_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "media_proficiencia_ciencias_humanas_5_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "erro_padrao_media_ciencias_humanas_5_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "coeficiente_variacao_media_ciencias_humanas_5_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "media_proficiencia_ciencias_natureza_5_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "erro_padrao_media_ciencias_natureza_5_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "coeficiente_variacao_media_ciencias_natureza_5_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "erro_padrao_media_lingua_portuguesa_9_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "coeficiente_variacao_media_lingua_portuguesa_9_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "erro_padrao_media_matematica_9_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "coeficiente_variacao_media_matematica_9_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "erro_padrao_media_ciencias_humanas_9_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "coeficiente_variacao_media_ciencias_humanas_9_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "erro_padrao_media_ciencias_natureza_9_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "coeficiente_variacao_media_ciencias_natureza_9_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "erro_padrao_media_lingua_portuguesa_medio_tradicional",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "coeficiente_variacao_media_lingua_portuguesa_medio_tradicional",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "erro_padrao_media_matematica_medio_tradicional",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "coeficiente_variacao_media_matematica_medio_tradicional",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "erro_padrao_media_lingua_portuguesa_medio_integrado",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "coeficiente_variacao_media_lingua_portuguesa_medio_integrado",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "erro_padrao_media_matematica_medio_integrado",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "coeficiente_variacao_media_matematica_medio_integrado",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "erro_padrao_media_lingua_portuguesa_medio_total",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "coeficiente_variacao_media_lingua_portuguesa_medio_total",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "erro_padrao_media_matematica_medio_total",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "coeficiente_variacao_media_matematica_medio_total",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "percentual_nivel_0_ciencias_humanas_5_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "percentual_nivel_1_ciencias_humanas_5_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "percentual_nivel_2_ciencias_humanas_5_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "percentual_nivel_3_ciencias_humanas_5_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "percentual_nivel_4_ciencias_humanas_5_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "percentual_nivel_5_ciencias_humanas_5_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "percentual_nivel_6_ciencias_humanas_5_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "percentual_nivel_7_ciencias_humanas_5_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "percentual_nivel_0_ciencias_natureza_5_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "percentual_nivel_1_ciencias_natureza_5_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "percentual_nivel_2_ciencias_natureza_5_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "percentual_nivel_3_ciencias_natureza_5_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "percentual_nivel_4_ciencias_natureza_5_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "percentual_nivel_5_ciencias_natureza_5_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "percentual_nivel_6_ciencias_natureza_5_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "percentual_nivel_7_ciencias_natureza_5_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "percentual_nivel_8_ciencias_natureza_5_ano_fundamental",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q001",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q002",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q003",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q004",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q005",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q006",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q007",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q008",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q009",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q010",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q011",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q012",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q013",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q014",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q015",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q016",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q017",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q018",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q019",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q020",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q021",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q022",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q023",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q024",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q025",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q026",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q027",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q028",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q029",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q030",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q031",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q032",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q033",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q034",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q035",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q036",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q037",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q038",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q039",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q040",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q041",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q042",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q043",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q044",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q045",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q046",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q047",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q048",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q049",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q050",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q051",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q052",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q053",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q054",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q055",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q056",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q057",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q058",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q059",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q060",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q061",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q062",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q063",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q064",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q065",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q066",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q067",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q068",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q069",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q070",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q071",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q072",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q073",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q074",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q075",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q076",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q077",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q078",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q079",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q080",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q081",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q082",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q083",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q084",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q085",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q086",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q087",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q088",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q089",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q090",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q091",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q092",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q093",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q094",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q095",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q096",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q097",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q098",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q099",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q125",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q126",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q127",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q128",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q129",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q130",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q131",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q132",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q133",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q138",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q139",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q140",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q146",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q147",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q148",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q149",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q150",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q151",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q152",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q153",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q154",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q155",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q156",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q157",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q158",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q159",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q160",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q161",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q162",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q163",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q164",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q165",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q166",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q167",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q168",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q169",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q170",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q171",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q172",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q173",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q174",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q175",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q176",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q177",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q178",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q179",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q180",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q181",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q182",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q183",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q184",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q185",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q186",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q187",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q188",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q189",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q190",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q194",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q195",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q196",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q197",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q198",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q199",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q200",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q201",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q202",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q203",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q204",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questionario_2025_q205",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2025",
+      "periodo_fim": "2025"
     }
   ],
-  "arquivos": 157
+  "arquivos": 173
 }

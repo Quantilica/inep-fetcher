@@ -1,4 +1,4 @@
-"""SAEB (Sistema de Avaliação da Educação Básica) catalog.
+"""SAEB (Sistema de Avaliação da Educação Básica) catalog (1995-2025).
 
 Nomenclatura irregular confirmada via curl — NÃO é gerável por range()/fórmula:
 maiúsculas em 2007/2009, sufixo _RECALCULADO, prefixo diferente em 1995-2001,
@@ -89,6 +89,14 @@ _saeb_entries: list[DatasetEntry] = [
         "SAEB Microdados — 2023 (Fundamental e Médio)",
         f"{_BASE}/microdados_saeb_2023.zip",
         2023,
+    ),
+    # 2025: um arquivo só, no padrão normal de nome
+    _entry(
+        "saeb-microdados-2025",
+        "saeb-microdados",
+        "SAEB Microdados — 2025",
+        f"{_BASE}/microdados_saeb_2025.zip",
+        2025,
     ),
 ]
 
