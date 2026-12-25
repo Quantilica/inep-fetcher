@@ -18,6 +18,7 @@ from inep_fetcher.catalog import (
 
 _EXPECTED_MICRODADOS_GROUPS = {
     "enem",
+    "competencias_redacao_enem",
     "censo_escolar",
     "censo_educacao_superior",
     "saeb",
@@ -60,18 +61,16 @@ _EXPECTED_GROUPS = _EXPECTED_MICRODADOS_GROUPS | _EXPECTED_INDICADORES_GROUPS
 
 _SINGLE_EDITION_GROUPS = {
     "censo_magisterio",
-    "enade_licenciaturas",
-    "enamed",
     "pnd",
     "pnera",
     "pesquisa_discriminacao",
 }
 
 
-def test_all_34_groups_present():
+def test_all_35_groups_present():
     assert set(GROUPS) == _EXPECTED_GROUPS
     assert set(ALL_GROUP_KEYS) == _EXPECTED_GROUPS
-    assert len(GROUPS) == 34
+    assert len(GROUPS) == 35
 
 
 def test_indicadores_group_keys_match_expected():
@@ -141,14 +140,16 @@ def test_semester_and_month_always_none():
 def test_total_dataset_count():
     """Contagem exata confirmada durante a implementação (regressão).
 
-    157 = microdados (16 grupos, com o ENADE 2004-2009 e 2025 e o IDD 2014-2019) +
-    647 = indicadores educacionais (18 grupos). O ENEM, o Censo Escolar e o Censo da
+    168 = microdados (17 grupos, com o ENADE 2004-2009 e 2025, o IDD 2014-2019, o
+    SAEB 2025, o ENADE das licenciaturas 2024, o ENAMED 2026, o Encceja exterior 2024
+    e 2025 e as competências da redação do ENEM 2019-2024) +
+    657 = indicadores educacionais (18 grupos). O ENEM, o Censo Escolar e o Censo da
     Educação Superior crescem um por ano cada (o catálogo vai até o ano corrente;
-    157 vale para 2025).
+    168 vale para 2025).
     """
     extra_anual = 3 * (dt.date.today().year - 2025)
-    assert len(list_datasets()) == 157 + extra_anual + 647
-    assert len(list_datasets()) == 804 + extra_anual
+    assert len(list_datasets()) == 168 + extra_anual + 657
+    assert len(list_datasets()) == 825 + extra_anual
 
 
 # ---------------------------------------------------------------------------
@@ -246,7 +247,7 @@ def test_saeb_early_years_use_micro_saeb_prefix():
 
 
 def test_saeb_total_entry_count():
-    assert len(GROUPS["saeb"]["entries"]) == 17
+    assert len(GROUPS["saeb"]["entries"]) == 18
 
 
 # ---------------------------------------------------------------------------
@@ -291,8 +292,8 @@ def test_enade_2025_bacharelado_cst():
     assert entry["name"] == "ENADE Microdados — 2025"
     assert entry["group"] == "enade"
     lic = GROUPS["enade_licenciaturas"]["entries"]
-    assert [e["year"] for e in lic] == [2025]
-    assert "licenciaturas" in lic[0]["url"]
+    assert [e["year"] for e in lic] == [2024, 2025]
+    assert all("licenciaturas" in e["url"] for e in lic)
     assert 2024 not in {e["year"] for e in GROUPS["enade"]["entries"]}
 
 
@@ -334,7 +335,7 @@ def test_encceja_has_gaps_in_2015_2016_2021():
 
 
 def test_encceja_total_entry_count():
-    assert len(GROUPS["encceja"]["entries"]) == 10
+    assert len(GROUPS["encceja"]["entries"]) == 12
 
 
 # ---------------------------------------------------------------------------
@@ -543,7 +544,7 @@ def test_indicadores_macro_alias_datasets_count():
     entries = [
         e for g in expand_group("indicadores_educacionais") for e in list_datasets(g)
     ]
-    assert len(entries) == 647
+    assert len(entries) == 657
 
 
 def test_indicadores_entries_have_year_none():
@@ -608,7 +609,7 @@ def test_indicadores_urls_start_with_https():
 
 def test_indicadores_no_duplicate_ids_globally():
     """Os ids dos 18 grupos de indicadores não colidem entre si nem com os
-    16 grupos de microdados."""
+    17 grupos de microdados."""
     all_entries = list_datasets()
     ids = [e["id"] for e in all_entries]
     assert len(ids) == len(set(ids))
@@ -634,3 +635,93 @@ def test_pnd_2025_e_rar():
         == "https://download.inep.gov.br/microdados/microdados_pnd_2025.rar"
     )
     assert entry["ext"] == "rar"
+
+
+# ---------------------------------------------------------------------------
+# Edições e arquivos que a descoberta achou na fonte em 25/12/2026
+# ---------------------------------------------------------------------------
+
+_DL = "https://download.inep.gov.br/microdados"
+
+
+def test_saeb_2025_e_um_arquivo_no_padrao_normal():
+    entry = next(e for e in GROUPS["saeb"]["entries"] if e["year"] == 2025)
+    assert entry["url"] == f"{_DL}/microdados_saeb_2025.zip"
+    assert entry["id"] == "saeb-microdados-2025"
+    assert entry["base_id"] == "saeb-microdados"
+    assert [e["year"] for e in GROUPS["saeb"]["entries"]].count(2025) == 1
+
+
+def test_enamed_tem_as_edicoes_2025_e_2026():
+    entries = GROUPS["enamed"]["entries"]
+    assert [e["year"] for e in entries] == [2025, 2026]
+    assert entries[1]["url"] == f"{_DL}/microdados_enamed_2026.zip"
+    assert entries[1]["id"] == "enamed-microdados-2026"
+    assert {e["base_id"] for e in entries} == {"enamed-microdados"}
+
+
+def test_enade_licenciaturas_tem_as_edicoes_2024_e_2025():
+    entries = GROUPS["enade_licenciaturas"]["entries"]
+    assert [e["year"] for e in entries] == [2024, 2025]
+    assert entries[0]["url"] == f"{_DL}/microdados_enade_licenciaturas_2024.zip"
+    assert entries[0]["id"] == "enade-licenciaturas-microdados-2024"
+
+
+def test_encceja_exterior_e_um_arquivo_a_parte_no_mesmo_grupo():
+    entries = [e for e in GROUPS["encceja"]["entries"] if "exterior" in e["base_id"]]
+    assert [e["year"] for e in entries] == [2024, 2025]
+    assert {e["base_id"] for e in entries} == {"encceja-exterior-microdados"}
+    assert entries[0]["url"] == f"{_DL}/microdados_encceja_exterior_2024.zip"
+    # o nacional de 2024 e 2025 segue lá, com outro nome de arquivo
+    nacionais = [
+        e
+        for e in GROUPS["encceja"]["entries"]
+        if e["base_id"] == "encceja-microdados" and e["year"] in (2024, 2025)
+    ]
+    assert len(nacionais) == 2
+    assert len({e["id"] for e in GROUPS["encceja"]["entries"]}) == 12
+
+
+def test_competencias_redacao_enem_2019_a_2024():
+    group = GROUPS["competencias_redacao_enem"]
+    assert [e["year"] for e in group["entries"]] == list(range(2019, 2025))
+    for e in group["entries"]:
+        assert e["url"] == f"{_DL}/competencias_redacao_enem_{e['year']}.zip"
+        assert e["id"] == f"competencias-redacao-enem-microdados-{e['year']}"
+        assert e["base_id"] == "competencias-redacao-enem-microdados"
+        assert e["group"] == "competencias_redacao_enem"
+        assert e["ext"] == "zip"
+    assert resolve_group("redacao") == "competencias_redacao_enem"
+    # não é um grupo anual de calendário: nunca entra no aviso de edição nova
+    assert "competencias_redacao_enem" not in {
+        g for g, _, _ in edicoes_possivelmente_novas(dt.date(2030, 1, 1))
+    }
+
+
+def test_indicadores_com_edicao_nova_de_dezembro_de_2026():
+    pos = [e["url"] for e in GROUPS["docentes_pos_graduacao"]["entries"]]
+    assert pos[0].endswith("/percentual_docente_2025.zip")
+    fluxo = [e["url"] for e in GROUPS["indicadores_fluxo_educacao_superior"]["entries"]]
+    base = (
+        "https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais"
+    )
+    for tipo in ("uf", "brasil", "regiao"):
+        assert f"{base}/indicadores_fluxo_{tipo}_2010_2025.zip" in fluxo
+        # a edição de 2010-2024 segue no catálogo (já está no lake)
+        assert any(
+            u.lower().endswith(f"indicadores_fluxo_{tipo}_2010_2024.zip") for u in fluxo
+        )
+    traj = [
+        e["url"] for e in GROUPS["indicadores_trajetoria_educacao_superior"]["entries"]
+    ]
+    for inicio in range(2016, 2022):
+        assert f"{base}/indicadores_trajetoria_es_{inicio}-2025.zip" in traj
+        if inicio <= 2020:
+            assert f"{base}/indicadores_trajetoria_es_{inicio}_2024.zip" in traj
+
+
+def test_talis_2018_zip_da_pagina_nao_entra_no_catalogo():
+    """A página lista o ``.zip`` do TALIS 2018 (404); o catálogo baixa o ``.rar``."""
+    urls = {e["url"] for g in GROUPS.values() for e in g["entries"]}
+    assert f"{_DL}/talis/microdados_talis_2018.zip" not in urls
+    assert f"{_DL}/talis/microdados_talis_2018.rar" in urls

@@ -55,7 +55,10 @@ Compara o que as páginas do INEP no gov.br oferecem hoje com o catálogo e rela
 ```bash
 quantilica inep discover
 quantilica inep discover --json --fail-on-change
+quantilica inep discover --todas-as-abas   # lê o conteúdo de todas as abas de indicador (~250 requisições)
 ```
+
+Nas páginas de indicadores, o conteúdo de cada aba só carrega por fragmento AJAX: o comando lê o fragmento das abas novas e das três mais recentes de cada indicador e relata `new_tab_files` (arquivo que o catálogo não conhece dentro de uma aba) e `alias_tabs` (aba nova que só repete arquivos que o catálogo já tem; informativo). Os arquivos de competências da redação do Enem ficam na página do Enem e pertencem ao grupo `competencias_redacao_enem`. O que o catálogo deixa de fora de propósito (hoje, o `.zip` do TALIS 2018, que a página lista e dá 404, e o `.rar` do catálogo, que a página já não lista) aparece em todo relatório; o job semanal o reconhece com chave em `reconhecidos.txt`.
 
 ### Sincronizar (baixar) datasets (`sync`)
 
@@ -93,29 +96,30 @@ quantilica inep convert -i ./dados/inep --lake ./lake --dataset enem --force
 quantilica inep pipeline enem -o ./dados/inep --lake ./lake
 ```
 
-**Microdados brutos** (16 grupos):
+**Microdados brutos** (17 grupos):
 
 | Grupo | Descrição | Cobertura |
 |---|---|---|
 | `enem` | ENEM | 1998-presente, anual |
+| `competencias_redacao_enem` | ENEM: notas da redação por competência e por avaliador (arquivos à parte; apelido `redacao`) | 2019-2024, anual |
 | `censo_escolar` | Censo Escolar (Educação Básica) | 1995-presente, anual |
 | `censo_educacao_superior` | Censo da Educação Superior | 1995-2024, anual |
-| `saeb` | SAEB | 1995-2023, bienal |
+| `saeb` | SAEB | 1995-2025, bienal |
 | `enade` | ENADE (bacharelados e CST em 2025) | 2004-2023 e 2025, anual (sem 2020 e 2024) |
 | `ana` | Avaliação Nacional da Alfabetização | 2014, 2016 |
-| `encceja` | Encceja | 2013-2025, com lacunas |
+| `encceja` | Encceja (nacional e, desde 2024, exterior em arquivo à parte) | 2013-2025, com lacunas |
 | `censo_magisterio` | Censo dos Profissionais do Magistério | 2003 |
-| `enade_licenciaturas` | ENADE das Licenciaturas | 2025 |
-| `enamed` | Enamed (Formação Médica) | 2025 |
+| `enade_licenciaturas` | ENADE das Licenciaturas | 2024-2025 |
+| `enamed` | Enamed (Formação Médica) | 2025-2026 |
 | `pnd` | Prova Nacional Docente | 2025 |
 | `pnera` | Pesquisa Nacional de Educação na Reforma Agrária | 2004 |
 | `pesquisa_discriminacao` | Pesquisa de Ações Discriminatórias no Âmbito Escolar | 2008 |
 | `idd` | Indicador de Diferença entre Desempenho Observado e Esperado | 2014-2019, 2021-2023 |
 | `enem_por_escola` | ENEM por Escola | 2005-2015 (agregado em 1 arquivo) |
-| `talis` | TALIS (pesquisa internacional de docência) | 2018, 2024 |
+| `talis` | TALIS (pesquisa internacional de docência) | 2018 (`.rar`), 2024 |
 
 **Microdados em arquivos separados (ENADE, ENADE das Licenciaturas, Enamed).**
-Nessas avaliações (`enade` 2010-2023 e 2025, `enade_licenciaturas` 2025 e `enamed` 2025)
+Nessas avaliações (`enade` 2010-2023 e 2025, `enade_licenciaturas` 2024 e 2025 e `enamed` 2025 e 2026)
 o Inep divide os microdados em vários arquivos temáticos (`arq1`, `arq2`, ...) e,
 por exigência da LGPD, ordena cada um por variáveis diferentes de propósito: a
 primeira linha de um arquivo não é a mesma pessoa da primeira linha de outro. **Não
