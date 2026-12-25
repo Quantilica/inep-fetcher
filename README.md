@@ -48,6 +48,15 @@ Compara os arquivos locais com a fonte sem baixar e gera um plano de sincroniza�
 quantilica inep check enem -o ./dados/inep --out plano.json
 ```
 
+### Descobrir edições novas (`discover`)
+
+Compara o que as páginas do INEP no gov.br oferecem hoje com o catálogo e relata o que é novo (arquivo, edição, aba de indicador), sem baixar nada e sem alterar o catálogo. Sai 2 se a fonte não puder ser lida (nunca "sem novidades" por falha):
+
+```bash
+quantilica inep discover
+quantilica inep discover --json --fail-on-change
+```
+
 ### Sincronizar (baixar) datasets (`sync`)
 
 Por padrão, `sync` salva os arquivos em `/data/inep` (altere com `-o`/`--output`) e executa até 4 downloads em paralelo (`--workers`, padrão `4`):

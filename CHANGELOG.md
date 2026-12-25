@@ -5,6 +5,12 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [Unreleased]
+
+### Adicionado
+
+- **`quantilica inep discover [--json] [--fail-on-change]`** (`inep_fetcher.discover.discover()`): descoberta só de leitura, para o job semanal de descoberta. Não baixa dado, não altera o catálogo e não grava nada. O INEP não tem índice de diretório em `download.inep.gov.br`, então lê as páginas do gov.br: a página-índice dos microdados e as 16 dos grupos (links `zip`, `rar` e `7z`), e a página-índice dos indicadores e as 17 com abas por ano. Relata `new_files` (link de download que o catálogo não conhece: edição nova, arquivo de outro tipo, nome fora do padrão), `unlisted` (entrada não pendente do catálogo que a página já não lista; o `sync` daria 404), `behind_groups` (grupo cuja fonte tem ano além do último do catálogo; informativo), `new_pages` e `new_indicator_pages` (página de grupo nova no índice), `new_tabs` (aba de ano ou período de indicador que o catálogo não tem) e `removed_tabs` (informativo). `has_changes` ignora `behind_groups` e `removed_tabs`; `known` é o número de links da fonte que o catálogo já tem (o job trata `known` = 0 como falha). Os três grupos anuais dinâmicos (`enem`, `censo_escolar`, `censo_educacao_superior`) entram na comparação: um nome novo para a edição do ano corrente aparece como arquivo novo, e o nome alternativo do Censo da Educação Superior vale como a mesma edição. Falha de leitura nunca vira "sem novidades": fonte fora do ar, bloqueio (401, 403, 429), 404 e página sem o conteúdo esperado levantam `DiscoverError` com `kind` (`indisponivel`, `bloqueado`, `nao_encontrada`, `layout`), e o comando sai 2 com a causa. Limite conhecido: o conteúdo de cada aba de indicador só carrega por fragmento AJAX e não é lido (seriam centenas de requisições); um arquivo novo dentro de uma aba que o catálogo já tem não aparece.
+
 ## [0.15.1] - 2026-12-23
 
 ### Corrigido

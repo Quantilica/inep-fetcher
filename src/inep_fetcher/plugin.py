@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import datetime as dt
+import json
 import logging
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any, cast
 
+import typer
 from quantilica.cli.sdk import FetcherApp
+from quantilica.cli.ui import get_console
 from quantilica.core.exceptions import CorruptPayloadError
 from quantilica.core.files import check_payload
 from quantilica.core.registry import FetcherInfo
@@ -33,6 +36,12 @@ from .integridade import (
 from .storage import DataRepository
 
 logger = logging.getLogger(__name__)
+console = get_console()
+
+
+def _out(text: str) -> None:
+    """Imprime texto literal no console Rich compartilhado (sem markup/quebra)."""
+    console.print(text, markup=False, highlight=False, emoji=False, soft_wrap=True)
 
 
 def path_builder(
@@ -195,6 +204,54 @@ def convert(
     return lake.converter.convert(input_dir, lake_dir, datasets=dataset, force=force)
 
 
+def discover_cmd(
+    as_json: bool = typer.Option(False, "--json", help="Saída em JSON"),
+    fail_on_change: bool = typer.Option(
+        False, "--fail-on-change", help="Sai com código 1 se houver novidade"
+    ),
+) -> None:
+    """Detecta edições, arquivos e abas novos do INEP que o catálogo não conhece."""
+    from .discover import DiscoverError, discover
+
+    try:
+        report = discover()
+    except DiscoverError as exc:
+        _out(f"Não consegui ler a fonte do INEP: {exc}")
+        raise typer.Exit(2) from None
+    except Exception as exc:  # noqa: BLE001 - qualquer falha é erro, nunca "sem novidades"
+        _out(f"Não consegui ler a fonte do INEP: {type(exc).__name__}: {exc}")
+        raise typer.Exit(2) from None
+    if as_json:
+        _out(json.dumps(report.to_dict(), ensure_ascii=False, indent=2))
+    else:
+        _out(f"{report.known} link(s) de download da fonte já estão no catálogo.")
+        for item in report.new_files:
+            _out(f"NOVO     {item['group']} {item['year'] or '?'}: {item['url']}")
+        for item in report.unlisted:
+            _out(
+                f"RETIRADO {item['group']} {item['id']}: {item['url']} "
+                "(o catálogo baixa e a página não lista)"
+            )
+        for item in report.behind_groups:
+            _out(
+                f"ATRASADO {item['group']}: o catálogo vai até "
+                f"{item['catalog_last_year']} e a fonte até {item['source_last_year']}"
+            )
+        for slug in report.new_pages:
+            _out(f"PÁGINA NOVA de microdados: {slug}")
+        for slug in report.new_indicator_pages:
+            _out(f"PÁGINA NOVA de indicador: {slug}")
+        for item in report.new_tabs:
+            _out(f"ABA NOVA {item['group']}: {item['tab']}")
+        for item in report.removed_tabs:
+            _out(f"ABA SUMIU (informativo) {item['group']}: {item['tab']}")
+        if not report.has_changes:
+            _out("Sem novidades em relação ao catálogo.")
+    if fail_on_change and report.has_changes:
+        raise typer.Exit(1)
+
+
+fetcher.attach_command(discover_cmd, name="discover")
 fetcher.command_convert(convert)
 fetcher.command_pipeline(convert)
 
