@@ -1,21 +1,23 @@
 """INEP unified dataset catalog.
 
-Aggregates all groups from all catalog modules — 16 grupos de microdados
+Aggregates all groups from all catalog modules — 17 grupos de microdados
 do INEP, cobrindo desde os grandes exames anuais (ENEM, Censo Escolar) até
 avaliações de edição única (Pnera, Censo do Magistério):
 
 - catalog_enem:                  ENEM (1998-presente, anual, sem exceções)
+- catalog_competencias_redacao_enem: notas por competência da redação do ENEM
+                                 (2019-2024, arquivos à parte dos microdados)
 - catalog_censo:                 Censo Escolar (1995-presente, 1 exceção em 2025)
 - catalog_censo_superior:        Censo da Educação Superior (1995-presente, nome
                                  novo desde 2025)
-- catalog_saeb:                  SAEB (1995-2023, bienal, nomenclatura irregular)
+- catalog_saeb:                  SAEB (1995-2025, bienal, nomenclatura irregular)
 - catalog_enade:                 ENADE (2004-2023 sem 2020; sufixos LGPD,
                                  2022=.rar)
 - catalog_ana:                   Avaliação Nacional da Alfabetização (2014, 2016)
-- catalog_encceja:               Encceja (2013-2025, com lacunas)
+- catalog_encceja:               Encceja (2013-2025, com lacunas; exterior 2024-2025)
 - catalog_censo_magisterio:      Censo dos Profissionais do Magistério (2003)
-- catalog_enade_licenciaturas:   ENADE das Licenciaturas (2025)
-- catalog_enamed:                Enamed / Formação Médica (2025)
+- catalog_enade_licenciaturas:   ENADE das Licenciaturas (2024-2025)
+- catalog_enamed:                Enamed / Formação Médica (2025-2026)
 - catalog_pnd:                   Prova Nacional Docente (2025)
 - catalog_pnera:                 Pesquisa Nac. de Educação na Reforma Agrária (2004)
 - catalog_pesquisa_discriminacao: Pesquisa de Ações Discriminatórias (2008)
@@ -48,6 +50,10 @@ from .catalog_censo_superior import (
     CENSO_SUPERIOR_MES_DE_CORTE,
     GROUP_ALIASES_CENSO_SUPERIOR,
     GROUPS_CENSO_SUPERIOR,
+)
+from .catalog_competencias_redacao_enem import (
+    GROUP_ALIASES_COMPETENCIAS_REDACAO_ENEM,
+    GROUPS_COMPETENCIAS_REDACAO_ENEM,
 )
 from .catalog_enade import GROUP_ALIASES_ENADE, GROUPS_ENADE
 from .catalog_enade_licenciaturas import (
@@ -93,6 +99,7 @@ logger = logging.getLogger(__name__)
 
 GROUPS: dict[str, GroupInfo] = {
     **GROUPS_ENEM,
+    **GROUPS_COMPETENCIAS_REDACAO_ENEM,
     **GROUPS_CENSO_ESCOLAR,
     **GROUPS_CENSO_SUPERIOR,
     **GROUPS_SAEB,
@@ -113,6 +120,7 @@ GROUPS: dict[str, GroupInfo] = {
 
 GROUP_ALIASES: dict[str, str] = {
     **GROUP_ALIASES_ENEM,
+    **GROUP_ALIASES_COMPETENCIAS_REDACAO_ENEM,
     **GROUP_ALIASES_CENSO_ESCOLAR,
     **GROUP_ALIASES_CENSO_SUPERIOR,
     **GROUP_ALIASES_SAEB,

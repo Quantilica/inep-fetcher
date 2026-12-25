@@ -1,10 +1,10 @@
 """Convert raw INEP microdata and educational indicators into the Hive lake.
 
 Datasets in the Lake:
-- Microdata: ``enem``, ``censo-escolar``, ``censo-educacao-superior``, ``saeb``,
-  ``enade``, ``ana``, ``encceja``, ``censo-magisterio``, ``enade-licenciaturas``,
-  ``enamed``, ``pnd``, ``pnera``, ``pesquisa-discriminacao``, ``idd``,
-  ``enem-por-escola``, ``talis``.
+- Microdata: ``enem``, ``competencias-redacao-enem``, ``censo-escolar``,
+  ``censo-educacao-superior``, ``saeb``, ``enade``, ``ana``, ``encceja``,
+  ``censo-magisterio``, ``enade-licenciaturas``, ``enamed``, ``pnd``, ``pnera``,
+  ``pesquisa-discriminacao``, ``idd``, ``enem-por-escola``, ``talis``.
 - Indicadores Educacionais: 18 groups (``adequacao-formacao-docente``,
   ``complexidade-gestao-escola``, ``esforco-docente``, ``fluxo-educacao-superior``,
   ``qualidade-educacao-superior``, ``trajetoria-educacao-superior``,
@@ -89,6 +89,7 @@ SOURCE_ID = "inep"
 
 MICRODATA_GROUPS = [
     "enem",
+    "competencias-redacao-enem",
     "censo-escolar",
     "censo-educacao-superior",
     "saeb",

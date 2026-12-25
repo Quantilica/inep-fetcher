@@ -1,0 +1,307 @@
+{
+  "fonte": "inep",
+  "dataset": "competencias-redacao-enem",
+  "gerado_em": "2026-12-25T11:27:02+00:00",
+  "particoes": [
+    "ano"
+  ],
+  "colunas": [
+    {
+      "nome": "codigo_inscricao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "ano_realizacao",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "codigo_tipo_status_redacao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "nota_competencia_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "nota_competencia_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "nota_competencia_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "nota_competencia_4",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "nota_competencia_5",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "nota_redacao",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "codigo_tipo_status_redacao_avaliador_1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "nota_redacao_avaliador_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "nota_competencia_1_avaliador_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "nota_competencia_2_avaliador_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "nota_competencia_3_avaliador_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "nota_competencia_4_avaliador_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "nota_competencia_5_avaliador_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "codigo_tipo_status_redacao_avaliador_2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "nota_redacao_avaliador_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "nota_competencia_1_avaliador_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "nota_competencia_2_avaliador_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "nota_competencia_3_avaliador_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "nota_competencia_4_avaliador_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "nota_competencia_5_avaliador_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "codigo_tipo_status_redacao_avaliador_3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "nota_redacao_avaliador_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "nota_competencia_1_avaliador_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "nota_competencia_2_avaliador_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "nota_competencia_3_avaliador_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "nota_competencia_4_avaliador_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "nota_competencia_5_avaliador_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "codigo_tipo_status_redacao_avaliador_4",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "nota_redacao_avaliador_4",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "nota_competencia_1_avaliador_4",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "nota_competencia_2_avaliador_4",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "nota_competencia_3_avaliador_4",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "nota_competencia_4_avaliador_4",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "nota_competencia_5_avaliador_4",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2024"
+    }
+  ],
+  "arquivos": 6
+}

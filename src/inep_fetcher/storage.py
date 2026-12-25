@@ -21,6 +21,7 @@ from ._catalog_base import DatasetEntry
 
 _GROUP_DIRS: dict[str, str] = {
     "enem": "enem",
+    "competencias_redacao_enem": "competencias-redacao-enem",
     "censo_escolar": "censo-escolar",
     "censo_educacao_superior": "censo-educacao-superior",
     "saeb": "saeb",

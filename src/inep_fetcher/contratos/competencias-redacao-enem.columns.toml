@@ -1,0 +1,269 @@
+# Contrato de colunas do dataset inep/competencias-redacao-enem.
+# Lido por inep_fetcher.lake.contrato(); descreve o Parquet tipado que o conversor grava.
+# Os nomes e as descrições das colunas são os mesmos do dataset `enem` (a redação é a
+# mesma prova): a ligação com os microdados do Enem é por `ano_realizacao` e `codigo_inscricao`.
+
+[dataset]
+id = "competencias-redacao-enem"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_inscricao"
+nome_na_fonte = ["NU_INSCRICAO"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Número de inscrição do participante (identificador, não um número para cálculo)."
+
+[[coluna]]
+nome = "ano_realizacao"
+nome_na_fonte = ["NU_ANO"]
+tipo = "int32"
+chave_cruzamento = true
+descricao = "Ano da edição do Enem, como gravado em cada arquivo de dados; a partição `ano` do lake traz o mesmo ano."
+
+[[coluna]]
+nome = "codigo_tipo_status_redacao"
+nome_na_fonte = ["TP_STATUS_REDACAO"]
+tipo = "string"
+descricao = "Situação da redação do participante. Códigos: 1 = Sem problemas; 2 = Anulada; 3 = Cópia Texto Motivador; 4 = Em Branco; 6 = Fuga ao tema; 7 = Não atendimento ao tipo textual; 8 = Texto insuficiente; 9 = Parte desconectada."
+
+[[coluna]]
+nome = "nota_competencia_1"
+nome_na_fonte = ["NU_NOTA_COMP1"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos"
+descricao = "Nota média da competência 1 obtida a partir dos avaliadores considerados válidos para o cálculo (conforme regras do edital) – Demonstrar domínio da modalidade escrita formal da Língua Portuguesa."
+
+[[coluna]]
+nome = "nota_competencia_2"
+nome_na_fonte = ["NU_NOTA_COMP2"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos"
+descricao = "Nota média da competência 2 obtida a partir dos avaliadores considerados válidos para o cálculo (conforme regras do edital) - Compreender a proposta de redação e aplicar conceitos das várias áreas de conhecimento para desenvolver o tema, dentro dos limites estruturais do texto dissertativo-argumentativo em prosa."
+
+[[coluna]]
+nome = "nota_competencia_3"
+nome_na_fonte = ["NU_NOTA_COMP3"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos"
+descricao = "Nota média da competência 3 obtida a partir dos avaliadores considerados válidos para o cálculo (conforme regras do edital) - Selecionar, relacionar, organizar e interpretar informações, fatos, opiniões e argumentos em defesa de um ponto de vista."
+
+[[coluna]]
+nome = "nota_competencia_4"
+nome_na_fonte = ["NU_NOTA_COMP4"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos"
+descricao = "Nota média da competência 4 obtida a partir dos avaliadores considerados válidos para o cálculo (conforme regras do edital) - Demonstrar conhecimento dos mecanismos linguísticos necessários para a construção da argumentação."
+
+[[coluna]]
+nome = "nota_competencia_5"
+nome_na_fonte = ["NU_NOTA_COMP5"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos"
+descricao = "Nota média da competência 5 obtida a partir dos avaliadores considerados válidos para o cálculo (conforme regras do edital) - Elaborar proposta de intervenção para o problema abordado, respeitando os direitos humanos."
+
+[[coluna]]
+nome = "nota_redacao"
+nome_na_fonte = ["NU_NOTA_REDACAO"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "pontos"
+descricao = "Nota final da prova de redação."
+
+[[coluna]]
+nome = "codigo_tipo_status_redacao_avaliador_1"
+nome_na_fonte = ["TP_STATUS_REDACAO_AV1"]
+tipo = "string"
+descricao = "Situação da redação do participante atribuída pelo avaliador 1. Códigos: 1 = Sem problemas; 2 = Anulada; 3 = Cópia Texto Motivador; 4 = Em Branco; 6 = Fuga ao tema; 7 = Não atendimento ao tipo textual; 8 = Texto insuficiente; 9 = Parte desconectada."
+
+[[coluna]]
+nome = "nota_redacao_avaliador_1"
+nome_na_fonte = ["NU_NOTA_AV1"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da prova de redação atribuída pelo avaliador 1."
+
+[[coluna]]
+nome = "nota_competencia_1_avaliador_1"
+nome_na_fonte = ["NU_NOTA_COMP1_AV1"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 1 atribuída pelo avaliador 1 - Demonstrar domínio da modalidade escrita formal da Língua Portuguesa."
+
+[[coluna]]
+nome = "nota_competencia_2_avaliador_1"
+nome_na_fonte = ["NU_NOTA_COMP2_AV1"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 2 atribuída pelo avaliador 1 - Compreender a proposta de redação e aplicar conceitos das várias áreas de conhecimento para desenvolver o tema, dentro dos limites estruturais do texto dissertativo-argumentativo em prosa."
+
+[[coluna]]
+nome = "nota_competencia_3_avaliador_1"
+nome_na_fonte = ["NU_NOTA_COMP3_AV1"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 3 atribuída pelo avaliador 1 - Selecionar, relacionar, organizar e interpretar informações, fatos, opiniões e argumentos em defesa de um ponto de vista."
+
+[[coluna]]
+nome = "nota_competencia_4_avaliador_1"
+nome_na_fonte = ["NU_NOTA_COMP4_AV1"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 4 atribuída pelo avaliador 1 - Demonstrar conhecimento dos mecanismos linguísticos necessários para a construção da argumentação."
+
+[[coluna]]
+nome = "nota_competencia_5_avaliador_1"
+nome_na_fonte = ["NU_NOTA_COMP5_AV1"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 5 atribuída pelo avaliador 1 - Elaborar proposta de intervenção para o problema abordado, respeitando os direitos humanos."
+
+[[coluna]]
+nome = "codigo_tipo_status_redacao_avaliador_2"
+nome_na_fonte = ["TP_STATUS_REDACAO_AV2"]
+tipo = "string"
+descricao = "Situação da redação do participante atribuída pelo avaliador 2. Códigos: 1 = Sem problemas; 2 = Anulada; 3 = Cópia Texto Motivador; 4 = Em Branco; 6 = Fuga ao tema; 7 = Não atendimento ao tipo textual; 8 = Texto insuficiente; 9 = Parte desconectada."
+
+[[coluna]]
+nome = "nota_redacao_avaliador_2"
+nome_na_fonte = ["NU_NOTA_AV2"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da prova de redação atribuída pelo avaliador 2."
+
+[[coluna]]
+nome = "nota_competencia_1_avaliador_2"
+nome_na_fonte = ["NU_NOTA_COMP1_AV2"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 1 atribuída pelo avaliador 2 - Demonstrar domínio da modalidade escrita formal da Língua Portuguesa."
+
+[[coluna]]
+nome = "nota_competencia_2_avaliador_2"
+nome_na_fonte = ["NU_NOTA_COMP2_AV2"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 2 atribuída pelo avaliador 2 - Compreender a proposta de redação e aplicar conceitos das várias áreas de conhecimento para desenvolver o tema, dentro dos limites estruturais do texto dissertativo-argumentativo em prosa."
+
+[[coluna]]
+nome = "nota_competencia_3_avaliador_2"
+nome_na_fonte = ["NU_NOTA_COMP3_AV2"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 3 atribuída pelo avaliador 2 - Selecionar, relacionar, organizar e interpretar informações, fatos, opiniões e argumentos em defesa de um ponto de vista."
+
+[[coluna]]
+nome = "nota_competencia_4_avaliador_2"
+nome_na_fonte = ["NU_NOTA_COMP4_AV2"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 4 atribuída pelo avaliador 2 - Demonstrar conhecimento dos mecanismos linguísticos necessários para a construção da argumentação."
+
+[[coluna]]
+nome = "nota_competencia_5_avaliador_2"
+nome_na_fonte = ["NU_NOTA_COMP5_AV2"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 5 atribuída pelo avaliador 2 - Elaborar proposta de intervenção para o problema abordado, respeitando os direitos humanos."
+
+[[coluna]]
+nome = "codigo_tipo_status_redacao_avaliador_3"
+nome_na_fonte = ["TP_STATUS_REDACAO_AV3"]
+tipo = "string"
+descricao = "Situação da redação do participante atribuída pelo avaliador 3 (se convocado). Códigos: 1 = Sem problemas; 2 = Anulada; 3 = Cópia Texto Motivador; 4 = Em Branco; 6 = Fuga ao tema; 7 = Não atendimento ao tipo textual; 8 = Texto insuficiente; 9 = Parte desconectada."
+
+[[coluna]]
+nome = "nota_redacao_avaliador_3"
+nome_na_fonte = ["NU_NOTA_AV3"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da prova de redação atribuída pelo avaliador 3 (se convocado)."
+
+[[coluna]]
+nome = "nota_competencia_1_avaliador_3"
+nome_na_fonte = ["NU_NOTA_COMP1_AV3"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 1 atribuída pelo avaliador 3 (se convocado) - Demonstrar domínio da modalidade escrita formal da Língua Portuguesa."
+
+[[coluna]]
+nome = "nota_competencia_2_avaliador_3"
+nome_na_fonte = ["NU_NOTA_COMP2_AV3"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 2 atribuída pelo avaliador 3 (se convocado) - Compreender a proposta de redação e aplicar conceitos das várias áreas de conhecimento para desenvolver o tema, dentro dos limites estruturais do texto dissertativo-argumentativo em prosa."
+
+[[coluna]]
+nome = "nota_competencia_3_avaliador_3"
+nome_na_fonte = ["NU_NOTA_COMP3_AV3"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 3 atribuída pelo avaliador 3 (se convocado) - Selecionar, relacionar, organizar e interpretar informações, fatos, opiniões e argumentos em defesa de um ponto de vista."
+
+[[coluna]]
+nome = "nota_competencia_4_avaliador_3"
+nome_na_fonte = ["NU_NOTA_COMP4_AV3"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 4 atribuída pelo avaliador 3 (se convocado) - Demonstrar conhecimento dos mecanismos linguísticos necessários para a construção da argumentação."
+
+[[coluna]]
+nome = "nota_competencia_5_avaliador_3"
+nome_na_fonte = ["NU_NOTA_COMP5_AV3"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 5 atribuída pelo avaliador 3 (se convocado) - Elaborar proposta de intervenção para o problema abordado, respeitando os direitos humanos."
+
+[[coluna]]
+nome = "codigo_tipo_status_redacao_avaliador_4"
+nome_na_fonte = ["TP_STATUS_REDACAO_AV4"]
+tipo = "string"
+descricao = "Situação da redação do participante atribuída por banca composta por 3 avaliadores (se convocada). Códigos: 1 = Sem problemas; 2 = Anulada; 3 = Cópia Texto Motivador; 4 = Em Branco; 6 = Fuga ao tema; 7 = Não atendimento ao tipo textual; 8 = Texto insuficiente; 9 = Parte desconectada."
+
+[[coluna]]
+nome = "nota_redacao_avaliador_4"
+nome_na_fonte = ["NU_NOTA_AV4"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da prova de redação atribuída por banca composta por 3 avaliadores (se convocada)."
+
+[[coluna]]
+nome = "nota_competencia_1_avaliador_4"
+nome_na_fonte = ["NU_NOTA_COMP1_AV4"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 1 atribuída por banca composta por 3 avaliadores (se convocada) - Demonstrar domínio da modalidade escrita formal da Língua Portuguesa."
+
+[[coluna]]
+nome = "nota_competencia_2_avaliador_4"
+nome_na_fonte = ["NU_NOTA_COMP2_AV4"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 2 por banca composta por 3 avaliadores (se convocada) - Compreender a proposta de redação e aplicar conceitos das várias áreas de conhecimento para desenvolver o tema, dentro dos limites estruturais do texto dissertativo-argumentativo em prosa."
+
+[[coluna]]
+nome = "nota_competencia_3_avaliador_4"
+nome_na_fonte = ["NU_NOTA_COMP3_AV4"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 3 por banca composta por 3 avaliadores (se convocada) - Selecionar, relacionar, organizar e interpretar informações, fatos, opiniões e argumentos em defesa de um ponto de vista."
+
+[[coluna]]
+nome = "nota_competencia_4_avaliador_4"
+nome_na_fonte = ["NU_NOTA_COMP4_AV4"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 4 por banca composta por 3 avaliadores (se convocada) - Demonstrar conhecimento dos mecanismos linguísticos necessários para a construção da argumentação."
+
+[[coluna]]
+nome = "nota_competencia_5_avaliador_4"
+nome_na_fonte = ["NU_NOTA_COMP5_AV4"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 5 por banca composta por 3 avaliadores (se convocada) - Elaborar proposta de intervenção para o problema abordado, respeitando os direitos humanos."
