@@ -57,6 +57,192 @@ tipo = "string"
 descricao = "Nome da Unidade Participante responsável pela certificação do exame."
 
 [[coluna]]
+nome = "codigo_entidade_certificadora"
+nome_na_fonte = ["CO_ENTIDADE_CERTIFICADORA"]
+tipo = "string"
+descricao = "Código da entidade certificadora do participante (edição para o exterior, a partir de 2024)."
+
+[[coluna]]
+nome = "codigo_cidade_prova"
+nome_na_fonte = ["CO_CIDADE_PROVA"]
+tipo = "string"
+descricao = "Código da cidade de realização da prova no exterior (edição para o exterior, a partir de 2024)."
+
+[[coluna]]
+nome = "nome_cidade_prova"
+nome_na_fonte = ["NO_CIDADE_PROVA"]
+tipo = "string"
+descricao = "Nome da cidade de realização da prova no exterior (edição para o exterior, a partir de 2024)."
+
+[[coluna]]
+nome = "codigo_pais_prova"
+nome_na_fonte = ["CO_PAIS_PROVA"]
+tipo = "string"
+descricao = "Código do país de realização da prova (edição para o exterior, a partir de 2024)."
+
+[[coluna]]
+nome = "nome_pais_prova"
+nome_na_fonte = ["NO_PAIS_PROVA"]
+tipo = "string"
+descricao = "Nome do país de realização da prova (edição para o exterior, a partir de 2024)."
+
+[[coluna]]
+nome = "codigo_continente_prova"
+nome_na_fonte = ["CO_CONTINENTE"]
+tipo = "string"
+descricao = "Código do continente de realização da prova (edição para o exterior, a partir de 2024). Códigos: 1 = Américas; 2 = Europa; 3 = Ásia; vazio em parte dos participantes."
+
+[[coluna]]
+nome = "numero_sequencial"
+nome_na_fonte = ["NU_SEQUENCIAL"]
+tipo = "string"
+descricao = "Número sequencial do participante nos arquivos de resultados e de questionário da edição para o exterior (a partir de 2024), com zeros à esquerda. Não corresponde ao número de inscrição do arquivo de participantes: os arquivos não se ligam por participante."
+
+[[coluna]]
+nome = "codigo_tipo_status_redacao_avaliador_1"
+nome_na_fonte = ["TP_STATUS_REDACAO_AV1"]
+tipo = "string"
+descricao = "Situação da redação do participante atribuída pelo avaliador 1. Códigos: 1 = Sem problemas; 2 = Anulada; 3 = Cópia Texto Motivador; 4 = Em Branco; 6 = Fuga ao tema; 7 = Não atendimento ao tipo textual; 8 = Texto insuficiente; 9 = Parte desconectada."
+
+[[coluna]]
+nome = "nota_redacao_avaliador_1"
+nome_na_fonte = ["NU_NOTA_AV1"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da prova de redação atribuída pelo avaliador 1."
+
+[[coluna]]
+nome = "nota_competencia_1_avaliador_1"
+nome_na_fonte = ["NU_NOTA_COMP1_AV1"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 1 atribuída pelo avaliador 1 - Demonstrar domínio da modalidade escrita formal da Língua Portuguesa."
+
+[[coluna]]
+nome = "nota_competencia_2_avaliador_1"
+nome_na_fonte = ["NU_NOTA_COMP2_AV1"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 2 atribuída pelo avaliador 1 - Compreender a proposta de redação e aplicar conceitos das várias áreas de conhecimento para desenvolver o tema, dentro dos limites estruturais do texto dissertativo-argumentativo em prosa."
+
+[[coluna]]
+nome = "nota_competencia_3_avaliador_1"
+nome_na_fonte = ["NU_NOTA_COMP3_AV1"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 3 atribuída pelo avaliador 1 - Selecionar, relacionar, organizar e interpretar informações, fatos, opiniões e argumentos em defesa de um ponto de vista."
+
+[[coluna]]
+nome = "nota_competencia_4_avaliador_1"
+nome_na_fonte = ["NU_NOTA_COMP4_AV1"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 4 atribuída pelo avaliador 1 - Demonstrar conhecimento dos mecanismos linguísticos necessários para a construção da argumentação."
+
+[[coluna]]
+nome = "nota_competencia_5_avaliador_1"
+nome_na_fonte = ["NU_NOTA_COMP5_AV1"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 5 atribuída pelo avaliador 1 - Elaborar proposta de intervenção para o problema abordado, respeitando os direitos humanos."
+
+[[coluna]]
+nome = "codigo_tipo_status_redacao_avaliador_2"
+nome_na_fonte = ["TP_STATUS_REDACAO_AV2"]
+tipo = "string"
+descricao = "Situação da redação do participante atribuída pelo avaliador 2. Códigos: 1 = Sem problemas; 2 = Anulada; 3 = Cópia Texto Motivador; 4 = Em Branco; 6 = Fuga ao tema; 7 = Não atendimento ao tipo textual; 8 = Texto insuficiente; 9 = Parte desconectada."
+
+[[coluna]]
+nome = "nota_redacao_avaliador_2"
+nome_na_fonte = ["NU_NOTA_AV2"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da prova de redação atribuída pelo avaliador 2."
+
+[[coluna]]
+nome = "nota_competencia_1_avaliador_2"
+nome_na_fonte = ["NU_NOTA_COMP1_AV2"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 1 atribuída pelo avaliador 2 - Demonstrar domínio da modalidade escrita formal da Língua Portuguesa."
+
+[[coluna]]
+nome = "nota_competencia_2_avaliador_2"
+nome_na_fonte = ["NU_NOTA_COMP2_AV2"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 2 atribuída pelo avaliador 2 - Compreender a proposta de redação e aplicar conceitos das várias áreas de conhecimento para desenvolver o tema, dentro dos limites estruturais do texto dissertativo-argumentativo em prosa."
+
+[[coluna]]
+nome = "nota_competencia_3_avaliador_2"
+nome_na_fonte = ["NU_NOTA_COMP3_AV2"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 3 atribuída pelo avaliador 2 - Selecionar, relacionar, organizar e interpretar informações, fatos, opiniões e argumentos em defesa de um ponto de vista."
+
+[[coluna]]
+nome = "nota_competencia_4_avaliador_2"
+nome_na_fonte = ["NU_NOTA_COMP4_AV2"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 4 atribuída pelo avaliador 2 - Demonstrar conhecimento dos mecanismos linguísticos necessários para a construção da argumentação."
+
+[[coluna]]
+nome = "nota_competencia_5_avaliador_2"
+nome_na_fonte = ["NU_NOTA_COMP5_AV2"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 5 atribuída pelo avaliador 2 - Elaborar proposta de intervenção para o problema abordado, respeitando os direitos humanos."
+
+[[coluna]]
+nome = "codigo_tipo_status_redacao_avaliador_3"
+nome_na_fonte = ["TP_STATUS_REDACAO_AV3"]
+tipo = "string"
+descricao = "Situação da redação do participante atribuída pelo avaliador 3 (se convocado). Códigos: 1 = Sem problemas; 2 = Anulada; 3 = Cópia Texto Motivador; 4 = Em Branco; 6 = Fuga ao tema; 7 = Não atendimento ao tipo textual; 8 = Texto insuficiente; 9 = Parte desconectada."
+
+[[coluna]]
+nome = "nota_redacao_avaliador_3"
+nome_na_fonte = ["NU_NOTA_AV3"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da prova de redação atribuída pelo avaliador 3 (se convocado)."
+
+[[coluna]]
+nome = "nota_competencia_1_avaliador_3"
+nome_na_fonte = ["NU_NOTA_COMP1_AV3"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 1 atribuída pelo avaliador 3 (se convocado) - Demonstrar domínio da modalidade escrita formal da Língua Portuguesa."
+
+[[coluna]]
+nome = "nota_competencia_2_avaliador_3"
+nome_na_fonte = ["NU_NOTA_COMP2_AV3"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 2 atribuída pelo avaliador 3 (se convocado) - Compreender a proposta de redação e aplicar conceitos das várias áreas de conhecimento para desenvolver o tema, dentro dos limites estruturais do texto dissertativo-argumentativo em prosa."
+
+[[coluna]]
+nome = "nota_competencia_3_avaliador_3"
+nome_na_fonte = ["NU_NOTA_COMP3_AV3"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 3 atribuída pelo avaliador 3 (se convocado) - Selecionar, relacionar, organizar e interpretar informações, fatos, opiniões e argumentos em defesa de um ponto de vista."
+
+[[coluna]]
+nome = "nota_competencia_4_avaliador_3"
+nome_na_fonte = ["NU_NOTA_COMP4_AV3"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 4 atribuída pelo avaliador 3 (se convocado) - Demonstrar conhecimento dos mecanismos linguísticos necessários para a construção da argumentação."
+
+[[coluna]]
+nome = "nota_competencia_5_avaliador_3"
+nome_na_fonte = ["NU_NOTA_COMP5_AV3"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Nota da competência 5 atribuída pelo avaliador 3 (se convocado) - Elaborar proposta de intervenção para o problema abordado, respeitando os direitos humanos."
+
+[[coluna]]
 nome = "solicitou_prova_ciencias_humanas"
 nome_na_fonte = ["IN_PROVA_CH"]
 tipo = "bool"
@@ -541,6 +727,30 @@ nome = "resposta_questao_07"
 nome_na_fonte = ["Q07"]
 tipo = "string"
 descricao = "Item do questionário cujo enunciado muda entre as edições. Em 2025 (regular): Em sua vida, há pessoas que dependem diretamente dos seus cuidados ou do seu dinheiro? Outro(s) parente(s) Em 2013 (regular): Qual a sua renda mensal, aproximadamente? (Marque apenas uma resposta)."
+
+[[coluna]]
+nome = "resposta_questao_07_a"
+nome_na_fonte = ["Q07_A"]
+tipo = "string"
+descricao = "Considerando o(s) filho(s) em idade escolar, ele(s): (Você pode marcar mais de uma resposta, se for o caso.) Frequenta(m) escola do país em que reside(m). Edição para o exterior, a partir de 2024; a coluna traz a letra A quando marcada."
+
+[[coluna]]
+nome = "resposta_questao_07_b"
+nome_na_fonte = ["Q07_B"]
+tipo = "string"
+descricao = "Considerando o(s) filho(s) em idade escolar, ele(s): (Você pode marcar mais de uma resposta, se for o caso.) Frequenta(m) escola brasileira que funciona no país em que reside(m). Edição para o exterior, a partir de 2024; a coluna traz a letra B quando marcada."
+
+[[coluna]]
+nome = "resposta_questao_07_c"
+nome_na_fonte = ["Q07_C"]
+tipo = "string"
+descricao = "Considerando o(s) filho(s) em idade escolar, ele(s): (Você pode marcar mais de uma resposta, se for o caso.) Estudam somente em casa. Edição para o exterior, a partir de 2024; a coluna traz a letra C quando marcada."
+
+[[coluna]]
+nome = "resposta_questao_07_d"
+nome_na_fonte = ["Q07_D"]
+tipo = "string"
+descricao = "Considerando o(s) filho(s) em idade escolar, ele(s): (Você pode marcar mais de uma resposta, se for o caso.) Nem frequenta(m) escola, nem estudam em casa. Edição para o exterior, a partir de 2024; a coluna traz a letra D quando marcada."
 
 [[coluna]]
 nome = "resposta_questao_007"

@@ -1,7 +1,7 @@
 {
   "fonte": "inep",
   "dataset": "encceja",
-  "gerado_em": "2026-12-17T22:41:29+00:00",
+  "gerado_em": "2026-12-25T11:35:08+00:00",
   "particoes": [
     "ano"
   ],
@@ -1660,7 +1660,7 @@
         "string"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2013"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_022a",
@@ -1676,7 +1676,7 @@
         "string"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2013"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_022b",
@@ -1692,7 +1692,7 @@
         "string"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2013"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_022c",
@@ -1708,7 +1708,7 @@
         "string"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2013"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_022d",
@@ -1724,7 +1724,7 @@
         "string"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2013"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_022e",
@@ -1740,7 +1740,7 @@
         "string"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2013"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_022f",
@@ -1756,7 +1756,7 @@
         "string"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2013"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_022g",
@@ -1772,7 +1772,7 @@
         "string"
       ],
       "periodo_inicio": "2013",
-      "periodo_fim": "2013"
+      "periodo_fim": "2025"
     },
     {
       "nome": "resposta_questao_022h",
@@ -3629,7 +3629,263 @@
       ],
       "periodo_inicio": "2013",
       "periodo_fim": "2025"
+    },
+    {
+      "nome": "codigo_entidade_certificadora",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "codigo_cidade_prova",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "nome_cidade_prova",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "codigo_pais_prova",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "nome_pais_prova",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "codigo_continente_prova",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "numero_sequencial",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_07_a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_07_b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_07_c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_07_d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "codigo_tipo_status_redacao_avaliador_1",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "nota_redacao_avaliador_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "nota_competencia_1_avaliador_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "nota_competencia_2_avaliador_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "nota_competencia_3_avaliador_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "nota_competencia_4_avaliador_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "nota_competencia_5_avaliador_1",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "codigo_tipo_status_redacao_avaliador_2",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "nota_redacao_avaliador_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "nota_competencia_1_avaliador_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "nota_competencia_2_avaliador_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "nota_competencia_3_avaliador_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "nota_competencia_4_avaliador_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "nota_competencia_5_avaliador_2",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "codigo_tipo_status_redacao_avaliador_3",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "nota_redacao_avaliador_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "nota_competencia_1_avaliador_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "nota_competencia_2_avaliador_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "nota_competencia_3_avaliador_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "nota_competencia_4_avaliador_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "nota_competencia_5_avaliador_3",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
     }
   ],
-  "arquivos": 39
+  "arquivos": 47
 }
