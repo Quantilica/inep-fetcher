@@ -209,12 +209,20 @@ def discover_cmd(
     fail_on_change: bool = typer.Option(
         False, "--fail-on-change", help="Sai com código 1 se houver novidade"
     ),
+    all_tabs: bool = typer.Option(
+        False,
+        "--todas-as-abas",
+        help=(
+            "Lê o conteúdo de todas as abas dos indicadores (cerca de 250 "
+            "requisições); o padrão lê só as abas novas e as mais recentes"
+        ),
+    ),
 ) -> None:
     """Detecta edições, arquivos e abas novos do INEP que o catálogo não conhece."""
     from .discover import DiscoverError, discover
 
     try:
-        report = discover()
+        report = discover(tabs_recentes=None) if all_tabs else discover()
     except DiscoverError as exc:
         _out(f"Não consegui ler a fonte do INEP: {exc}")
         raise typer.Exit(2) from None
@@ -243,6 +251,13 @@ def discover_cmd(
             _out(f"PÁGINA NOVA de indicador: {slug}")
         for item in report.new_tabs:
             _out(f"ABA NOVA {item['group']}: {item['tab']}")
+        for item in report.new_tab_files:
+            _out(f"ARQUIVO NOVO NA ABA {item['group']} {item['tab']}: {item['url']}")
+        for item in report.alias_tabs:
+            _out(
+                f"ABA REPETIDA (informativo) {item['group']}: {item['tab']} "
+                "(só arquivos que o catálogo já tem)"
+            )
         for item in report.removed_tabs:
             _out(f"ABA SUMIU (informativo) {item['group']}: {item['tab']}")
         if not report.has_changes:

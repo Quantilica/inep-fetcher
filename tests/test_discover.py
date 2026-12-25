@@ -17,10 +17,13 @@ from inep_fetcher.discover import (
     INDICADORES_URL,
     MICRODADOS_PAGES,
     MICRODADOS_URL,
+    PAGINAS_COMPARTILHADAS,
+    TABS_RECENTES,
     DiscoverError,
     discover,
     parse_download_links,
     parse_subpages,
+    parse_tab_urls,
     parse_tabs,
 )
 
@@ -42,9 +45,9 @@ def _page(links: list[str]) -> str:
     return f"<html><body><ul>{anchors}</ul></body></html>"
 
 
-def _tabs_page(labels: list[str]) -> str:
+def _tabs_page(labels: list[str], base: str = "https://x") -> str:
     divs = "".join(
-        f'<div class="tab-content" data-id="{label}" data-url="https://x/{label}"></div>'
+        f'<div class="tab-content" data-id="{label}" data-url="{base}/{label}"></div>'
         for label in ["Sobre", *labels]
     )
     return f'<html><body><div class="tabs-content">{divs}</div></body></html>'
@@ -69,6 +72,34 @@ def _catalog_labels(group: str) -> list[str]:
     return labels
 
 
+def _catalog_tab_urls(group: str) -> dict[str, list[str]]:
+    """Rótulo de aba (sem ponto final) -> URLs do catálogo nessa aba."""
+    import re
+
+    urls: dict[str, list[str]] = {}
+    for e in GROUPS[group]["entries"]:
+        m = re.search(r"— (.+?) \(", e["name"])
+        if m:
+            urls.setdefault(m.group(1).rstrip("."), []).append(e["url"])
+    return urls
+
+
+def _set_tabs(
+    paginas: dict[str, str], group: str, labels: list[str], novas=None
+) -> str:
+    """Página de abas do grupo com o fragmento de cada aba (o que o catálogo tem).
+
+    ``novas`` dá os links das abas que o catálogo não conhece (rótulo -> URLs).
+    """
+    chave = f"{INDICADORES_URL}/{INDICADORES_PAGES[group]}"
+    paginas[chave] = _tabs_page(labels, base=chave)
+    por_aba = _catalog_tab_urls(group)
+    for label in labels:
+        urls = (novas or {}).get(label) or por_aba.get(label.rstrip("."), [])
+        paginas[f"{chave}/{label}"] = _page(urls)
+    return chave
+
+
 @pytest.fixture
 def paginas() -> dict[str, str]:
     """A fonte "em dia": cada página lista exatamente o que o catálogo coleta."""
@@ -86,10 +117,13 @@ def paginas() -> dict[str, str]:
         ),
     }
     for group, slug in MICRODADOS_PAGES.items():
-        pages[f"{MICRODADOS_URL}/{slug}"] = _page(_entry_urls(group))
-    for group, slug in INDICADORES_PAGES.items():
-        labels = [lb.rstrip(".") for lb in _catalog_labels(group)]
-        pages[f"{INDICADORES_URL}/{slug}"] = _tabs_page(labels)
+        urls = _entry_urls(group)
+        for outro, pagina in PAGINAS_COMPARTILHADAS.items():
+            if pagina == slug:
+                urls += _entry_urls(outro)
+        pages[f"{MICRODADOS_URL}/{slug}"] = _page(urls)
+    for group in INDICADORES_PAGES:
+        _set_tabs(pages, group, [lb.rstrip(".") for lb in _catalog_labels(group)])
     return pages
 
 
@@ -104,9 +138,10 @@ def test_cobertura_das_paginas_e_o_catalogo_inteiro() -> None:
     """Todo grupo de microdados e de indicador (com abas) tem página mapeada."""
     from inep_fetcher.catalog import INDICADORES_GROUP_KEYS
 
-    assert set(MICRODADOS_PAGES) == {
+    assert set(MICRODADOS_PAGES) | set(PAGINAS_COMPARTILHADAS) == {
         g for g in GROUPS if g not in INDICADORES_GROUP_KEYS
     }
+    assert set(PAGINAS_COMPARTILHADAS.values()) <= set(MICRODADOS_PAGES.values())
     sem_aba = set(INDICADORES_GROUP_KEYS) - set(INDICADORES_PAGES)
     assert sem_aba == {"indicadores_financeiros_educacionais"}
 
@@ -203,15 +238,21 @@ def test_pagina_nova_de_microdados_e_de_indicador(paginas) -> None:
 
 
 def test_aba_nova_de_indicador_e_aba_que_sumiu_so_informativa(paginas) -> None:
-    slug = INDICADORES_PAGES["esforco_docente"]
-    chave = f"{INDICADORES_URL}/{slug}"
     labels = [lb for lb in _catalog_labels("esforco_docente")]
-    paginas[chave] = _tabs_page(["2026", *labels])
+    novo = f"{DL}/indicadores/esforco_2026.zip"
+    _set_tabs(paginas, "esforco_docente", ["2026", *labels], novas={"2026": [novo]})
     r = discover(fetch=_fetch(paginas))
     assert r.new_tabs == [{"group": "esforco_docente", "tab": "2026"}]
+    assert r.new_tab_files == [
+        {
+            "group": "esforco_docente",
+            "tab": "2026",
+            "url": novo,
+        }
+    ]
     assert r.has_changes is True
 
-    paginas[chave] = _tabs_page(labels[1:])  # só uma aba a menos
+    _set_tabs(paginas, "esforco_docente", labels[1:])  # só uma aba a menos
     r = discover(fetch=_fetch(paginas))
     assert r.removed_tabs == [{"group": "esforco_docente", "tab": labels[0]}]
     assert r.has_changes is False  # aba que sumiu não derruba nem alarma
@@ -219,11 +260,15 @@ def test_aba_nova_de_indicador_e_aba_que_sumiu_so_informativa(paginas) -> None:
 
 def test_rotulos_de_aba_com_ponto_ou_espaco_casam(paginas) -> None:
     """``2023.`` e ``2012 - 2021`` (como a fonte os escreve) são o mesmo período."""
-    slug = INDICADORES_PAGES["indicadores_trajetoria_educacao_superior"]
-    chave = f"{INDICADORES_URL}/{slug}"
-    labels = _catalog_labels("indicadores_trajetoria_educacao_superior")
+    group = "indicadores_trajetoria_educacao_superior"
+    labels = _catalog_labels(group)
     assert any(" - " in lb for lb in labels)
-    paginas[chave] = _tabs_page([lb.replace(" - ", "-") + "." for lb in labels])
+    por_aba = _catalog_tab_urls(group)
+    rotulos = [lb.replace(" - ", "-") + "." for lb in labels]
+    # o fragmento de cada aba é o que o catálogo tem nela, mesmo com o rótulo
+    # escrito de outro jeito
+    novas = {r: por_aba[lb.rstrip(".")] for r, lb in zip(rotulos, labels, strict=True)}
+    _set_tabs(paginas, group, rotulos, novas=novas)
     assert discover(fetch=_fetch(paginas)).has_changes is False
 
 
@@ -306,8 +351,15 @@ def test_discover_com_client_so_le_com_get_text(paginas) -> None:
 
     c = Cliente()
     discover(client=c)
-    assert len(visitadas) == 2 + len(MICRODADOS_PAGES) + len(INDICADORES_PAGES)
+    paginas_lidas = [u for u in visitadas if "/indicadores-educacionais/" not in u]
+    assert len(paginas_lidas) == 2 - 1 + len(MICRODADOS_PAGES) + 1  # índices e grupos
     assert len(set(visitadas)) == len(visitadas)  # cada página uma vez
+    # os fragmentos das abas mais recentes de cada indicador são lidos
+    fragmentos = [u for u in visitadas if u.count("/") > INDICADORES_URL.count("/") + 1]
+    esperado = sum(
+        min(TABS_RECENTES, len(_catalog_labels(g))) for g in INDICADORES_PAGES
+    )
+    assert len(fragmentos) == esperado
     assert c.closed is False  # o cliente recebido não é fechado
 
 
@@ -327,6 +379,17 @@ def test_parsers() -> None:
     )
     assert parse_subpages(idx, base_url=MICRODADOS_URL) == ["a", "b"]
     assert parse_tabs(_tabs_page(["2025", "2024"])) == ["2025", "2024"]
+    assert parse_tab_urls(_tabs_page(["2025", "2024"], base="https://x/ind")) == {
+        "2025": "https://x/ind/2025",
+        "2024": "https://x/ind/2024",
+    }
+    # ``exts`` amplia o que vale como dado (planilhas das abas de indicador)
+    plan = f'<a href="{DL}/a.xlsx">a</a><a href="{DL}/b.zip">b</a>'
+    assert parse_download_links(plan) == [f"{DL}/b.zip"]
+    assert parse_download_links(plan, exts={"xlsx", "zip"}) == [
+        f"{DL}/a.xlsx",
+        f"{DL}/b.zip",
+    ]
 
 
 def _cli(monkeypatch, pages_ou_erro, *args: str):
@@ -377,3 +440,107 @@ def test_comando_fonte_fora_do_ar_sai_2_com_a_causa(monkeypatch) -> None:
     r = _cli(monkeypatch, OSError("fora do ar"))
     assert r.exit_code == 2
     assert "fora do ar" in r.output
+
+
+def test_arquivo_novo_em_aba_ja_catalogada_aparece(paginas) -> None:
+    """O catálogo tem a aba, mas a fonte pôs mais uma planilha nela."""
+    group = "indicadores_qualidade_educacao_superior"
+    labels = [lb.rstrip(".") for lb in _catalog_labels(group)]
+    recente = labels[0]
+    novo = f"{DL}/educacao_superior/{recente}/planilha_nova.xlsx"
+    chave = _set_tabs(paginas, group, labels)
+    paginas[f"{chave}/{recente}"] = _page([*_catalog_tab_urls(group)[recente], novo])
+    r = discover(fetch=_fetch(paginas))
+    assert r.new_tab_files == [{"group": group, "tab": recente, "url": novo}]
+    assert r.new_tabs == []
+    assert r.has_changes is True
+
+
+def test_aba_antiga_so_e_lida_com_todas_as_abas(paginas) -> None:
+    group = "indicadores_qualidade_educacao_superior"
+    labels = [lb.rstrip(".") for lb in _catalog_labels(group)]
+    antiga = labels[-1]
+    assert labels.index(antiga) >= TABS_RECENTES
+    novo = f"{DL}/educacao_superior/{antiga}/planilha_nova.xlsx"
+    chave = _set_tabs(paginas, group, labels)
+    paginas[f"{chave}/{antiga}"] = _page([*_catalog_tab_urls(group)[antiga], novo])
+    assert discover(fetch=_fetch(paginas)).new_tab_files == []
+    r = discover(fetch=_fetch(paginas), tabs_recentes=None)
+    assert r.new_tab_files == [{"group": group, "tab": antiga, "url": novo}]
+
+
+def test_aba_nova_que_repete_arquivos_do_catalogo_e_so_informativa(paginas) -> None:
+    """A aba ``2010`` de não resposta traz os arquivos de 2011, que o catálogo tem."""
+    group = "taxas_nao_resposta"
+    labels = [lb.rstrip(".") for lb in _catalog_labels(group)]
+    repetidos = _catalog_tab_urls(group)["2011"]
+    _set_tabs(paginas, group, [*labels, "2010"], novas={"2010": repetidos})
+    r = discover(fetch=_fetch(paginas))
+    assert r.new_tabs == []
+    assert r.new_tab_files == []
+    assert r.alias_tabs == [{"group": group, "tab": "2010"}]
+    assert r.has_changes is False
+
+
+def test_fragmento_com_falha_e_erro_nao_nada_novo(paginas) -> None:
+    group = "esforco_docente"
+    labels = [lb.rstrip(".") for lb in _catalog_labels(group)]
+    chave = _set_tabs(paginas, group, labels)
+    del paginas[f"{chave}/{labels[0]}"]
+    with pytest.raises(KeyError):  # o ``fetch`` do teste levanta
+        discover(fetch=_fetch(paginas))
+
+    class Cliente:
+        def get_text(self, url: str) -> str:
+            if url == f"{chave}/{labels[0]}":
+                raise HttpStatusError(url, 503)
+            return paginas[url]
+
+    with pytest.raises(DiscoverError) as exc:
+        discover(client=Cliente())
+    assert exc.value.kind == "indisponivel"
+
+
+def test_competencias_da_redacao_dividem_a_pagina_do_enem(paginas) -> None:
+    """Os links da redação estão na página do ENEM e não são achado nem atraso."""
+    assert PAGINAS_COMPARTILHADAS == {"competencias_redacao_enem": "enem"}
+    r = discover(fetch=_fetch(paginas))
+    assert r.has_changes is False
+    assert r.behind_groups == []
+    # a edição retirada da página aparece como retirada do grupo certo
+    alvo = f"{DL}/competencias_redacao_enem_2019.zip"
+    chave = f"{MICRODADOS_URL}/enem"
+    paginas[chave] = paginas[chave].replace(
+        alvo, f"{DL}/competencias_redacao_enem_2019_v2.zip"
+    )
+    r = discover(fetch=_fetch(paginas))
+    assert [(i["group"], i["url"]) for i in r.unlisted] == [
+        ("competencias_redacao_enem", alvo)
+    ]
+    assert [i["group"] for i in r.new_files] == ["enem"]
+    # uma edição nova da redação não deixa o ``enem`` "atrasado"
+    paginas[chave] = paginas[chave].replace(
+        "</ul>",
+        f'<li><a href="{DL}/competencias_redacao_enem_2025.zip">x</a></li></ul>',
+    )
+    r = discover(fetch=_fetch(paginas))
+    assert {i["group"] for i in r.behind_groups} <= {"competencias_redacao_enem"}
+
+
+def test_comando_mostra_arquivo_novo_em_aba_e_aba_repetida(
+    monkeypatch, paginas
+) -> None:
+    group = "taxas_nao_resposta"
+    labels = [lb.rstrip(".") for lb in _catalog_labels(group)]
+    repetidos = _catalog_tab_urls(group)["2011"]
+    _set_tabs(paginas, group, [*labels, "2010"], novas={"2010": repetidos})
+    r = _cli(monkeypatch, paginas)
+    assert r.exit_code == 0, r.output
+    assert "ABA REPETIDA (informativo) taxas_nao_resposta: 2010" in r.output
+    assert "Sem novidades em relação ao catálogo." in r.output
+    novo = f"{DL}/x/novo.xlsx"
+    _set_tabs(paginas, group, labels, novas={labels[0]: [novo]})
+    r = _cli(monkeypatch, paginas)
+    assert f"ARQUIVO NOVO NA ABA {group} {labels[0]}: {novo}" in r.output
+    r = _cli(monkeypatch, paginas, "--todas-as-abas", "--fail-on-change")
+    assert r.exit_code == 1

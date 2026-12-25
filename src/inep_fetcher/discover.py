@@ -6,8 +6,10 @@ O INEP não publica um índice de diretório (``download.inep.gov.br`` não list
 pasta), mas cada grupo de microdados tem uma página no gov.br com os links de
 download. Esta rotina lê:
 
-- a página-índice dos microdados e as 16 páginas dos grupos (``MICRODADOS_PAGES``),
-  e compara os links de download (``zip``, ``rar``, ``7z``) com o catálogo:
+- a página-índice dos microdados e as 16 páginas dos grupos (``MICRODADOS_PAGES``;
+  o grupo ``competencias_redacao_enem`` divide a página do ENEM, ver
+  ``PAGINAS_COMPARTILHADAS``), e compara os links de download (``zip``, ``rar``,
+  ``7z``) com o catálogo:
   ``new_files`` traz o que a página oferece e o catálogo não conhece (edição nova,
   arquivo de outro tipo, nome fora do padrão) e ``unlisted`` o que o catálogo
   manda baixar e a página já não lista (renomeado ou retirado: o ``sync`` daria
@@ -16,9 +18,14 @@ download. Esta rotina lê:
 - a página-índice dos indicadores e as 17 páginas com abas por ano
   (``INDICADORES_PAGES``):
   ``new_tabs`` traz as abas (ano ou período) que o catálogo não tem. O conteúdo de
-  cada aba só carrega por fragmento AJAX; a descoberta não o busca (seriam centenas
-  de requisições), então um arquivo novo dentro de uma aba que o catálogo já tem
-  não aparece.
+  cada aba só carrega por fragmento AJAX (o ``data-url`` da aba); a descoberta o
+  busca para as abas novas e para as ``tabs_recentes`` mais recentes de cada
+  indicador (as que costumam ganhar arquivo: uma planilha a mais no ano corrente),
+  e ``new_tab_files`` traz os arquivos de aba que o catálogo não conhece (com
+  ``tabs_recentes=None`` a varredura vai a todas as abas, cerca de 250
+  requisições). Uma aba nova cujos arquivos o catálogo já tem inteiros (a fonte
+  repete os arquivos de outra aba sob outro rótulo) vai para ``alias_tabs``, só
+  informativo. Arquivo de aba antiga fora da janela não é visto.
 
 Os grupos de edição fixa (todos menos ``enem``, ``censo_escolar`` e
 ``censo_educacao_superior``, que o catálogo gera até o ano corrente) ficam
@@ -49,9 +56,12 @@ __all__ = [
     "DiscoverReport",
     "INDICADORES_PAGES",
     "MICRODADOS_PAGES",
+    "PAGINAS_COMPARTILHADAS",
+    "TABS_RECENTES",
     "discover",
     "parse_download_links",
     "parse_subpages",
+    "parse_tab_urls",
     "parse_tabs",
 ]
 
@@ -78,6 +88,18 @@ MICRODADOS_PAGES: dict[str, str] = {
     "saeb": "saeb",
     "talis": "talis",
 }
+
+# Grupos que não têm página própria: os links deles estão na página de outro grupo
+# (grupo -> última parte do caminho dessa página, que é uma chave de
+# ``MICRODADOS_PAGES``). Os arquivos de competências da redação do ENEM ficam na
+# página do ENEM.
+PAGINAS_COMPARTILHADAS: dict[str, str] = {
+    "competencias_redacao_enem": "enem",
+}
+
+# Quantas abas mais recentes de cada indicador (já no catálogo) têm o conteúdo lido
+# para achar arquivo novo; as abas novas são sempre lidas.
+TABS_RECENTES = 3
 
 # Grupo do catálogo -> página do gov.br (último trecho do caminho em
 # /indicadores-educacionais/). ``indicadores_financeiros_educacionais`` é estático
@@ -114,6 +136,8 @@ _PAGINAS_IGNORADAS = {"microdados-1"}
 
 _DOWNLOAD_HOST = "download.inep.gov.br"
 _DOWNLOAD_EXTS = {"zip", "rar", "7z"}
+# Arquivos de dado que as abas dos indicadores oferecem (planilhas e CSV avulsos).
+_TAB_FILE_EXTS = _DOWNLOAD_EXTS | {"xlsx", "xls", "csv"}
 _YEAR_RE = re.compile(r"(?<!\d)((?:19|20)\d{2})(?!\d)")
 _TAB_NAME_RE = re.compile(r"— (.+?) \(")
 
@@ -148,14 +172,16 @@ class _Anchors(HTMLParser):
 class _Tabs(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
-        self.tabs: list[str] = []
+        self.tabs: list[tuple[str, str]] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag != "div":
             return
         d = {k: v for k, v in attrs}
         if "tab-content" in (d.get("class") or "").split() and d.get("data-id"):
-            self.tabs.append((d["data-id"] or "").strip())
+            self.tabs.append(
+                ((d["data-id"] or "").strip(), (d.get("data-url") or "").strip())
+            )
 
 
 def _normalize_url(url: str) -> str:
@@ -165,12 +191,18 @@ def _normalize_url(url: str) -> str:
     return urlunsplit((scheme, parts.netloc.lower(), unquote(parts.path), "", ""))
 
 
-def parse_download_links(html: str, *, base_url: str = MICRODADOS_URL) -> list[str]:
+def parse_download_links(
+    html: str,
+    *,
+    base_url: str = MICRODADOS_URL,
+    exts: frozenset[str] | set[str] = frozenset(_DOWNLOAD_EXTS),
+) -> list[str]:
     """Links de download de dado (``zip``, ``rar``, ``7z``) do ``download.inep.gov.br``.
 
     Args:
         html: Página do gov.br.
         base_url: Base para resolver link relativo.
+        exts: Extensões que valem como dado (minúsculas, sem ponto).
 
     Returns:
         URLs normalizadas (https), sem repetição, na ordem em que aparecem.
@@ -183,7 +215,7 @@ def parse_download_links(html: str, *, base_url: str = MICRODADOS_URL) -> list[s
         parts = urlsplit(url)
         if parts.netloc != _DOWNLOAD_HOST:
             continue
-        if parts.path.rsplit(".", 1)[-1].lower() not in _DOWNLOAD_EXTS:
+        if parts.path.rsplit(".", 1)[-1].lower() not in exts:
             continue
         found[url] = None
     return list(found)
@@ -214,11 +246,24 @@ def parse_subpages(html: str, *, base_url: str) -> list[str]:
     return sorted(slugs)
 
 
-def parse_tabs(html: str) -> list[str]:
-    """Rótulos das abas de ano/período de uma página de indicador (sem ``Sobre``)."""
+def parse_tab_urls(html: str, *, base_url: str = INDICADORES_URL) -> dict[str, str]:
+    """Rótulo -> URL do fragmento (``data-url``) de cada aba de ano/período.
+
+    A ordem é a da página (a aba mais recente primeiro). ``Sobre`` fica de fora, e a
+    aba sem ``data-url`` traz ``""``.
+    """
     parser = _Tabs()
     parser.feed(html)
-    return [t for t in parser.tabs if t.lower() != "sobre"]
+    return {
+        label: urljoin(base_url + "/", url) if url else ""
+        for label, url in parser.tabs
+        if label.lower() != "sobre"
+    }
+
+
+def parse_tabs(html: str) -> list[str]:
+    """Rótulos das abas de ano/período de uma página de indicador (sem ``Sobre``)."""
+    return list(parse_tab_urls(html))
 
 
 def _tab_key(label: str) -> str:
@@ -249,6 +294,8 @@ class DiscoverReport:
     behind_groups: list[dict[str, Any]] = field(default_factory=list)
     new_pages: list[str] = field(default_factory=list)
     new_tabs: list[dict[str, str]] = field(default_factory=list)
+    new_tab_files: list[dict[str, str]] = field(default_factory=list)
+    alias_tabs: list[dict[str, str]] = field(default_factory=list)
     removed_tabs: list[dict[str, str]] = field(default_factory=list)
     new_indicator_pages: list[str] = field(default_factory=list)
 
@@ -256,13 +303,15 @@ class DiscoverReport:
     def has_changes(self) -> bool:
         """Há arquivo, página ou aba nova, ou entrada do catálogo que a fonte retirou.
 
-        ``behind_groups`` e ``removed_tabs`` são informativos e não contam.
+        ``behind_groups``, ``alias_tabs`` e ``removed_tabs`` são informativos e não
+        contam.
         """
         return bool(
             self.new_files
             or self.unlisted
             or self.new_pages
             or self.new_tabs
+            or self.new_tab_files
             or self.new_indicator_pages
         )
 
@@ -320,6 +369,14 @@ def _catalog_labels(entries: Iterable[DatasetEntry]) -> dict[str, str]:
     return labels
 
 
+def _years_of(entries: Iterable[DatasetEntry]) -> list[int]:
+    return [
+        y
+        for e in entries
+        if (y := e["year"] if e["year"] is not None else _year_of(e["url"]))
+    ]
+
+
 def _discover_microdados(
     report: DiscoverReport,
     get: Callable[[str], str],
@@ -348,42 +405,57 @@ def _discover_microdados(
                 "layout", f"a página não traz nenhum link de download: {page_url}"
             )
         on_page = set(links)
+        # Os grupos que dividem esta página: o dono dela e os compartilhados.
+        sharing = [group] + [g for g, s in PAGINAS_COMPARTILHADAS.items() if s == slug]
         for url in links:
             if url in known_urls:
                 report.known += 1
                 continue
             report.new_files.append({"group": group, "year": _year_of(url), "url": url})
-        for entry in GROUPS[group]["entries"]:
-            if entry.get("pending_publication"):
-                continue
-            if not on_page.intersection(_entry_urls(entry)):
-                report.unlisted.append(
+        for name in sharing:
+            for entry in GROUPS[name]["entries"]:
+                if entry.get("pending_publication"):
+                    continue
+                if not on_page.intersection(_entry_urls(entry)):
+                    report.unlisted.append(
+                        {
+                            "group": name,
+                            "id": entry["id"],
+                            "year": entry["year"],
+                            "url": entry["url"],
+                        }
+                    )
+            catalog_years = _years_of(GROUPS[name]["entries"])
+            # Só os links do grupo (ou ainda sem dono): o link de outro grupo da
+            # mesma página não diz nada sobre a edição mais nova deste.
+            source_years = [
+                y
+                for u in links
+                if (known_urls.get(u) is None or known_urls[u]["group"] == name)
+                and (y := _year_of(u))
+            ]
+            if (
+                catalog_years
+                and source_years
+                and max(source_years) > max(catalog_years)
+            ):
+                report.behind_groups.append(
                     {
-                        "group": group,
-                        "id": entry["id"],
-                        "year": entry["year"],
-                        "url": entry["url"],
+                        "group": name,
+                        "catalog_last_year": max(catalog_years),
+                        "source_last_year": max(source_years),
                     }
                 )
-        catalog_years = [
-            y
-            for e in GROUPS[group]["entries"]
-            if (y := e["year"] if e["year"] is not None else _year_of(e["url"]))
-        ]
-        source_years = [y for u in links if (y := _year_of(u))]
-        if catalog_years and source_years and max(source_years) > max(catalog_years):
-            report.behind_groups.append(
-                {
-                    "group": group,
-                    "catalog_last_year": max(catalog_years),
-                    "source_last_year": max(source_years),
-                }
-            )
+
+
+def _tab_file_urls(html: str, base_url: str) -> set[str]:
+    return set(parse_download_links(html, base_url=base_url, exts=_TAB_FILE_EXTS))
 
 
 def _discover_indicadores(
     report: DiscoverReport,
     get: Callable[[str], str],
+    tabs_recentes: int | None,
 ) -> None:
     index_html = get(INDICADORES_URL)
     slugs = set(parse_subpages(index_html, base_url=INDICADORES_URL))
@@ -395,18 +467,41 @@ def _discover_indicadores(
             "layout",
             f"o índice dos indicadores não aponta para nenhum grupo: {INDICADORES_URL}",
         )
+    known_urls = {
+        _normalize_url(e["url"]) for info in GROUPS.values() for e in info["entries"]
+    }
     for group, slug in INDICADORES_PAGES.items():
         page_url = f"{INDICADORES_URL}/{slug}"
-        tabs = parse_tabs(get(page_url))
-        if not tabs:
+        tab_urls = parse_tab_urls(get(page_url), base_url=page_url)
+        if not tab_urls:
             raise DiscoverError(
                 "layout", f"a página não traz nenhuma aba de ano: {page_url}"
             )
-        on_page = {_tab_key(t): t for t in tabs}
+        on_page = {_tab_key(t): t for t in tab_urls}
         in_catalog = _catalog_labels(GROUPS[group]["entries"])
+        recentes = [label for label in tab_urls if _tab_key(label) in in_catalog][
+            : len(tab_urls) if tabs_recentes is None else tabs_recentes
+        ]
         for key, label in on_page.items():
-            if key not in in_catalog:
-                report.new_tabs.append({"group": group, "tab": label})
+            is_new = key not in in_catalog
+            if not is_new and label not in recentes:
+                continue
+            fragment_url = tab_urls[label]
+            if not fragment_url:
+                if is_new:
+                    report.new_tabs.append({"group": group, "tab": label})
+                continue
+            unknown = sorted(
+                _tab_file_urls(get(fragment_url), fragment_url) - known_urls
+            )
+            if is_new:
+                if unknown:
+                    report.new_tabs.append({"group": group, "tab": label})
+                else:
+                    report.alias_tabs.append({"group": group, "tab": label})
+            report.new_tab_files.extend(
+                {"group": group, "tab": label, "url": url} for url in unknown
+            )
         for key, label in in_catalog.items():
             if key not in on_page:
                 report.removed_tabs.append({"group": group, "tab": label})
@@ -416,6 +511,7 @@ def discover(
     *,
     client: Any | None = None,
     fetch: Callable[[str], str] | None = None,
+    tabs_recentes: int | None = TABS_RECENTES,
 ) -> DiscoverReport:
     """Compara as páginas do INEP no gov.br com o catálogo.
 
@@ -423,10 +519,14 @@ def discover(
         client: ``HttpClient`` do core; se ``None``, cria o cliente padrão do host.
         fetch: Função ``url -> html`` (injetável em testes); tem precedência sobre
             ``client``.
+        tabs_recentes: Quantas abas mais recentes de cada indicador, já no catálogo,
+            têm o conteúdo lido para achar arquivo novo (as abas novas são sempre
+            lidas); ``None`` lê todas.
 
     Returns:
         DiscoverReport: arquivos novos e retirados, grupos de edição fixa atrás da
-        fonte, páginas novas e abas de indicador novas.
+        fonte, páginas novas, abas de indicador novas e arquivos novos dentro de
+        abas.
 
     Raises:
         DiscoverError: Fonte fora do ar, bloqueada ou com layout inesperado.
@@ -447,12 +547,14 @@ def discover(
     report = DiscoverReport()
     try:
         _discover_microdados(report, get)
-        _discover_indicadores(report, get)
+        _discover_indicadores(report, get, tabs_recentes)
     finally:
         if own and http is not None:
             http.close()
     report.new_files.sort(key=lambda i: (i["group"], i["year"] or 0, i["url"]))
     report.unlisted.sort(key=lambda i: (i["group"], i["year"] or 0, i["id"]))
     report.new_tabs.sort(key=lambda i: (i["group"], i["tab"]))
+    report.new_tab_files.sort(key=lambda i: (i["group"], i["tab"], i["url"]))
+    report.alias_tabs.sort(key=lambda i: (i["group"], i["tab"]))
     report.removed_tabs.sort(key=lambda i: (i["group"], i["tab"]))
     return report
