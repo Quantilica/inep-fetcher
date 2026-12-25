@@ -1,7 +1,7 @@
 {
   "fonte": "inep",
   "dataset": "enade-licenciaturas",
-  "gerado_em": "2026-12-17T22:38:51+00:00",
+  "gerado_em": "2026-12-25T11:34:19+00:00",
   "particoes": [
     "ano"
   ],
@@ -11,7 +11,7 @@
       "tipos": [
         "int32"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -19,7 +19,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -27,7 +27,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -35,7 +35,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -43,7 +43,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -51,7 +51,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -59,7 +59,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -67,7 +67,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -75,7 +75,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -83,7 +83,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -91,7 +91,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -99,7 +99,7 @@
       "tipos": [
         "int32"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -107,7 +107,7 @@
       "tipos": [
         "int32"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -115,7 +115,7 @@
       "tipos": [
         "int32"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -123,7 +123,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -131,7 +131,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -147,7 +147,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -155,7 +155,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -163,7 +163,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -171,7 +171,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -179,7 +179,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -187,7 +187,7 @@
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -195,7 +195,7 @@
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -203,7 +203,7 @@
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -211,7 +211,7 @@
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -227,7 +227,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -235,7 +235,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -243,7 +243,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -251,7 +251,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -259,7 +259,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -267,7 +267,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -275,7 +275,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -283,7 +283,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -291,7 +291,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -299,7 +299,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -307,7 +307,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -315,7 +315,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -323,7 +323,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -331,7 +331,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -339,7 +339,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -347,7 +347,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -355,7 +355,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -363,7 +363,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -371,7 +371,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -379,7 +379,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -387,7 +387,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -395,7 +395,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -403,7 +403,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -411,7 +411,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -419,7 +419,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -427,7 +427,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -435,7 +435,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -443,7 +443,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -451,7 +451,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -459,7 +459,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -467,7 +467,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -475,7 +475,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -483,7 +483,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -491,7 +491,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -499,7 +499,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -507,7 +507,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -515,7 +515,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -523,7 +523,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -531,7 +531,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -539,7 +539,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -547,7 +547,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -555,7 +555,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -563,7 +563,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -571,7 +571,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -579,7 +579,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -587,7 +587,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -595,7 +595,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -603,7 +603,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -611,7 +611,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -619,7 +619,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -627,7 +627,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -635,7 +635,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -643,7 +643,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -651,7 +651,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -659,7 +659,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -667,7 +667,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -675,7 +675,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -683,7 +683,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -691,7 +691,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -699,7 +699,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -707,7 +707,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -715,7 +715,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -723,7 +723,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -731,7 +731,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -739,7 +739,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -747,7 +747,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -779,7 +779,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -787,7 +787,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -795,7 +795,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -803,7 +803,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -811,7 +811,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -819,7 +819,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -827,7 +827,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -835,7 +835,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -843,7 +843,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -851,7 +851,7 @@
       "tipos": [
         "int32"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -859,7 +859,7 @@
       "tipos": [
         "int32"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -867,7 +867,7 @@
       "tipos": [
         "int32"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -875,7 +875,7 @@
       "tipos": [
         "int32"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -883,7 +883,7 @@
       "tipos": [
         "int32"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -891,7 +891,7 @@
       "tipos": [
         "bool"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -899,7 +899,7 @@
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2025",
+      "periodo_inicio": "2024",
       "periodo_fim": "2025"
     },
     {
@@ -925,7 +925,79 @@
       ],
       "periodo_inicio": "2025",
       "periodo_fim": "2025"
+    },
+    {
+      "nome": "codigo_tipo_inscricao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_item_prova_6",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_item_prova_7",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_item_prova_8",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_item_prova_9",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_item_prova_10",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "numero_item_bloco",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "parametro_discriminacao",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2024"
+    },
+    {
+      "nome": "parametro_acerto_casual",
+      "tipos": [
+        "double"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2024"
     }
   ],
-  "arquivos": 30
+  "arquivos": 58
 }

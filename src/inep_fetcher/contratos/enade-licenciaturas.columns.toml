@@ -142,7 +142,13 @@ nome = "codigo_tipo_presenca"
 nome_na_fonte = ["TP_PRES"]
 tipo = "string"
 limpeza = "aparar"
-descricao = "Tipo de presença na prova. Códigos: 222 = Ausente; 334 = Eliminado; 444 = Ausente devido a múltiplas inscrições; 555 = Presente com resultado válido; 888 = Presente na prova, com resultado desconsiderado pelo Inep; . = Estudante que escolheu fazer a prova na área distinta da área do Enade."
+descricao = "Tipo de presença na prova. Códigos: 222 = Ausente; 334 = Eliminado; 444 = Ausente devido a múltiplas inscrições; 555 = Presente com resultado válido; 565 = Dispensado da prova, por ausência de ensalamento (2024); 571 = Dispensado pelo Inep, município com poucos inscritos (2024); 888 = Presente na prova, com resultado desconsiderado pelo Inep; . = Estudante que escolheu fazer a prova na área distinta da área do Enade."
+
+[[coluna]]
+nome = "codigo_tipo_inscricao"
+nome_na_fonte = ["TP_INSCRICAO"]
+tipo = "string"
+descricao = "Tipo de inscrição no Enade das Licenciaturas de 2024. Códigos: 0 = Concluinte."
 
 [[coluna]]
 nome = "codigo_tipo_situacao_discursiva"
@@ -156,6 +162,7 @@ nome = "proficiencia"
 nome_na_fonte = ["PROFICIENCIA"]
 tipo = "float64"
 separador_decimal = ","
+sentinelas = ["NA"]
 unidade = "theta (escala da TRI)"
 descricao = "Proficiência da TRI na prova objetiva (valor de theta, de -4 a 4)."
 
@@ -164,6 +171,7 @@ nome = "nota_bruta_geral"
 nome_na_fonte = ["NT_GER"]
 tipo = "float64"
 separador_decimal = ","
+sentinelas = ["NA"]
 unidade = "pontos (0 a 100)"
 descricao = "Nota geral da prova - Média ponderada considerando a nota da prova objetiva (80%) e a nota da questão discursiva (20%). (valor de 0 a 100) (Min = 0,000; Max = 100,000)."
 
@@ -172,6 +180,7 @@ nome = "nota_prova_objetiva"
 nome_na_fonte = ["NT_OBJ"]
 tipo = "float64"
 separador_decimal = ","
+sentinelas = ["NA"]
 unidade = "pontos (0 a 100)"
 descricao = "Nota da prova objetiva, de 0 a 100."
 
@@ -180,6 +189,7 @@ nome = "nota_questao_discursiva"
 nome_na_fonte = ["NT_DIS"]
 tipo = "float64"
 separador_decimal = ","
+sentinelas = ["NA"]
 unidade = "pontos (0 a 20)"
 descricao = "Nota da questão discursiva, de 0 a 20 na fonte (nos dados de 2025 os valores vão de 0 a 10)."
 
@@ -738,31 +748,77 @@ descricao = "9 - Qual foi o tempo gasto por você para concluir a prova? O valor
 nome = "numero_item_prova_1"
 nome_na_fonte = ["NU_ITEM_PROVA_1"]
 tipo = "int32"
+sentinelas = ["NA"]
 descricao = "Número do item na prova 1 (caderno 1)."
 
 [[coluna]]
 nome = "numero_item_prova_2"
 nome_na_fonte = ["NU_ITEM_PROVA_2"]
 tipo = "int32"
+sentinelas = ["NA"]
 descricao = "Número do item na prova 2 (caderno 2)."
 
 [[coluna]]
 nome = "numero_item_prova_3"
 nome_na_fonte = ["NU_ITEM_PROVA_3"]
 tipo = "int32"
+sentinelas = ["NA"]
 descricao = "Número do item na prova 3 (caderno 3)."
 
 [[coluna]]
 nome = "numero_item_prova_4"
 nome_na_fonte = ["NU_ITEM_PROVA_4"]
 tipo = "int32"
+sentinelas = ["NA"]
 descricao = "Número do item na prova 4 (caderno 4)."
 
 [[coluna]]
 nome = "numero_item_prova_5"
 nome_na_fonte = ["NU_ITEM_PROVA_5"]
 tipo = "int32"
-descricao = "Número do item na prova 5 (caderno de reaplicação)."
+sentinelas = ["NA"]
+descricao = "Número do item na prova 5 (caderno de reaplicação em 2025; caderno 5 em 2024)."
+
+[[coluna]]
+nome = "numero_item_prova_6"
+nome_na_fonte = ["NU_ITEM_PROVA_6"]
+tipo = "int32"
+sentinelas = ["NA"]
+descricao = "Número do item na prova 6 (caderno 6); a tabela de parâmetros de 2024 tem dez cadernos; \"NA\" na fonte indica item que não está na prova."
+
+[[coluna]]
+nome = "numero_item_prova_7"
+nome_na_fonte = ["NU_ITEM_PROVA_7"]
+tipo = "int32"
+sentinelas = ["NA"]
+descricao = "Número do item na prova 7 (caderno 7); a tabela de parâmetros de 2024 tem dez cadernos; \"NA\" na fonte indica item que não está na prova."
+
+[[coluna]]
+nome = "numero_item_prova_8"
+nome_na_fonte = ["NU_ITEM_PROVA_8"]
+tipo = "int32"
+sentinelas = ["NA"]
+descricao = "Número do item na prova 8 (caderno 8); a tabela de parâmetros de 2024 tem dez cadernos; \"NA\" na fonte indica item que não está na prova."
+
+[[coluna]]
+nome = "numero_item_prova_9"
+nome_na_fonte = ["NU_ITEM_PROVA_9"]
+tipo = "int32"
+sentinelas = ["NA"]
+descricao = "Número do item na prova 9 (caderno 9); a tabela de parâmetros de 2024 tem dez cadernos; \"NA\" na fonte indica item que não está na prova."
+
+[[coluna]]
+nome = "numero_item_prova_10"
+nome_na_fonte = ["NU_ITEM_PROVA_10"]
+tipo = "int32"
+sentinelas = ["NA"]
+descricao = "Número do item na prova 10 (caderno 10); a tabela de parâmetros de 2024 tem dez cadernos; \"NA\" na fonte indica item que não está na prova."
+
+[[coluna]]
+nome = "numero_item_bloco"
+nome_na_fonte = ["NU_ITEM_BLOCO"]
+tipo = "int32"
+descricao = "Número do item no bloco (formação geral, ou componente específico da área CO_GRUPO) na tabela de parâmetros de 2024, que traz uma aba por bloco (CD, CE e FG)."
 
 [[coluna]]
 nome = "item_foi_mantido"
@@ -773,11 +829,25 @@ falso = ["0"]
 descricao = "Indica se o item foi mantido no cálculo da proficiência: 1 = sim (verdadeiro); 0 = não (falso)."
 
 [[coluna]]
+nome = "parametro_discriminacao"
+nome_na_fonte = ["PARAMETRO_A"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Parâmetro de discriminação (a) do item na TRI (tabela de parâmetros de 2024, modelo de três parâmetros)."
+
+[[coluna]]
 nome = "parametro_dificuldade"
 nome_na_fonte = ["PARAMETRO_B"]
 tipo = "float64"
 separador_decimal = "."
 descricao = "Parâmetro de dificuldade (b) do item na TRI."
+
+[[coluna]]
+nome = "parametro_acerto_casual"
+nome_na_fonte = ["PARAMETRO_C"]
+tipo = "float64"
+separador_decimal = "."
+descricao = "Parâmetro de acerto casual (c) do item na TRI (tabela de parâmetros de 2024, modelo de três parâmetros)."
 
 [[coluna]]
 nome = "correlacao_bisserial"
