@@ -66,6 +66,20 @@ def test_pula_uma_linha_de_titulo(tmp_path: Path) -> None:
     assert _lido(src, plan)[0].startswith("co_grupo")
 
 
+def test_bom_antes_de_titulo_entre_aspas(tmp_path: Path) -> None:
+    src = tmp_path / "indicador.csv"
+    src.write_text(
+        '"Resultados; por rede";;\nrede;ano;total\nmunicipal;2024;12\n',
+        encoding="utf-8-sig",
+    )
+
+    plan = clean_csv(src, ";", tmp_path, encoding="utf-8")
+
+    assert plan is not None
+    assert plan.skip == 1
+    assert plan.path is None
+
+
 def test_csv_normal_nao_e_tocado(tmp_path: Path) -> None:
     assert clean_csv(_write(tmp_path / "a.csv", CORPO), ";", tmp_path) is None
     um = _write(tmp_path / "b.csv", "codigo;nome\n1;x\n")

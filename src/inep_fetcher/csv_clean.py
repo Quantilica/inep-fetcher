@@ -128,7 +128,9 @@ def _records(src: Path, sep: str, encoding: str) -> Iterator[tuple[list[str], in
     por texto: as linhas acumuladas saem uma a uma, divididas sem aspas, sem
     perder nenhum byte.
     """
-    with open(src, encoding=encoding, newline="") as fh:
+    # O BOM antes das aspas impede reconhecer o primeiro campo como delimitado.
+    read_encoding = "utf-8-sig" if encoding == "utf-8" else encoding
+    with open(src, encoding=read_encoding, newline="") as fh:
         pending: list[str] = []
         size = 0
         in_quote = False
