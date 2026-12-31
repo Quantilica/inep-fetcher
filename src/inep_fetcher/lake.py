@@ -51,10 +51,12 @@ try:
     from quantilica.analytics.lake import (
         META_FILE_KEY,
         META_MEMBERS,
+        ConvertResult,
         LakeError,
         LakeWriter,
         output_id,
     )
+    from quantilica.analytics.lake_comum import load_packaged_contract, one_line
     from quantilica.core.lake import (
         SCHEMA_VERSION,
         DatasetDescriptor,
@@ -186,15 +188,6 @@ _UNREAD_SUFFIXES = {
     ".bz2",
     ".xz",
 }
-
-
-@dataclass
-class ConvertResult:
-    """Counts of a conversion run; ``errors`` holds one message per failure."""
-
-    converted: int = 0
-    skipped: int = 0
-    errors: list[str] = field(default_factory=list)
 
 
 def resolve_dataset(path: Path) -> str | None:
@@ -770,7 +763,7 @@ def _convert_fixed_width(
                     contract=_contract(dataset_id),
                 )
         except Exception as exc:
-            result.errors.append(f"{path.name}: {txt.name}: {_one_line(exc)}")
+            result.errors.append(f"{path.name}: {txt.name}: {one_line(exc)}")
             continue
         if written.status == "skipped":
             result.skipped += 1
@@ -841,7 +834,6 @@ def tem_contrato(dataset_id: str) -> bool:
     return _contract_resource(dataset_id).is_file()
 
 
-@cache
 def contrato(dataset_id: str) -> DataContract:
     """Return the packaged column contract of ``dataset_id`` (cached).
 
@@ -852,23 +844,9 @@ def contrato(dataset_id: str) -> DataContract:
         FileNotFoundError: The dataset has no packaged contract.
         ContratoInvalido: The contract breaks the rules of a typed contract.
     """
-    resource = _contract_resource(dataset_id)
-    if not resource.is_file():
-        raise FileNotFoundError(
-            f"sem contrato de colunas empacotado para {dataset_id!r}"
-        )
-    return DataContract.from_toml(resource.read_text(encoding="utf-8"))
-
-
-def _one_line(exc: BaseException, limit: int = 1500) -> str:
-    """The error message on one line, so a cast failure keeps its column and examples.
-
-    The engine's message for a failed cast lists the columns on the lines after the
-    first; keeping only the first would hide which column broke.
-    """
-    parts = [line.strip() for line in str(exc).splitlines() if line.strip()]
-    text = " ".join(parts) if parts else repr(exc)
-    return text if len(text) <= limit else text[: limit - 1] + "…"
+    return load_packaged_contract(
+        CONTRACTS_PACKAGE, dataset_id, directory=CONTRACTS_DIR, suffix=CONTRACT_SUFFIX
+    )
 
 
 def _column_name(raw: str) -> str:
@@ -2050,7 +2028,7 @@ class LakeConverter:
                     pl.exceptions.PolarsError,
                     Exception,
                 ) as exc:
-                    result.errors.append(f"{path.name}: {_one_line(exc)}")
+                    result.errors.append(f"{path.name}: {one_line(exc)}")
                     continue
                 finally:
                     writer.force = force

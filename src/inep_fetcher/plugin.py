@@ -14,6 +14,7 @@ from quantilica.cli.sdk import FetcherApp
 from quantilica.cli.ui import get_console
 from quantilica.core.exceptions import CorruptPayloadError
 from quantilica.core.files import check_payload
+from quantilica.core.lazy_convert import lazy_lake_convert
 from quantilica.core.registry import FetcherInfo
 from quantilica.core.storage import expected_format_for_path, validate_payload_signature
 from quantilica.core.sync import FreshnessPolicy
@@ -185,23 +186,11 @@ fetcher = InepFetcherApp(
 )
 
 
-def convert(
-    input_dir: Path,
-    lake_dir: Path,
-    *,
-    dataset: list[str] | None = None,
-    force: bool = False,
-) -> Any:
-    """Converte arquivos brutos do INEP para o lake Hive (Parquet)."""
-    try:
-        from inep_fetcher import lake
-    except ImportError as exc:
-        raise ImportError(
-            "Conversão para o lake requer o extra 'analysis'. "
-            "Instale com: quantilica install inep --extra analysis"
-        ) from exc
-
-    return lake.converter.convert(input_dir, lake_dir, datasets=dataset, force=force)
+convert = lazy_lake_convert(
+    "inep_fetcher",
+    install_name="inep",
+    doc="Converte arquivos brutos do INEP para o lake Hive (Parquet).",
+)
 
 
 def discover_cmd(

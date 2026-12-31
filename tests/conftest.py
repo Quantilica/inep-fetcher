@@ -19,8 +19,7 @@ CONTRATO = {
     "test_lake_aspas",
     "test_lake_edicoes_novas",
     "test_lake_contratos_reconversao",
-    "test_docs",
-    "test_registry_info",
+    "test_kit",
 }
 
 
