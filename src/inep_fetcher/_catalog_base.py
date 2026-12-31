@@ -1,4 +1,4 @@
-"""Shared types and helper constructors for INEP dataset catalogs."""
+"""Shared types and helpers for INEP dataset catalogs."""
 
 import datetime as dt
 from typing import NotRequired, TypedDict
@@ -23,29 +23,6 @@ class DatasetEntry(TypedDict):
 class GroupInfo(TypedDict):
     name: str
     entries: list[DatasetEntry]
-
-
-def _static(
-    group: str,
-    source: str,
-    id_: str,
-    name: str,
-    url: str,
-    ext: str,
-    year: int | None = None,
-) -> DatasetEntry:
-    return DatasetEntry(
-        id=id_,
-        base_id=id_,
-        name=name,
-        url=url,
-        ext=ext,
-        group=group,
-        source=source,
-        year=year,
-        semester=None,
-        month=None,
-    )
 
 
 def ultimo_ano_esperado(hoje: dt.date, mes_de_corte: int) -> int:

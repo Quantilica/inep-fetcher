@@ -11,6 +11,10 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 - A limpeza de CSVs de indicadores em UTF-8 com BOM agora reconhece títulos entre aspas que contêm o separador, sem confundi-los com o cabeçalho.
 
+### Removido
+
+- Auxiliar `_static`, sem chamador, no módulo interno `_catalog_base`. O catálogo não muda.
+
 ## [0.17.0] - 2026-12-30
 
 ### Alterado
