@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import pytest
 
+from .lake_modulos import remendar
+
 CONTRATO = {
     "test_lake_tipado",
     "test_lake_cabecalhos_e_formatos",
@@ -30,7 +32,7 @@ def _sem_contrato_nos_testes_do_mecanismo(
     if request.module.__name__.rsplit(".", 1)[-1] in CONTRATO:
         return
     try:
-        from inep_fetcher import lake
+        from inep_fetcher import lake  # noqa: F401
     except ImportError:  # extra analysis ausente
         return
-    monkeypatch.setattr(lake, "tem_contrato", lambda dataset_id: False)
+    remendar(monkeypatch, "tem_contrato", lambda dataset_id: False)

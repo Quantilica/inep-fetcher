@@ -110,7 +110,10 @@ max-statements = 80
 # listada(s); os limites estão em [lint.mccabe] e [lint.pylint]. A lista só pode diminuir:
 # ao dividir a função, tire a regra do arquivo (ou rode `python infra/ruff_teto.py --apply`
 # de novo). Arquivo novo não entra: se violar, divida a função.
-"src/inep_fetcher/lake.py" = ["C901", "PLR0915", "PLR0912", "PLR0913"]
+"src/inep_fetcher/lake.py" = ["C901", "PLR0915", "PLR0912"]
+"src/inep_fetcher/lake_csv.py" = ["C901"]
+"src/inep_fetcher/lake_largura_fixa.py" = ["C901"]
+"src/inep_fetcher/lake_planilhas.py" = ["PLR0913"]
 "src/inep_fetcher/sas_layout.py" = ["C901"]
 # <<< teto de complexidade
 

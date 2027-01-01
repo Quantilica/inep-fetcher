@@ -12,8 +12,9 @@ import polars as pl
 import pyarrow.parquet as pq
 import pytest
 
-from inep_fetcher import lake
 from inep_fetcher.lake import LakeConverter, _text_encoding
+
+from .lake_modulos import remendar
 
 
 def _zip(path: Path, members: dict[str, bytes]) -> Path:
@@ -68,7 +69,7 @@ def test_text_encoding_com_caractere_cortado_entre_blocos(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Um caractere de dois bytes na fronteira de dois blocos não invalida o UTF-8."""
-    monkeypatch.setattr(lake, "_ENCODING_CHUNK", 5)
+    remendar(monkeypatch, "_ENCODING_CHUNK", 5)
     path = tmp_path / "x.csv"
     path.write_bytes("abcdéfghçij".encode())  # "é" ocupa os bytes 5 e 6
     assert _text_encoding(path) == "utf-8"
