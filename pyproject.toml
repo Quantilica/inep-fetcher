@@ -105,9 +105,6 @@ max-branches = 20
 max-statements = 80
 
 [tool.ruff.lint.per-file-ignores]
-# Catálogo gerado a partir de dados literais (URLs/nomes reais do INEP,
-# obtidos via scraping ao vivo) — não vale quebrar 650 strings manualmente.
-"src/inep_fetcher/catalog_indicadores.py" = ["E501"]
 # >>> teto de complexidade (gerado por infra/ruff_teto.py; não editar à mão)
 # Lista congelada em 23/12/2026: cada arquivo abaixo já violava, nesse dia, a(s) regra(s)
 # listada(s); os limites estão em [lint.mccabe] e [lint.pylint]. A lista só pode diminuir:
