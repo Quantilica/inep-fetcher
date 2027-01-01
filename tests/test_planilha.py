@@ -11,8 +11,10 @@ pl = pytest.importorskip("polars")
 xlsxwriter = pytest.importorskip("xlsxwriter")
 pytest.importorskip("fastexcel")
 
+from quantilica.analytics.lake_comum import MAX_COLUMN_NAME  # noqa: E402
+
 from inep_fetcher.lake import LakeConverter  # noqa: E402
-from inep_fetcher.planilha import MAX_COLUMN_NAME, read_planilha  # noqa: E402
+from inep_fetcher.planilha import read_planilha  # noqa: E402
 
 DS = "fluxo-educacao-superior"
 

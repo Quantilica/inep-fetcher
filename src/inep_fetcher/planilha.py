@@ -21,6 +21,10 @@ from typing import Any
 
 try:
     import polars as pl
+    from quantilica.analytics.lake_comum import (
+        MAX_COLUMN_NAME,
+        sanear_nomes_de_colunas,
+    )
 except ImportError as exc:  # pragma: no cover - o extra 'analysis' traz o polars
     raise ImportError(
         "inep_fetcher.planilha requer o extra 'analysis': "
@@ -28,7 +32,6 @@ except ImportError as exc:  # pragma: no cover - o extra 'analysis' traz o polar
         "--index https://index.quantilica.com/simple/"
     ) from exc
 
-MAX_COLUMN_NAME = 128
 _CONTROL_RUN = re.compile(
     "[\\x00-\\x20\\x7f-\\xa0\\u200b-\\u200f\\u2028\\u2029\\ufeff]+"
 )
@@ -123,31 +126,16 @@ def clean_columns(df: pl.DataFrame, *, notes: bool = False) -> pl.DataFrame:
       quando não tem nenhum valor; com valores, ganha ``coluna_<posição>``.
     - Nome com mais de 128 caracteres é cortado; repetidos ganham ``_2``, ``_3``.
     """
-    keep: list[str] = []
-    final: list[str] = []
-    seen: set[str] = set()
-    for pos, col in enumerate(df.columns, start=1):
-        name = _text(col)
-        if notes:
-            name = _TRAILING_MARKS.sub("", name)
-        if _BLANK_NAME.fullmatch(name):
-            series = df[col]
-            if series.dtype == pl.String:
-                series = series.str.strip_chars().replace("", None)
-            if series.null_count() == series.len():
-                continue
-            name = f"coluna_{pos}"
-        candidate, n = _fit(name), 1
-        while candidate in seen:
-            n += 1
-            suffix = f"_{n}"
-            candidate = _fit(name)[: MAX_COLUMN_NAME - len(suffix)].rstrip() + suffix
-        seen.add(candidate)
-        keep.append(col)
-        final.append(candidate)
-    out = df.select(keep)
-    out.columns = final
-    return out
+
+    def limpar(nome: str) -> str:
+        texto = _text(nome)
+        return _TRAILING_MARKS.sub("", texto) if notes else texto
+
+    return sanear_nomes_de_colunas(
+        df,
+        lambda nome: _fit(limpar(nome)),
+        sem_nome=lambda nome: _BLANK_NAME.fullmatch(limpar(nome)) is not None,
+    )
 
 
 def _numeric_like(value: str) -> bool:
