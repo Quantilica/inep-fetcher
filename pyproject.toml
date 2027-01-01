@@ -44,7 +44,8 @@ analysis = [
     "polars>=1.41.0",
     "fastexcel>=0.12.0",
     # 0.25.0: quantilica.analytics.lake_comum (load_packaged_contract, one_line).
-    "quantilica-analytics>=0.25.0",
+    # 0.32.0: quantilica.analytics.lake_comum (sanear_nomes_de_colunas).
+    "quantilica-analytics>=0.32.0",
     "libarchive-c>=5.1",
 ]
 
