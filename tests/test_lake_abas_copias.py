@@ -17,6 +17,8 @@ from inep_fetcher import lake
 from inep_fetcher.lake import LakeConverter
 from inep_fetcher.planilha import classify_sheets
 
+from .lake_modulos import remendar
+
 AFD = "indicadores/adequacao-formacao-docente"
 AFD_PREFIXO = "adequacao-formacao-docente-afd-2017-escolas"
 QUALIDADE = "indicadores/qualidade-educacao-superior"
@@ -599,7 +601,7 @@ def test_varredura_ao_pular_so_le_rodape_e_nao_trava_sem_candidato(
         travas.append(dataset_dir)
         return original(dataset_dir, **kwargs)
 
-    monkeypatch.setattr(lake, "dataset_lock", espia)
+    remendar(monkeypatch, "dataset_lock", espia)
     res = LakeConverter().convert(tmp_path / "raw", lake_dir)
 
     assert (res.converted, res.skipped, res.errors) == (0, 2, [])
@@ -628,9 +630,9 @@ def _gravado_pelo_conversor_velho(
     """
     _zip_com_md5(raw)
     with monkeypatch.context() as m:
-        m.setattr(lake, "_is_lock_or_checksum", lambda _path: False)
+        remendar(m, "_is_lock_or_checksum", lambda _path: False)
         if tag is not None:
-            m.setattr(lake, "_converter_tag", lambda: tag)
+            remendar(m, "_converter_tag", lambda: tag)
         res = LakeConverter().convert(raw.parent.parent, lake_dir)
     assert res.errors == []
     base = lake_dir / "inep" / "taxas-transicao" / "ano=2021"
@@ -670,7 +672,7 @@ def test_revisao_menor_reabre_e_varre_e_a_seguinte_pula(
     base = _gravado_pelo_conversor_velho(monkeypatch, raw, tmp_path / "lake")
 
     with monkeypatch.context() as m:
-        m.setattr(lake, "CONVERSAO_REVISAO", lake.CONVERSAO_REVISAO + 1)
+        remendar(m, "CONVERSAO_REVISAO", lake.CONVERSAO_REVISAO + 1)
         res = LakeConverter().convert(tmp_path / "raw", tmp_path / "lake")
         assert res.errors == []
         assert _nomes_do_zip(base) == ["taxas-transicao-tx-2021__a.parquet"]
@@ -691,7 +693,7 @@ def test_mesma_revisao_pula_mesmo_com_outra_versao_do_pacote(
 
     for versao in ("0.11.3", "0.12.0", "1.0.0"):  # correção, minor e major
         with monkeypatch.context() as m:
-            m.setattr(lake, "__version__", versao)
+            remendar(m, "__version__", versao)
             res = LakeConverter().convert(tmp_path / "raw", tmp_path / "lake")
         # mesma revisão: o pulo vale e o órfão fica até a revisão subir
         assert (res.converted, res.skipped, res.errors) == (0, 2, [])

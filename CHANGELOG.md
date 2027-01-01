@@ -5,6 +5,13 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [Unreleased]
+
+### Alterado
+
+- O catálogo dos indicadores educacionais passa a ler as entradas de `catalog_indicadores.tsv`, no pacote, validado ao importar; as entradas, os grupos, os aliases e a ordem não mudam.
+- `inep_fetcher.lake` foi dividido por assunto nos módulos `lake_*`; os nomes continuam importáveis de `inep_fetcher.lake`, o logger é o mesmo e o que chega ao lake não muda.
+
 ## [0.17.2] - 2027-01-01
 
 ### Alterado

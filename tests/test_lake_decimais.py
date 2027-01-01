@@ -16,6 +16,8 @@ import xlsxwriter
 from inep_fetcher import lake
 from inep_fetcher.lake import LakeConverter, _column_names
 
+from .lake_modulos import remendar
+
 
 def _zip(path: Path, members: dict[str, bytes]) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -284,10 +286,10 @@ def test_revisao_da_conversao_reconverte_o_que_mudou(
     )
     with monkeypatch.context() as m:
         # como a revisão 1: sem contrato de decimais e o BOM lido como latin-1
-        m.setattr(lake, "CONVERSAO_REVISAO", 1)
-        m.setattr(lake, "COLUNAS_DECIMAIS", {})
-        m.setattr(lake, "_text_encoding", lambda path: "latin-1")
-        m.setattr(lake, "_has_bom", lambda path: False)
+        remendar(m, "CONVERSAO_REVISAO", 1)
+        remendar(m, "COLUNAS_DECIMAIS", {})
+        remendar(m, "_text_encoding", lambda path: "latin-1")
+        remendar(m, "_has_bom", lambda path: False)
         result, root = _convert(tmp_path, "pnd")
     assert result.errors == []
     antigo = _read(root, "pnd_arq1")
@@ -427,7 +429,7 @@ def test_segunda_rodada_pula_o_compactado_sem_reabri_lo(
         abertos.append(path)
         return original(path, *args, **kwargs)
 
-    monkeypatch.setattr(lake, "extract_archive", contando)
+    remendar(monkeypatch, "extract_archive", contando)
     result, _ = _convert(tmp_path, "pnd")
     assert (result.converted, result.errors) == (0, [])
     assert result.skipped == 3
@@ -508,7 +510,7 @@ def test_contrato_de_versao_antiga_e_regravado(
     """Um lake gravado com a decisão por arquivo (contrato 1) não fica preso."""
     _pnd_com_planilha(tmp_path)
     with monkeypatch.context() as m:
-        m.setattr(lake, "CONTRATO_VERSAO", lake.CONTRATO_VERSAO - 1)
+        remendar(m, "CONTRATO_VERSAO", lake.CONTRATO_VERSAO - 1)
         result, root = _convert(tmp_path, "pnd")
     assert result.errors == []
     assert _footer(root, "pnd_arq1")["quantilica.contract.version"] == "1"
@@ -632,7 +634,7 @@ def test_enade_com_lake_antigo_em_texto_regrava_tudo_sem_force(
         abertos.append(path)
         return original(path, *args, **kwargs)
 
-    monkeypatch.setattr(lake, "extract_archive", contando)
+    remendar(monkeypatch, "extract_archive", contando)
     result, _ = _convert(tmp_path, "enade")
     assert (result.converted, result.errors) == (0, [])
     assert result.skipped == 3

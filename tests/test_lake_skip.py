@@ -17,6 +17,8 @@ from quantilica.core import manifests
 import inep_fetcher.lake as lake_mod
 from inep_fetcher.lake import converter
 
+from .lake_modulos import remendar
+
 _ENEM = "enem"
 _CENSO = "censo-escolar"
 _AFD = "adequacao-formacao-docente"
@@ -98,7 +100,7 @@ def acessos(monkeypatch: pytest.MonkeyPatch) -> list[str]:
         "_detect_separator",
         "clean_csv",
     ):
-        monkeypatch.setattr(lake_mod, nome, espia(nome, getattr(lake_mod, nome)))
+        remendar(monkeypatch, nome, espia(nome, getattr(lake_mod, nome)))
 
     original_open = builtins.open
 
