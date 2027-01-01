@@ -5,6 +5,12 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Removido
+
+- Código interno sem chamador sai: `planilha._levels` e `sas_layout._MARK`. Nada muda nos comandos, no catálogo nem no que chega ao lake.
+
 ## [0.17.3] - 2027-01-01
 
 ### Alterado

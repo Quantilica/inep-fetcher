@@ -262,15 +262,6 @@ def _header_block(rows: list[list[str]]) -> tuple[int, int] | None:
     return None
 
 
-def _levels(parts: list[str]) -> list[str]:
-    """Níveis do cabeçalho de uma coluna: sem vazios nem repetidos em sequência."""
-    levels: list[str] = []
-    for p in parts:
-        if p and (not levels or levels[-1] != p):
-            levels.append(p)
-    return levels
-
-
 def _drop_prefixes(levels: list[str]) -> list[str]:
     """Tira o nível que só repete o começo do seguinte ("Taxa de Aprovação" antes
     de "Taxa de Aprovação - Ensino Fundamental")."""

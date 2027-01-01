@@ -23,7 +23,6 @@ from dataclasses import dataclass, field, replace
 # que um ";" ou a palavra INPUT dentro de um rótulo não confunda a leitura,
 # mas o texto do rótulo ainda possa ser recuperado.
 _COMMENT = re.compile(r"/\*(.*?)\*/", re.DOTALL)
-_MARK = re.compile(r"\x00(\d+)\x00")
 _INFILE = re.compile(r"\bINFILE\b\s*(?:(['\"])(?P<path>.*?)\1|(?P<bare>[^\s;]+))", re.I)
 _LRECL = re.compile(r"\bLRECL\s*=\s*(\d+)", re.I)
 _INPUT = re.compile(r"\bINPUT\b", re.I)
