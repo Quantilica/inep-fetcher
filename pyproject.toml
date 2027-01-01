@@ -25,7 +25,8 @@ classifiers = [
 ]
 dependencies = [
     # 0.40.0: quantilica.core.standalone, lazy_convert e testing.
-    "quantilica-core>=0.40.0",
+    # 0.45.0: a CLI autônoma expande os argumentos no Windows.
+    "quantilica-core>=0.45.0",
     "certifi>=2024.2.2",
 ]
 
@@ -59,7 +60,7 @@ dev = [
     "ruff>=0.9.0",
     "pytest>=8.0.0",
     "quantilica-cli>=0.30.0",
-    "quantilica-core[docs]>=0.40.0",
+    "quantilica-core[docs]>=0.45.0",
     "pytest-cov",
     "xlsxwriter>=3.0.0",
 ]
